@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>方案 A｜SaaS Slate 冷静科技蓝白（Design Token 预览）</title>
+<style>
+  :root {
+    /* === JACK FAST DESIGN TOKENS : A - SAAS SLATE === */
+    --font-display: 'Lantinghei SC', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+    --font-ui: 'PingFang SC', 'Helvetica Neue', sans-serif;
+
+    --color-primary: #2563EB;      /* 科技主蓝（与产品按钮同频） */
+    --color-accent: #FBBF24;       /* 琥珀金（顶栏/字幕核心高亮） */
+    --color-danger: #F43F5E;       /* 警示红（痛点数字/否定词） */
+    --color-success: #10B981;      /* 正向态（验证/已发送） */
+    --color-ink: #0F172A;          /* 卡片深墨字 */
+    --color-muted: #64748B;        /* 次要说明字 */
+    --color-surface: #FFFFFF;      /* 实色纯白卡面 */
+    --color-surface-sub: #F1F5F9;  /* 次级浅灰条/浏览器栏 */
+    --color-border: #E2E8F0;       /* 精细描边 */
+
+    --text-on-video: #FFFFFF;
+    --text-stroke: 1.8px rgba(15, 23, 42, 0.88);
+    --text-shadow: 0 4px 14px rgba(15, 23, 42, 0.58);
+
+    --scrim-top: linear-gradient(180deg, rgba(15,23,42,0.52) 0%, rgba(15,23,42,0.28) 38%, rgba(15,23,42,0.08) 72%, rgba(15,23,42,0) 100%);
+    --scrim-bottom: linear-gradient(0deg, rgba(15,23,42,0.62) 0%, rgba(15,23,42,0.34) 38%, rgba(15,23,42,0.10) 72%, rgba(15,23,42,0) 100%);
+
+    --radius-card: 20px;
+    --radius-pill: 10px;
+    --shadow-card: 0 22px 48px rgba(15, 23, 42, 0.34), 0 0 0 1px rgba(255,255,255,0.45);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: #111827;
+    color: #F8FAFC;
+    font-family: var(--font-ui);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 44px;
+    padding: 28px;
+  }
+
+  /* Phone 9:16 preview viewport (scaled cleanly to fit desktop) */
+  .phone-shell {
+    width: 432px;
+    height: 768px;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 28px 80px rgba(0,0,0,0.55), 0 0 0 2px rgba(255,255,255,0.12);
+    position: relative;
+    flex-shrink: 0;
+  }
+  .stage {
+    width: 1080px;
+    height: 1920px;
+    transform: scale(0.4);
+    transform-origin: top left;
+    position: relative;
+    overflow: hidden;
+    background: #0F172A;
+    font-family: var(--font-display);
+  }
+  .bg-person {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .scrim-top { position: absolute; top: 0; left: 0; width: 1080px; height: 680px; background: var(--scrim-top); }
+  .scrim-bottom { position: absolute; bottom: 0; left: 0; width: 1080px; height: 760px; background: var(--scrim-bottom); }
+
+  /* Top headline */
+  .headline {
+    position: absolute;
+    top: 195px; left: 64px; right: 64px;
+    text-align: center;
+  }
+  .headline-tag {
+    display: inline-block;
+    background: var(--color-primary);
+    color: #FFFFFF;
+    font-size: 26px;
+    font-weight: 800;
+    padding: 7px 20px;
+    border-radius: 8px;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+  }
+  .headline-main {
+    font-size: 64px;
+    font-weight: 900;
+    color: var(--color-accent);
+    -webkit-text-stroke: var(--text-stroke);
+    paint-order: stroke fill;
+    text-shadow: var(--text-shadow);
+    line-height: 1.22;
+  }
+  .headline-sub {
+    margin-top: 8px;
+    font-size: 40px;
+    font-weight: 800;
+    color: var(--text-on-video);
+    -webkit-text-stroke: 1.5px rgba(15, 23, 42, 0.85);
+    paint-order: stroke fill;
+    text-shadow: var(--text-shadow);
+  }
+
+  /* Lower-mid product card + custom metric strip */
+  .card-zone {
+    position: absolute;
+    left: 50%;
+    bottom: 465px;
+    width: 880px;
+    transform: translateX(-50%);
+  }
+  /* Example ad-hoc custom component built with same tokens */
+  .kpi-strip {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .kpi-pill {
+    flex: 1;
+    background: var(--color-surface);
+    border: 1.5px solid var(--color-border);
+    border-radius: 14px;
+    padding: 14px 18px;
+    box-shadow: 0 12px 26px rgba(15,23,42,0.24);
+  }
+  .kpi-label { font-size: 20px; color: var(--color-muted); font-weight: 600; font-family: var(--font-ui); }
+  .kpi-val { font-size: 36px; color: var(--color-ink); font-weight: 900; margin-top: 4px; }
+  .kpi-val.blue { color: var(--color-primary); }
+  .kpi-val.red { color: var(--color-danger); }
+
+  .browser-card {
+    background: var(--color-surface);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+  }
+  .browser-bar {
+    height: 36px;
+    background: var(--color-surface-sub);
+    border-bottom: 1px solid var(--color-border);
+    display: flex; align-items: center; padding: 0 14px; gap: 8px;
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot.r { background: #FF5F56; } .dot.y { background: #FFBD2E; } .dot.g { background: #27C93F; }
+  .url-pill {
+    margin-left: 10px; flex: 1; height: 22px; background: #FFFFFF;
+    border-radius: 6px; border: 1px solid var(--color-border);
+    display: flex; align-items: center; padding: 0 10px;
+    font-size: 13px; color: var(--color-muted); font-family: var(--font-ui);
+  }
+  .browser-card img { width: 100%; height: auto; display: block; }
+
+  /* Subtitle */
+  .subtitle {
+    position: absolute;
+    left: 68px; right: 68px; bottom: 330px;
+    text-align: center;
+    font-size: 46px; font-weight: 800; line-height: 1.32;
+    color: var(--text-on-video);
+    -webkit-text-stroke: var(--text-stroke);
+    paint-order: stroke fill;
+    text-shadow: var(--text-shadow);
+  }
+  .hl { color: var(--color-accent); }
+
+  /* Side token spec sheet */
+  .spec {
+    max-width: 420px;
+    background: #1E293B;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 18px;
+    padding: 26px;
+  }
+  .spec h1 { font-size: 22px; margin-bottom: 8px; }
+  .spec p { font-size: 14px; color: #94A3B8; line-height: 1.6; margin-bottom: 18px; }
+  .swatches { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px; }
+  .sw { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.04); padding: 8px 10px; border-radius: 10px; }
+  .sw-box { width: 28px; height: 28px; border-radius: 7px; border: 1px solid rgba(255,255,255,0.2); flex-shrink: 0; }
+  .sw-txt { font-size: 12px; line-height: 1.35; }
+  .sw-txt b { display: block; color: #F8FAFC; }
+  .sw-txt span { color: #94A3B8; font-family: monospace; }
+  .notes { font-size: 13px; color: #CBD5E1; line-height: 1.7; padding-left: 16px; }
+</style>
+</head>
+<body>
+  <div class="phone-shell">
+    <div class="stage">
+      <img class="bg-person" src="../../../人物底图/角色01/场景03_浅灰极简书房/03-A_米白休闲西装.jpg" />
+      <div class="scrim-top"></div>
+      <div class="scrim-bottom"></div>
+
+      <div class="headline">
+        <div class="headline-tag">真实采购行为</div>
+        <div class="headline-main">提单只有 4 样东西</div>
+        <div class="headline-sub">谁发 · 谁收 · 发的什么 · 多少个柜</div>
+      </div>
+
+      <div class="card-zone">
+        <div class="kpi-strip">
+          <div class="kpi-pill"><div class="kpi-label">两年进货</div><div class="kpi-val blue">14 个柜</div></div>
+          <div class="kpi-pill"><div class="kpi-label">更换供应商</div><div class="kpi-val">3 家</div></div>
+          <div class="kpi-pill"><div class="kpi-label">最近一票</div><div class="kpi-val red">40 天前</div></div>
+        </div>
+        <div class="browser-card">
+          <div class="browser-bar">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <div class="url-pill">app.tradesail.io/customs-data</div>
+          </div>
+          <img src="../../../../产出/脚本08_海关数据没邮箱/03_外部B-roll素材/2.png" />
+        </div>
+      </div>
+
+      <div class="subtitle">这家美国公司，过去两年从中国进了<span class="hl">14个柜</span>，换了<span class="hl">3个供应商</span>。</div>
+    </div>
+  </div>
+
+  <div class="spec">
+    <h1>方案 A｜SaaS Slate（冷静科技蓝白）</h1>
+    <p>与 TradeSAIL 界面（白底 + 科技蓝按钮 + 浅灰表头）视觉完全同源，像一线 B2B SaaS 发布会/产品演示片，清爽克制、耐看度最高。</p>
+    <div class="swatches">
+      <div class="sw"><div class="sw-box" style="background:#2563EB"></div><div class="sw-txt"><b>主品牌蓝</b><span>#2563EB</span></div></div>
+      <div class="sw"><div class="sw-box" style="background:#FBBF24"></div><div class="sw-txt"><b>高亮琥珀</b><span>#FBBF24</span></div></div>
+      <div class="sw"><div class="sw-box" style="background:#F43F5E"></div><div class="sw-txt"><b>警示红</b><span>#F43F5E</span></div></div>
+      <div class="sw"><div class="sw-box" style="background:#FFFFFF"></div><div class="sw-txt"><b>纯白卡面</b><span>#FFFFFF</span></div></div>
+      <div class="sw"><div class="sw-box" style="background:#0F172A"></div><div class="sw-txt"><b>深墨蓝字</b><span>#0F172A</span></div></div>
+      <div class="sw"><div class="sw-box" style="background:#F1F5F9"></div><div class="sw-txt"><b>冷灰辅面</b><span>#F1F5F9</span></div></div>
+    </div>
+    <ul class="notes">
+      <li><b>适合场景</b>：外贸工具演示、数据拆解、功能讲解、B2B 获客。</li>
+      <li><b>现场造组件优势</b>：白卡 + 细灰框 + 蓝/红数字，现写指标条、对比表、流程图零违和感。</li>
+      <li><b>暗纱规范</b>：顶部 680px / 底部 760px 全片常驻四段渐变，彻底无闪烁。</li>
+    </ul>
+  </div>
+</body>
+</html>

@@ -1,0 +1,196 @@
+{
+  "fps": 30,
+  "duration": 45.056,
+  "urlLabel": "app.tradesail.io",
+  "bgm": "BGM_通用底乐.wav",
+  "bgmMuteRanges": [
+    { "start": 0.0, "end": 3.4 },
+    { "start": 36.86, "end": 37.25 }
+  ],
+  "dimRanges": [
+    { "start": 16.65, "end": 20.35, "opacity": 0.86 },
+    { "start": 37.00, "end": 40.85, "opacity": 0.42 }
+  ],
+  "flashes": [
+    { "at": 10.10, "duration": 0.15 },
+    { "at": 16.70, "duration": 0.15 }
+  ],
+  "cards": [
+    {
+      "type": "I1",
+      "start": 8.60,
+      "end": 12.10,
+      "image": "../03_外部B-roll素材/1.png",
+      "after": { "image": "../03_外部B-roll素材/2.png" },
+      "swapAt": 10.10,
+      "zoomDelta": 0.05,
+      "urlLabel": "app.tradesail.io/customs-data"
+    },
+    {
+      "type": "I1",
+      "start": 12.70,
+      "end": 16.20,
+      "image": "../03_外部B-roll素材/3.png",
+      "zoomDelta": 0.05,
+      "urlLabel": "app.tradesail.io/canton-fair-139"
+    },
+    {
+      "type": "I2",
+      "start": 16.70,
+      "end": 20.30,
+      "image": "../03_外部B-roll素材/4.png",
+      "urlLabel": "app.tradesail.io/buyer-card",
+      "callouts": [
+        { "label": "采购意向", "delay": 0.35 },
+        { "label": "联系人", "delay": 0.85 },
+        { "label": "邮箱", "delay": 1.35 },
+        { "label": "电话", "delay": 1.85 }
+      ]
+    },
+    {
+      "type": "I1",
+      "start": 20.90,
+      "end": 24.40,
+      "image": "../03_外部B-roll素材/5.png",
+      "zoomDelta": 0.03,
+      "aiScan": true,
+      "aiLabel": "AI背调 · 30秒",
+      "urlLabel": "app.tradesail.io/ai-background"
+    },
+    {
+      "type": "I3",
+      "start": 25.00,
+      "end": 32.55,
+      "compareMode": false,
+      "left": {
+        "image": "../03_外部B-roll素材/6.png",
+        "badge": "一句话下达任务",
+        "urlLabel": "app.tradesail.io/ai-agent"
+      },
+      "right": {
+        "image": "../03_外部B-roll素材/7.png",
+        "badge": "多语言批量群发",
+        "urlLabel": "app.tradesail.io/campaigns"
+      }
+    },
+    {
+      "type": "I3",
+      "start": 33.20,
+      "end": 36.65,
+      "compareMode": true,
+      "left": {
+        "image": "../03_外部B-roll素材/2.png",
+        "badge": "15万 · 3天",
+        "urlLabel": "传统参展"
+      },
+      "right": {
+        "image": "../03_外部B-roll素材/7.png",
+        "badge": "15分钟扒出名单",
+        "urlLabel": "AI数据挖掘"
+      }
+    }
+  ],
+  "headlines": [
+    {
+      "type": "slam_stack",
+      "start": 0.0,
+      "end": 4.05,
+      "items": [
+        { "text": "15万", "at": 0.20, "accent": "gold" },
+        { "text": "20张名片", "at": 1.35, "accent": "white" },
+        { "text": "0 回复", "at": 2.65, "accent": "red" }
+      ]
+    },
+    {
+      "type": "banner",
+      "start": 4.20,
+      "end": 8.05,
+      "title": "问题不在中东，在方法"
+    },
+    {
+      "type": "banner",
+      "start": 8.30,
+      "end": 12.15,
+      "title": "海关数据 = 真金白银的进货记录"
+    },
+    {
+      "type": "banner",
+      "start": 12.40,
+      "end": 16.25,
+      "title": "第139届广交会采购商",
+      "sub": "产品 × 地区 交叉筛"
+    },
+    {
+      "type": "banner",
+      "start": 16.50,
+      "end": 20.35,
+      "title": "采购商信息一张卡全齐"
+    },
+    {
+      "type": "banner",
+      "start": 20.60,
+      "end": 24.45,
+      "title": "AI背调 · 30秒看清底细"
+    },
+    {
+      "type": "banner",
+      "start": 24.70,
+      "end": 32.60,
+      "title": "一句话建群发",
+      "sub": "找区域 · 找行业 · 匹配岗位 · 选模板"
+    },
+    {
+      "type": "banner",
+      "start": 32.90,
+      "end": 36.70,
+      "title": "15万·3天 → 15分钟"
+    },
+    {
+      "type": "quote",
+      "start": 37.10,
+      "end": 40.85,
+      "text": "名片会丢，数据不会。"
+    },
+    {
+      "type": "cta",
+      "start": 41.10,
+      "end": 45.05,
+      "title": "评论区扣【中东】",
+      "sub": "同款买家挖掘清单发你"
+    }
+  ],
+  "subtitles": [
+    { "start": 0.05, "end": 2.40, "text": "花15万去迪拜参展，加了20张名片", "highlight": ["15万", "20张名片"] },
+    { "start": 2.45, "end": 4.05, "text": "回国一搜，全失联。", "highlight": "全失联" },
+    { "start": 4.15, "end": 8.10, "text": "不是中东没客户，是你找客户还靠发名片。", "highlight": "靠发名片" },
+    { "start": 8.25, "end": 10.30, "text": "真正做进口的代理商，海关数据全记着", "highlight": "海关数据" },
+    { "start": 10.35, "end": 12.20, "text": "谁在进，进多少，多久进一次。", "highlight": ["谁在进", "进多少"] },
+    { "start": 12.35, "end": 16.30, "text": "输入HS编码，采购国选沙特、阿联酋，真实买家直接出来。", "highlight": ["HS编码", "沙特、阿联酋"] },
+    { "start": 16.45, "end": 20.40, "text": "名录按产品和地区一筛，采购意向、邮箱、电话全在卡片上。", "highlight": ["采购意向", "邮箱、电话"] },
+    { "start": 20.55, "end": 24.50, "text": "拿不准，点AI背调，30秒看清他主营什么、采购能力怎么样。", "highlight": ["AI背调", "30秒"] },
+    { "start": 24.65, "end": 28.60, "text": "再交给AI数字员工，一句话说清区域和行业。", "highlight": "AI数字员工" },
+    { "start": 28.75, "end": 32.70, "text": "自动匹配岗位和多语言模板，邮件、WhatsApp批量发。", "highlight": ["多语言模板", "批量发"] },
+    { "start": 32.85, "end": 36.80, "text": "从展馆碰运气，到15分钟扒出一份中东代理商名单。", "highlight": "15分钟" },
+    { "start": 37.00, "end": 40.90, "text": "名片会丢，数据不会。", "highlight": "数据不会" },
+    { "start": 41.05, "end": 45.00, "text": "评论区扣【中东】，同款买家挖掘清单发你。", "highlight": "【中东】" }
+  ],
+  "audioCues": [
+    { "at": 0.20, "file": "音效01_首秒炸场重低音Impact.wav", "volume": 0.55 },
+    { "at": 1.35, "file": "音效03_压暗重音Hit.wav", "volume": 0.50 },
+    { "at": 2.65, "file": "音效06_圆脸切入重低音Boom.wav", "volume": 0.60 },
+    { "at": 8.60, "file": "音效02_切卡转场Whoosh.wav", "volume": 0.45 },
+    { "at": 10.10, "file": "音效05_干货高亮Ding.wav", "volume": 0.45 },
+    { "at": 12.70, "file": "音效02_切卡转场Whoosh.wav", "volume": 0.45 },
+    { "at": 16.70, "file": "音效02_切卡转场Whoosh.wav", "volume": 0.45 },
+    { "at": 17.05, "file": "音效04_数字与浮层弹出Pop.wav", "volume": 0.45 },
+    { "at": 17.55, "file": "音效04_数字与浮层弹出Pop.wav", "volume": 0.50 },
+    { "at": 18.05, "file": "音效05_干货高亮Ding.wav", "volume": 0.45 },
+    { "at": 18.55, "file": "音效07_自查清单高亮Ding高音.wav", "volume": 0.50 },
+    { "at": 20.90, "file": "音效02_切卡转场Whoosh.wav", "volume": 0.45 },
+    { "at": 25.00, "file": "音效02_切卡转场Whoosh.wav", "volume": 0.45 },
+    { "at": 25.25, "file": "音效04_数字与浮层弹出Pop.wav", "volume": 0.45 },
+    { "at": 33.20, "file": "音效03_压暗重音Hit.wav", "volume": 0.55 },
+    { "at": 37.25, "file": "音效06_圆脸切入重低音Boom.wav", "volume": 0.50 },
+    { "at": 41.15, "file": "音效07_自查清单高亮Ding高音.wav", "volume": 0.45 }
+  ]
+}

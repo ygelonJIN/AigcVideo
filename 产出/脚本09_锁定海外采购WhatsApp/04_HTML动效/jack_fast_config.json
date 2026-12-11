@@ -1,0 +1,208 @@
+{
+  "fps": 30,
+  "duration": 28.672,
+  "clipZooms": {
+    "1": 1.14,
+    "5": 1.15
+  },
+  "urlLabel": "app.tradesail.io",
+  "bgm": "BGM_通用底乐.wav",
+  "bgmMuteRanges": [
+    { "start": 0.0, "end": 1.60 }
+  ],
+  "dimRanges": [
+    { "start": 16.50, "end": 20.30, "opacity": 0.85 }
+  ],
+  "flashes": [
+    { "at": 4.10, "duration": 0.14 },
+    { "at": 16.45, "duration": 0.14 },
+    { "at": 20.52, "duration": 0.14 }
+  ],
+  "cards": [
+    {
+      "type": "I1",
+      "start": 4.35,
+      "end": 8.00,
+      "image": "../03_外部B-roll素材/1.png",
+      "zoomDelta": 0.04,
+      "urlLabel": "app.tradesail.io/email-campaign",
+      "focusBox": {
+        "x": 31,
+        "y": 7,
+        "w": 37,
+        "h": 14,
+        "delay": 0.55,
+        "label": "群发 733 封 · 仅打开 19 封"
+      }
+    },
+    {
+      "type": "timeline",
+      "start": 8.35,
+      "end": 12.10,
+      "title": "第一步：海关采购轨迹核验",
+      "badge": "STEP 01",
+      "kpis": [
+        { "label": "真实买家", "val": "海关有记录" },
+        { "label": "年进货量", "val": "走柜明细" },
+        { "label": "采购状态", "val": "活跃进口商", "hi": true }
+      ],
+      "nodes": ["查历史提单", "看采购品类", "核年走柜数", "确认真实买家"]
+    },
+    {
+      "type": "I1",
+      "start": 12.45,
+      "end": 16.20,
+      "image": "../03_外部B-roll素材/2.png",
+      "zoomDelta": 0.04,
+      "urlLabel": "app.tradesail.io/contacts",
+      "focusBox": {
+        "x": 15,
+        "y": 50,
+        "w": 13,
+        "h": 28,
+        "delay": 0.50,
+        "label": "直接锁定采购经理"
+      }
+    },
+    {
+      "type": "I2",
+      "start": 16.50,
+      "end": 20.30,
+      "image": "../03_外部B-roll素材/2.png",
+      "urlLabel": "app.tradesail.io/whatsapp-verify",
+      "callouts": [
+        { "label": "批量导入号码", "delay": 0.35 },
+        { "label": "一键校验 WhatsApp", "delay": 0.90 },
+        { "label": "绿标锁定已开通", "delay": 1.45 },
+        { "label": "无效号直接删除", "delay": 2.00 }
+      ]
+    },
+    {
+      "type": "I3",
+      "start": 20.65,
+      "end": 24.40,
+      "compareMode": true,
+      "left": {
+        "image": "../03_外部B-roll素材/1.png",
+        "badge": "别人：只给一堆号自己试",
+        "urlLabel": "传统盲发开发信"
+      },
+      "right": {
+        "image": "../03_外部B-roll素材/3.png",
+        "badge": "我们：验通 WhatsApp 直接聊",
+        "urlLabel": "app.tradesail.io/wa-template"
+      }
+    }
+  ],
+  "headlines": [
+    {
+      "type": "slam_stack",
+      "start": 0.0,
+      "end": 3.95,
+      "items": [
+        { "text": "干外贸最烦什么？", "at": 0.12, "accent": "primary" },
+        { "text": "号是真的 · 加上了", "at": 1.45, "accent": "white" },
+        { "text": "聊了俩礼拜", "at": 2.65, "accent": "red" }
+      ]
+    },
+    {
+      "type": "banner",
+      "start": 4.18,
+      "end": 8.05,
+      "tag": "外贸高频踩坑",
+      "title": "最后一句：不是我负责",
+      "highlight": "不是我负责",
+      "sub": "前面那点功夫，全白费了"
+    },
+    {
+      "type": "banner",
+      "start": 8.28,
+      "end": 12.15,
+      "tag": "STEP 01 · 验需求",
+      "title": "先看海关进货记录",
+      "highlight": "海关进货记录",
+      "sub": "谁在进 · 一年几个柜 · 一翻就知道"
+    },
+    {
+      "type": "banner",
+      "start": 12.38,
+      "end": 16.25,
+      "tag": "STEP 02 · 锁决策人",
+      "title": "别加前台，直接筛采购",
+      "highlight": "直接筛采购",
+      "sub": "名字 · 职位 · 所属企业全在上面"
+    },
+    {
+      "type": "banner",
+      "start": 16.48,
+      "end": 20.35,
+      "tag": "STEP 03 · 验活号",
+      "title": "先验 WhatsApp，无效直接删",
+      "highlight": "无效直接删",
+      "sub": "号码导进来 · 一键批量核验"
+    },
+    {
+      "type": "banner",
+      "start": 20.58,
+      "end": 24.45,
+      "tag": "核心差距",
+      "title": "我们多一步：告诉你哪些是通的",
+      "highlight": "哪些是通的",
+      "sub": "不给一堆死号让你自己试"
+    },
+    {
+      "type": "cta",
+      "start": 24.68,
+      "end": 28.65,
+      "kicker": "免费拉取同款采购清单",
+      "title": "评论区说【你的行业】",
+      "sub": "拉这个行业的采购名单 + 标好哪个号能用"
+    }
+  ],
+  "subtitles": [
+    { "mode": "stack_clear", "start": 0.05, "end": 4.02, "lines": [
+      { "text": "干外贸的，最烦的不是没人回你，", "delay": 0.0, "highlight": "不是没人回你" },
+      { "text": "是号是真的，加上了，聊了俩礼拜。", "delay": 1.65, "highlight": "聊了俩礼拜", "accent": "danger" }
+    ]},
+    { "mode": "stack_clear", "start": 4.15, "end": 8.10, "lines": [
+      { "text": "最后来一句：这事不是我负责。", "delay": 0.0, "highlight": "不是我负责", "accent": "danger" },
+      { "text": "前面那点功夫，全白费了。", "delay": 1.85, "highlight": "全白费了", "accent": "danger" }
+    ]},
+    { "mode": "stack_clear", "start": 8.25, "end": 12.20, "lines": [
+      { "text": "第一件，别急着加人，先看他买不买。", "delay": 0.0, "highlight": "先看他买不买" },
+      { "text": "海关有记录，谁在进、一年几个柜，一翻就知道。", "delay": 1.65, "highlight": "海关有记录" }
+    ]},
+    { "mode": "stack_clear", "start": 12.35, "end": 16.30, "lines": [
+      { "text": "第二件，别加前台。这家谁管采购、谁说了算，", "delay": 0.0, "highlight": "别加前台" },
+      { "text": "直接能筛，名字职位全在上面。", "delay": 1.80, "highlight": "名字职位全在上面" }
+    ]},
+    { "mode": "stack_clear", "start": 16.45, "end": 20.40, "lines": [
+      { "text": "第三件很多人漏了：这号用不用 WhatsApp？", "delay": 0.0, "highlight": "WhatsApp" },
+      { "text": "号码导进来验一遍，用不了直接删。", "delay": 1.85, "highlight": "用不了直接删" }
+    ]},
+    { "mode": "stack_clear", "start": 20.55, "end": 24.50, "lines": [
+      { "text": "别人给你一堆号就完事，能不能通自己试。", "delay": 0.0, "highlight": "自己试", "accent": "danger" },
+      { "text": "我们多一步，告诉你哪些现在是通的。", "delay": 1.80, "highlight": "哪些现在是通的" }
+    ]},
+    { "mode": "pop_in", "start": 24.65, "end": 28.60, "text": "评论区说个行业，我给你拉这个行业的采购，带哪个号能用。", "highlight": ["评论区说个行业", "哪个号能用"] }
+  ],
+  "audioCues": [
+    { "at": 0.12, "file": "音效01_首秒炸场重低音Impact.wav", "volume": 0.55 },
+    { "at": 1.45, "file": "音效03_压暗重音Hit.wav", "volume": 0.45 },
+    { "at": 2.65, "file": "音效06_圆脸切入重低音Boom.wav", "volume": 0.55 },
+    { "at": 4.35, "file": "音效02_切卡转场Whoosh.wav", "volume": 0.45 },
+    { "at": 4.90, "file": "音效03_压暗重音Hit.wav", "volume": 0.50 },
+    { "at": 8.35, "file": "音效02_切卡转场Whoosh.wav", "volume": 0.45 },
+    { "at": 8.70, "file": "音效04_数字与浮层弹出Pop.wav", "volume": 0.45 },
+    { "at": 12.45, "file": "音效02_切卡转场Whoosh.wav", "volume": 0.45 },
+    { "at": 12.95, "file": "音效05_干货高亮Ding.wav", "volume": 0.48 },
+    { "at": 16.50, "file": "音效02_切卡转场Whoosh.wav", "volume": 0.45 },
+    { "at": 16.85, "file": "音效04_数字与浮层弹出Pop.wav", "volume": 0.45 },
+    { "at": 17.40, "file": "音效04_数字与浮层弹出Pop.wav", "volume": 0.45 },
+    { "at": 17.95, "file": "音效05_干货高亮Ding.wav", "volume": 0.45 },
+    { "at": 18.50, "file": "音效07_自查清单高亮Ding高音.wav", "volume": 0.50 },
+    { "at": 20.65, "file": "音效02_切卡转场Whoosh.wav", "volume": 0.48 },
+    { "at": 22.35, "file": "音效05_干货高亮Ding.wav", "volume": 0.50 },
+    { "at": 24.75, "file": "音效07_自查清单高亮Ding高音.wav", "volume": 0.48 }
+  ]
+}

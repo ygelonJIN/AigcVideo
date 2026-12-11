@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>Jack Fast Overlay Engine v3 (Global Token C · Bare Subtitles · Rich Components)</title>
+<link rel="stylesheet" href="./tokens.css" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: var(--jf-canvas-w);
+    height: var(--jf-canvas-h);
+    overflow: hidden;
+    background: transparent;
+    font-family: var(--jf-font-ui);
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage {
+    position: relative;
+    width: var(--jf-canvas-w);
+    height: var(--jf-canvas-h);
+    overflow: hidden;
+  }
+
+  #dim-backdrop {
+    position: absolute; inset: 0;
+    background: var(--jf-dim-backdrop);
+    opacity: 0; pointer-events: none;
+  }
+  #flash-layer {
+    position: absolute; inset: 0;
+    background: var(--jf-surface);
+    opacity: 0; pointer-events: none; z-index: 90;
+  }
+
+  /* Browser-framed card */
+  .browser-card {
+    background: var(--jf-surface);
+    border-radius: var(--jf-radius-card);
+    overflow: hidden;
+    box-shadow: var(--jf-shadow-card);
+  }
+  .browser-bar {
+    height: 36px; background: var(--jf-surface-sub);
+    border-bottom: 1px solid var(--jf-border);
+    display: flex; align-items: center; padding: 0 14px; gap: 8px;
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot.r { background: #FF5F56; } .dot.y { background: #FFBD2E; } .dot.g { background: #27C93F; }
+  .url-pill {
+    margin-left: 10px; flex: 1; height: 22px; background: var(--jf-surface);
+    border-radius: var(--jf-radius-pill); border: 1px solid var(--jf-border);
+    display: flex; align-items: center; padding: 0 12px;
+    font-size: 13px; color: var(--jf-muted); font-weight: 500;
+    overflow: hidden; white-space: nowrap;
+  }
+  .browser-body { position: relative; width: 100%; overflow: hidden; background: var(--jf-surface); }
+  .browser-body img { width: 100%; height: auto; display: block; transform-origin: center center; }
+
+  /* Purple spotlight focusBox inside uncropped screenshot */
+  .focus-box {
+    position: absolute;
+    border: 3.5px solid var(--jf-primary);
+    border-radius: 10px;
+    box-shadow: 0 0 0 9999px rgba(14, 13, 30, 0.36), 0 0 22px rgba(91, 75, 255, 0.65);
+    pointer-events: none;
+  }
+  .focus-tag {
+    position: absolute;
+    top: -34px; left: 0;
+    background: var(--jf-primary); color: var(--jf-on-video);
+    font-size: 18px; font-weight: 800;
+    padding: 3px 12px; border-radius: 6px; white-space: nowrap;
+  }
+
+  #card-layer { position: absolute; inset: 0; pointer-events: none; z-index: 30; }
+
+  /* Raised Card Zones (bottom: 585px -> golden chest/torso center) */
+  .i1-wrap {
+    position: absolute; left: 50%; bottom: var(--jf-card-bottom);
+    width: var(--jf-card-max-w); transform: translateX(-50%);
+  }
+  .i2-wrap {
+    position: absolute; left: 50%; top: 390px;
+    width: 1000px; transform: translateX(-50%);
+  }
+  .i3-wrap {
+    position: absolute; left: 50%; bottom: var(--jf-card-bottom);
+    width: 1016px; transform: translateX(-50%);
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+  }
+  .i3-col { width: 496px; position: relative; }
+  .i3-badge {
+    position: absolute; top: -48px; left: 50%; transform: translateX(-50%);
+    padding: 7px 20px; border-radius: var(--jf-radius-pill);
+    font-size: 25px; font-weight: 800; white-space: nowrap; box-shadow: var(--jf-shadow-float);
+  }
+  .i3-badge.muted { background: var(--jf-surface-dark); color: var(--jf-primary-light); border: 1.5px solid var(--jf-primary-border); }
+  .i3-badge.primary { background: var(--jf-primary); color: var(--jf-on-video); box-shadow: var(--jf-shadow-primary); }
+
+  /* I2 Callout Grid */
+  .callout-grid { margin-top: 24px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .callout-pill {
+    background: var(--jf-surface); border: 2px solid var(--jf-primary-border);
+    color: var(--jf-ink); padding: 15px 22px; border-radius: var(--jf-radius-inner);
+    font-family: var(--jf-font-display); font-size: 29px; font-weight: 800;
+    box-shadow: var(--jf-shadow-float); display: flex; align-items: center; gap: 14px;
+  }
+  .callout-pill.last { background: var(--jf-primary); border-color: var(--jf-primary); color: var(--jf-on-video); box-shadow: var(--jf-shadow-primary); }
+  .callout-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 36px; height: 36px; border-radius: var(--jf-radius-sm);
+    background: var(--jf-primary-soft); color: var(--jf-primary);
+    font-family: var(--jf-font-num); font-size: 22px; font-weight: 800; flex-shrink: 0;
+  }
+  .callout-pill.last .callout-num { background: rgba(255,255,255,0.22); color: var(--jf-on-video); }
+
+  /* Rich Ad-Hoc Component 1: Purchase Timeline Card */
+  .rich-card {
+    background: var(--jf-surface); border-radius: var(--jf-radius-card);
+    padding: 30px 34px; box-shadow: var(--jf-shadow-card);
+    border: 1.5px solid var(--jf-border);
+  }
+  .rc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+  .rc-title { font-family: var(--jf-font-display); font-size: var(--jf-fs-card-title); font-weight: 900; color: var(--jf-ink); }
+  .rc-badge {
+    background: var(--jf-primary-soft); color: var(--jf-primary);
+    font-size: var(--jf-fs-card-meta); font-weight: 800;
+    padding: 6px 16px; border-radius: var(--jf-radius-pill);
+  }
+  .tl-kpi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 24px; }
+  .tl-box {
+    background: var(--jf-surface-sub); border: 1.5px solid var(--jf-border);
+    border-radius: var(--jf-radius-inner); padding: 16px 18px;
+  }
+  .tl-box.hi { background: var(--jf-primary-soft); border-color: var(--jf-primary-border); }
+  .tl-lbl { font-size: 20px; color: var(--jf-muted); font-weight: 700; }
+  .tl-num { font-family: var(--jf-font-num); font-size: 40px; font-weight: 900; color: var(--jf-ink); margin-top: 4px; }
+  .tl-box.hi .tl-num { color: var(--jf-primary); }
+  .tl-track-wrap { position: relative; padding: 14px 6px 6px; }
+  .tl-line { height: 6px; background: var(--jf-chart-track); border-radius: 99px; position: relative; }
+  .tl-line-fill { height: 100%; background: var(--jf-primary); border-radius: 99px; }
+  .tl-nodes { display: flex; justify-content: space-between; margin-top: -13px; position: relative; z-index: 2; }
+  .tl-node { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .tl-dot { width: 20px; height: 20px; border-radius: 50%; background: var(--jf-surface); border: 5px solid var(--jf-primary); }
+  .tl-dot.now { background: var(--jf-primary); box-shadow: 0 0 0 6px rgba(91,75,255,0.22); }
+  .tl-ntxt { font-size: 20px; font-weight: 700; color: var(--jf-ink-secondary); }
+
+  /* Rich Ad-Hoc Component 2: Filter / Strike-out Card (剔掉货代) */
+  .flt-list { display: flex; flex-direction: column; gap: 14px; }
+  .flt-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 22px; border-radius: var(--jf-radius-inner);
+    border: 1.5px solid var(--jf-border); background: var(--jf-surface-sub);
+  }
+  .flt-row.kept { background: var(--jf-primary-soft); border-color: var(--jf-primary-border); }
+  .flt-row.dropped { opacity: 0.48; }
+  .flt-name { font-size: 26px; font-weight: 800; color: var(--jf-ink); }
+  .flt-row.dropped .flt-name { text-decoration: line-through; color: var(--jf-muted); }
+  .flt-sub { font-size: 20px; color: var(--jf-muted); margin-top: 3px; font-weight: 600; }
+  .flt-pill {
+    padding: 6px 16px; border-radius: var(--jf-radius-pill);
+    font-size: 20px; font-weight: 800; white-space: nowrap;
+  }
+  .flt-pill.ok { background: var(--jf-primary); color: var(--jf-on-video); }
+  .flt-pill.drop { background: var(--jf-danger-soft); color: var(--jf-danger); border: 1px solid rgba(255,77,94,0.3); }
+
+  /* Upper Headline / Slam Stack (Purple-first, restrained red accent only!) */
+  #headline-layer {
+    position: absolute; top: var(--jf-safe-top);
+    left: var(--jf-safe-x); right: var(--jf-safe-x);
+    z-index: 50; pointer-events: none;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+  }
+  .slam-pill {
+    display: inline-block; background: var(--jf-primary); color: var(--jf-on-video);
+    font-family: var(--jf-font-display); font-size: 52px; font-weight: 900;
+    padding: 7px 26px; border-radius: var(--jf-radius-inner);
+    box-shadow: var(--jf-shadow-primary); margin-bottom: 10px;
+  }
+  .slam-line {
+    font-family: var(--jf-font-display); font-size: var(--jf-fs-slam); font-weight: 900;
+    line-height: 1.16; color: var(--jf-on-video);
+    -webkit-text-stroke: var(--jf-stroke-heavy); paint-order: stroke fill;
+    text-shadow: var(--jf-shadow-text); margin-bottom: 6px;
+  }
+  /* Opening emphasis: pure white heavy text + sleek brand primary purple underline (0 red dot, 0 red block) */
+  .slam-alert-wrap {
+    position: relative; display: inline-flex; align-items: center;
+    font-family: var(--jf-font-display); font-size: var(--jf-fs-slam-focus); font-weight: 900;
+    color: var(--jf-on-video);
+    -webkit-text-stroke: var(--jf-stroke-heavy); paint-order: stroke fill;
+    text-shadow: var(--jf-shadow-text);
+    padding: 0 10px 8px;
+  }
+  .slam-alert-bar {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 8px;
+    background: var(--jf-primary); border-radius: 99px;
+    box-shadow: var(--jf-shadow-primary);
+  }
+
+  /* Center Quote */
+  #quote-layer {
+    position: absolute; left: var(--jf-safe-x); right: var(--jf-safe-x);
+    top: 720px; z-index: 60; text-align: center; pointer-events: none;
+  }
+  .quote-text {
+    font-family: var(--jf-font-display); font-size: var(--jf-fs-quote); font-weight: 900;
+    line-height: 1.34; color: var(--jf-on-video);
+    -webkit-text-stroke: var(--jf-stroke-heavy); paint-order: stroke fill;
+    text-shadow: var(--jf-shadow-quote);
+  }
+  .quote-hl {
+    display: inline-block; background: var(--jf-primary); color: var(--jf-on-video);
+    -webkit-text-stroke: 0; text-shadow: none;
+    padding: 4px 22px 8px; border-radius: var(--jf-radius-inner); margin-top: 12px;
+    box-shadow: var(--jf-shadow-primary);
+  }
+
+  /* CTA Footer Card (Raised slightly to match new card center) */
+  #cta-layer {
+    position: absolute; left: var(--jf-safe-x); right: var(--jf-safe-x);
+    bottom: 575px; z-index: 60;
+    display: flex; flex-direction: column; align-items: center; text-align: center; pointer-events: none;
+  }
+  .cta-card {
+    width: 100%; background: var(--jf-surface); border-radius: var(--jf-radius-card);
+    padding: 34px 32px; box-shadow: var(--jf-shadow-card); border: 2px solid var(--jf-primary-border);
+  }
+  .cta-kicker {
+    display: inline-block; background: var(--jf-primary-soft); color: var(--jf-primary);
+    font-size: 24px; font-weight: 800; padding: 6px 18px; border-radius: var(--jf-radius-pill); margin-bottom: 14px;
+  }
+  .cta-main { font-family: var(--jf-font-display); font-size: 60px; font-weight: 900; color: var(--jf-ink); line-height: 1.2; }
+  .cta-main span { color: var(--jf-primary); }
+  .cta-sub { margin-top: 12px; font-size: 28px; font-weight: 700; color: var(--jf-muted); }
+  .cta-arrow {
+    position: absolute; right: 24px; bottom: -102px;
+    font-size: 72px; font-weight: 900; color: var(--jf-primary-light); text-shadow: var(--jf-shadow-text);
+  }
+
+  /* Bare Subtitle Layer */
+  #subtitle-layer {
+    position: absolute; left: var(--jf-safe-x); right: var(--jf-safe-x);
+    bottom: var(--jf-sub-bottom); z-index: 70;
+    display: flex; justify-content: center; text-align: center; pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="jf-scrim-top"></div>
+  <div class="jf-scrim-bottom"></div>
+  <div id="dim-backdrop"></div>
+  <div id="card-layer"></div>
+  <div id="headline-layer"></div>
+  <div id="quote-layer"></div>
+  <div id="cta-layer"></div>
+  <div id="subtitle-layer"></div>
+  <div id="flash-layer"></div>
+</div>
+
+<script>
+const CFG = window.__TEMPLATE_CONFIG__ || {
+  urlLabel: "app.tradesail.io",
+  cards: [], headlines: [], subtitles: [], flashes: [], dimRanges: []
+};
+
+const dimBackdrop = document.getElementById("dim-backdrop");
+const cardLayer = document.getElementById("card-layer");
+const headlineLayer = document.getElementById("headline-layer");
+const quoteLayer = document.getElementById("quote-layer");
+const ctaLayer = document.getElementById("cta-layer");
+const subtitleLayer = document.getElementById("subtitle-layer");
+const flashLayer = document.getElementById("flash-layer");
+
+function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+function easeOutCubic(x) { return 1 - Math.pow(1 - clamp(x, 0, 1), 3); }
+function easeOutBack(x) {
+  const t = clamp(x, 0, 1); const c1 = 1.4, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+}
+function escapeHtml(s) {
+  return String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+
+function formatBareSub(text, highlight, accent, lt) {
+  let safe = escapeHtml(text);
+  const mk = easeOutCubic((lt - 0.10) / 0.26);
+  const isDanger = accent === "danger";
+
+  const wrap = (sh) =>
+    `<span class="jf-kw-marker ${isDanger ? 'danger' : ''}" style="--mk:${mk.toFixed(3)}">${sh}</span>`;
+
+  if (highlight && Array.isArray(highlight)) {
+    for (const h of highlight) {
+      const sh = escapeHtml(h);
+      safe = safe.replace(sh, wrap(sh));
+    }
+  } else if (highlight) {
+    const sh = escapeHtml(highlight);
+    safe = safe.replace(sh, wrap(sh));
+  }
+  return safe;
+}
+
+function formatHeadline(title, hl) {
+  let safe = escapeHtml(title);
+  if (hl) {
+    const sh = escapeHtml(hl);
+    safe = safe.replace(sh, `<span class="jf-head-hl">${sh}</span>`);
+  }
+  return safe;
+}
+
+function browserFrameHtml(imgSrc, urlLabel, imgStyle = "", extraBodyHtml = "", extraCardStyle = "") {
+  return `
+    <div class="browser-card" style="${extraCardStyle}">
+      <div class="browser-bar">
+        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <div class="url-pill">${escapeHtml(urlLabel || CFG.urlLabel || "app.tradesail.io")}</div>
+      </div>
+      <div class="browser-body">
+        <img src="${imgSrc}" style="${imgStyle}" />
+        ${extraBodyHtml}
+      </div>
+    </div>
+  `;
+}
+
+function collectImages(obj, out = []) {
+  if (!obj) return out;
+  if (Array.isArray(obj)) obj.forEach(x => collectImages(x, out));
+  else if (typeof obj === "object") {
+    for (const [k, v] of Object.entries(obj)) {
+      if ((k === "image" || k === "imagePath") && typeof v === "string") out.push(v);
+      else collectImages(v, out);
+    }
+  }
+  return out;
+}
+[...new Set(collectImages(CFG))].forEach(u => { const i = new Image(); i.src = u; });
+
+window.renderAt = function(t) {
+  // 1. Dim backdrop
+  let dimAlpha = 0;
+  for (const r of (CFG.dimRanges || [])) {
+    if (t >= r.start && t < r.end) {
+      dimAlpha = Math.max(dimAlpha, (r.opacity || 0.84) * Math.min(clamp((t - r.start) / 0.18, 0, 1), clamp((r.end - t) / 0.18, 0, 1)));
+    }
+  }
+  dimBackdrop.style.opacity = dimAlpha.toFixed(3);
+
+  // 2. White flashes
+  let flashAlpha = 0;
+  for (const f of (CFG.flashes || [])) {
+    const dur = f.duration || 0.15;
+    if (t >= f.at && t < f.at + dur) flashAlpha = Math.max(flashAlpha, (1 - (t - f.at) / dur) * 0.75);
+  }
+  flashLayer.style.opacity = flashAlpha.toFixed(3);
+
+  // 3. Active Card / Rich Ad-hoc Component
+  let cardHtml = "";
+  const activeCard = (CFG.cards || []).find(c => t >= c.start && t < c.end);
+  if (activeCard) {
+    const localT = t - activeCard.start;
+    const dur = activeCard.end - activeCard.start;
+    const enterP = easeOutCubic(localT / 0.28);
+    const exitP = clamp((activeCard.end - t) / 0.18, 0, 1);
+    const alpha = Math.min(enterP, exitP);
+    const dy = (1 - enterP) * 26;
+    const sc = 0.94 + 0.06 * enterP;
+
+    if (activeCard.type === "I1") {
+      let imgSrc = activeCard.image;
+      let zoom = 1.0;
+      if (activeCard.after && t >= activeCard.swapAt) {
+        imgSrc = activeCard.after.image;
+        zoom = 1.0 + (activeCard.zoomDelta || 0.05) * clamp((t - activeCard.swapAt) / Math.max(0.5, activeCard.end - activeCard.swapAt), 0, 1);
+      } else if (activeCard.zoomDelta) {
+        zoom = 1.0 + activeCard.zoomDelta * clamp(localT / dur, 0, 1);
+      }
+      let extraBody = "";
+      if (activeCard.focusBox && localT >= (activeCard.focusBox.delay || 0.5)) {
+        const fb = activeCard.focusBox;
+        const fba = clamp((localT - (fb.delay || 0.5)) / 0.22, 0, 1);
+        extraBody += `
+          <div class="focus-box" style="left:${fb.x}%; top:${fb.y}%; width:${fb.w}%; height:${fb.h}%; opacity:${fba.toFixed(3)};">
+            ${fb.label ? `<div class="focus-tag">${escapeHtml(fb.label)}</div>` : ""}
+          </div>
+        `;
+      }
+      cardHtml = `
+        <div class="i1-wrap" style="opacity:${alpha.toFixed(3)}; transform: translateX(-50%) translateY(${dy.toFixed(1)}px) scale(${sc.toFixed(4)});">
+          ${browserFrameHtml(imgSrc, activeCard.urlLabel, `transform: scale(${zoom.toFixed(4)});`, extraBody)}
+        </div>
+      `;
+    } else if (activeCard.type === "I2") {
+      const zoom = 1.0 + 0.04 * clamp(localT / dur, 0, 1);
+      const list = activeCard.callouts || [];
+      const callouts = list.map((c, idx) => {
+        const showAt = activeCard.start + (c.delay !== undefined ? c.delay : 0.35 + idx * 0.5);
+        if (t < showAt) return "";
+        const cp = easeOutBack((t - showAt) / 0.25);
+        const ca = clamp((t - showAt) / 0.16, 0, 1);
+        return `
+          <div class="callout-pill ${idx === list.length - 1 ? 'last' : ''}" style="opacity:${ca.toFixed(3)}; transform: scale(${(0.86 + 0.14 * cp).toFixed(3)});">
+            <span class="callout-num">${idx + 1}</span><span>${escapeHtml(c.label)}</span>
+          </div>
+        `;
+      }).join("");
+      cardHtml = `
+        <div class="i2-wrap" style="opacity:${alpha.toFixed(3)};">
+          ${browserFrameHtml(activeCard.image, activeCard.urlLabel, `transform: scale(${zoom.toFixed(4)});`)}
+          <div class="callout-grid">${callouts}</div>
+        </div>
+      `;
+    } else if (activeCard.type === "I3") {
+      const dx = (1 - enterP) * 34;
+      const leftFilter = activeCard.compareMode ? "filter: grayscale(0.55) brightness(0.88);" : "";
+      const rightGlow = activeCard.compareMode ? "box-shadow: 0 22px 48px rgba(14,13,30,0.42), 0 0 0 3px var(--jf-primary);" : "";
+      const leftBadge = activeCard.left.badge ? `<div class="i3-badge ${activeCard.compareMode ? 'muted' : 'primary'}">${escapeHtml(activeCard.left.badge)}</div>` : "";
+      const rightBadge = activeCard.right.badge ? `<div class="i3-badge primary">${escapeHtml(activeCard.right.badge)}</div>` : "";
+      cardHtml = `
+        <div class="i3-wrap" style="opacity:${alpha.toFixed(3)};">
+          <div class="i3-col" style="transform: translateX(${(-dx).toFixed(1)}px); ${leftFilter}">
+            ${leftBadge}${browserFrameHtml(activeCard.left.image, activeCard.left.urlLabel || activeCard.urlLabel)}
+          </div>
+          <div class="i3-col" style="transform: translateX(${dx.toFixed(1)}px);">
+            ${rightBadge}${browserFrameHtml(activeCard.right.image, activeCard.right.urlLabel || activeCard.urlLabel, "", "", rightGlow)}
+          </div>
+        </div>
+      `;
+    } else if (activeCard.type === "timeline") {
+      const fillP = easeOutCubic(localT / Math.max(0.8, dur * 0.65)) * 100;
+      const kpis = (activeCard.kpis || []).map((k, idx) => {
+        const kp = easeOutBack((localT - idx * 0.22) / 0.28);
+        const ka = clamp((localT - idx * 0.22) / 0.16, 0, 1);
+        return `
+          <div class="tl-box ${k.hi ? 'hi' : ''}" style="opacity:${ka.toFixed(3)}; transform: scale(${(0.9 + 0.1 * kp).toFixed(3)});">
+            <div class="tl-lbl">${escapeHtml(k.label)}</div>
+            <div class="tl-num">${escapeHtml(k.val)}</div>
+          </div>
+        `;
+      }).join("");
+      const nodes = (activeCard.nodes || []).map((n, idx, arr) => `
+        <div class="tl-node">
+          <div class="tl-dot ${idx === arr.length - 1 ? 'now' : ''}"></div>
+          <div class="tl-ntxt">${escapeHtml(n)}</div>
+        </div>
+      `).join("");
+      cardHtml = `
+        <div class="i1-wrap" style="opacity:${alpha.toFixed(3)}; transform: translateX(-50%) translateY(${dy.toFixed(1)}px) scale(${sc.toFixed(4)});">
+          <div class="rich-card">
+            <div class="rc-head">
+              <div class="rc-title">${escapeHtml(activeCard.title)}</div>
+              <div class="rc-badge">${escapeHtml(activeCard.badge || "采购轨迹")}</div>
+            </div>
+            <div class="tl-kpi">${kpis}</div>
+            <div class="tl-track-wrap">
+              <div class="tl-line"><div class="tl-line-fill" style="width:${fillP.toFixed(1)}%"></div></div>
+              <div class="tl-nodes">${nodes}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    } else if (activeCard.type === "filter_list") {
+      const rows = (activeCard.rows || []).map((r, idx) => {
+        const dropAt = r.dropAt || 1.1;
+        const isDropped = r.drop && localT >= dropAt;
+        const ra = clamp((localT - idx * 0.16) / 0.2, 0, 1);
+        return `
+          <div class="flt-row ${isDropped ? 'dropped' : (r.kept ? 'kept' : '')}" style="opacity:${(ra * (isDropped ? 0.52 : 1)).toFixed(3)};">
+            <div>
+              <div class="flt-name">${escapeHtml(r.name)}</div>
+              <div class="flt-sub">${escapeHtml(r.sub)}</div>
+            </div>
+            <div class="flt-pill ${isDropped ? 'drop' : 'ok'}">${escapeHtml(isDropped ? (r.dropLabel || "已剔除货代") : r.status)}</div>
+          </div>
+        `;
+      }).join("");
+      cardHtml = `
+        <div class="i1-wrap" style="opacity:${alpha.toFixed(3)}; transform: translateX(-50%) translateY(${dy.toFixed(1)}px) scale(${sc.toFixed(4)});">
+          <div class="rich-card">
+            <div class="rc-head">
+              <div class="rc-title">${escapeHtml(activeCard.title)}</div>
+              <div class="rc-badge">${escapeHtml(activeCard.badge || "自动清洗")}</div>
+            </div>
+            <div class="flt-list">${rows}</div>
+          </div>
+        </div>
+      `;
+    }
+  }
+  cardLayer.innerHTML = cardHtml;
+
+  // 4. Headlines / Slam / Quote / CTA
+  let headHtml = "", quoteHtml = "", ctaHtml = "";
+  for (const h of (CFG.headlines || [])) {
+    if (t < h.start || t >= h.end) continue;
+    const lt = t - h.start;
+    const fadeOut = clamp((h.end - t) / 0.15, 0, 1);
+
+    if (h.type === "slam_stack") {
+      headHtml = (h.items || []).map(it => {
+        if (t < it.at) return "";
+        const p = easeOutBack((t - it.at) / 0.22);
+        const a = clamp((t - it.at) / 0.12, 0, 1) * fadeOut;
+        const s = 1.20 - 0.20 * p;
+        if (it.accent === "red") {
+          const barP = easeOutCubic((t - it.at) / 0.28);
+          return `
+            <div class="slam-alert-wrap" style="opacity:${a.toFixed(3)}; transform: scale(${s.toFixed(3)});">
+              <span>${escapeHtml(it.text)}</span>
+              <span class="slam-alert-bar" style="transform: scaleX(${barP.toFixed(3)}); transform-origin: left;"></span>
+            </div>
+          `;
+        }
+        const cls = (it.accent === "gold" || it.accent === "primary") ? "slam-pill" : "slam-line";
+        return `<div class="${cls}" style="opacity:${a.toFixed(3)}; transform: scale(${s.toFixed(3)});">${escapeHtml(it.text)}</div>`;
+      }).join("");
+    } else if (h.type === "banner") {
+      const p = easeOutCubic(lt / 0.24);
+      headHtml = `
+        <div style="opacity:${(p * fadeOut).toFixed(3)}; transform: translateY(${((1 - p) * 18).toFixed(1)}px);">
+          ${h.tag ? `<div class="jf-head-tag">${escapeHtml(h.tag)}</div>` : ""}
+          <div class="jf-head-main">${formatHeadline(h.title, h.highlight)}</div>
+          ${h.sub ? `<div class="jf-head-sub">${escapeHtml(h.sub)}</div>` : ""}
+        </div>
+      `;
+    } else if (h.type === "quote") {
+      const p = easeOutCubic(lt / 0.35);
+      const parts = String(h.text || "").split("，");
+      const formatted = parts.length === 2
+        ? `${escapeHtml(parts[0])}，<br/><span class="quote-hl">${escapeHtml(parts[1])}</span>`
+        : `<span class="quote-hl">${escapeHtml(h.text)}</span>`;
+      quoteHtml = `
+        <div style="opacity:${(p * fadeOut).toFixed(3)}; transform: translateY(${((1 - p) * 24).toFixed(1)}px);">
+          <div class="jf-head-tag">核心结论</div>
+          <div class="quote-text">${formatted}</div>
+        </div>
+      `;
+    } else if (h.type === "cta") {
+      const p = easeOutCubic(lt / 0.28);
+      const bounce = Math.sin(lt * Math.PI * 2 / 1.1) * 14;
+      const raw = escapeHtml(h.title || "").replace(/(【[^】]+】)/g, "<span>$1</span>");
+      ctaHtml = `
+        <div style="opacity:${(p * fadeOut).toFixed(3)}; transform: translateY(${((1 - p) * 20).toFixed(1)}px); position: relative; width: 100%;">
+          <div class="cta-card">
+            <div class="cta-kicker">${escapeHtml(h.kicker || "免费领取同款清单")}</div>
+            <div class="cta-main">${raw}</div>
+            ${h.sub ? `<div class="cta-sub">${escapeHtml(h.sub)}</div>` : ""}
+          </div>
+          <div class="cta-arrow" style="transform: translateY(${bounce.toFixed(1)}px);">↓</div>
+        </div>
+      `;
+    }
+  }
+  headlineLayer.innerHTML = headHtml;
+  quoteLayer.innerHTML = quoteHtml;
+  ctaLayer.innerHTML = ctaHtml;
+
+  // 5. Dynamic Bare Subtitles (4 modes: pop_in / flash_relay / stack_clear / kinetic_pop; single-dim highlight)
+  const activeSub = (CFG.subtitles || []).find(s => t >= s.start && t < s.end);
+  if (activeSub) {
+    const mode = activeSub.mode || "pop_in";
+    const lt = t - activeSub.start;
+    const exitA = clamp((activeSub.end - t) / 0.10, 0, 1);
+
+    if (mode === "stack_clear" && Array.isArray(activeSub.lines)) {
+      const rows = activeSub.lines.map(ln => {
+        const lineStart = activeSub.start + (ln.delay || 0);
+        if (t < lineStart) return "";
+        const llt = t - lineStart;
+        const p = easeOutBack(llt / 0.20);
+        const a = clamp(llt / 0.10, 0, 1) * exitA;
+        const dy = (1 - clamp(p, 0, 1)) * 18;
+        const sc = 0.92 + 0.08 * clamp(p, 0, 1.06);
+        return `<div class="jf-sub-bare" style="opacity:${a.toFixed(3)}; transform:translateY(${dy.toFixed(1)}px) scale(${sc.toFixed(3)});">${formatBareSub(ln.text, ln.highlight, ln.accent, llt)}</div>`;
+      }).join("");
+      subtitleLayer.innerHTML = `<div class="jf-sub-stack">${rows}</div>`;
+    } else if (mode === "kinetic_pop") {
+      const p = easeOutBack(lt / 0.22);
+      const a = clamp(lt / 0.08, 0, 1) * exitA;
+      const sc = 0.78 + 0.22 * p;
+      subtitleLayer.innerHTML = `<div class="jf-sub-bare jf-sub-kinetic" style="opacity:${a.toFixed(3)}; transform:scale(${sc.toFixed(3)});">${formatBareSub(activeSub.text, activeSub.highlight, activeSub.accent, lt)}</div>`;
+    } else if (mode === "flash_relay") {
+      const p = easeOutCubic(lt / 0.12);
+      const a = clamp(lt / 0.06, 0, 1) * exitA;
+      const dy = (1 - p) * 14;
+      subtitleLayer.innerHTML = `<div class="jf-sub-bare" style="opacity:${a.toFixed(3)}; transform:translateY(${dy.toFixed(1)}px);">${formatBareSub(activeSub.text, activeSub.highlight, activeSub.accent, lt)}</div>`;
+    } else {
+      // pop_in default
+      const p = easeOutBack(lt / 0.18);
+      const a = clamp(lt / 0.10, 0, 1) * exitA;
+      const dy = (1 - clamp(p, 0, 1)) * 16;
+      const sc = 0.92 + 0.08 * clamp(p, 0, 1.05);
+      subtitleLayer.innerHTML = `<div class="jf-sub-bare" style="opacity:${a.toFixed(3)}; transform:translateY(${dy.toFixed(1)}px) scale(${sc.toFixed(3)});">${formatBareSub(activeSub.text, activeSub.highlight, activeSub.accent, lt)}</div>`;
+    }
+  } else {
+    subtitleLayer.innerHTML = "";
+  }
+};
+
+if (!window.__RENDER_MODE__) {
+  window.renderAt(1.5);
+}
+</script>
+</body>
+</html>

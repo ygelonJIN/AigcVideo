@@ -1,0 +1,216 @@
+{
+  "fps": 30,
+  "duration": 39.007,
+  "clipTrims": {
+    "0": [0.0, 3.0]
+  },
+  "clipSpeeds": {
+    "0": 1.4
+  },
+  "clipZooms": {
+    "2": 1.15,
+    "6": 1.16
+  },
+  "urlLabel": "app.tradesail.io",
+  "bgm": "BGM_通用底乐.wav",
+  "bgmMuteRanges": [
+    { "start": 0.0, "end": 2.00 },
+    { "start": 22.62, "end": 22.97 }
+  ],
+  "dimRanges": [
+    { "start": 14.72, "end": 18.47, "opacity": 0.86 },
+    { "start": 22.72, "end": 26.62, "opacity": 0.42 }
+  ],
+  "flashes": [
+    { "at": 12.22, "duration": 0.15 },
+    { "at": 14.77, "duration": 0.15 }
+  ],
+  "cards": [
+    {
+      "type": "I1",
+      "start": 2.52,
+      "end": 6.12,
+      "image": "../03_外部B-roll素材/2.png",
+      "zoomDelta": 0.04,
+      "urlLabel": "app.tradesail.io/bill-of-lading"
+    },
+    {
+      "type": "I1",
+      "start": 10.72,
+      "end": 14.32,
+      "image": "../03_外部B-roll素材/1.png",
+      "after": { "image": "../03_外部B-roll素材/2.png" },
+      "swapAt": 12.22,
+      "zoomDelta": 0.05,
+      "urlLabel": "app.tradesail.io/customs-data"
+    },
+    {
+      "type": "I2",
+      "start": 14.77,
+      "end": 18.42,
+      "image": "../03_外部B-roll素材/2.png",
+      "urlLabel": "app.tradesail.io/consignee-records",
+      "callouts": [
+        { "label": "2年进 14 个柜", "delay": 0.35 },
+        { "label": "换过 3 个供应商", "delay": 0.90 },
+        { "label": "最近一票 40 天前", "delay": 1.45 },
+        { "label": "真实采购行为", "delay": 2.00 }
+      ]
+    },
+    {
+      "type": "I1",
+      "start": 18.85,
+      "end": 22.50,
+      "image": "../03_外部B-roll素材/2.png",
+      "zoomDelta": 0.04,
+      "urlLabel": "app.tradesail.io/consignee-records"
+    },
+    {
+      "type": "filter_list",
+      "start": 27.05,
+      "end": 30.85,
+      "title": "提单实体识别与货代剔除",
+      "badge": "AI 自动清洗",
+      "rows": [
+        { "name": "TRANSBORDER LOGISTICS", "sub": "国际货运代理 · 非终端买家", "status": "识别中", "drop": true, "dropAt": 0.95, "dropLabel": "已剔除货代" },
+        { "name": "NOBLE SHIPPING PVT LTD", "sub": "海运承运商 · 非终端买家", "status": "识别中", "drop": true, "dropAt": 1.45, "dropLabel": "已剔除货代" },
+        { "name": "BRIGHT LINE TRADING (L.L.C.)", "sub": "终端进口商 · 持续采购切割片", "status": "保留终端买家", "kept": true }
+      ]
+    },
+    {
+      "type": "I3",
+      "start": 30.95,
+      "end": 34.72,
+      "compareMode": false,
+      "left": {
+        "image": "../03_外部B-roll素材/2.png",
+        "badge": "海关提单 · 锁定买家",
+        "urlLabel": "app.tradesail.io/bill-of-lading"
+      },
+      "right": {
+        "image": "../03_外部B-roll素材/company_profile.jpg",
+        "badge": "企业库 · 补齐决策人",
+        "urlLabel": "app.tradesail.io/company-profile"
+      }
+    }
+  ],
+  "headlines": [
+    {
+      "type": "slam_stack",
+      "start": 0.0,
+      "end": 2.12,
+      "items": [
+        { "text": "海关数据里", "at": 0.10, "accent": "gold" },
+        { "text": "一个邮箱", "at": 0.72, "accent": "white" },
+        { "text": "都没有", "at": 1.32, "accent": "red" }
+      ]
+    },
+    {
+      "type": "banner",
+      "start": 2.27,
+      "end": 6.17,
+      "tag": "海关提单拆解",
+      "title": "提单只有 4 样东西",
+      "highlight": "4 样东西",
+      "sub": "谁发 · 谁收 · 发的什么 · 多少个柜"
+    },
+    {
+      "type": "banner",
+      "start": 6.37,
+      "end": 10.27,
+      "tag": "核心反转",
+      "title": "没电话、没邮箱",
+      "highlight": "没邮箱",
+      "sub": "恰恰是它最值钱的地方"
+    },
+    {
+      "type": "banner",
+      "start": 10.47,
+      "end": 14.37,
+      "tag": "数据价值",
+      "title": "你能看到：真实采购行为",
+      "highlight": "真实采购行为"
+    },
+    {
+      "type": "banner",
+      "start": 14.57,
+      "end": 18.42,
+      "tag": "实操演示",
+      "title": "美国采购商进货记录",
+      "highlight": "进货记录"
+    },
+    {
+      "type": "banner",
+      "start": 18.67,
+      "end": 22.52,
+      "tag": "无法伪造",
+      "title": "最近一票 40 天前",
+      "highlight": "40 天前",
+      "sub": "这种记录，根本补不出来"
+    },
+    {
+      "type": "quote",
+      "start": 22.87,
+      "end": 26.62,
+      "text": "邮箱可以补，采购行为补不了。"
+    },
+    {
+      "type": "banner",
+      "start": 26.87,
+      "end": 34.77,
+      "tag": "三步清洗法",
+      "title": "我们只干三件事",
+      "highlight": "三件事",
+      "sub": "认出公司 · 剔掉货代 · 补齐决策人"
+    },
+    {
+      "type": "cta",
+      "start": 35.07,
+      "end": 39.00,
+      "kicker": "免费领取同款清单",
+      "title": "评论区打【你的行业】",
+      "sub": "发你美国同品类采购商名单 + 进货记录"
+    }
+  ],
+  "subtitles": [
+    { "mode": "kinetic_pop", "start": 0.03, "end": 2.12, "text": "海关数据里，一个邮箱都没有。", "highlight": "一个邮箱都没有", "accent": "danger" },
+    { "mode": "pop_in", "start": 2.20, "end": 6.18, "text": "提单上只有四样东西：谁发的、谁收的、发的什么、多少个柜。", "highlight": "四样东西" },
+    { "mode": "flash_relay", "start": 6.30, "end": 7.25, "text": "没有电话，", "highlight": "没有电话" },
+    { "mode": "flash_relay", "start": 7.26, "end": 8.22, "text": "没有邮箱。", "highlight": "没有邮箱" },
+    { "mode": "pop_in", "start": 8.27, "end": 10.28, "text": "但恰恰是这个“没有”，才是它最值钱的地方。", "highlight": "最值钱的地方" },
+    { "mode": "pop_in", "start": 10.40, "end": 14.37, "text": "因为你能看到的，是真实的采购行为。", "highlight": "真实的采购行为" },
+    { "mode": "pop_in", "start": 14.50, "end": 18.47, "text": "这家美国公司，过去两年从中国进了14个柜，换了3个供应商。", "highlight": ["14个柜", "3个供应商"] },
+    { "mode": "stack_clear", "start": 18.60, "end": 22.56, "lines": [
+      { "text": "最近一票就在40天前。", "delay": 0.0, "highlight": "40天前" },
+      { "text": "这种进货记录，根本补不出来。", "delay": 1.45, "highlight": "补不出来", "accent": "marker" }
+    ]},
+    { "mode": "stack_clear", "start": 22.72, "end": 26.66, "lines": [
+      { "text": "邮箱可以补，", "delay": 0.0 },
+      { "text": "采购行为补不了。", "delay": 1.15, "highlight": "采购行为补不了", "accent": "marker" }
+    ]},
+    { "mode": "pop_in", "start": 26.80, "end": 30.76, "text": "我们干三件事：先从提单里把公司认出来，把货代剔掉。", "highlight": ["认出来", "把货代剔掉"] },
+    { "mode": "pop_in", "start": 30.90, "end": 34.84, "text": "再去企业库把决策人补齐。能补多少，我们如实标给你。", "highlight": ["决策人补齐", "如实标给你"] },
+    { "mode": "pop_in", "start": 35.00, "end": 38.96, "text": "评论区打你的行业，我发你美国同品类采购商名单和进货记录。", "highlight": "评论区打你的行业" }
+  ],
+  "audioCues": [
+    { "at": 0.10, "file": "音效01_首秒炸场重低音Impact.wav", "volume": 0.55 },
+    { "at": 0.72, "file": "音效03_压暗重音Hit.wav", "volume": 0.50 },
+    { "at": 1.32, "file": "音效06_圆脸切入重低音Boom.wav", "volume": 0.60 },
+    { "at": 2.52, "file": "音效02_切卡转场Whoosh.wav", "volume": 0.45 },
+    { "at": 3.62, "file": "音效05_干货高亮Ding.wav", "volume": 0.45 },
+    { "at": 8.22, "file": "音效03_压暗重音Hit.wav", "volume": 0.50 },
+    { "at": 10.72, "file": "音效02_切卡转场Whoosh.wav", "volume": 0.45 },
+    { "at": 12.22, "file": "音效05_干货高亮Ding.wav", "volume": 0.45 },
+    { "at": 14.77, "file": "音效02_切卡转场Whoosh.wav", "volume": 0.45 },
+    { "at": 15.12, "file": "音效04_数字与浮层弹出Pop.wav", "volume": 0.45 },
+    { "at": 15.67, "file": "音效04_数字与浮层弹出Pop.wav", "volume": 0.50 },
+    { "at": 16.22, "file": "音效05_干货高亮Ding.wav", "volume": 0.45 },
+    { "at": 16.77, "file": "音效07_自查清单高亮Ding高音.wav", "volume": 0.50 },
+    { "at": 18.92, "file": "音效02_切卡转场Whoosh.wav", "volume": 0.45 },
+    { "at": 22.97, "file": "音效06_圆脸切入重低音Boom.wav", "volume": 0.55 },
+    { "at": 27.12, "file": "音效02_切卡转场Whoosh.wav", "volume": 0.45 },
+    { "at": 27.42, "file": "音效04_数字与浮层弹出Pop.wav", "volume": 0.45 },
+    { "at": 31.22, "file": "音效05_干货高亮Ding.wav", "volume": 0.45 },
+    { "at": 35.17, "file": "音效07_自查清单高亮Ding高音.wav", "volume": 0.45 }
+  ]
+}
