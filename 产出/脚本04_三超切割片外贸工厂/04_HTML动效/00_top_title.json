@@ -1,0 +1,16 @@
+{
+  "line1": "30-YEAR CHINA FACTORY",
+  "line2": "HEAVY-DUTY CUTTING DISCS",
+  "lightRanges": [],
+  "entryDuration": 0.34,
+  "theme": {
+    "fontFamily": "'Avenir Next', 'Helvetica Neue', 'Arial', sans-serif",
+    "line1Color": "#FFE169",
+    "line2Color": "#FFFFFF",
+    "lightModeAccent": "#FF6B35",
+    "lightModeColor": "#0E1B36",
+    "darkShadow": "0 8px 26px rgba(10, 20, 42, 0.72), 0 2px 6px rgba(0, 0, 0, 0.55)",
+    "line1Size": 58,
+    "line2Size": 52
+  }
+}

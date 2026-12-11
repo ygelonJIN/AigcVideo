@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<title>镜7_碎片外包划掉</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: transparent;
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .stage { position: relative; width: 1080px; height: 1920px; }
+  /* 镜7下半身盖团队/门店B-roll，组件置于顶部安全区 (y: 190px ~ 370px) */
+  .wrap {
+    position: absolute;
+    left: 64px;
+    right: 64px;
+    top: 190px;
+    background: #F9F8F5;
+    border-radius: 16px;
+    border: 1px solid #E5E3DC;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.22);
+    padding: 28px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+  .chips {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .chip {
+    position: relative;
+    padding: 10px 24px;
+    background: #FFFFFF;
+    border: 1px solid #D4D4D8;
+    border-radius: 10px;
+    font-size: 32px;
+    font-weight: 800;
+    color: #3F3F46;
+  }
+  .strike {
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    height: 4px;
+    width: 0%;
+    background: #D9381E;
+    transform: translateY(-50%) rotate(-6deg);
+    border-radius: 2px;
+  }
+  .verdict {
+    font-size: 30px;
+    font-weight: 800;
+    color: #111113;
+    opacity: 0;
+    transform: translateX(16px);
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="wrap" id="wrap">
+    <div class="chips">
+      <div class="chip">找代账<div class="strike" id="s1"></div></div>
+      <div class="chip">找设计<div class="strike" id="s2"></div></div>
+      <div class="chip">找法务<div class="strike" id="s3"></div></div>
+    </div>
+    <div class="verdict" id="v">告别扯皮</div>
+  </div>
+</div>
+<script>
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const easeOutExpo = x => (x === 1 ? 1 : 1 - Math.pow(2, -10 * x));
+  const wrap = document.getElementById('wrap');
+  const strikes = [
+    { el: document.getElementById('s1'), start: 0.9 },
+    { el: document.getElementById('s2'), start: 1.45 },
+    { el: document.getElementById('s3'), start: 2.0 },
+  ];
+  const v = document.getElementById('v');
+
+  window.renderAt = function(t) {
+    const wp = easeOutExpo(clamp((t - 0.15) / 0.45, 0, 1));
+    wrap.style.opacity = clamp(wp * 1.4, 0, 1);
+    wrap.style.transform = `translateY(${(1 - wp) * -24}px)`;
+
+    strikes.forEach(({ el, start }) => {
+      const p = easeOutExpo(clamp((t - start) / 0.35, 0, 1));
+      el.style.width = `${p * 88}%`;
+    });
+
+    const vp = easeOutExpo(clamp((t - 2.5) / 0.45, 0, 1));
+    v.style.opacity = vp;
+    v.style.transform = `translateX(${(1 - vp) * 16}px)`;
+  };
+  if (!window.__RENDER_MODE__) {
+    let s = null;
+    const loop = ts => { if (!s) s = ts; window.renderAt(((ts - s) / 1000) % 4.1); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  }
+</script>
+</body>
+</html>

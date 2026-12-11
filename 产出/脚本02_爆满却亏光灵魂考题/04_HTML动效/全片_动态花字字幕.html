@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px; height: 1920px;
+    background: transparent; overflow: hidden;
+    font-family: "Songti SC", "STZhongsong", serif;
+  }
+  .sub-canvas {
+    position: absolute;
+    left: 48px; right: 48px;
+    top: 1170px; height: 370px;
+    perspective: 900px;
+  }
+  .sub-phrase {
+    position: absolute;
+    display: flex;
+    align-items: baseline;
+    white-space: nowrap;
+  }
+  .sub-phrase .ch {
+    font-family: "Songti SC", "STZhongsong", serif;
+    font-weight: 900;
+    display: inline-block;
+    transform-origin: center bottom;
+    color: #FFFFFF;
+    text-shadow: 0 5px 18px rgba(0,0,0,0.92), 0 2px 4px rgba(0,0,0,0.96);
+    margin: 0 2px;
+  }
+  .sub-phrase.on-light .ch {
+    color: #111113;
+    text-shadow: 0 2px 10px rgba(255,255,255,0.85);
+  }
+  .ch.s-sm { font-size: 56px; }
+  .ch.s-md { font-size: 74px; }
+  .ch.s-gold { font-size: 96px; color: #FFD166 !important; }
+  .sub-phrase.on-light .ch.s-gold { color: #B45309 !important; }
+  .ch.s-red { font-size: 106px; color: #FF4D42 !important; }
+  .ch.s-red-fit { font-size: 86px; color: #FF4D42 !important; }
+  .sub-phrase.on-light .ch.s-red,
+  .sub-phrase.on-light .ch.s-red-fit { color: #DC2626 !important; }
+  .sub-phrase.ul {
+    border-bottom: 7px solid #FF4D42;
+    padding-bottom: 4px;
+  }
+  .sub-phrase.on-light.ul { border-bottom-color: #DC2626; }
+</style>
+</head>
+<body>
+  <div class="sub-canvas" id="subCanvas"></div>
+
+<script>
+  // 严格对齐 12月9日 (1).mov 35.78s 真实口播；每屏严格 <= 2 短句；混编 char / slam / wipe / flip + 红线
+  const GROUPS = [
+    // 镜 1 (0.42 - 4.02)
+    { s: 0.42, e: 1.38, phrases: [
+      { anim: 'wipe', t0: 0.42, x: '12%', y: '130px', tokens: [{ t: '问个扎心的问题', cls: 's-md' }] }
+    ]},
+    { s: 1.38, e: 4.02, phrases: [
+      { anim: 'char', t0: 1.38, x: '4%',  y: '68px',  tokens: [{ t: '店里', cls: 's-sm' }, { t: '天天排队爆满', cls: 's-gold' }] },
+      { anim: 'slam', t0: 2.68, x: '16%', y: '205px', ul: true, tokens: [{ t: '年底为啥', cls: 's-sm' }, { t: '倒亏20万？', cls: 's-red' }] }
+    ]},
+
+    // 镜 2 (4.14 - 7.74)
+    { s: 4.14, e: 4.78, phrases: [
+      { anim: 'slam', t0: 4.14, x: '26%', y: '130px', tokens: [{ t: '别不信！', cls: 's-red' }] }
+    ]},
+    { s: 4.78, e: 7.74, phrases: [
+      { anim: 'wipe', t0: 4.78, x: '5%',  y: '72px',  tokens: [{ t: '手艺再牛 ', cls: 's-md' }, { t: '生意再火', cls: 's-gold' }] },
+      { anim: 'flip', t0: 6.18, x: '4%',  y: '208px', ul: true, tokens: [{ t: '缺了系统', cls: 's-sm' }, { t: '照样白干一年', cls: 's-red-fit' }] }
+    ]},
+
+    // 镜 3 (7.98 - 11.62)
+    { s: 7.98, e: 11.62, phrases: [
+      { anim: 'char', t0: 7.98, x: '6%',  y: '72px',  tokens: [{ t: '很多手艺人', cls: 's-sm' }, { t: '一单干', cls: 's-gold' }] },
+      { anim: 'slam', t0: 9.58, x: '6%',  y: '206px', ul: true, tokens: [{ t: '就死在', cls: 's-sm' }, { t: '三个致命黑洞！', cls: 's-red' }] }
+    ]},
+
+    // 镜 4 (11.78 - 15.65，浅白全屏画布自动深墨色)
+    { s: 11.78, e: 13.48, phrases: [
+      { anim: 'slam', t0: 11.78, x: '6%',  y: '68px',  tokens: [{ t: '第一', cls: 's-gold' }] },
+      { anim: 'wipe', t0: 12.34, x: '16%', y: '198px', tokens: [{ t: '不懂定价和成本', cls: 's-md' }] }
+    ]},
+    { s: 13.48, e: 15.65, phrases: [
+      { anim: 'char', t0: 13.48, x: '10%', y: '72px',  tokens: [{ t: '卖一单', cls: 's-gold' }, { t: '亏一单', cls: 's-red' }] },
+      { anim: 'slam', t0: 14.58, x: '18%', y: '206px', ul: true, tokens: [{ t: '越忙亏得越狠', cls: 's-red' }] }
+    ]},
+
+    // 镜 5 (15.70 - 19.72)
+    { s: 15.70, e: 18.48, phrases: [
+      { anim: 'flip', t0: 15.70, x: '4%',  y: '70px',  tokens: [{ t: '第二 全靠你', cls: 's-sm' }, { t: '一个人死扛', cls: 's-gold' }] },
+      { anim: 'wipe', t0: 17.28, x: '18%', y: '202px', tokens: [{ t: '没有标准流程', cls: 's-md' }] }
+    ]},
+    { s: 18.48, e: 19.72, phrases: [
+      { anim: 'slam', t0: 18.48, x: '14%', y: '128px', ul: true, tokens: [{ t: '人一停 ', cls: 's-gold' }, { t: '店就瘫', cls: 's-red' }] }
+    ]},
+
+    // 镜 6 (19.78 - 23.75)
+    { s: 19.78, e: 21.48, phrases: [
+      { anim: 'slam', t0: 19.78, x: '6%',  y: '68px',  tokens: [{ t: '第三', cls: 's-gold' }] },
+      { anim: 'char', t0: 20.28, x: '16%', y: '198px', tokens: [{ t: '公私账', cls: 's-sm' }, { t: '乱成一团', cls: 's-gold' }] }
+    ]},
+    { s: 21.48, e: 23.75, phrases: [
+      { anim: 'wipe', t0: 21.48, x: '6%',  y: '72px',  tokens: [{ t: '财税用工', cls: 's-sm' }, { t: '一踩雷', cls: 's-red' }] },
+      { anim: 'slam', t0: 22.62, x: '16%', y: '206px', ul: true, tokens: [{ t: '辛苦钱', cls: 's-sm' }, { t: '一夜归零', cls: 's-red' }] }
+    ]},
+
+    // 镜 7 (23.80 - 27.72，瑞士纯白全屏画布自动深墨色)
+    { s: 23.80, e: 25.42, phrases: [
+      { anim: 'flip', t0: 23.80, x: '8%',  y: '74px',  tokens: [{ t: '所以我们做', cls: 's-sm' }] },
+      { anim: 'slam', t0: 24.42, x: '22%', y: '198px', tokens: [{ t: '一站式全包', cls: 's-gold' }] }
+    ]},
+    { s: 25.42, e: 27.72, phrases: [
+      { anim: 'char', t0: 25.42, x: '4%',  y: '74px',  tokens: [{ t: '商业化 企业化 合规化', cls: 's-md' }] },
+      { anim: 'slam', t0: 26.80, x: '26%', y: '204px', ul: true, tokens: [{ t: '一次搭齐', cls: 's-red' }] }
+    ]},
+
+    // 镜 8 (27.75 - 31.68)
+    { s: 27.75, e: 30.74, phrases: [
+      { anim: 'wipe', t0: 27.75, x: '4%',  y: '70px',  tokens: [{ t: '你只管把', cls: 's-sm' }, { t: '手艺做到极致', cls: 's-gold' }] },
+      { anim: 'char', t0: 29.48, x: '12%', y: '204px', tokens: [{ t: '剩下这套', cls: 's-sm' }, { t: '赚钱系统', cls: 's-gold' }] }
+    ]},
+    { s: 30.78, e: 31.68, phrases: [
+      { anim: 'slam', t0: 30.78, x: '16%', y: '132px', tokens: [{ t: '交给我们来搭', cls: 's-gold' }] }
+    ]},
+
+    // 镜 9 (31.85 - 35.78)
+    { s: 31.85, e: 34.22, phrases: [
+      { anim: 'char', t0: 31.85, x: '4%',  y: '70px',  tokens: [{ t: '你现在做的', cls: 's-sm' }, { t: '什么手艺？', cls: 's-gold' }] },
+      { anim: 'slam', t0: 33.20, x: '18%', y: '204px', ul: true, tokens: [{ t: '评论区打出来', cls: 's-gold' }] }
+    ]},
+    { s: 34.22, e: 35.78, phrases: [
+      { anim: 'wipe', t0: 34.22, x: '6%',  y: '72px',  tokens: [{ t: '聊聊怎么做成', cls: 's-sm' }] },
+      { anim: 'flip', t0: 34.82, x: '20%', y: '198px', tokens: [{ t: '赚钱的企业', cls: 's-gold' }] }
+    ]}
+  ];
+
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function easeOutExpo(x) { return x === 1 ? 1 : 1 - Math.pow(2, -10 * x); }
+  function easeOutBack(x) { const c1 = 1.6, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
+
+  const canvas = document.getElementById('subCanvas');
+  let lastIdx = -2;
+
+  window.renderAt = function(t) {
+    let idx = -1;
+    for (let i = 0; i < GROUPS.length; i++) {
+      if (t >= GROUPS[i].s && t < GROUPS[i].e) { idx = i; break; }
+    }
+
+    const isLight = (t >= 4.02 && t < 7.80) || (t >= 11.65 && t < 15.65) || (t >= 23.75 && t < 27.75);
+
+    if (idx !== lastIdx) {
+      lastIdx = idx;
+      canvas.innerHTML = '';
+      if (idx >= 0) {
+        GROUPS[idx].phrases.forEach((ph) => {
+          const div = document.createElement('div');
+          div.className = 'sub-phrase' + (isLight ? ' on-light' : '') + (ph.ul ? ' ul' : '');
+          div.style.left = ph.x;
+          div.style.top = ph.y;
+          div.dataset.anim = ph.anim;
+          div.dataset.t0 = ph.t0;
+          let cIdx = 0;
+          ph.tokens.forEach(tok => {
+            for (const ch of tok.t) {
+              const sp = document.createElement('span');
+              sp.className = `ch ${tok.cls}`;
+              sp.textContent = ch;
+              sp.dataset.cidx = cIdx++;
+              div.appendChild(sp);
+            }
+          });
+          canvas.appendChild(div);
+        });
+      }
+    }
+
+    if (idx >= 0) {
+      canvas.querySelectorAll('.sub-phrase').forEach(ph => {
+        ph.classList.toggle('on-light', isLight);
+        const anim = ph.dataset.anim;
+        const t0 = parseFloat(ph.dataset.t0);
+        const dt = t - t0;
+
+        if (anim === 'slam') {
+          const p = clamp(dt / 0.16, 0, 1);
+          const sc = 1.65 - 0.65 * easeOutExpo(p);
+          ph.style.opacity = dt >= 0 ? clamp(p * 3, 0, 1) : 0;
+          ph.style.transform = `scale(${sc})`;
+        } else if (anim === 'wipe') {
+          const p = easeOutExpo(clamp(dt / 0.32, 0, 1));
+          ph.style.opacity = dt >= 0 ? 1 : 0;
+          ph.style.clipPath = `inset(0 ${(1 - p) * 100}% 0 0)`;
+        } else if (anim === 'flip') {
+          const p = easeOutExpo(clamp(dt / 0.28, 0, 1));
+          ph.style.opacity = dt >= 0 ? p : 0;
+          ph.style.transform = `rotateX(${(1 - p) * 75}deg) translateY(${(1 - p) * 20}px)`;
+        } else {
+          ph.style.opacity = dt >= 0 ? 1 : 0;
+          ph.querySelectorAll('.ch').forEach(sp => {
+            const ci = parseInt(sp.dataset.cidx, 10);
+            const p = clamp((dt - ci * 0.06) / 0.15, 0, 1);
+            const sc = 0.45 + 0.55 * easeOutBack(p);
+            sp.style.opacity = clamp(p * 2.5, 0, 1);
+            sp.style.transform = `scale(${sc}) translateY(${(1 - p) * 18}px)`;
+          });
+        }
+      });
+    }
+  };
+</script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<title>03_一站式三步流程</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: transparent;
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+  }
+  /* 避开右上角小框与底部 360px 安全区 */
+  .panel {
+    position: absolute;
+    left: 64px;
+    right: 64px;
+    top: 640px;
+    background: #F9F8F5;
+    border-radius: 22px;
+    border: 1px solid #E5E3DC;
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.28);
+    padding: 44px 44px 48px 44px;
+    opacity: 0;
+    transform: translateY(36px);
+  }
+  .head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 28px;
+    border-bottom: 1px solid #E5E3DC;
+    margin-bottom: 36px;
+  }
+  .head-title {
+    font-size: 46px;
+    font-weight: 800;
+    color: #111113;
+  }
+  .head-sub {
+    font-size: 26px;
+    font-weight: 600;
+    color: #B8860B;
+    letter-spacing: 2px;
+  }
+  .steps {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-left: 36px;
+  }
+  .rail {
+    position: absolute;
+    left: 8px;
+    top: 24px;
+    bottom: 24px;
+    width: 3px;
+    background: #E5E3DC;
+  }
+  .rail-fill {
+    width: 100%;
+    height: 0%;
+    background: #111113;
+  }
+  .step {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 32px 34px;
+    border-radius: 16px;
+    background: #FFFFFF;
+    border: 1px solid #E5E3DC;
+    transition: none;
+  }
+  .step::before {
+    content: "";
+    position: absolute;
+    left: -34px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #D4D4D8;
+    border: 3px solid #F9F8F5;
+  }
+  .step.active {
+    background: #141416;
+    border-color: #141416;
+  }
+  .step.active::before {
+    background: #B8860B;
+  }
+  .s-left {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+  }
+  .s-num {
+    font-size: 26px;
+    font-weight: 700;
+    color: #A1A1AA;
+    font-variant-numeric: tabular-nums;
+  }
+  .step.active .s-num { color: #D4AF37; }
+  .s-name {
+    font-size: 42px;
+    font-weight: 800;
+    color: #A1A1AA;
+  }
+  .step.active .s-name { color: #FFFFFF; }
+  .s-tags {
+    font-size: 28px;
+    font-weight: 500;
+    color: #A1A1AA;
+  }
+  .step.active .s-tags { color: #D4D4D8; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="panel" id="panel">
+    <div class="head">
+      <div class="head-title">一站式全包交付</div>
+      <div class="head-sub">0 → 1 搭建</div>
+    </div>
+    <div class="steps">
+      <div class="rail"><div class="rail-fill" id="fill"></div></div>
+      <div class="step" id="s1">
+        <div class="s-left">
+          <span class="s-num">01</span>
+          <span class="s-name">商业化</span>
+        </div>
+        <div class="s-tags">模式 · 定价 · 获客</div>
+      </div>
+      <div class="step" id="s2">
+        <div class="s-left">
+          <span class="s-num">02</span>
+          <span class="s-name">企业化</span>
+        </div>
+        <div class="s-tags">架构 · SOP · 团队</div>
+      </div>
+      <div class="step" id="s3">
+        <div class="s-left">
+          <span class="s-num">03</span>
+          <span class="s-name">合规化</span>
+        </div>
+        <div class="s-tags">资质 · 财税 · 风控</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const easeOutExpo = x => (x === 1 ? 1 : 1 - Math.pow(2, -10 * x));
+
+  const panel = document.getElementById('panel');
+  const fill = document.getElementById('fill');
+  const steps = [
+    { el: document.getElementById('s1'), start: 0.75 },
+    { el: document.getElementById('s2'), start: 1.75 },
+    { el: document.getElementById('s3'), start: 2.75 },
+  ];
+
+  window.renderAt = function(t) {
+    const pp = easeOutExpo(clamp((t - 0.05) / 0.45, 0, 1));
+    panel.style.opacity = clamp(pp * 1.3, 0, 1);
+    panel.style.transform = `translateY(${(1 - pp) * 38}px)`;
+
+    const fp = easeOutExpo(clamp((t - 0.75) / 2.2, 0, 1));
+    fill.style.height = `${fp * 100}%`;
+
+    steps.forEach(({ el, start }) => {
+      if (t >= start) el.classList.add('active');
+      else el.classList.remove('active');
+    });
+  };
+
+  if (!window.__RENDER_MODE__) {
+    let s = null;
+    const loop = ts => {
+      if (!s) s = ts;
+      window.renderAt(((ts - s) / 1000) % 4.1);
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+</script>
+</body>
+</html>

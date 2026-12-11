@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>style_H / outro_discuss - A3 定稿：景深对焦极简深蓝收尾（透明 .mov）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: transparent;
+    font-family: 'Avenir Next', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 0% 透明平滑浸染为 style_H 斜向深钴海蓝渐变底 */
+  .wash {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(165deg, #162E5E 0%, #0D1C3B 55%, #071022 100%);
+    opacity: 0;
+    will-change: opacity;
+  }
+
+  /* 安全区居中：0 卡片、0 角标、0 短线、0 小圆点，纯大字排印留白 */
+  .stage {
+    position: absolute;
+    left: 84px;
+    right: 84px;
+    top: 660px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .l1 {
+    font-size: 46px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.78);
+    letter-spacing: 0.06em;
+    line-height: 1.38;
+    margin-bottom: 58px;
+    white-space: pre-line;
+    will-change: transform, opacity, filter;
+  }
+
+  .l2 {
+    font-size: 74px;
+    font-weight: 900;
+    color: #FFFFFF;
+    letter-spacing: 0.03em;
+    line-height: 1.25;
+    white-space: pre-line;
+    will-change: transform, opacity, filter;
+  }
+
+  .l3 {
+    font-size: 74px;
+    font-weight: 900;
+    color: #FFE169;
+    letter-spacing: 0.03em;
+    line-height: 1.25;
+    margin-top: 18px;
+    white-space: pre-line;
+    will-change: transform, opacity, filter;
+  }
+</style>
+</head>
+<body>
+  <div class="wash" id="wash"></div>
+  <div class="stage">
+    <div class="l1" id="l1"></div>
+    <div class="l2" id="l2"></div>
+    <div class="l3" id="l3"></div>
+  </div>
+
+<script>
+(function () {
+  const DEFAULT_CONFIG = {
+    duration: 2.5,
+    bgOpacity: 0.97,
+    line1: "不是手艺不行，是缺一套系统",
+    line2: "评论区聊聊你的想法",
+    line3: "想落地，直接私信我"
+  };
+
+  const cfg = { ...DEFAULT_CONFIG, ...(window.__TEMPLATE_CONFIG__ || {}) };
+
+  const wash = document.getElementById("wash");
+  const l1 = document.getElementById("l1");
+  const l2 = document.getElementById("l2");
+  const l3 = document.getElementById("l3");
+
+  l1.textContent = cfg.line1 || "";
+  l2.textContent = cfg.line2 || "";
+  l3.textContent = cfg.line3 || "";
+  if (!cfg.line1) l1.style.display = "none";
+  if (!cfg.line2) l2.style.display = "none";
+  if (!cfg.line3) l3.style.display = "none";
+
+  const maxBg = typeof cfg.bgOpacity === "number" ? cfg.bgOpacity : 0.97;
+  const c01 = (v) => Math.max(0, Math.min(1, v));
+  const ease = (x) => 1 - Math.pow(1 - x, 3);
+
+  function focusIn(el, t, start, dur) {
+    const p = ease(c01((t - start) / dur));
+    const sc = 1.09 - 0.09 * p;
+    const bl = (1 - p) * 10;
+    el.style.opacity = p.toFixed(4);
+    el.style.transform = `scale(${sc.toFixed(4)})`;
+    el.style.filter = bl > 0.2 ? `blur(${bl.toFixed(2)}px)` : "none";
+  }
+
+  function renderAt(t) {
+    const w = ease(c01(t / 0.38));
+    wash.style.opacity = (w * maxBg).toFixed(4);
+    focusIn(l1, t, 0.14, 0.34);
+    focusIn(l2, t, 0.28, 0.36);
+    focusIn(l3, t, 0.44, 0.36);
+  }
+
+  window.renderAt = renderAt;
+
+  if (!window.__RENDER_MODE__) {
+    let start = null;
+    const dur = Number(cfg.duration) || 2.5;
+    function loop(ts) {
+      if (start === null) start = ts;
+      const elapsed = ((ts - start) / 1000) % (dur + 0.5);
+      renderAt(elapsed);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>

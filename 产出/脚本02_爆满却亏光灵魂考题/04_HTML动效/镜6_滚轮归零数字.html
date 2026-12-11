@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px; height: 1920px;
+    background: transparent; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  /* 居中放大、极简到极致：无黑幕底、无分割线、无小圆点 */
+  .center-box {
+    text-align: center;
+    transform: translateY(-90px);
+  }
+  .label {
+    font-family: "Songti SC", "STZhongsong", serif;
+    font-size: 50px;
+    font-weight: 900;
+    letter-spacing: 6px;
+    color: #FFFFFF;
+    text-shadow: 0 6px 24px rgba(0, 0, 0, 0.9), 0 2px 5px rgba(0, 0, 0, 0.95);
+    margin-bottom: 14px;
+  }
+  .num {
+    font-family: "DIN Alternate", "Helvetica Neue", "PingFang SC", sans-serif;
+    font-size: 215px;
+    font-weight: 900;
+    letter-spacing: -4px;
+    line-height: 1.02;
+    color: #FFE49E;
+    text-shadow: 0 14px 48px rgba(0, 0, 0, 0.92), 0 3px 8px rgba(0, 0, 0, 0.98);
+    transform-origin: center center;
+  }
+  .num.zero {
+    color: #FF453A;
+    text-shadow: 0 0 56px rgba(255, 69, 58, 0.52), 0 14px 44px rgba(0, 0, 0, 0.96);
+  }
+</style>
+</head>
+<body>
+  <div class="center-box" id="box">
+    <div class="label" id="lbl">辛苦攒了一年的账面利润</div>
+    <div class="num" id="num">¥200,000</div>
+  </div>
+<script>
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function easeOutExpo(x) { return x === 1 ? 1 : 1 - Math.pow(2, -10 * x); }
+
+  const box = document.getElementById('box');
+  const lbl = document.getElementById('lbl');
+  const num = document.getElementById('num');
+
+  window.renderAt = function(t) {
+    const pIn = easeOutExpo(clamp(t / 0.30, 0, 1));
+    const pOut = clamp((t - 3.72) / 0.30, 0, 1);
+    box.style.opacity = pIn * (1 - pOut);
+
+    lbl.style.transform = `translateY(${(1 - pIn) * 28}px)`;
+
+    // 0.65s -> 2.65s 极速暴跌归零，踩准“一夜归零”
+    const pDrop = easeOutExpo(clamp((t - 0.65) / 2.00, 0, 1));
+    const val = Math.round(200000 * (1 - pDrop));
+    num.textContent = '¥' + val.toLocaleString('en-US');
+    const isZero = val === 0;
+    num.classList.toggle('zero', isZero);
+
+    let sc = 0.88 + 0.12 * pIn;
+    if (isZero) {
+      const dt = Math.max(0, t - 2.65);
+      sc = 1.08 - 0.08 * easeOutExpo(clamp(dt / 0.35, 0, 1));
+    }
+    num.style.transform = `scale(${sc})`;
+  };
+</script>
+</body>
+</html>

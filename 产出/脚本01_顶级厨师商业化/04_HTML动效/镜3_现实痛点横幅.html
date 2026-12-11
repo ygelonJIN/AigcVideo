@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<title>镜3_现实痛点横幅</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: transparent;
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .stage { position: relative; width: 1080px; height: 1920px; }
+  /* 镜3为全屏冷清后厨B-roll+右上角小框，组件居中下部 (y: 1180px ~ 1460px) */
+  .card {
+    position: absolute;
+    left: 68px;
+    right: 68px;
+    top: 1180px;
+    background: #111113;
+    border-radius: 16px;
+    border: 1px solid #27272A;
+    border-left: 10px solid #D9381E;
+    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.36);
+    padding: 36px 42px;
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  .row1 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+  .lbl {
+    font-size: 26px;
+    font-weight: 700;
+    color: #D9381E;
+    letter-spacing: 3px;
+  }
+  .formula {
+    font-size: 48px;
+    font-weight: 900;
+    color: #FFFFFF;
+    letter-spacing: 1px;
+  }
+  .formula span { color: #D9381E; margin: 0 12px; }
+  .sub {
+    margin-top: 14px;
+    font-size: 32px;
+    font-weight: 600;
+    color: #A1A1AA;
+    opacity: 0;
+    transform: translateY(14px);
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="card" id="card">
+    <div class="row1"><div class="lbl">残酷现实</div></div>
+    <div class="formula">顶级手艺<span>≠</span>商业系统</div>
+    <div class="sub" id="sub">缺系统，再能干也只能累死在后厨</div>
+  </div>
+</div>
+<script>
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const easeOutExpo = x => (x === 1 ? 1 : 1 - Math.pow(2, -10 * x));
+  const card = document.getElementById('card');
+  const sub = document.getElementById('sub');
+
+  window.renderAt = function(t) {
+    const cp = easeOutExpo(clamp((t - 0.25) / 0.5, 0, 1));
+    card.style.opacity = clamp(cp * 1.4, 0, 1);
+    card.style.transform = `translateY(${(1 - cp) * 30}px)`;
+
+    const sp = easeOutExpo(clamp((t - 1.35) / 0.5, 0, 1));
+    sub.style.opacity = sp;
+    sub.style.transform = `translateY(${(1 - sp) * 14}px)`;
+  };
+  if (!window.__RENDER_MODE__) {
+    let s = null;
+    const loop = ts => { if (!s) s = ts; window.renderAt(((ts - s) / 1000) % 4.1); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  }
+</script>
+</body>
+</html>

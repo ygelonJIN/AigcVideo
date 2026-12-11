@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>视觉风格横向对比画廊（4套全新方向）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #101216;
+    color: #EAECEF;
+    font-family: 'PingFang SC', 'Hiragino Sans GB', -apple-system, sans-serif;
+    padding: 28px 32px 60px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .topbar {
+    max-width: 1560px;
+    margin: 0 auto 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 18px;
+  }
+  .topbar h1 { font-size: 24px; font-weight: 800; letter-spacing: 0.02em; }
+  .topbar p { font-size: 13px; color: #9AA3B2; margin-top: 6px; }
+  .hint {
+    font-size: 12px;
+    color: #B8C1D1;
+    background: rgba(255,255,255,0.06);
+    padding: 8px 14px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  .gallery {
+    max-width: 1560px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(300px, 1fr));
+    gap: 24px;
+  }
+  @media (max-width: 1320px) {
+    .gallery { grid-template-columns: repeat(2, minmax(300px, 1fr)); }
+  }
+
+  .card-col {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .meta h2 { font-size: 16px; font-weight: 800; color: #FFFFFF; }
+  .meta span { font-size: 12px; color: #8B95A7; }
+  .desc { font-size: 12px; color: #9AA3B2; line-height: 1.5; min-height: 36px; }
+
+  .phone-shell {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: zoom-in;
+    border: 1px solid rgba(255,255,255,0.14);
+    box-shadow: 0 20px 48px rgba(0,0,0,0.45);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .phone-shell:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255,255,255,0.38);
+  }
+
+  /* 内部统一按 1080x1920 真实安全区排版，通过 JS 自动等比缩放到容器宽度 */
+  .canvas-1080 {
+    width: 1080px;
+    height: 1920px;
+    transform-origin: top left;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* 安全区参考线（可切换） */
+  .safe-guide {
+    display: none;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 99;
+  }
+  body.show-guides .safe-guide { display: block; }
+  .g-line {
+    position: absolute;
+    left: 0; right: 0;
+    border-top: 2px dashed rgba(0, 229, 255, 0.7);
+    color: #00E5FF;
+    font-size: 22px;
+    padding: 4px 14px;
+    font-family: monospace;
+  }
+
+  .toggle-btn {
+    background: #232834;
+    color: #EAECEF;
+    border: 1px solid rgba(255,255,255,0.16);
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .toggle-btn:hover { background: #2D3444; }
+
+  /* 放大预览弹窗 */
+  .modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.86);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    cursor: zoom-out;
+  }
+  .modal.open { display: flex; }
+  .modal-inner {
+    height: 92vh;
+    aspect-ratio: 9 / 16;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 30px 90px rgba(0,0,0,0.75);
+    border: 1px solid rgba(255,255,255,0.2);
+    position: relative;
+  }
+
+  /* ==================== 风格 A：暗黑金融研报风（Bloomberg / 高端投行感） ==================== */
+  .sA {
+    background: radial-gradient(circle at 20% 15%, #1A2233 0%, #0B0E14 68%);
+    color: #F4F6F9;
+    font-family: 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+  }
+  .sA .bg-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 54px 54px;
+  }
+  .sA .top-title {
+    position: absolute; top: 172px; left: 72px; right: 72px; text-align: center;
+  }
+  .sA .top-title .t1 {
+    font-size: 76px; font-weight: 800; color: #E2B75B; letter-spacing: 0.04em; line-height: 1.15;
+  }
+  .sA .top-title .t2 {
+    font-size: 86px; font-weight: 900; color: #FFFFFF; letter-spacing: 0.02em; line-height: 1.16; margin-top: 6px;
+  }
+  .sA .mid-panel {
+    position: absolute; top: 448px; left: 72px; right: 72px; height: 610px;
+    border-top: 3px solid #E2B75B;
+    border-bottom: 1px solid rgba(255,255,255,0.14);
+    background: linear-gradient(180deg, rgba(255,255,255,0.045) 0%, rgba(255,255,255,0.01) 100%);
+    padding: 40px 44px;
+  }
+  .sA .kicker { font-size: 24px; color: #E2B75B; letter-spacing: 0.18em; font-weight: 700; font-family: Menlo, monospace; }
+  .sA .m-head { font-size: 52px; font-weight: 800; margin-top: 14px; line-height: 1.2; max-width: 640px; }
+  .sA .stat-row {
+    display: flex; gap: 36px; margin-top: 44px; align-items: flex-end;
+  }
+  .sA .stat-block { flex: 1; }
+  .sA .stat-label { font-size: 26px; color: #8F9BB3; margin-bottom: 10px; }
+  .sA .stat-val { font-size: 84px; font-weight: 900; font-family: Menlo, 'DIN Alternate', sans-serif; line-height: 1; }
+  .sA .stat-val.gold { color: #E2B75B; }
+  .sA .stat-val.red { color: #FF4D4F; }
+  .sA .bar-track { height: 14px; background: rgba(255,255,255,0.08); margin-top: 22px; overflow: hidden; }
+  .sA .bar-fill { height: 100%; }
+  .sA .sub-zone {
+    position: absolute; top: 1190px; left: 72px; right: 72px;
+  }
+  .sA .sub-l1 { font-size: 54px; font-weight: 700; color: rgba(255,255,255,0.92); text-align: left; }
+  .sA .sub-l2 { font-size: 58px; font-weight: 900; color: #FFFFFF; text-align: right; margin-top: 16px; }
+  .sA .sub-l2 strong { font-size: 92px; color: #E2B75B; margin: 0 4px; }
+
+  /* ==================== 风格 B：纪实报刊 / 档案纸张风（华尔街日报 + 荧光笔批注） ==================== */
+  .sB {
+    background: #EFECE3;
+    color: #161616;
+    font-family: 'Songti SC', 'STZhongsong', serif;
+  }
+  .sB .paper-grain {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(22,22,22,0.045) 1px, transparent 0);
+    background-size: 16px 16px;
+  }
+  .sB .top-title {
+    position: absolute; top: 170px; left: 72px; right: 72px; text-align: center;
+  }
+  .sB .top-title .t1 {
+    font-size: 78px; font-weight: 900; color: #B91C1C; line-height: 1.14;
+  }
+  .sB .top-title .t2 {
+    font-size: 88px; font-weight: 900; color: #161616; line-height: 1.15; margin-top: 4px;
+  }
+  .sB .mid-panel {
+    position: absolute; top: 445px; left: 72px; right: 72px; height: 615px;
+    background: #FAF8F3;
+    border-top: 6px solid #161616;
+    border-bottom: 2px solid #161616;
+    box-shadow: 12px 14px 0 rgba(22,22,22,0.12);
+    padding: 38px 44px;
+    transform: rotate(-0.8deg);
+  }
+  .sB .masthead {
+    display: flex; justify-content: space-between; font-family: 'PingFang SC', sans-serif;
+    font-size: 22px; font-weight: 700; letter-spacing: 0.12em; color: #555;
+    border-bottom: 1px solid #161616; padding-bottom: 14px;
+  }
+  .sB .m-head { font-size: 54px; font-weight: 900; margin-top: 24px; line-height: 1.22; }
+  .sB .quote-body {
+    margin-top: 28px; font-size: 34px; line-height: 1.65; color: #2B2B2B;
+  }
+  .sB .hl-yellow {
+    background: linear-gradient(transparent 32%, rgba(255, 214, 10, 0.65) 32%, rgba(255, 214, 10, 0.65) 92%, transparent 92%);
+    padding: 0 6px; font-weight: 900; color: #161616;
+  }
+  .sB .stamp {
+    position: absolute; right: 44px; bottom: 38px;
+    border: 4px solid #B91C1C; color: #B91C1C;
+    font-size: 30px; font-weight: 900; padding: 8px 18px;
+    transform: rotate(-8deg); letter-spacing: 0.1em;
+    font-family: 'PingFang SC', sans-serif;
+  }
+  .sB .sub-zone {
+    position: absolute; top: 1190px; left: 72px; right: 72px;
+  }
+  .sB .sub-l1 { font-size: 56px; font-weight: 900; color: #161616; text-align: left; }
+  .sB .sub-l2 { font-size: 62px; font-weight: 900; color: #161616; text-align: right; margin-top: 16px; }
+  .sB .sub-l2 strong {
+    font-size: 92px; color: #B91C1C;
+    background: linear-gradient(transparent 55%, rgba(255, 214, 10, 0.72) 55%);
+    padding: 0 8px;
+  }
+
+  /* ==================== 风格 C：瑞士工业无衬线风（极简高对比 · 国际主义大字报） ==================== */
+  .sC {
+    background: #FFFFFF;
+    color: #0D0D0D;
+    font-family: 'PingFang SC', 'Helvetica Neue', sans-serif;
+  }
+  .sC .top-title {
+    position: absolute; top: 170px; left: 72px; right: 72px; text-align: left;
+  }
+  .sC .top-title .t1 {
+    font-size: 74px; font-weight: 900; color: #0D0D0D; letter-spacing: -0.02em; line-height: 1.12;
+  }
+  .sC .top-title .t2 {
+    font-size: 86px; font-weight: 900; color: #0047FF; letter-spacing: -0.02em; line-height: 1.12; margin-top: 4px;
+  }
+  .sC .mid-panel {
+    position: absolute; top: 445px; left: 72px; right: 72px; height: 615px;
+    border-top: 8px solid #0D0D0D;
+    padding-top: 28px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .sC .row-item {
+    display: grid; grid-template-columns: 110px 1fr; align-items: baseline;
+    border-bottom: 2px solid #0D0D0D; padding: 24px 0;
+  }
+  .sC .num { font-size: 46px; font-weight: 900; color: #0047FF; font-family: 'Helvetica Neue', sans-serif; }
+  .sC .r-title { font-size: 50px; font-weight: 900; letter-spacing: -0.01em; }
+  .sC .r-sub { font-size: 26px; color: #52525B; margin-top: 6px; font-weight: 500; }
+  .sC .sub-zone {
+    position: absolute; top: 1190px; left: 72px; right: 72px;
+  }
+  .sC .sub-l1 { font-size: 54px; font-weight: 800; color: #0D0D0D; text-align: left; }
+  .sC .sub-l2 { font-size: 58px; font-weight: 900; color: #0D0D0D; text-align: right; margin-top: 16px; }
+  .sC .sub-l2 strong {
+    font-size: 92px; color: #FFFFFF; background: #0047FF; padding: 2px 16px; margin-left: 8px;
+  }
+
+  /* ==================== 风格 D：暖调高级人文商业风（深森林绿 + 暖米金 · 匠心品牌感） ==================== */
+  .sD {
+    background: linear-gradient(165deg, #172721 0%, #0E1915 100%);
+    color: #F4EFE6;
+    font-family: 'Songti SC', 'STZhongsong', serif;
+  }
+  .sD .top-title {
+    position: absolute; top: 172px; left: 72px; right: 72px; text-align: center;
+  }
+  .sD .top-title .t1 {
+    font-size: 74px; font-weight: 900; color: #DFB977; letter-spacing: 0.06em; line-height: 1.15;
+  }
+  .sD .top-title .t2 {
+    font-size: 86px; font-weight: 900; color: #F4EFE6; letter-spacing: 0.04em; line-height: 1.16; margin-top: 6px;
+  }
+  .sD .mid-panel {
+    position: absolute; top: 448px; left: 72px; right: 72px; height: 610px;
+    background: #F4EFE6;
+    color: #172721;
+    padding: 46px 48px;
+    border-radius: 4px;
+    box-shadow: 0 28px 60px rgba(0,0,0,0.45);
+  }
+  .sD .eyebrow {
+    font-family: 'PingFang SC', sans-serif; font-size: 24px; font-weight: 700;
+    color: #9A6B2F; letter-spacing: 0.16em;
+  }
+  .sD .m-head { font-size: 54px; font-weight: 900; margin-top: 14px; line-height: 1.2; }
+  .sD .compare {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 44px;
+    padding-top: 32px; border-top: 1px solid rgba(23,39,33,0.18);
+  }
+  .sD .c-tag { font-family: 'PingFang SC', sans-serif; font-size: 26px; font-weight: 700; color: #6B7570; }
+  .sD .c-big { font-size: 62px; font-weight: 900; margin-top: 12px; line-height: 1.15; }
+  .sD .c-big.warm { color: #A64B2A; }
+  .sD .c-big.deep { color: #172721; }
+  .sD .c-note { font-family: 'PingFang SC', sans-serif; font-size: 24px; color: #4A5550; margin-top: 14px; line-height: 1.5; }
+  .sD .sub-zone {
+    position: absolute; top: 1190px; left: 72px; right: 72px;
+  }
+  .sD .sub-l1 { font-size: 54px; font-weight: 800; color: #F4EFE6; text-align: left; }
+  .sD .sub-l2 { font-size: 58px; font-weight: 900; color: #F4EFE6; text-align: right; margin-top: 16px; }
+  .sD .sub-l2 strong { font-size: 92px; color: #DFB977; margin: 0 4px; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div>
+    <h1>视觉风格横向对比画廊（4 套全新方向 · 自脚本 03 起选型）</h1>
+    <p>4 套均严格遵守安全区（顶标题 y:170–390 / 内容区 y:445–1060 / 动态字幕 y:1190–1500），彻底去 AI 味。点击任意画布可放大查看 1:1 质感。</p>
+  </div>
+  <div style="display:flex; gap:10px; align-items:center;">
+    <button class="toggle-btn" onclick="document.body.classList.toggle('show-guides')">显示 / 隐藏安全区红线</button>
+    <div class="hint">点击任意风格放大对比</div>
+  </div>
+</div>
+
+<div class="gallery">
+  <!-- 风格 A -->
+  <div class="card-col">
+    <div class="meta">
+      <h2>风格 A｜暗黑金融研报风</h2>
+      <span>Bloomberg / 硬核投行感</span>
+    </div>
+    <p class="desc">深海墨黑底 + 鎏金/警示红数据撞色 + 现代无衬线与等宽数字。强权威感，极适合拆账、揭秘、硬核商业逻辑。</p>
+    <div class="phone-shell" data-style="sA">
+      <div class="canvas-1080 sA">
+        <div class="bg-grid"></div>
+        <div class="top-title">
+          <div class="t1">手艺越顶越赚不到钱？</div>
+          <div class="t2">这笔账90%的人算反了</div>
+        </div>
+        <div class="mid-panel">
+          <div class="kicker">FINANCIAL MODEL / 利润结构拆解</div>
+          <div class="m-head">个人作坊 vs 企业化系统</div>
+          <div class="stat-row">
+            <div class="stat-block">
+              <div class="stat-label">个人单干隐性损耗</div>
+              <div class="stat-val red">-38%</div>
+              <div class="bar-track"><div class="bar-fill" style="width:78%; background:#FF4D4F;"></div></div>
+            </div>
+            <div class="stat-block">
+              <div class="stat-label">标准化净利空间</div>
+              <div class="stat-val gold">+24%</div>
+              <div class="bar-track"><div class="bar-fill" style="width:62%; background:#E2B75B;"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="sub-zone">
+          <div class="sub-l1">不是手艺不够好</div>
+          <div class="sub-l2">是缺一套<strong>赚钱系统</strong></div>
+        </div>
+        <div class="safe-guide">
+          <div class="g-line" style="top:165px;">TOP TITLE START (y=165)</div>
+          <div class="g-line" style="top:430px;">CONTENT TOP (y=430)</div>
+          <div class="g-line" style="top:1080px;">CONTENT BOTTOM MAX (y=1080)</div>
+          <div class="g-line" style="top:1170px;">SUBTITLE ZONE (y=1170)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 风格 B -->
+  <div class="card-col">
+    <div class="meta">
+      <h2>风格 B｜纪实报刊档案风</h2>
+      <span>WSJ 纸张 + 荧光笔批注</span>
+    </div>
+    <p class="desc">温润新闻纸底 + 粗宋报头 + 荧光黄划重点 + 红色印章。极强纪实与信任背书感，放官网/政策/新闻截图极其自然。</p>
+    <div class="phone-shell" data-style="sB">
+      <div class="canvas-1080 sB">
+        <div class="paper-grain"></div>
+        <div class="top-title">
+          <div class="t1">手艺越顶越赚不到钱？</div>
+          <div class="t2">这笔账90%的人算反了</div>
+        </div>
+        <div class="mid-panel">
+          <div class="masthead">
+            <span>CASE FILE NO.03</span>
+            <span>商业化合规档案</span>
+          </div>
+          <div class="m-head">为什么外包找了一圈，店还是做不大？</div>
+          <div class="quote-body">
+            代账只管报税、设计只管画图、代运营只管发视频——<span class="hl-yellow">没有任何一方对你的最终利润负责</span>，所有试错成本全砸在老板自己身上。
+          </div>
+          <div class="stamp">高发踩坑点</div>
+        </div>
+        <div class="sub-zone">
+          <div class="sub-l1">不是手艺不够好</div>
+          <div class="sub-l2">是缺一套<strong>赚钱系统</strong></div>
+        </div>
+        <div class="safe-guide">
+          <div class="g-line" style="top:165px;">TOP TITLE START (y=165)</div>
+          <div class="g-line" style="top:430px;">CONTENT TOP (y=430)</div>
+          <div class="g-line" style="top:1080px;">CONTENT BOTTOM MAX (y=1080)</div>
+          <div class="g-line" style="top:1170px;">SUBTITLE ZONE (y=1170)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 风格 C -->
+  <div class="card-col">
+    <div class="meta">
+      <h2>风格 C｜瑞士工业无衬线风</h2>
+      <span>纯白黑字 + 克莱因蓝</span>
+    </div>
+    <p class="desc">纯白高对比 + 超粗无衬线左对齐 + 克莱因蓝色块重击。节奏干脆利落、现代感极强，竖屏和小屏信息识别度第一。</p>
+    <div class="phone-shell" data-style="sC">
+      <div class="canvas-1080 sC">
+        <div class="top-title">
+          <div class="t1">手艺越顶越赚不到钱？</div>
+          <div class="t2">这笔账90%的人算反了</div>
+        </div>
+        <div class="mid-panel">
+          <div class="row-item">
+            <div class="num">01</div>
+            <div>
+              <div class="r-title">商业化定价模型</div>
+              <div class="r-sub">算清毛利结构，告别越忙越亏</div>
+            </div>
+          </div>
+          <div class="row-item">
+            <div class="num">02</div>
+            <div>
+              <div class="r-title">企业化 SOP 运转</div>
+              <div class="r-sub">把个人手艺拆成团队可复制流程</div>
+            </div>
+          </div>
+          <div class="row-item" style="border-bottom:none;">
+            <div class="num">03</div>
+            <div>
+              <div class="r-title">财税用工全合规</div>
+              <div class="r-sub">公私账分离、证照与股权一次落地</div>
+            </div>
+          </div>
+        </div>
+        <div class="sub-zone">
+          <div class="sub-l1">不是手艺不够好</div>
+          <div class="sub-l2">是缺一套<strong>赚钱系统</strong></div>
+        </div>
+        <div class="safe-guide">
+          <div class="g-line" style="top:165px;">TOP TITLE START (y=165)</div>
+          <div class="g-line" style="top:430px;">CONTENT TOP (y=430)</div>
+          <div class="g-line" style="top:1080px;">CONTENT BOTTOM MAX (y=1080)</div>
+          <div class="g-line" style="top:1170px;">SUBTITLE ZONE (y=1170)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 风格 D -->
+  <div class="card-col">
+    <div class="meta">
+      <h2>风格 D｜暖调高级人文商业风</h2>
+      <span>深森林绿 + 暖米金</span>
+    </div>
+    <p class="desc">深墨绿底衬暖米纸卡 + 陶土红/香槟金点睛。既有老钱商业质感，又贴合“顶级手艺人/匠心品牌”的气质温度。</p>
+    <div class="phone-shell" data-style="sD">
+      <div class="canvas-1080 sD">
+        <div class="top-title">
+          <div class="t1">手艺越顶越赚不到钱？</div>
+          <div class="t2">这笔账90%的人算反了</div>
+        </div>
+        <div class="mid-panel">
+          <div class="eyebrow">CRAFT TO BRAND / 升级路径</div>
+          <div class="m-head">从“靠手吃饭”到“靠系统赚钱”</div>
+          <div class="compare">
+            <div>
+              <div class="c-tag">单干作坊</div>
+              <div class="c-big warm">人停店瘫</div>
+              <div class="c-note">老板身兼采购、出品、算账，赚的是辛苦体力钱</div>
+            </div>
+            <div>
+              <div class="c-tag">全包企业化</div>
+              <div class="c-big deep">可复制增长</div>
+              <div class="c-note">专注极致手艺，商业、组织与合规一站式托底</div>
+            </div>
+          </div>
+        </div>
+        <div class="sub-zone">
+          <div class="sub-l1">不是手艺不够好</div>
+          <div class="sub-l2">是缺一套<strong>赚钱系统</strong></div>
+        </div>
+        <div class="safe-guide">
+          <div class="g-line" style="top:165px;">TOP TITLE START (y=165)</div>
+          <div class="g-line" style="top:430px;">CONTENT TOP (y=430)</div>
+          <div class="g-line" style="top:1080px;">CONTENT BOTTOM MAX (y=1080)</div>
+          <div class="g-line" style="top:1170px;">SUBTITLE ZONE (y=1170)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 放大预览弹窗 -->
+<div class="modal" id="modal" onclick="this.classList.remove('open')">
+  <div class="modal-inner" id="modalInner"></div>
+</div>
+
+<script>
+  function fitAll() {
+    document.querySelectorAll('.phone-shell').forEach((shell) => {
+      const c = shell.querySelector('.canvas-1080');
+      const scale = shell.clientWidth / 1080;
+      c.style.transform = `scale(${scale})`;
+    });
+    const modal = document.getElementById('modal');
+    if (modal.classList.contains('open')) {
+      const inner = document.getElementById('modalInner');
+      const c = inner.querySelector('.canvas-1080');
+      if (c) {
+        const scale = inner.clientWidth / 1080;
+        c.style.transform = `scale(${scale})`;
+      }
+    }
+  }
+
+  document.querySelectorAll('.phone-shell').forEach((shell) => {
+    shell.addEventListener('click', () => {
+      const inner = document.getElementById('modalInner');
+      inner.innerHTML = shell.innerHTML;
+      document.getElementById('modal').classList.add('open');
+      requestAnimationFrame(fitAll);
+    });
+  });
+
+  window.addEventListener('resize', fitAll);
+  window.addEventListener('load', fitAll);
+  fitAll();
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px; height: 1920px;
+    background: transparent; overflow: hidden;
+    font-family: "Songti SC", "STZhongsong", serif;
+  }
+  .wrap {
+    position: absolute;
+    top: 155px; left: 48px; right: 48px;
+    text-align: center;
+    transform-origin: center center;
+  }
+  .l1, .l2 {
+    font-weight: 900;
+    letter-spacing: 5px;
+    line-height: 1.16;
+    color: #FFFFFF;
+    text-shadow: 0 6px 24px rgba(0,0,0,0.88), 0 2px 4px rgba(0,0,0,0.95);
+  }
+  .l1 { font-size: 84px; }
+  .l2 { font-size: 96px; margin-top: 4px; }
+  .accent { color: #FF4D42; }
+
+  .wrap.on-light .l1, .wrap.on-light .l2 {
+    color: #14161B;
+    text-shadow: 0 2px 10px rgba(255,255,255,0.65);
+  }
+  .wrap.on-light .accent { color: #D92D20; }
+</style>
+</head>
+<body>
+  <div class="wrap" id="wrap">
+    <div class="l1" id="l1">天天排队爆满</div>
+    <div class="l2" id="l2">年底为啥<span class="accent">倒亏20万</span>？</div>
+  </div>
+<script>
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function easeOutExpo(x) { return x === 1 ? 1 : 1 - Math.pow(2, -10 * x); }
+
+  const wrap = document.getElementById('wrap');
+  const l1 = document.getElementById('l1');
+  const l2 = document.getElementById('l2');
+
+  window.renderAt = function(t) {
+    // 镜 2 (4.02~7.80)、镜 4 (11.65~15.65)、镜 7 (23.75~27.75) 为浅色全屏画布，自动切换深墨色
+    const isLight = (t >= 4.02 && t < 7.80) || (t >= 11.65 && t < 15.65) || (t >= 23.75 && t < 27.75);
+    wrap.classList.toggle('on-light', isLight);
+
+    const p1 = easeOutExpo(clamp(t / 0.34, 0, 1));
+    const p2 = easeOutExpo(clamp((t - 0.12) / 0.36, 0, 1));
+    l1.style.opacity = p1;
+    l1.style.transform = `translateY(${(1 - p1) * -26}px)`;
+    l2.style.opacity = p2;
+    l2.style.transform = `translateY(${(1 - p2) * 26}px)`;
+  };
+</script>
+</body>
+</html>

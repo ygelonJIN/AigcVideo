@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<title>镜1_开场大字钩子</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: transparent;
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .stage { position: relative; width: 1080px; height: 1920px; }
+  /* 中下部安全区 (y: 1120px ~ 1470px)，完全不挡人脸与底部字幕 */
+  .box {
+    position: absolute;
+    left: 68px;
+    right: 68px;
+    top: 1120px;
+    background: #111113;
+    border-radius: 18px;
+    border: 1px solid #27272A;
+    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.34);
+    padding: 40px 44px 44px 44px;
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  .eyebrow {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #A1A1AA;
+    margin-bottom: 18px;
+  }
+  .mask { overflow: hidden; }
+  .t1 {
+    font-size: 50px;
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1.28;
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  .line {
+    width: 0px;
+    height: 3px;
+    background: #D9381E;
+    margin: 22px 0;
+  }
+  .t2 {
+    font-size: 58px;
+    font-weight: 900;
+    color: #F9F8F5;
+    line-height: 1.25;
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  .t2 span { color: #D9381E; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="box" id="box">
+    <div class="eyebrow">商业真相 · 01</div>
+    <div class="mask"><div class="t1" id="t1">做菜最好吃的顶级厨师</div></div>
+    <div class="line" id="line"></div>
+    <div class="mask"><div class="t2" id="t2">为什么往往<span>赚不到大钱？</span></div></div>
+  </div>
+</div>
+<script>
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const easeOutExpo = x => (x === 1 ? 1 : 1 - Math.pow(2, -10 * x));
+  const box = document.getElementById('box');
+  const t1 = document.getElementById('t1');
+  const line = document.getElementById('line');
+  const t2 = document.getElementById('t2');
+
+  window.renderAt = function(t) {
+    const bp = easeOutExpo(clamp((t - 0.1) / 0.45, 0, 1));
+    box.style.opacity = clamp(bp * 1.4, 0, 1);
+    box.style.transform = `translateY(${(1 - bp) * 28}px)`;
+
+    const p1 = easeOutExpo(clamp((t - 0.35) / 0.5, 0, 1));
+    t1.style.opacity = clamp(p1 * 1.4, 0, 1);
+    t1.style.transform = `translateY(${(1 - p1) * 100}%)`;
+
+    const lp = easeOutExpo(clamp((t - 1.15) / 0.45, 0, 1));
+    line.style.width = `${lp * 140}px`;
+
+    const p2 = easeOutExpo(clamp((t - 1.4) / 0.55, 0, 1));
+    t2.style.opacity = clamp(p2 * 1.4, 0, 1);
+    t2.style.transform = `translateY(${(1 - p2) * 100}%)`;
+  };
+  if (!window.__RENDER_MODE__) {
+    let s = null;
+    const loop = ts => { if (!s) s = ts; window.renderAt(((ts - s) / 1000) % 4.1); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  }
+</script>
+</body>
+</html>

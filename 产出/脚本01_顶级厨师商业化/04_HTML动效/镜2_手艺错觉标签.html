@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<title>镜2_手艺错觉标签</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: transparent;
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .stage { position: relative; width: 1080px; height: 1920px; }
+  /* 镜2下半身要盖厨师B-roll，组件置于顶部安全区 (y: 190px ~ 350px)，不挡人脸不挡B-roll */
+  .bar {
+    position: absolute;
+    left: 64px;
+    top: 190px;
+    display: inline-flex;
+    align-items: center;
+    gap: 24px;
+    padding: 24px 36px;
+    background: #F9F8F5;
+    border-radius: 14px;
+    border: 1px solid #E5E3DC;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+    opacity: 0;
+    transform: translateX(-36px);
+  }
+  .tag {
+    padding: 8px 18px;
+    background: #111113;
+    color: #FFFFFF;
+    font-size: 26px;
+    font-weight: 700;
+    border-radius: 8px;
+    letter-spacing: 2px;
+  }
+  .txt {
+    font-size: 36px;
+    font-weight: 800;
+    color: #111113;
+    letter-spacing: 1px;
+  }
+  .txt span { color: #71717A; font-weight: 600; margin: 0 10px; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="bar" id="bar">
+    <div class="tag">常见误区</div>
+    <div class="txt">手艺够硬<span>=</span>生意自然爆？</div>
+  </div>
+</div>
+<script>
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const easeOutExpo = x => (x === 1 ? 1 : 1 - Math.pow(2, -10 * x));
+  const bar = document.getElementById('bar');
+
+  window.renderAt = function(t) {
+    const p = easeOutExpo(clamp((t - 0.35) / 0.55, 0, 1));
+    bar.style.opacity = clamp(p * 1.4, 0, 1);
+    bar.style.transform = `translateX(${(1 - p) * -40}px)`;
+  };
+  if (!window.__RENDER_MODE__) {
+    let s = null;
+    const loop = ts => { if (!s) s = ts; window.renderAt(((ts - s) / 1000) % 4.1); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+  }
+</script>
+</body>
+</html>

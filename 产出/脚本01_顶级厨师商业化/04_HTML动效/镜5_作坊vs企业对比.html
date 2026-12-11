@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<title>02_作坊vs企业对比</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: transparent;
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+  }
+  /* 避开右上角人物小框 (top: 140~580px) 与底部抖音安全区 (bottom: 360px) */
+  .card-shell {
+    position: absolute;
+    left: 60px;
+    right: 60px;
+    top: 630px;
+    background: #F9F8F5;
+    border-radius: 22px;
+    border: 1px solid #E5E3DC;
+    box-shadow: 0 28px 64px rgba(0, 0, 0, 0.28);
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(36px);
+  }
+  .top-bar {
+    padding: 36px 44px 28px 44px;
+    border-bottom: 1px solid #E5E3DC;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .top-title {
+    font-size: 46px;
+    font-weight: 800;
+    color: #111113;
+    letter-spacing: 1px;
+  }
+  .top-sub {
+    font-size: 26px;
+    font-weight: 600;
+    color: #71717A;
+    letter-spacing: 2px;
+  }
+  .columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .col {
+    padding: 36px 38px 40px 38px;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+  }
+  .col-left {
+    background: #F3F2EE;
+    border-right: 1px solid #E5E3DC;
+  }
+  .col-right {
+    background: #141416;
+    color: #FFFFFF;
+  }
+  .col-label {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid;
+  }
+  .col-left .col-label {
+    color: #52525B;
+    border-color: #DFDDD5;
+  }
+  .col-right .col-label {
+    color: #D4AF37;
+    border-color: #2A2A2E;
+  }
+  .item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 31px;
+    font-weight: 600;
+    line-height: 1.35;
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  .col-left .item { color: #3F3F46; }
+  .col-right .item { color: #F4F4F5; }
+  .mark {
+    flex-shrink: 0;
+    font-size: 24px;
+    font-weight: 800;
+  }
+  .mark-bad { color: #D9381E; }
+  .mark-good { color: #D4AF37; }
+
+  .verdict {
+    padding: 30px 44px;
+    background: #FFFFFF;
+    border-top: 1px solid #E5E3DC;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  .v-bad {
+    font-size: 32px;
+    font-weight: 700;
+    color: #A1A1AA;
+    text-decoration: line-through;
+  }
+  .v-arrow {
+    font-size: 32px;
+    font-weight: 700;
+    color: #111113;
+  }
+  .v-good {
+    font-size: 36px;
+    font-weight: 900;
+    color: #111113;
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="card-shell" id="shell">
+    <div class="top-bar">
+      <div class="top-title">作坊 vs 企业系统</div>
+      <div class="top-sub">核心差距</div>
+    </div>
+    <div class="columns">
+      <div class="col col-left">
+        <div class="col-label">个人单干</div>
+        <div class="item" id="l1"><span class="mark mark-bad">—</span><span>不懂定价与获客</span></div>
+        <div class="item" id="l2"><span class="mark mark-bad">—</span><span>缺 SOP 依赖本人</span></div>
+        <div class="item" id="l3"><span class="mark mark-bad">—</span><span>财税股权一团乱</span></div>
+      </div>
+      <div class="col col-right">
+        <div class="col-label">企业化系统</div>
+        <div class="item" id="r1"><span class="mark mark-good">✓</span><span>清晰盈利与增长</span></div>
+        <div class="item" id="r2"><span class="mark mark-good">✓</span><span>标准 SOP 可复制</span></div>
+        <div class="item" id="r3"><span class="mark mark-good">✓</span><span>全链路稳健合规</span></div>
+      </div>
+    </div>
+    <div class="verdict" id="verdict">
+      <span class="v-bad">人一停，收入就停</span>
+      <span class="v-arrow">→</span>
+      <span class="v-good">系统运转，持续赚钱</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const easeOutExpo = x => (x === 1 ? 1 : 1 - Math.pow(2, -10 * x));
+
+  const shell = document.getElementById('shell');
+  const rows = [
+    { l: document.getElementById('l1'), r: document.getElementById('r1'), tL: 0.45, tR: 0.75 },
+    { l: document.getElementById('l2'), r: document.getElementById('r2'), tL: 1.2, tR: 1.5 },
+    { l: document.getElementById('l3'), r: document.getElementById('r3'), tL: 1.95, tR: 2.25 },
+  ];
+  const verdict = document.getElementById('verdict');
+
+  window.renderAt = function(t) {
+    const sp = easeOutExpo(clamp((t - 0.05) / 0.45, 0, 1));
+    shell.style.opacity = clamp(sp * 1.3, 0, 1);
+    shell.style.transform = `translateY(${(1 - sp) * 38}px)`;
+
+    rows.forEach(({ l, r, tL, tR }) => {
+      const pl = easeOutExpo(clamp((t - tL) / 0.4, 0, 1));
+      l.style.opacity = pl;
+      l.style.transform = `translateY(${(1 - pl) * 18}px)`;
+
+      const pr = easeOutExpo(clamp((t - tR) / 0.4, 0, 1));
+      r.style.opacity = pr;
+      r.style.transform = `translateY(${(1 - pr) * 18}px)`;
+    });
+
+    const vp = easeOutExpo(clamp((t - 2.75) / 0.45, 0, 1));
+    verdict.style.opacity = vp;
+    verdict.style.transform = `translateY(${(1 - vp) * 16}px)`;
+  };
+
+  if (!window.__RENDER_MODE__) {
+    let s = null;
+    const loop = ts => {
+      if (!s) s = ts;
+      window.renderAt(((ts - s) / 1000) % 4.1);
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+</script>
+</body>
+</html>

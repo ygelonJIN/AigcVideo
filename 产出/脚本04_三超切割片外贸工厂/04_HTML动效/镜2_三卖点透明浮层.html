@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>镜2_三卖点透明浮层 - style_H 透明规格标</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: transparent;
+    font-family: 'Avenir Next', 'Helvetica Neue', 'Arial', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Strictly positioned in upper safe zone: top 435px..755px (clears top title <=390 and speaker face/center + bottom subs >=1170) */
+  .hud {
+    position: absolute;
+    top: 435px;
+    left: 64px;
+    right: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .spec-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    flex: 1 1 auto;
+  }
+  .spec-row {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 16px 24px;
+    background: rgba(19, 37, 74, 0.88);
+    border-left: 6px solid #FFE169;
+    box-shadow: 0 14px 34px rgba(8, 16, 36, 0.42);
+    will-change: transform, opacity;
+  }
+  .spec-row.coral {
+    border-left-color: #FF6B35;
+  }
+  .spec-num {
+    font-size: 28px;
+    font-weight: 900;
+    color: #FFE169;
+    letter-spacing: 0.06em;
+    min-width: 42px;
+  }
+  .spec-row.coral .spec-num {
+    color: #FF6B35;
+  }
+  .spec-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .spec-title {
+    font-size: 32px;
+    font-weight: 900;
+    color: #FFFFFF;
+    letter-spacing: 0.03em;
+    line-height: 1.1;
+  }
+  .spec-sub {
+    font-size: 20px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.72);
+    letter-spacing: 0.04em;
+  }
+
+  .disc-badge {
+    width: 248px;
+    height: 248px;
+    flex: 0 0 248px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid #FFE169;
+    box-shadow: 0 18px 42px rgba(8, 16, 36, 0.55);
+    background: #13254A;
+    will-change: transform, opacity;
+  }
+  .disc-badge img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+</style>
+</head>
+<body>
+<div class="hud" id="hud">
+  <div class="spec-list">
+    <div class="spec-row" id="r1">
+      <div class="spec-num">01</div>
+      <div class="spec-text">
+        <div class="spec-title">THICKENED STEEL RING</div>
+        <div class="spec-sub">LOCKED CLAMPING · ZERO WOBBLE</div>
+      </div>
+    </div>
+    <div class="spec-row coral" id="r2">
+      <div class="spec-num">02</div>
+      <div class="spec-text">
+        <div class="spec-title">BURST-PROOF MESH</div>
+        <div class="spec-sub">REINFORCED FIBERGLASS CORE</div>
+      </div>
+    </div>
+    <div class="spec-row" id="r3">
+      <div class="spec-num">03</div>
+      <div class="spec-text">
+        <div class="spec-title">GRADE-A ABRASIVE GRIT</div>
+        <div class="spec-sub">15,200 RPM · 80 m/s STAINLESS</div>
+      </div>
+    </div>
+  </div>
+  <div class="disc-badge" id="badge">
+    <img src="assets/disc_circle.jpg" alt="Sanchao Industrial Disc" />
+  </div>
+</div>
+
+<script>
+(function () {
+  const rows = [
+    { el: document.getElementById("r1"), at: 0.15 },
+    { el: document.getElementById("r2"), at: 1.05 },
+    { el: document.getElementById("r3"), at: 2.00 }
+  ];
+  const badge = document.getElementById("badge");
+  const hud = document.getElementById("hud");
+
+  function clamp01(v) { return Math.min(1, Math.max(0, v)); }
+  function easeOutCubic(x) { return 1 - Math.pow(1 - x, 3); }
+  function easeOutBack(x) {
+    const c1 = 1.45, c3 = c1 + 1;
+    return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+  }
+
+  window.renderAt = function (t) {
+    const fadeOut = t > 3.85 ? clamp01((4.10 - t) / 0.25) : 1;
+    hud.style.opacity = String(fadeOut);
+
+    rows.forEach((r) => {
+      const p = easeOutCubic(clamp01((t - r.at) / 0.30));
+      r.el.style.opacity = String(p);
+      r.el.style.transform = `translateX(${(1 - p) * -68}px)`;
+    });
+
+    const bp = easeOutBack(clamp01((t - 0.12) / 0.42));
+    const rot = t * 18;
+    badge.style.opacity = String(clamp01((t - 0.12) / 0.22));
+    badge.style.transform = `scale(${0.75 + 0.25 * bp}) rotate(${rot}deg)`;
+  };
+
+  if (!window.__RENDER_MODE__) {
+    document.body.style.background = "#222";
+    const t0 = performance.now();
+    function loop(now) {
+      window.renderAt(((now - t0) / 1000) % 4.1);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>

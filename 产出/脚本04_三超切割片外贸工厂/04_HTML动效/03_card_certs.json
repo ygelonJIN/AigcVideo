@@ -1,0 +1,21 @@
+{
+  "eyebrow": "GLOBAL EXPORT COMPLIANCE",
+  "title": "4\"/5\"/7\" · 6mm CE & ISO",
+  "subtitle": "ISO 9001 · EN 12413 · ECM CE · SGS Audited",
+  "source": "SANCHAO ABRASIVES · CERTIFIED FOR OVERSEAS MARKETS",
+  "tag": "EXPORT READY",
+  "image": "assets/card3_certs.jpg",
+  "reservePip": true,
+  "highlights": [
+    { "x": 26, "y": 14, "w": 23, "h": 72, "start": 0.70, "color": "rgba(255, 225, 105, 0.36)" },
+    { "x": 51, "y": 14, "w": 23, "h": 72, "start": 1.45, "color": "rgba(255, 107, 53, 0.28)" }
+  ],
+  "theme": {
+    "fontFamily": "'Avenir Next', 'Helvetica Neue', 'Arial', sans-serif",
+    "sansFamily": "'Avenir Next', 'Helvetica Neue', 'Arial', sans-serif",
+    "bgColor": "#13254A",
+    "gridColor": "rgba(255, 255, 255, 0.07)",
+    "inkColor": "#FFFFFF",
+    "accentColor": "#FF6B35"
+  }
+}
