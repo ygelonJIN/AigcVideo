@@ -1,0 +1,21 @@
+{
+  "duration": 4.096,
+  "kicker": "老板自查 先心里有数",
+  "title": "拉出去年工资表\n先核这两项",
+  "badge": "自查",
+  "left": {
+    "tag": "步骤 01",
+    "name": "去年12个月表",
+    "val": "算月均",
+    "note": "年终奖补贴加班费全计入"
+  },
+  "right": {
+    "tag": "步骤 02",
+    "name": "新入职员工",
+    "val": "折全月",
+    "note": "起薪不满整月按全月折算"
+  },
+  "verdictAlert": false,
+  "verdictMain": "算出的数 对照当前申报基数",
+  "verdictSub": "差多少 先做到心里有底"
+}

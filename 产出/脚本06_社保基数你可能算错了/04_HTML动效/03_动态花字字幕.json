@@ -1,0 +1,296 @@
+{
+  "lightRanges": [],
+  "theme": {
+    "fontFamily": "'Lantinghei SC', 'Hiragino Sans GB', 'PingFang SC', sans-serif",
+    "darkTextColor": "#FFFFFF",
+    "lightTextColor": "#FFFFFF",
+    "accentColor": "#FFE169",
+    "dangerColor": "#FF6B35",
+    "goldColor": "#FFE169",
+    "lightAccentColor": "#FFE169",
+    "scrimBottom": true,
+    "stroke": "1.8px rgba(14, 27, 54, 0.82)",
+    "darkShadow": "2.5px 3.5px 0 rgba(14, 27, 54, 0.90), 0 8px 18px rgba(8, 16, 36, 0.28)",
+    "lightShadow": "2.5px 3.5px 0 rgba(14, 27, 54, 0.90), 0 8px 18px rgba(8, 16, 36, 0.28)",
+    "baseSize": 56,
+    "kwSize": 88,
+    "kineticSize": 102,
+    "cleanSize": 44
+  },
+  "cues": [
+    {
+      "mode": "staggered",
+      "start": 0.1,
+      "end": 2.05,
+      "anim": "slam",
+      "lines": [
+        {
+          "text": "社保人数对上了",
+          "at": 0.1,
+          "highlight": ""
+        },
+        {
+          "text": "也别松气",
+          "at": 1.1,
+          "highlight": "别松气",
+          "accent": "accent"
+        }
+      ]
+    },
+    {
+      "mode": "staggered",
+      "start": 2.05,
+      "end": 3.98,
+      "anim": "marker",
+      "lines": [
+        {
+          "text": "按最低基数交",
+          "at": 2.05,
+          "highlight": "最低基数",
+          "accent": "accent"
+        },
+        {
+          "text": "照样被系统点名！",
+          "at": 2.95,
+          "highlight": "系统点名",
+          "accent": "danger"
+        }
+      ]
+    },
+    {
+      "mode": "clean_anchor",
+      "start": 4.2,
+      "end": 6.25,
+      "lines": [
+        {
+          "text": "基数不是按最低报，而是按去年月均实发",
+          "highlight": "月均实发",
+          "accent": "accent"
+        }
+      ]
+    },
+    {
+      "mode": "clean_anchor",
+      "start": 6.25,
+      "end": 8.08,
+      "lines": [
+        {
+          "text": "奖金、补贴、年终奖全算",
+          "highlight": "年终奖全算",
+          "accent": "danger"
+        }
+      ]
+    },
+    {
+      "mode": "flash_relay",
+      "start": 8.3,
+      "end": 9.3,
+      "lines": [
+        {
+          "text": "全按最低基数报",
+          "highlight": "最低基数",
+          "accent": "accent"
+        }
+      ]
+    },
+    {
+      "mode": "flash_relay",
+      "start": 9.3,
+      "end": 10.3,
+      "lines": [
+        {
+          "text": "只报基本工资",
+          "highlight": "基本工资",
+          "accent": "accent"
+        }
+      ]
+    },
+    {
+      "mode": "flash_relay",
+      "start": 10.3,
+      "end": 11.4,
+      "lines": [
+        {
+          "text": "新员工月中入职按半月报",
+          "highlight": "按半月报",
+          "accent": "accent"
+        }
+      ]
+    },
+    {
+      "mode": "kinetic_pop",
+      "start": 11.4,
+      "end": 12.2,
+      "lines": [
+        {
+          "text": "全都算错！",
+          "highlight": "全都算错",
+          "accent": "danger"
+        }
+      ]
+    },
+    {
+      "mode": "stack_clear",
+      "start": 12.4,
+      "end": 16.28,
+      "lines": [
+        {
+          "text": "工资拆一半走报销现金",
+          "at": 12.4,
+          "highlight": "报销现金",
+          "accent": "accent"
+        },
+        {
+          "text": "个税社保流水三方一比",
+          "at": 13.85,
+          "highlight": "三方一比",
+          "accent": "gold"
+        },
+        {
+          "text": "异常直接筛出",
+          "at": 15.1,
+          "highlight": "直接筛出",
+          "accent": "danger"
+        }
+      ]
+    },
+    {
+      "mode": "flash_relay",
+      "start": 16.5,
+      "end": 17.95,
+      "lines": [
+        {
+          "text": "基数除以工资 叫社保夯实率",
+          "highlight": "社保夯实率",
+          "accent": "accent"
+        }
+      ]
+    },
+    {
+      "mode": "kinetic_pop",
+      "start": 17.95,
+      "end": 19.3,
+      "lines": [
+        {
+          "text": "上海红线 70%",
+          "highlight": "70%",
+          "accent": "danger"
+        }
+      ]
+    },
+    {
+      "mode": "kinetic_pop",
+      "start": 19.3,
+      "end": 20.38,
+      "lines": [
+        {
+          "text": "低于直接标红！",
+          "highlight": "直接标红",
+          "accent": "danger"
+        }
+      ]
+    },
+    {
+      "mode": "clean_anchor",
+      "start": 20.6,
+      "end": 22.65,
+      "lines": [
+        {
+          "text": "老板赶紧拉去年12个月工资表，算每人月均",
+          "highlight": "12个月工资表",
+          "accent": "accent"
+        }
+      ]
+    },
+    {
+      "mode": "clean_anchor",
+      "start": 22.65,
+      "end": 24.48,
+      "lines": [
+        {
+          "text": "新员工起薪按全月折算",
+          "highlight": "全月折算",
+          "accent": "gold"
+        }
+      ]
+    },
+    {
+      "mode": "staggered",
+      "start": 24.7,
+      "end": 26.55,
+      "anim": "pop",
+      "lines": [
+        {
+          "text": "明年五六月",
+          "at": 24.7,
+          "highlight": ""
+        },
+        {
+          "text": "调基窗口期",
+          "at": 25.45,
+          "highlight": "调基窗口期",
+          "accent": "accent"
+        }
+      ]
+    },
+    {
+      "mode": "staggered",
+      "start": 26.55,
+      "end": 28.58,
+      "anim": "slam",
+      "lines": [
+        {
+          "text": "申报表必须员工签字",
+          "at": 26.55,
+          "highlight": "员工签字",
+          "accent": "danger"
+        },
+        {
+          "text": "单位盖章留存！",
+          "at": 27.55,
+          "highlight": "盖章留存",
+          "accent": "accent"
+        }
+      ]
+    },
+    {
+      "mode": "staggered",
+      "start": 28.8,
+      "end": 30.65,
+      "anim": "wipe",
+      "lines": [
+        {
+          "text": "同一张表",
+          "at": 28.8,
+          "highlight": ""
+        },
+        {
+          "text": "比完人数比基数",
+          "at": 29.45,
+          "highlight": "比完人数比基数",
+          "accent": "accent"
+        }
+      ]
+    },
+    {
+      "mode": "staggered",
+      "start": 30.65,
+      "end": 32.65,
+      "anim": "slam",
+      "lines": [
+        {
+          "text": "真查到 全公司全年度",
+          "at": 30.65,
+          "highlight": "全公司全年度",
+          "accent": "danger"
+        },
+        {
+          "text": "连本带滞纳金！",
+          "at": 31.65,
+          "highlight": "滞纳金",
+          "accent": "accent"
+        }
+      ]
+    }
+  ]
+}

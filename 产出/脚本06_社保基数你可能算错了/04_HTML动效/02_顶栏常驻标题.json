@@ -1,0 +1,19 @@
+{
+  "line1": "按最低基数交社保？",
+  "line2": "低于70%已被系统标红！",
+  "entryDuration": 0.0,
+  "lightRanges": [],
+  "theme": {
+    "fontFamily": "'Lantinghei SC', 'Hiragino Sans GB', 'PingFang SC', sans-serif",
+    "line1Color": "#FFE169",
+    "line2Color": "#FFFFFF",
+    "lightModeAccent": "#FFE169",
+    "lightModeColor": "#FFFFFF",
+    "scrimTop": true,
+    "stroke": "2px rgba(14, 27, 54, 0.85)",
+    "darkShadow": "3px 4px 0 rgba(14, 27, 54, 0.92), 0 10px 24px rgba(8, 16, 36, 0.32)",
+    "lightShadow": "3px 4px 0 rgba(14, 27, 54, 0.92), 0 10px 24px rgba(8, 16, 36, 0.32)",
+    "line1Size": 82,
+    "line2Size": 80
+  }
+}
