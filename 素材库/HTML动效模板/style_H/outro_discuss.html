@@ -10,7 +10,7 @@
     height: 1920px;
     overflow: hidden;
     background: transparent;
-    font-family: 'Avenir Next', 'Helvetica Neue', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+    font-family: 'Lantinghei SC', 'Hiragino Sans GB', 'Avenir Next', 'PingFang SC', sans-serif;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -106,8 +106,8 @@
 
   function focusIn(el, t, start, dur) {
     const p = ease(c01((t - start) / dur));
-    const sc = 1.09 - 0.09 * p;
-    const bl = (1 - p) * 10;
+    const sc = 1.06 - 0.06 * p;
+    const bl = (1 - p) * 6;
     el.style.opacity = p.toFixed(4);
     el.style.transform = `scale(${sc.toFixed(4)})`;
     el.style.filter = bl > 0.2 ? `blur(${bl.toFixed(2)}px)` : "none";

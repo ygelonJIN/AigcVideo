@@ -1,0 +1,21 @@
+{
+  "duration": 4.096,
+  "kicker": "税务统管 数据找人",
+  "title": "两张表放一起\n异常一眼锁定",
+  "badge": "比对",
+  "left": {
+    "tag": "税务端",
+    "name": "个税申报",
+    "val": "有记录",
+    "note": "工资薪金全员在库"
+  },
+  "right": {
+    "tag": "社保端",
+    "name": "社保参保",
+    "val": "0 人",
+    "note": "人数异常触发预警"
+  },
+  "verdictAlert": true,
+  "verdictMain": "先筛名单 → 电话要说明",
+  "verdictSub": "北上苏深同步推进"
+}

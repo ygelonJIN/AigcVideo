@@ -72,13 +72,17 @@ def render_html_to_video(
 
     audio_inputs = ["-i", str(audio_path)] if audio_path is not None else []
     if transparent:
-        audio_codec = ["-map", "0:v:0", "-map", "1:a:0", "-c:a", "pcm_s16le"] if audio_path is not None else []
+        audio_codec = [
+            "-map", "0:v:0", "-map", "1:a:0",
+            "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+        ] if audio_path is not None else []
         ffmpeg_cmd = [
             "ffmpeg", "-y",
             "-f", "image2pipe", "-vcodec", "png", "-r", str(fps), "-i", "-",
             *audio_inputs,
             "-c:v", "prores_ks", "-profile:v", "4444", "-pix_fmt", "yuva444p10le",
             *audio_codec,
+            "-movflags", "+faststart",
             str(output_path),
         ]
     else:

@@ -1,0 +1,21 @@
+{
+  "duration": 4.096,
+  "kicker": "电子税务局 老板自查",
+  "title": "打开系统先抄\n这两个关键数",
+  "badge": "核对",
+  "left": {
+    "tag": "步骤 01",
+    "name": "个税申报人数",
+    "val": "人数 A",
+    "note": "工资薪金申报表"
+  },
+  "right": {
+    "tag": "步骤 02",
+    "name": "社保申报人数",
+    "val": "人数 B",
+    "note": "当月参保缴费表"
+  },
+  "verdictAlert": false,
+  "verdictMain": "对得上 → 睡安稳觉",
+  "verdictSub": "对不上 → 提前备依据"
+}

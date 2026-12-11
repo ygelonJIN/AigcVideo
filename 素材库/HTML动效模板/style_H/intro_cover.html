@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<title>style_H / intro_cover - 杂志封面 + A3 镜像景深虚焦开场（透明退场 .mov）</title>
+<title>style_H / intro_cover - 杂志封面 + 匀速整页纯淡出（不含顶栏 · 透明 .mov）</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
@@ -14,44 +14,19 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  .blue-bg {
+  /* 整页封面层（不含顶栏和暗纱，顶栏由全局唯一 02_顶栏常驻标题_透明.png 负责） */
+  .cover-layer {
     position: absolute;
     inset: 0;
-    background: linear-gradient(165deg, #162E5E 0%, #0D1C3B 55%, #071022 100%);
     will-change: opacity;
   }
 
-  .top-title {
+  .blue-bg {
     position: absolute;
-    top: 165px;
-    left: 56px;
-    right: 56px;
-    text-align: center;
-    z-index: 6;
-  }
-  .top-title .t1 {
-    font-size: 82px;
-    font-weight: 900;
-    line-height: 1.15;
-    letter-spacing: 0.01em;
-    color: #FFE169;
-    paint-order: stroke fill;
-    -webkit-text-stroke: 2px rgba(14, 27, 54, 0.85);
-    text-shadow: 3px 4px 0 rgba(14, 27, 54, 0.92), 0 10px 24px rgba(8, 16, 36, 0.32);
-  }
-  .top-title .t2 {
-    font-size: 86px;
-    font-weight: 900;
-    line-height: 1.16;
-    margin-top: 8px;
-    letter-spacing: 0.01em;
-    color: #FFFFFF;
-    paint-order: stroke fill;
-    -webkit-text-stroke: 2px rgba(14, 27, 54, 0.85);
-    text-shadow: 3px 4px 0 rgba(14, 27, 54, 0.92), 0 10px 24px rgba(8, 16, 36, 0.32);
+    inset: 0;
+    background: linear-gradient(160deg, #13254A 0%, #0A152C 100%);
   }
 
-  /* 极简均匀 26px 奶油白边相片组件（无拍立得底字条） */
   .photo-card {
     position: absolute;
     left: 0;
@@ -60,10 +35,10 @@
     height: 1920px;
     background: #FFFDF7;
     padding: 26px;
-    box-shadow: 0 42px 96px rgba(4, 10, 26, 0.72);
+    box-shadow: 0 36px 84px rgba(4, 10, 26, 0.65);
     transform-origin: 50% 50%;
     z-index: 3;
-    will-change: transform, opacity, filter;
+    will-change: transform, opacity;
   }
   .photo-inner {
     width: 100%;
@@ -79,14 +54,14 @@
     bottom: 245px;
     text-align: center;
     z-index: 5;
-    will-change: transform, opacity, filter;
+    will-change: transform, opacity;
   }
   .cap-main {
     font-size: 112px;
     font-weight: 900;
     color: #FFE169;
     letter-spacing: 0.08em;
-    text-shadow: 0 14px 36px rgba(4, 10, 26, 0.65);
+    text-shadow: 0 12px 32px rgba(4, 10, 26, 0.6);
   }
   .cap-main .w {
     color: #FFFFFF;
@@ -94,45 +69,31 @@
 </style>
 </head>
 <body>
-  <div class="blue-bg" id="bb"></div>
-  <div class="top-title" id="tt">
-    <div class="t1" id="t1"></div>
-    <div class="t2" id="t2"></div>
+  <div class="cover-layer" id="coverLayer">
+    <div class="blue-bg"></div>
+    <div class="photo-card" id="pc"><div class="photo-inner" id="pi"></div></div>
+    <div class="cap-wrap" id="cw"><div class="cap-main" id="cm"></div></div>
   </div>
-  <div class="photo-card" id="pc"><div class="photo-inner" id="pi"></div></div>
-  <div class="cap-wrap" id="cw"><div class="cap-main" id="cm"></div></div>
 
 <script>
 (function () {
   const DEFAULT_CONFIG = {
-    duration: 1.15,
+    duration: 1.05,
     image: "",
-    line1: "手艺越顶越赚不到钱？",
-    line2: "这笔账90%的人算反了",
     stopLead: "先停",
-    stopAccent: "一下",
-    // "scrim": 精进 A 定稿（全场景统一保持奶油黄 + 纯白 + 精致 3px 硬影，永不换色）
-    topBgMode: "scrim",
-    keepTitleAtEnd: false
+    stopAccent: "一下"
   };
 
   const cfg = { ...DEFAULT_CONFIG, ...(window.__TEMPLATE_CONFIG__ || {}) };
-
-  const bb = document.getElementById("bb");
-  const tt = document.getElementById("tt");
-  const t1 = document.getElementById("t1");
-  const t2 = document.getElementById("t2");
+  const coverLayer = document.getElementById("coverLayer");
   const pc = document.getElementById("pc");
   const pi = document.getElementById("pi");
   const cw = document.getElementById("cw");
   const cm = document.getElementById("cm");
 
-  t1.textContent = cfg.line1 || "";
-  t2.textContent = cfg.line2 || "";
   if (cfg.image) {
     pi.style.backgroundImage = `url("${cfg.image}")`;
   }
-
   function esc(s) {
     return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
@@ -141,89 +102,68 @@
   const c01 = (v) => Math.max(0, Math.min(1, v));
   const ease3 = (x) => 1 - Math.pow(1 - x, 3);
   const ease4 = (x) => 1 - Math.pow(1 - x, 4);
+  const dur = Number(cfg.duration) || 1.05;
+  const blueBg = document.querySelector(".blue-bg");
 
-  function lerpRgb(c1, c2, p) {
-    const r = Math.round(c1[0] + (c2[0] - c1[0]) * p);
-    const g = Math.round(c1[1] + (c2[1] - c1[1]) * p);
-    const b = Math.round(c1[2] + (c2[2] - c1[2]) * p);
-    return `rgb(${r},${g},${b})`;
-  }
-
-  // 封面色（奶油黄 + 纯白） -> 白墙正文色（饱满金黄 #D49B00 + 深钴海蓝 #0E1B36，不用橙色）
-  const C_YEL = [255, 225, 105];
-  const C_GOLD = [212, 155, 0];
-  const C_WHT = [255, 255, 255];
-  const C_NAV = [14, 27, 54];
-  const isLight = cfg.topBgMode === "light";
+  // 与 outro_discuss.html 入场 100% 镜像倒放：最后 0.38s（0.67s -> 1.05s）把片尾入场精确倒着播一遍
+  const exitLen = 0.38;
+  const exitStart = dur - exitLen;
 
   function renderAt(t) {
-    if (t < 0.72) {
-      bb.style.opacity = "1";
-      tt.style.opacity = "1";
-      t1.style.color = "rgb(255,225,105)";
-      t2.style.color = "rgb(255,255,255)";
-      t1.style.textShadow = "none";
+    if (t < exitStart) {
+      coverLayer.style.opacity = "1";
+      blueBg.style.opacity = "1";
       pc.style.filter = "none";
+      cw.style.filter = "none";
 
+      // 0.00-0.22s 相片拍入后稳态定格
       if (t < 0.22) {
         const p = ease4(c01(t / 0.22));
-        const sc = 0.68 - 0.17 * p;
+        const sc = 0.66 - 0.14 * p;
         const rot = -6 + 3 * p;
-        const ty = -86 + 50 * p;
+        const ty = -80 + 44 * p;
         pc.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0) scale(${sc.toFixed(4)}) rotate(${rot.toFixed(2)}deg)`;
         pc.style.opacity = c01(t / 0.08).toFixed(3);
       } else {
         pc.style.opacity = "1";
-        const drift = c01((t - 0.22) / 0.50);
-        const sc = 0.51 + 0.014 * drift;
-        pc.style.transform = `translate3d(0, -36px, 0) scale(${sc.toFixed(4)}) rotate(-3deg)`;
+        pc.style.transform = "translate3d(0, -36px, 0) scale(0.52) rotate(-3deg)";
       }
 
-      const tp = ease4(c01((t - 0.08) / 0.20));
-      const bl = (1 - tp) * 8;
+      // 0.08-0.26s “先停一下”干净浮现
+      const tp = ease4(c01((t - 0.08) / 0.18));
       cw.style.opacity = tp.toFixed(4);
-      cw.style.transform = `scale(${(1.12 - 0.12 * tp).toFixed(4)})`;
-      cw.style.filter = bl > 0.2 ? `blur(${bl.toFixed(2)}px)` : "none";
-    } else if (t < 1.00) {
-      const p = ease3(c01((t - 0.72) / 0.28));
-      const sc = 0.524 - 0.044 * p;
-      pc.style.transform = `translate3d(0, -36px, 0) scale(${sc.toFixed(4)}) rotate(-3deg)`;
-      pc.style.opacity = (1 - p).toFixed(4);
-      pc.style.filter = `blur(${(p * 14).toFixed(2)}px)`;
-
-      cw.style.opacity = (1 - ease3(c01((t - 0.72) / 0.20))).toFixed(4);
-      cw.style.transform = `scale(${(1 - 0.05 * p).toFixed(4)})`;
-      cw.style.filter = `blur(${(p * 12).toFixed(2)}px)`;
-
-      const bgP = ease3(c01((t - 0.74) / 0.26));
-      bb.style.opacity = (1 - bgP).toFixed(4);
-
-      if (isLight) {
-        t1.style.color = lerpRgb(C_YEL, C_GOLD, bgP);
-        t2.style.color = lerpRgb(C_WHT, C_NAV, bgP);
-      }
-      tt.style.opacity = "1";
+      cw.style.transform = `scale(${(1.08 - 0.08 * tp).toFixed(4)})`;
     } else {
-      pc.style.opacity = "0";
-      cw.style.opacity = "0";
-      bb.style.opacity = "0";
-      if (isLight) {
-        t1.style.color = "rgb(212,155,0)";
-        t2.style.color = "rgb(14,27,54)";
-      }
-      tt.style.opacity = cfg.keepTitleAtEnd ? "1" : "0";
+      // 精确倒放 outro_discuss.html：rt 从 0.38s -> 0
+      const rt = Math.max(0, dur - t);
+      const w = ease3(c01(rt / exitLen));
+      coverLayer.style.opacity = "1";
+      blueBg.style.opacity = w.toFixed(4);
+
+      // 相片倒放 focusIn：scale 0.52 -> 0.52*1.06，blur 0 -> 6px，opacity 1 -> 0
+      const pPc = ease3(c01(rt / 0.34));
+      const scPc = 0.52 * (1 + 0.06 * (1 - pPc));
+      const blPc = (1 - pPc) * 6;
+      pc.style.opacity = pPc.toFixed(4);
+      pc.style.transform = `translate3d(0, -36px, 0) scale(${scPc.toFixed(4)}) rotate(-3deg)`;
+      pc.style.filter = blPc > 0.2 ? `blur(${blPc.toFixed(2)}px)` : "none";
+
+      // “先停一下”倒放 focusIn（比相片略早 0.06s 散开，对应片尾 l3 晚进场）
+      const pCw = ease3(c01((rt - 0.06) / 0.28));
+      const scCw = 1 + 0.06 * (1 - pCw);
+      const blCw = (1 - pCw) * 6;
+      cw.style.opacity = pCw.toFixed(4);
+      cw.style.transform = `scale(${scCw.toFixed(4)})`;
+      cw.style.filter = blCw > 0.2 ? `blur(${blCw.toFixed(2)}px)` : "none";
     }
   }
 
   window.renderAt = renderAt;
-
   if (!window.__RENDER_MODE__) {
     let start = null;
-    const dur = Number(cfg.duration) || 1.15;
     function loop(ts) {
       if (start === null) start = ts;
-      const elapsed = ((ts - start) / 1000) % (dur + 0.6);
-      renderAt(elapsed);
+      renderAt(((ts - start) / 1000) % (dur + 0.5));
       requestAnimationFrame(loop);
     }
     requestAnimationFrame(loop);

@@ -103,8 +103,14 @@
       numEl.textContent = active.staticText;
     } else {
       const p = clamp01(lt / Math.min(0.65, (active.end - active.start) * 0.5));
-      const val = Math.round((active.from ?? 0) + ((active.to ?? 0) - (active.from ?? 0)) * easeOutCubic(p));
-      const formatted = active.formatComma ? val.toLocaleString("en-US") : String(val);
+      const rawVal = (active.from ?? 0) + ((active.to ?? 0) - (active.from ?? 0)) * easeOutCubic(p);
+      let formatted;
+      if (typeof active.decimals === "number" && active.decimals > 0) {
+        formatted = rawVal.toFixed(active.decimals);
+      } else {
+        const val = Math.round(rawVal);
+        formatted = active.formatComma ? val.toLocaleString("en-US") : String(val);
+      }
       const sufColor = COLORS[active.suffixColor] || COLORS.coral;
       numEl.innerHTML = `${active.prefix || ""}${formatted}<span style="color:${sufColor}">${active.suffix || ""}</span>`;
     }

@@ -1,0 +1,292 @@
+{
+  "lightRanges": [],
+  "theme": {
+    "fontFamily": "'Lantinghei SC', 'Hiragino Sans GB', 'PingFang SC', sans-serif",
+    "darkTextColor": "#FFFFFF",
+    "lightTextColor": "#FFFFFF",
+    "accentColor": "#FFE169",
+    "dangerColor": "#FF6B35",
+    "goldColor": "#FFE169",
+    "lightAccentColor": "#FFE169",
+    "scrimBottom": true,
+    "stroke": "1.8px rgba(14, 27, 54, 0.82)",
+    "darkShadow": "2.5px 3.5px 0 rgba(14, 27, 54, 0.90), 0 8px 18px rgba(8, 16, 36, 0.28)",
+    "lightShadow": "2.5px 3.5px 0 rgba(14, 27, 54, 0.90), 0 8px 18px rgba(8, 16, 36, 0.28)",
+    "baseSize": 56,
+    "kwSize": 88,
+    "kineticSize": 102,
+    "cleanSize": 44
+  },
+  "cues": [
+    {
+      "mode": "staggered",
+      "start": 0.12,
+      "end": 2.15,
+      "anim": "slam",
+      "lines": [
+        {
+          "text": "连没业务没员工的",
+          "at": 0.12,
+          "highlight": ""
+        },
+        {
+          "text": "空壳公司",
+          "at": 1.05,
+          "highlight": "空壳公司",
+          "accent": "accent"
+        }
+      ]
+    },
+    {
+      "mode": "staggered",
+      "start": 2.15,
+      "end": 3.98,
+      "anim": "marker",
+      "lines": [
+        {
+          "text": "都被社保点名",
+          "at": 2.15,
+          "highlight": "社保点名",
+          "accent": "danger"
+        },
+        {
+          "text": "写情况说明了！",
+          "at": 2.95,
+          "highlight": "情况说明",
+          "accent": "accent"
+        }
+      ]
+    },
+    {
+      "mode": "clean_anchor",
+      "start": 4.2,
+      "end": 6.2,
+      "lines": [
+        {
+          "text": "个税社保现在全归税务管，数据找人开跑",
+          "highlight": "数据找人",
+          "accent": "accent"
+        }
+      ]
+    },
+    {
+      "mode": "clean_anchor",
+      "start": 6.2,
+      "end": 8.08,
+      "lines": [
+        {
+          "text": "两张表一比全透明",
+          "highlight": "全透明",
+          "accent": "danger"
+        }
+      ]
+    },
+    {
+      "mode": "flash_relay",
+      "start": 8.3,
+      "end": 9.85,
+      "lines": [
+        {
+          "text": "一旦欠缴 日万分之五滞纳金",
+          "highlight": "日万分之五",
+          "accent": "accent"
+        }
+      ]
+    },
+    {
+      "mode": "kinetic_pop",
+      "start": 9.85,
+      "end": 11.2,
+      "lines": [
+        {
+          "text": "年化18.25%",
+          "highlight": "18.25%",
+          "accent": "danger"
+        }
+      ]
+    },
+    {
+      "mode": "kinetic_pop",
+      "start": 11.2,
+      "end": 12.2,
+      "lines": [
+        {
+          "text": "还不封顶！",
+          "highlight": "不封顶",
+          "accent": "accent"
+        }
+      ]
+    },
+    {
+      "mode": "stack_clear",
+      "start": 12.4,
+      "end": 16.28,
+      "lines": [
+        {
+          "text": "11月新规逾期罚一到三倍",
+          "at": 12.4,
+          "highlight": "一到三倍",
+          "accent": "danger"
+        },
+        {
+          "text": "但责令期内补齐",
+          "at": 14.15,
+          "highlight": "责令期内补齐",
+          "accent": "accent"
+        },
+        {
+          "text": "就能躲掉罚款",
+          "at": 15.15,
+          "highlight": "躲掉罚款",
+          "accent": "gold"
+        }
+      ]
+    },
+    {
+      "mode": "staggered",
+      "start": 16.5,
+      "end": 18.55,
+      "anim": "slam",
+      "lines": [
+        {
+          "text": "别信员工签的",
+          "at": 16.5,
+          "highlight": ""
+        },
+        {
+          "text": "自愿放弃社保",
+          "at": 17.3,
+          "highlight": "自愿放弃社保",
+          "accent": "danger"
+        }
+      ]
+    },
+    {
+      "mode": "staggered",
+      "start": 18.55,
+      "end": 20.38,
+      "anim": "pop",
+      "lines": [
+        {
+          "text": "那是法定强制",
+          "at": 18.55,
+          "highlight": "法定强制",
+          "accent": "accent"
+        },
+        {
+          "text": "签了照样反悔",
+          "at": 19.45,
+          "highlight": "照样反悔",
+          "accent": "danger"
+        }
+      ]
+    },
+    {
+      "mode": "clean_anchor",
+      "start": 20.6,
+      "end": 22.65,
+      "lines": [
+        {
+          "text": "老板赶紧打开电子税务局，抄两个数",
+          "highlight": "电子税务局",
+          "accent": "accent"
+        }
+      ]
+    },
+    {
+      "mode": "clean_anchor",
+      "start": 22.65,
+      "end": 24.48,
+      "lines": [
+        {
+          "text": "个税人数，和社保人数",
+          "highlight": "个税人数",
+          "accent": "accent"
+        }
+      ]
+    },
+    {
+      "mode": "flash_relay",
+      "start": 24.7,
+      "end": 25.75,
+      "lines": [
+        {
+          "text": "对不上别慌",
+          "highlight": "别慌",
+          "accent": "accent"
+        }
+      ]
+    },
+    {
+      "mode": "flash_relay",
+      "start": 25.75,
+      "end": 27.15,
+      "lines": [
+        {
+          "text": "实习、返聘或别处参保",
+          "highlight": "实习、返聘",
+          "accent": "gold"
+        }
+      ]
+    },
+    {
+      "mode": "staggered",
+      "start": 27.15,
+      "end": 28.58,
+      "anim": "pop",
+      "lines": [
+        {
+          "text": "只要逻辑对上",
+          "at": 27.15,
+          "highlight": "逻辑对上",
+          "accent": "accent"
+        },
+        {
+          "text": "就能合法解释",
+          "at": 27.85,
+          "highlight": "合法解释",
+          "accent": "gold"
+        }
+      ]
+    },
+    {
+      "mode": "staggered",
+      "start": 28.8,
+      "end": 30.75,
+      "anim": "wipe",
+      "lines": [
+        {
+          "text": "以前能不管",
+          "at": 28.8,
+          "highlight": ""
+        },
+        {
+          "text": "现在是数据找人",
+          "at": 29.65,
+          "highlight": "数据找人",
+          "accent": "accent"
+        }
+      ]
+    },
+    {
+      "mode": "staggered",
+      "start": 30.75,
+      "end": 32.65,
+      "anim": "slam",
+      "lines": [
+        {
+          "text": "盲目不报或最低基数",
+          "at": 30.75,
+          "highlight": "最低基数",
+          "accent": "danger"
+        },
+        {
+          "text": "早晚得补",
+          "at": 31.75,
+          "highlight": "早晚得补",
+          "accent": "accent"
+        }
+      ]
+    }
+  ]
+}

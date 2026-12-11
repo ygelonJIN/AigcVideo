@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>style_H / dual_compare_card - 正版纯实色奶油白大面板双数比对卡</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    /* 100% 对齐 style_board_explore_v2.html 正版 style_H 深钴海蓝底（0 光斑、0 网格） */
+    background: linear-gradient(160deg, #13254A 0%, #0A152C 100%);
+    font-family: 'Lantinghei SC', 'Hiragino Sans GB', 'PingFang SC', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    color: #FFFFFF;
+  }
+
+  /* 严格安全区：top 446px，自适应高度绝不溢出且底线 <= 1065px */
+  .mid-panel {
+    position: absolute;
+    top: 446px;
+    left: 64px;
+    right: 64px;
+    background: #FFFDF7;
+    color: #0E1B36;
+    border-radius: 16px;
+    padding: 32px 38px 34px;
+    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.38);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 顶部避开右上角 248x248 圆形人物小头（右留 240px） */
+  .panel-top {
+    padding-right: 240px;
+    will-change: transform, opacity;
+  }
+  .pill {
+    display: inline-block;
+    background: #FF6B35;
+    color: #FFFFFF;
+    font-size: 24px;
+    font-weight: 800;
+    padding: 7px 18px;
+    border-radius: 4px;
+    letter-spacing: 0.08em;
+  }
+  .m-head {
+    font-size: 46px;
+    font-weight: 900;
+    margin-top: 14px;
+    line-height: 1.18;
+    color: #0E1B36;
+    white-space: pre-line;
+  }
+
+  /* 双实色浅灰蓝对比块（0 渐变、0 透明、0 粗边条） */
+  .compare-grid {
+    display: flex;
+    gap: 18px;
+    margin-top: 20px;
+  }
+  .col-box {
+    flex: 1 1 0;
+    background: #E9EEF6;
+    border-radius: 10px;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 184px;
+    will-change: transform, opacity;
+  }
+  .col-box.highlight {
+    background: #13254A;
+    color: #FFFFFF;
+  }
+  .col-tag {
+    font-size: 23px;
+    font-weight: 800;
+    color: #4A5E82;
+    letter-spacing: 0.04em;
+  }
+  .col-box.highlight .col-tag {
+    color: #FFE169;
+  }
+  .col-name {
+    font-size: 36px;
+    font-weight: 900;
+    margin-top: 4px;
+    color: #0E1B36;
+  }
+  .col-box.highlight .col-name {
+    color: #FFFFFF;
+  }
+  .col-val {
+    font-size: 58px;
+    font-weight: 900;
+    margin-top: 10px;
+    line-height: 1.05;
+    color: #13254A;
+  }
+  .col-box.highlight .col-val {
+    color: #FF6B35;
+  }
+  .col-note {
+    margin-top: 6px;
+    font-size: 23px;
+    font-weight: 700;
+    color: #516487;
+  }
+  .col-box.highlight .col-note {
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  /* 底部实色结论条（0 渐变、0 左竖条） */
+  .verdict {
+    margin-top: 18px;
+    background: #13254A;
+    color: #FFFFFF;
+    border-radius: 10px;
+    padding: 18px 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    will-change: transform, opacity;
+  }
+  .verdict.alert {
+    background: #FF6B35;
+  }
+  .verdict-main {
+    font-size: 34px;
+    font-weight: 900;
+    color: #FFE169;
+  }
+  .verdict.alert .verdict-main {
+    color: #FFFFFF;
+  }
+  .verdict-sub {
+    font-size: 25px;
+    font-weight: 800;
+    color: #FFFFFF;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+  <div class="mid-panel">
+    <div class="panel-top" id="hdr">
+      <div class="pill" id="kicker"></div>
+      <div class="m-head" id="title"></div>
+    </div>
+
+    <div class="compare-grid">
+      <div class="col-box" id="cardL">
+        <div>
+          <div class="col-tag" id="lTag"></div>
+          <div class="col-name" id="lName"></div>
+        </div>
+        <div>
+          <div class="col-val" id="lVal"></div>
+          <div class="col-note" id="lNote"></div>
+        </div>
+      </div>
+      <div class="col-box highlight" id="cardR">
+        <div>
+          <div class="col-tag" id="rTag"></div>
+          <div class="col-name" id="rName"></div>
+        </div>
+        <div>
+          <div class="col-val" id="rVal"></div>
+          <div class="col-note" id="rNote"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="verdict" id="verdict">
+      <div class="verdict-main" id="vMain"></div>
+      <div class="verdict-sub" id="vSub"></div>
+    </div>
+  </div>
+
+<script>
+(function () {
+  const DEFAULT_CONFIG = {
+    duration: 4.1,
+    kicker: "税务统管 数据找人",
+    title: "两张表放一起，异常一眼锁定",
+    left: { tag: "税务端", name: "个税申报", val: "有记录", note: "工资薪金全员在库" },
+    right: { tag: "社保端", name: "社保参保", val: "0 人", note: "人数异常触发预警" },
+    verdictAlert: true,
+    verdictMain: "先筛名单 → 电话要说明",
+    verdictSub: "北上苏深同步推进"
+  };
+
+  const cfg = { ...DEFAULT_CONFIG, ...(window.__TEMPLATE_CONFIG__ || {}) };
+  document.getElementById("kicker").textContent = cfg.kicker || "";
+  document.getElementById("title").textContent = (cfg.title || "").replace(/\n/g, "，");
+
+  const L = cfg.left || DEFAULT_CONFIG.left;
+  const R = cfg.right || DEFAULT_CONFIG.right;
+  document.getElementById("lTag").textContent = L.tag || "";
+  document.getElementById("lName").textContent = L.name || "";
+  document.getElementById("lVal").textContent = L.val || "";
+  document.getElementById("lNote").textContent = L.note || "";
+  document.getElementById("rTag").textContent = R.tag || "";
+  document.getElementById("rName").textContent = R.name || "";
+  document.getElementById("rVal").textContent = R.val || "";
+  document.getElementById("rNote").textContent = R.note || "";
+
+  const vEl = document.getElementById("verdict");
+  if (cfg.verdictAlert) vEl.classList.add("alert");
+  document.getElementById("vMain").textContent = cfg.verdictMain || "";
+  document.getElementById("vSub").textContent = cfg.verdictSub || "";
+
+  const hdr = document.getElementById("hdr");
+  const cardL = document.getElementById("cardL");
+  const cardR = document.getElementById("cardR");
+
+  const c01 = (v) => Math.max(0, Math.min(1, v));
+  const ease3 = (x) => 1 - Math.pow(1 - x, 3);
+
+  window.renderAt = function (t) {
+    const pH = ease3(c01(t / 0.28));
+    hdr.style.opacity = pH.toFixed(4);
+    hdr.style.transform = `translateY(${((1 - pH) * 18).toFixed(1)}px)`;
+
+    const pL = ease3(c01((t - 0.16) / 0.34));
+    cardL.style.opacity = pL.toFixed(4);
+    cardL.style.transform = `translateY(${((1 - pL) * 26).toFixed(1)}px)`;
+
+    const pR = ease3(c01((t - 0.38) / 0.34));
+    cardR.style.opacity = pR.toFixed(4);
+    cardR.style.transform = `translateY(${((1 - pR) * 26).toFixed(1)}px)`;
+
+    const pV = ease3(c01((t - 0.95) / 0.34));
+    vEl.style.opacity = pV.toFixed(4);
+    vEl.style.transform = `translateY(${((1 - pV) * 20).toFixed(1)}px)`;
+  };
+})();
+</script>
+</body>
+</html>
