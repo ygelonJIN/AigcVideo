@@ -10,7 +10,7 @@
   - 唯一视觉源：`素材库/HTML动效模板/jack_fast/tokens.css`（卡片主紫 `#5B3DF5` / 裸字电光紫 `#7C5CFF` + 纯白 `#FFFFFF` + 通透朱红 `#FF5C4D`）；
   - 字幕动画与精品流共用 `engine/subtitle_engine.js`（顶对齐防挤跳），默认走经典裸字放大换色，红字与色块底均克制点缀。
 - **产品截图原则（取消 `focusBox`）**：原图完整保留不裁切不打码、不盖自动 `focusBox` 框选与压暗遮罩；统一套干净浏览器外框，重点结论放在下方独立结论条，卡片底线硬锁 `y ≤ 1080px`；不做全屏 HTML 切人物小头。
-- **组件策略**：每期按剧情自由现造（100% 引用 `jack_fast/tokens.css`），不默认复用旧卡，沉淀到一定量由用户人工拍板复用。
+- **组件策略**：**不再每期现写 HTML 动效**，100% 从 `素材库/Remotion资产库/`（`registry.json`）直接挑现成组件，在 `video_config.json` 中通过 `remotionLayers` 传入 `"theme": "jack_purple"` 与 `"transparentBg": true`（卡片类设 `scale` + `centerY: 755` 锚定在 `y: 430–1080px` 安全区）；真实产品原图沿用 `tpl_jack_fast.html` 干净浏览器框展示（零 `focusBox`）。
 
 ## 一键直出命令
 即梦分镜按 `mtime` 排序核对口播后重命名为 `01_镜1.mp4` ～ `NN_镜N.mp4` 放入 `02_AI分镜视频/`，在 `04_HTML动效/video_config.json` 中写相对镜号时间，执行：
@@ -21,6 +21,7 @@ python3 "素材库/HTML动效模板/engine/build_video.py" "产出/脚本XX_主�
 
 ## 资产位置
 - **Jack 全局 Design Token**：`素材库/HTML动效模板/jack_fast/tokens.css`
-- **整片透明包装引擎**：`素材库/HTML动效模板/jack_fast/tpl_jack_fast.html`
+- **整片透明包装引擎（字幕/顶栏/真图框）**：`素材库/HTML动效模板/jack_fast/tpl_jack_fast.html`
+- **可复用动效资产库（64 个组件）**：`素材库/Remotion资产库/`（`registry.json` 与 `资产库进度台账.md`）
 - **可视化全景展板**：`素材库/HTML动效模板/docs/showcase_jack_white_purple.html`
 - **公共引擎与音效包**：`素材库/HTML动效模板/engine/`（含 `build_video.py`、`auto_timing.py`、`subtitle_engine.js`、`sfx/`）

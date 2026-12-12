@@ -4,6 +4,11 @@
 __pycache__/
 *.pyc
 
+# Remotion 依赖与渲染缓存（不推 GitHub）
+node_modules/
+.remotion_bundle/
+_remotion_cache/
+
 # 大体积视频与可重渲透明成片（避免超 GitHub 100MB 单文件上限，保留本地外接盘）
 *.mov
 *.mp4

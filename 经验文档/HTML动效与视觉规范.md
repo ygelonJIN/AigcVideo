@@ -1,6 +1,6 @@
-# HTML动效与视觉规范
+# 视觉动效与安全区规范
 
-> **什么时候读**：设计或调整两套全局 Design Token（精品流 `style_H` / `jack快速`）、按当期主题现造 HTML 视觉组件、扩充公共字幕动画库、规划零遮挡安全区，或调用渲染脚本导出透明 `.mov`/`.mp4` 时，必读本篇。
+> **什么时候读**：选配 Remotion 资产库组件、调整两套全局 Design Token（精品流 `style_H` / `jack快速`）、扩充公共字幕动画库、规划零遮挡安全区，或导出透明 `.mov`/`.mp4` 时，必读本篇。
 
 ## 画布尺寸与零遮挡安全区铁律（两条工作流完全统一）
 
@@ -17,7 +17,7 @@
 ### 2. 16:9 横屏预留（`1920 × 1080 px`）
 - 右上角人物圆框按需预留 `right: 48px, top: 48px`（`360×240px`），正文居左或居中偏下排布。
 
-## 两套独立全局 Design Token 与组件现造原则
+## 两套独立全局 Design Token 与组件复用原则
 
 ### 1. 风格定调铁律
 - **先出单屏静态风格画廊横向挑定，再固化进 `tokens.css`**，绝不先写一整套动效 HTML 再返工。
@@ -28,11 +28,10 @@
   - 严禁厚重圆角黑盒子字幕底板、卡片左粗竖条（`border-left`）与顶粗横条（`border-top`）、半透明玻璃卡、卡片渐变底色、夸张大圆角（`>16px`）、廉价彩虹渐变标签、小圆点 `·` 拼接短语、多余装饰细分割线、打勾 `✓` 列表卡；
   - 画面压暗、暗角、缩放特写、黑底圆脸、右上角圆框 PiP 一律交给统一引擎 `engine/build_video.py` 的 FFmpeg 滤镜处理，HTML 不强铺黑幕底。
 
-### 2. 组件“现场造，攒够再沉淀”铁律
-- **默认不复用旧组件**：每期视频按当期剧情与主题**现造**最贴合的视觉组件，**100% 引用对应风格的 `tokens.css` 变量**（不手写游离色值、圆角、阴影或动效时长）；
-- **固定件保留**：仅精品流开场封面（`style_H/intro_cover.html`）、A3 片尾（`style_H/outro_discuss.html`）、通用常驻顶栏（`tpl_top_title.html`）以及 `jack快速` 干净浏览器外框保留；
-- **沉淀门槛**：Token 只写基础视觉规范与 Disallow 禁令，不写死具体组件形态，每期按剧情自由创造，沉淀到一定数量后由用户人工决定何时开始复用。
-- **渲染前 Playwright DOM 零溢出校验**：禁止写死固定 `height` 撑爆内容，校验 `scrollHeight <= clientHeight` 且组件最底边 `y ≤ 1080px`。
+### 2. 组件「资产库直选复用，不再每期现写」铁律
+- **彻底从现有资产库挑现成组件**：日常视频组件 **100% 从 `素材库/Remotion资产库/`（索引 `registry.json`，当前共 64 个已审定组件）直接挑选并修改文案/数据/主题参数复用**，不再每期现写一次性的 HTML 动效卡片；
+- **多皮肤与全透明直出**：Remotion 资产库内置三套皮肤 Token（`editorial_gold` / `jack_purple` / `apple_dark`）与 `transparentBg` 透明开关（纯浮空层默认 `true`，实体卡片/手机默认 `false` 且支持一键切透明），通过 `engine/build_video.py` 的 `remotionLayers` 自动渲染 ProRes 4444 透明 `.mov` 并缩放锚定进 `y: 430–1080px` 安全区（`centerY: 755`）；
+- **固定基础包装件保留**：仅精品流开场封面（`style_H/intro_cover.html`）、A3 片尾（`style_H/outro_discuss.html`）、通用常驻顶栏（`tpl_top_title.html`）、公共字幕引擎（`engine/subtitle_engine.js`），以及 `jack快速` 干净浏览器真图框（`jack_fast/tpl_jack_fast.html` 中的 `I1/I2/I3`）继续保留复用。
 
 ## 公共动态字幕动画库（`engine/subtitle_engine.js` · 持续扩充）
 
@@ -43,11 +42,12 @@
 - **交互预览页**：`素材库/HTML动效模板/docs/showcase_subtitles.html`（实时循环播放，可切换两套皮肤）。
 
 ## 渲染命令与实测避坑
-统一使用 `素材库/HTML动效模板/render_html_video.py`（Playwright + FFmpeg 逐帧渲染，0 掉帧）：
+- **HTML 固定件与字幕渲染**：使用 `素材库/HTML动效模板/render_html_video.py`（Playwright + FFmpeg 逐帧渲染，0 掉帧）：
 ```bash
 # 全透明 ProRes 4444 .mov（纯无声，统一引擎自动叠加）
 python3 素材库/HTML动效模板/render_html_video.py <模板.html> <输出.mov> --config <配置.json> --duration 4.0 --fps 30 --transparent
 ```
+- **Remotion 资产库单组件预览与合片**：`http://localhost:3300`（`素材库/Remotion资产库/`），合片时在 `04_HTML动效/video_config*.json` 中配置 `remotionLayers`（支持 `clip`/`start`/`end`/`scale`/`centerY`/`z`），由 `engine/build_video.py` 自动打包、渲染 ProRes 4444 透明 `.mov` 并缓存进 `_remotion_cache/`。
 - **常驻暗纱零闪烁**：顶部 `680–700px` / 底部 `800px` 四段平滑渐变暗纱全片常驻，严禁按帧开关 `opacity`；
 - **英文短片字体栈**：英文无衬线字体（`'Avenir Next', 'Helvetica Neue', Arial`）排在中文字体前，防止英文被细圆体接管；
 - **稳定阅读期**：核心元素入场到位后留出 `0.8–1.0s` 稳定阅读期，不做无意义无限循环动画。

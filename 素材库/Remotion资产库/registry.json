@@ -1,0 +1,588 @@
+{
+  "version": "1.15.0",
+  "engine": "remotion",
+  "themes": [
+    "apple_dark",
+    "jack_purple",
+    "editorial_gold"
+  ],
+  "approved": [
+    {
+      "code": "A01",
+      "id": "A01-MagicIPhoneShowcase",
+      "sourceLib": "magicui-main",
+      "name": "真机 iPhone 3D 悬浮对话展示",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A02",
+      "id": "A02-MagicKineticTextSlam",
+      "sourceLib": "magicui-main",
+      "name": "3D 翻转极光炸场大字",
+      "layerType": "pure_overlay",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A03",
+      "id": "A03-MagicMarqueeWall",
+      "sourceLib": "magicui-main",
+      "name": "3D 倾斜双行案例/好评滚屏墙",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A04",
+      "id": "A04-MagicLensMagnifier",
+      "sourceLib": "magicui-main",
+      "name": "光学放大镜局部聚焦界面",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A05",
+      "id": "A05-MagicFileTreeSystem",
+      "sourceLib": "magicui-main",
+      "name": "企业交付资产文件树展开",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A06",
+      "id": "A06-MagicScrollVelocityBanner",
+      "sourceLib": "magicui-main",
+      "name": "三层高速错向飞驰标语带",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A07",
+      "id": "A07-MagicTweetCardProof",
+      "sourceLib": "magicui-main",
+      "name": "海外社媒/推特买家证言卡",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A08",
+      "id": "A08-MagicCoolModeEmojiBurst",
+      "sourceLib": "magicui-main",
+      "name": "高能 Emoji 喷泉爆发卡",
+      "layerType": "pure_overlay",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A09",
+      "id": "A09-MagicMacDockShowcase",
+      "sourceLib": "magicui-main",
+      "name": "Mac Dock 波浪放大工具栈",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A10",
+      "id": "A10-MagicGlyphMatrixDecode",
+      "sourceLib": "magicui-main",
+      "name": "字形矩阵加密解码大字",
+      "layerType": "pure_overlay",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A11",
+      "id": "A11-MagicHeroVideoDialog",
+      "sourceLib": "magicui-main",
+      "name": "景深视频播放弹窗",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A12",
+      "id": "A12-MagicIconCloudOrbit",
+      "sourceLib": "magicui-main",
+      "name": "3D 球面悬浮平台图标云",
+      "layerType": "pure_overlay",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A13",
+      "id": "A13-MagicPointerClickGuide",
+      "sourceLib": "magicui-main",
+      "name": "仿真鼠标飞入点击引导",
+      "layerType": "pure_overlay",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A14",
+      "id": "A14-MagicPulsatingCTARing",
+      "sourceLib": "magicui-main",
+      "name": "强脉冲波纹呼吸 CTA 按钮",
+      "layerType": "pure_overlay",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A15",
+      "id": "A15-AAStackedDataDeck",
+      "sourceLib": "AI_Animation-master",
+      "name": "三态叠放数据卡组",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A16",
+      "id": "A16-AATrendSparklineCard",
+      "sourceLib": "AI_Animation-master",
+      "name": "趋势贝塞尔折线描边论证卡",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A17",
+      "id": "A17-AAInlineBarDataTable",
+      "sourceLib": "AI_Animation-master",
+      "name": "行内迷你条形五维对比表",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A18",
+      "id": "A18-AACoverflow3DStage",
+      "sourceLib": "AI_Animation-master",
+      "name": "3D Coverflow 卡片剧场轮播",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A19",
+      "id": "A19-AAAuroraTrackCarousel",
+      "sourceLib": "AI_Animation-master",
+      "name": "极光呼吸焦点卡+荧光笔高亮",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A20",
+      "id": "A20-AAModeSwitchCardMorph",
+      "sourceLib": "AI_Animation-master",
+      "name": "双模式胶囊切换+3D翻转重组",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A21",
+      "id": "A21-AASwissNestedLayers",
+      "sourceLib": "AI_Animation-master",
+      "name": "瑞士三层同心嵌套架构剖视",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A22",
+      "id": "A22-AASwissDualColumnCompare",
+      "sourceLib": "AI_Animation-master",
+      "name": "瑞士双列硬核对照表",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A23",
+      "id": "A23-AANewspaperHeadlineSlam",
+      "sourceLib": "AI_Animation-master",
+      "name": "复古报纸头版旋转砸入+印章",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A24",
+      "id": "A24-AAEvidenceCorkboard",
+      "sourceLib": "AI_Animation-master",
+      "name": "审讯室软木板红线证据链",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A25",
+      "id": "A25-AAPhoneLockNotifications",
+      "sourceLib": "AI_Animation-master",
+      "name": "3D倾斜真机锁屏连环通知",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A26",
+      "id": "A26-AAPhoneChatStampDrama",
+      "sourceLib": "AI_Animation-master",
+      "name": "真机对话气泡+签单盖章微震",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A27",
+      "id": "A27-AAPhoneLandscapeDash",
+      "sourceLib": "AI_Animation-master",
+      "name": "真机3D横屏旋转实时仪表盘",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A28",
+      "id": "A28-AASystemAlertCascade",
+      "sourceLib": "AI_Animation-master",
+      "name": "连环报错弹窗→一键清零修复",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A29",
+      "id": "A29-AAPacketLayerExplode",
+      "sourceLib": "AI_Animation-master",
+      "name": "3D等距四层服务封装爆裂展开",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A30",
+      "id": "A30-AAScholarNotebookCard",
+      "sourceLib": "AI_Animation-master",
+      "name": "学霸横线笔记本+荧光笔/便利贴",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A31",
+      "id": "A31-AAKineticBadgeShowcase",
+      "sourceLib": "AI_Animation-master",
+      "name": "3D徽章解锁+放射光环认证",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A32",
+      "id": "A32-RBSplitFlapText",
+      "sourceLib": "react-bits-main.zip",
+      "name": "机场航班机械翻牌字",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A33",
+      "id": "A33-RBBounceCards",
+      "sourceLib": "react-bits-main.zip",
+      "name": "扇形弹性弹开卡片组",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A34",
+      "id": "A34-RBMechanicalCounter",
+      "sourceLib": "react-bits-main.zip",
+      "name": "机械滚轮大数字计数器",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A35",
+      "id": "A35-AAReceiptCostBreakdown",
+      "sourceLib": "AI_Animation-master",
+      "name": "热敏小票逐行打印隐形成本账单",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A36",
+      "id": "A36-AAPhoneKnowledgeNebula",
+      "sourceLib": "AI_Animation-master",
+      "name": "知识星云图谱多级辐射",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A37",
+      "id": "A37-AADocumentaryStatBar",
+      "sourceLib": "AI_Animation-master",
+      "name": "90秒数据纪录片横条竞速",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A38",
+      "id": "A38-RBTextPressure",
+      "sourceLib": "react-bits-main.zip",
+      "name": "字重字宽呼吸挤压动态字",
+      "layerType": "pure_overlay",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A39",
+      "id": "A39-RBStaggeredMenu",
+      "sourceLib": "react-bits-main.zip",
+      "name": "斜切色块幕布全屏大纲",
+      "layerType": "wipe_transition",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A40",
+      "id": "A40-RBClickSparkBurst",
+      "sourceLib": "react-bits-main.zip",
+      "name": "卡点星火四溅爆炸高光",
+      "layerType": "pure_overlay",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A41",
+      "id": "A41-AAMultiScreenFlow",
+      "sourceLib": "AI_Animation-master",
+      "name": "多屏幕斜切瀑布流数字化交付界面",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A42",
+      "id": "A42-RBFerrofluidCore",
+      "sourceLib": "react-bits-main.zip",
+      "name": "磁流体黑科技脉动核心",
+      "layerType": "pure_overlay",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A43",
+      "id": "A43-AAParallaxWindowStack",
+      "sourceLib": "AI_Animation-master",
+      "name": "3层3D视差产品窗口错位浮起",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A44",
+      "id": "A44-AAPromptToOutputCard",
+      "sourceLib": "AI_Animation-master",
+      "name": "需求输入→生成定制交付蓝图",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A45",
+      "id": "A45-AAInvoicePaymentPaid",
+      "sourceLib": "AI_Animation-master",
+      "name": "高定对公电子发票已入公户",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A46",
+      "id": "A46-AAChecklistComparePro",
+      "sourceLib": "AI_Animation-master",
+      "name": "专业版资质对比矩阵",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A47",
+      "id": "A47-AASecurityShieldCheck",
+      "sourceLib": "AI_Animation-master",
+      "name": "四重企业合规安全盾",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A48",
+      "id": "A48-RBSloshGauge",
+      "sourceLib": "react-bits-main.zip",
+      "name": "液态晃动水位仪表",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A49",
+      "id": "A49-RBCallChip",
+      "sourceLib": "react-bits-main.zip",
+      "name": "大客户来电悬浮芯片",
+      "layerType": "pure_overlay",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A50",
+      "id": "A50-RBLatticeLoader",
+      "sourceLib": "react-bits-main.zip",
+      "name": "点阵晶格科技加载核心",
+      "layerType": "pure_overlay",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A51",
+      "id": "A51-AABankWireTransferCard",
+      "sourceLib": "AI_Animation-master",
+      "name": "对公银行大额转账回单+红章",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A52",
+      "id": "A52-AAIsometricStackCards",
+      "sourceLib": "AI_Animation-master",
+      "name": "等距3D悬浮能力叠层",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A53",
+      "id": "A53-AAPerspectiveCardFan",
+      "sourceLib": "AI_Animation-master",
+      "name": "3D透视扇形产品界面展开",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A54",
+      "id": "A54-AAKnowledgeGraphCluster",
+      "sourceLib": "AI_Animation-master",
+      "name": "三核企业知识图谱聚类",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A55",
+      "id": "A55-AAFinancialReportTable",
+      "sourceLib": "AI_Animation-master",
+      "name": "上市公司财报级业绩表",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A56",
+      "id": "A56-AAEditorialPullQuoteGrid",
+      "sourceLib": "AI_Animation-master",
+      "name": "华尔街日报级非对称排版",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A57",
+      "id": "A57-AAPatentCertShowcase",
+      "sourceLib": "AI_Animation-master",
+      "name": "核心壁垒认证证书",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A58",
+      "id": "A58-GSRoughBoxCallout",
+      "sourceLib": "GSAP-master+rough-notation",
+      "name": "财务明细单红笔手绘框死异常项",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A59",
+      "id": "A59-GSRoughArrowDiagram",
+      "sourceLib": "GSAP-master+rough-notation",
+      "name": "白板手绘因果箭头流程",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A60",
+      "id": "A60-GSEditorialAuditStamp",
+      "sourceLib": "GSAP-master+rough-notation",
+      "name": "审计报告单+手绘勾画+红章重砸",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A61",
+      "id": "A61-GSMagnifyChartPeak",
+      "sourceLib": "GSAP-master+rough-notation",
+      "name": "折线绘制+取景框锁定峰值数据卡",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A62",
+      "id": "A62-AAMindMapBranchGrow",
+      "sourceLib": "AI_Animation-master",
+      "name": "思维导图贝塞尔分枝生长",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A63",
+      "id": "A63-AAGroupedBarQuarter",
+      "sourceLib": "AI_Animation-master",
+      "name": "季度双柱分组同比对照",
+      "layerType": "floating_object",
+      "defaultTransparent": false,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A65",
+      "id": "A65-GSFloatSparklineRibbon",
+      "sourceLib": "GSAP-master+rough-notation",
+      "name": "纯透明悬浮折线峰值标注（无底板）",
+      "layerType": "pure_overlay",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    }
+  ],
+  "pendingReview": []
+}

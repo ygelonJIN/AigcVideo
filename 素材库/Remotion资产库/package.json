@@ -1,0 +1,23 @@
+{
+  "name": "aigc-remotion-assets",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AIGC 企业视频高定动效资产库（Remotion 主打底座，持续接入 MagicUI / AI_Animation / ReactBits / GSAP）",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.290",
+    "@remotion/motion-blur": "^4.0.290",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.290",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.18",
+    "typescript": "^5.7.3"
+  }
+}

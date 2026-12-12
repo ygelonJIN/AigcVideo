@@ -16,6 +16,7 @@
 """
 
 import argparse
+import hashlib
 import json
 import re
 import subprocess
@@ -24,6 +25,7 @@ from pathlib import Path
 
 ENGINE = Path(__file__).resolve().parent
 TPL_ROOT = ENGINE.parent
+REMOTION_ROOT = TPL_ROOT.parent / "Remotion资产库"
 sys.path.insert(0, str(ENGINE))
 from auto_timing import analyze_clip, build_clip_cues, ffprobe_duration  # noqa: E402
 
@@ -66,6 +68,43 @@ def resolve_file(name: str, proj: Path) -> Path:
         if p.exists():
             return p.resolve()
     raise FileNotFoundError(f"找不到文件：{name}")
+
+
+def ensure_remotion_bundle(bundle_dir: Path) -> Path:
+    src_dir = REMOTION_ROOT / "src"
+    index_html = bundle_dir / "index.html"
+    latest_src = max((p.stat().st_mtime for p in src_dir.rglob("*") if p.is_file()), default=0)
+    if not index_html.exists() or latest_src > index_html.stat().st_mtime:
+        bundle_dir.parent.mkdir(parents=True, exist_ok=True)
+        print("打包 Remotion 资产库...")
+        r_b = subprocess.run(["npx", "remotion", "bundle", "src/index.ts", "--out-dir", str(bundle_dir)],
+                             cwd=str(REMOTION_ROOT), stdin=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+        if r_b.returncode != 0:
+            raise RuntimeError(f"Remotion 打包失败：\n{r_b.stderr[-1500:]}")
+    return bundle_dir
+
+
+def render_remotion_layer(ly: dict, cache_dir: Path, bundle_dir: Path, skip_render: bool) -> Path:
+    cid = ly["compositionId"]
+    props = ly.get("props", {})
+    frames = ly.get("frames")
+    sig = hashlib.md5(json.dumps({"cid": cid, "props": props, "frames": frames}, sort_keys=True).encode()).hexdigest()[:10]
+    out_mov = cache_dir / f"{cid}_{sig}.mov"
+    if (skip_render and out_mov.exists()) or out_mov.exists():
+        return out_mov
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    cmd = [
+        "npx", "remotion", "render", str(bundle_dir), cid, str(out_mov),
+        f"--props={json.dumps(props, ensure_ascii=False)}",
+        "--concurrency=2", "--log=error",
+    ]
+    if frames:
+        cmd.append(f"--frames={frames}")
+    print(f"渲染 Remotion 资产：{cid} → {out_mov.name}")
+    r = subprocess.run(cmd, cwd=str(REMOTION_ROOT), stdin=subprocess.DEVNULL, stdout=None, stderr=subprocess.PIPE, text=True)
+    if r.returncode != 0:
+        raise RuntimeError(f"Remotion 渲染失败 ({cid})：\n{r.stderr[-1500:]}")
+    return out_mov
 
 
 # ================================================================ 时间轴
@@ -181,6 +220,17 @@ def effect_filter(eff, profile, fps, dur=4.1):
         return (f"scale={W * 2}:{H * 2}:flags=lanczos,"
                 f"zoompan=z='{z_expr}':x='iw/2-(iw/zoom/2)':y='(ih-ih/zoom)*{fy:.3f}':"
                 f"d=1:s={W}x{H}:fps={fps}")
+    if typ == "camera_shake":                           # 卡点冲击微震（高频阻尼衰减，配合重低音 Boom）
+        at = float(eff.get("at", 0.0))
+        dur_s = max(0.10, float(eff.get("dur", 0.24)))
+        amp = float(eff.get("amp", 14.0))
+        pad = int(amp * 2) + 8
+        sw, sh = W + pad * 2, H + pad * 2
+        t0, t1 = at, at + dur_s
+        decay = f"max(0,1-(t-{t0:.3f})/{dur_s:.3f})"
+        dx = f"if(between(t,{t0:.3f},{t1:.3f}),{amp:.1f}*{decay}*sin((t-{t0:.3f})*58),0)"
+        dy = f"if(between(t,{t0:.3f},{t1:.3f}),{amp * 0.7:.1f}*{decay}*cos((t-{t0:.3f})*73),0)"
+        return f"scale={sw}:{sh}:flags=lanczos,crop=w={W}:h={H}:x='{pad}+({dx})':y='{pad}+({dy})'"
     if typ == "vignette":                               # 四周暗角压暗
         return f"eq=brightness={eff.get('brightness', -0.10)}:saturation=0.92,vignette=angle={eff.get('angle', 0.75)}"
     if typ == "circle":                                 # 黑底圆脸聚焦
@@ -280,12 +330,13 @@ def main():
     ap.add_argument("project_dir", type=Path)
     ap.add_argument("--resolve-only", action="store_true", help="只算时间轴与字幕，写出 _resolved.json 供审核")
     ap.add_argument("--skip-render", action="store_true", help="复用已渲染的透明层（时间轴没变时用）")
+    ap.add_argument("--config", default="video_config.json", help="配置文件名（默认 video_config.json）")
     ap.add_argument("--suffix", default="")
     args = ap.parse_args()
 
     proj = args.project_dir.resolve()
     fx_dir = proj / "04_HTML动效"
-    cfg = json.loads((fx_dir / "video_config.json").read_text(encoding="utf-8"))
+    cfg = json.loads((fx_dir / args.config).read_text(encoding="utf-8"))
     profile = cfg.get("profile", "jack")
     fps = int(cfg.get("fps", 30))
     clips = list_clips(proj)
@@ -312,7 +363,7 @@ def main():
                      for c in plan],
         "subtitles": subtitles,
     }
-    for key in ("cards", "headlines", "flashes", "dimRanges", "layers"):
+    for key in ("cards", "headlines", "flashes", "dimRanges", "layers", "remotionLayers"):
         if key in cfg:
             resolved[key] = [to_abs(x, plan) for x in cfg[key]]
     for key in ("urlLabel", "topTitle", "lightRanges", "theme"):
@@ -324,15 +375,34 @@ def main():
         return
 
     tag = args.suffix or "_v1"
-    overlays = []                                   # (文件, 起点秒, 是否循环静图)
+    under_overlays, mid_overlays, top_overlays = [], [], []
+    if resolved.get("remotionLayers"):
+        bundle_dir = ensure_remotion_bundle(REMOTION_ROOT / ".remotion_bundle")
+        cache_dir = fx_dir / "_remotion_cache"
+        for ly in resolved["remotionLayers"]:
+            mov_path = render_remotion_layer(ly, cache_dir, bundle_dir, args.skip_render)
+            at_s = float(ly.get("start", ly.get("at", 0.0)))
+            end_s = float(ly["end"]) if "end" in ly else None
+            extra = {
+                "scale": float(ly.get("scale", 1.0)),
+                "end": end_s,
+                "loop_dur": (end_s - at_s) if ly.get("loop") and end_s is not None else None,
+            }
+            for k_opt in ("x", "y", "centerY"):
+                if k_opt in ly:
+                    extra[k_opt] = int(ly[k_opt])
+            target_list = top_overlays if ly.get("z") == "top" else under_overlays
+            target_list.append((mov_path, at_s, False, extra))
+
     if profile == "jack":
         ov = fx_dir / f"整片包装_透明{tag}.mov"
-        cfg_for_tpl = fx_dir / "_overlay_config.json"
+        cfg_for_tpl = fx_dir / f"_overlay_config{tag}.json"
         cfg_for_tpl.write_text(json.dumps(resolved, ensure_ascii=False), encoding="utf-8")
+        tpl_path = resolve_file(cfg["overlayTemplate"], proj) if cfg.get("overlayTemplate") else PROFILES["jack"]["overlay_tpl"]
         if not (args.skip_render and ov.exists()):
-            run([sys.executable, str(RENDER), str(PROFILES["jack"]["overlay_tpl"]), str(ov),
+            run([sys.executable, str(RENDER), str(tpl_path), str(ov),
                  "--config", str(cfg_for_tpl), "--duration", f"{total:.3f}", "--fps", str(fps), "--transparent"], quiet=False)
-        overlays.append((ov, 0.0, False))
+        mid_overlays.append((ov, 0.0, False, {}))
     else:
         sub_mov = fx_dir / f"03_动态花字字幕_透明{tag}.mov"
         sub_cfg = fx_dir / "_subtitles_config.json"
@@ -342,14 +412,15 @@ def main():
             run([sys.executable, str(RENDER), str(PROFILES["jingpin"]["subtitle_tpl"]), str(sub_mov),
                  "--config", str(sub_cfg), "--duration", f"{total:.3f}", "--fps", str(fps), "--transparent"], quiet=False)
         for ly in resolved.get("layers", []):       # 每期现造组件（已渲染好的 .mov/.mp4）
-            overlays.append((resolve_file(ly["file"], proj), float(ly.get("start", ly.get("at", 0))), False))
-        overlays.append((sub_mov, 0.0, False))
+            mid_overlays.append((resolve_file(ly["file"], proj), float(ly.get("start", ly.get("at", 0))), False, {}))
+        mid_overlays.append((sub_mov, 0.0, False, {}))
         if cfg.get("topTitle"):
-            overlays.append((resolve_file(cfg["topTitle"], proj), 0.0, True))
+            mid_overlays.append((resolve_file(cfg["topTitle"], proj), 0.0, True, {}))
         if cfg.get("intro", {}).get("mov"):
-            overlays.append((resolve_file(cfg["intro"]["mov"], proj), 0.0, False))
+            mid_overlays.append((resolve_file(cfg["intro"]["mov"], proj), 0.0, False, {}))
         if outro and outro.get("mov"):
-            overlays.append((resolve_file(outro["mov"], proj), outro["_at"], False))
+            mid_overlays.append((resolve_file(outro["mov"], proj), outro["_at"], False, {}))
+    overlays = under_overlays + mid_overlays + top_overlays
 
     mix = proj / "05_音频与字幕" / "整片混音_BGM音效.wav"
     mix.parent.mkdir(parents=True, exist_ok=True)
@@ -368,20 +439,35 @@ def main():
         parts.append(f"[{i}:a]atrim=start={st:.4f}:end={ed:.4f},asetpts=PTS-STARTPTS,{atempo}"
                      f"aresample=48000,aformat=channel_layouts=stereo[a{i}]")
         concat.append(f"[v{i}][a{i}]")
-    parts.append(f"{''.join(concat)}concat=n={n}:v=1:a=1[body][voice0]")
+    parts.append(f"{''.join(concat)}concat=n={n}:v=1:a=1[body0][voice0]")
+    if cfg.get("filmGrade"):
+        # 去 AI 磨皮数码感：极轻电影胶片微颗粒 + 暗部对比度拉深 + 微锐化 + 轻微暗角
+        parts.append("[body0]eq=contrast=1.06:brightness=-0.015:saturation=0.95,"
+                     "unsharp=3:3:0.35:3:3:0.0,noise=alls=7:allf=t+u,vignette=angle=0.38[body]")
+    else:
+        parts.append("[body0]null[body]")
     lead = plan[0]["start"]
     parts.append(f"color=c=black:s={W}x{H}:r={fps}:d={total:.3f}[bk]")
     parts.append(f"[body]setpts=PTS+{lead:.3f}/TB[bodyd]")
     parts.append("[bk][bodyd]overlay=eof_action=pass[base0]")
     cur = "base0"
     k = n
-    for f, at, still in overlays:
-        if still:
+    for f, at, still, extra in overlays:
+        if extra.get("loop_dur"):
+            inputs += ["-stream_loop", "-1", "-t", f"{extra['loop_dur']:.3f}", "-i", str(f)]
+        elif still:
             inputs += ["-loop", "1", "-t", f"{total:.3f}", "-i", str(f)]
         else:
             inputs += ["-i", str(f)]
-        parts.append(f"[{k}:v]setpts=PTS+{at:.3f}/TB[ov{k}]")
-        parts.append(f"[{cur}][ov{k}]overlay=eof_action=pass:format=auto[b{k}]")
+        sc = extra.get("scale", 1.0)
+        sw, sh = (int(round(W * sc)) // 2 * 2, int(round(H * sc)) // 2 * 2) if abs(sc - 1.0) > 1e-3 else (W, H)
+        scale_f = f"scale={sw}:{sh}:flags=lanczos," if abs(sc - 1.0) > 1e-3 else ""
+        ox = extra.get("x", (W - sw) // 2)
+        oy = (extra["centerY"] - sh // 2) if "centerY" in extra else extra.get("y", (H - sh) // 2)
+        end_s = extra.get("end")
+        enable_f = f":enable='between(t,{at:.3f},{end_s:.3f})'" if end_s is not None else ""
+        parts.append(f"[{k}:v]{scale_f}setpts=PTS+{at:.3f}/TB[ov{k}]")
+        parts.append(f"[{cur}][ov{k}]overlay=x={ox}:y={oy}{enable_f}:eof_action=pass:format=auto[b{k}]")
         cur = f"b{k}"
         k += 1
     parts.append(f"[{cur}]trim=0:{total:.3f},format=yuv420p[vout]")

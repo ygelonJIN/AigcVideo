@@ -1,0 +1,233 @@
+import React from "react";
+import {
+  AbsoluteFill,
+  interpolate,
+  spring,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
+import { z } from "zod";
+import {
+  FONT_DISPLAY,
+  FONT_MONO,
+  THEMES,
+  ThemeIdSchema,
+} from "../../themes/tokens";
+
+const Base = {
+  theme: ThemeIdSchema.default("apple_dark"),
+  transparentBg: z.boolean().default(false),
+};
+
+// RB93: SloshGauge 液态晃动水位仪表
+export const RB93SloshGaugeSchema = z.object({
+  ...Base,
+  pct: z.number().default(88),
+  label: z.string().default("产能利润利用率"),
+});
+export const RB93SloshGauge: React.FC<z.infer<typeof RB93SloshGaugeSchema>> = ({
+  theme,
+  transparentBg,
+  pct,
+  label,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps, durationInFrames } = useVideoConfig();
+  const t = THEMES[theme];
+  const fill = spring({ frame, fps, config: { damping: 18, stiffness: 55 } });
+  const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const curPct = Math.round(interpolate(fill, [0, 1], [0, pct]));
+  const waveY = 500 - (curPct / 100) * 480;
+  const shift = (frame * 12) % 400;
+  return (
+    <AbsoluteFill
+      style={{
+        backgroundColor: transparentBg ? "transparent" : t.bgCanvas,
+        justifyContent: "center",
+        alignItems: "center",
+        fontFamily: FONT_DISPLAY,
+        opacity: exit,
+      }}
+    >
+      <div
+        style={{
+          position: "relative",
+          width: 500,
+          height: 500,
+          borderRadius: "50%",
+          border: `6px solid ${t.accent}`,
+          backgroundColor: t.surface,
+          overflow: "hidden",
+          boxShadow: t.cardShadow,
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+        }}
+      >
+        <svg viewBox="0 0 500 500" style={{ position: "absolute", inset: 0 }}>
+          <path
+            d={`M ${-400 + shift} ${waveY} Q ${-200 + shift} ${waveY - 36} ${shift} ${waveY} T ${400 + shift} ${waveY} T ${800 + shift} ${waveY} L 900 520 L -400 520 Z`}
+            fill={t.accent}
+            fillOpacity="0.82"
+          />
+        </svg>
+        <div
+          style={{
+            position: "relative",
+            zIndex: 2,
+            fontFamily: FONT_MONO,
+            fontSize: 136,
+            fontWeight: 900,
+            color: "#FFFFFF",
+          }}
+        >
+          {curPct}%
+        </div>
+      </div>
+      <div style={{ marginTop: 42, fontSize: 46, fontWeight: 900, color: "#FFFFFF" }}>
+        {label}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// RB99: CallChip 客户来电动态悬浮芯片
+export const RB99CallChipSchema = z.object({
+  ...Base,
+  transparentBg: z.boolean().default(true),
+  caller: z.string().default("迪拜建材采购总监 · Ahmed"),
+  status: z.string().default("正在接入询盘语音..."),
+});
+export const RB99CallChip: React.FC<z.infer<typeof RB99CallChipSchema>> = ({
+  theme,
+  transparentBg,
+  caller,
+  status,
+}) => {
+  const frame = useCurrentFrame();
+  const { fps, durationInFrames } = useVideoConfig();
+  const t = THEMES[theme];
+  const pop = spring({ frame, fps, config: { damping: 12, stiffness: 150 } });
+  const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const ring = Math.sin(frame * 0.6) * 8;
+  return (
+    <AbsoluteFill
+      style={{
+        backgroundColor: transparentBg ? "transparent" : t.bgCanvas,
+        justifyContent: "center",
+        alignItems: "center",
+        fontFamily: FONT_DISPLAY,
+        opacity: exit,
+      }}
+    >
+      <div
+        style={{
+          width: 880,
+          padding: "32px 40px",
+          borderRadius: t.radiusPill,
+          backgroundColor: "#121521",
+          border: `2.5px solid ${t.success}`,
+          boxShadow: t.cardShadow,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          transform: `scale(${pop})`,
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
+          <div
+            style={{
+              width: 92,
+              height: 92,
+              borderRadius: "50%",
+              backgroundColor: t.success,
+              color: "#FFF",
+              fontSize: 42,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              transform: `rotate(${ring}deg)`,
+            }}
+          >
+            📞
+          </div>
+          <div>
+            <div style={{ fontSize: 36, fontWeight: 900, color: "#FFFFFF" }}>{caller}</div>
+            <div style={{ marginTop: 6, fontSize: 24, fontWeight: 700, color: t.success }}>
+              {status}
+            </div>
+          </div>
+        </div>
+        <div
+          style={{
+            padding: "16px 30px",
+            borderRadius: t.radiusPill,
+            backgroundColor: t.success,
+            color: "#FFF",
+            fontSize: 28,
+            fontWeight: 900,
+          }}
+        >
+          接听
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// RB115: LatticeLoader 点阵晶格科技加载核心
+export const RB115LatticeLoaderSchema = z.object({
+  ...Base,
+  transparentBg: z.boolean().default(true),
+  label: z.string().default("AI 全网匹配采购决策人中..."),
+});
+export const RB115LatticeLoader: React.FC<z.infer<typeof RB115LatticeLoaderSchema>> = ({
+  theme,
+  transparentBg,
+  label,
+}) => {
+  const frame = useCurrentFrame();
+  const { durationInFrames } = useVideoConfig();
+  const t = THEMES[theme];
+  const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  return (
+    <AbsoluteFill
+      style={{
+        backgroundColor: transparentBg ? "transparent" : t.bgCanvas,
+        justifyContent: "center",
+        alignItems: "center",
+        fontFamily: FONT_DISPLAY,
+        opacity: exit,
+      }}
+    >
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 54px)", gap: 24, marginBottom: 56 }}>
+        {Array.from({ length: 16 }, (_, i) => {
+          const p = 0.25 + 0.75 * Math.abs(Math.sin(frame * 0.18 + i * 0.45));
+          return (
+            <div
+              key={i}
+              style={{
+                width: 54,
+                height: 54,
+                borderRadius: t.radiusInner,
+                backgroundColor: t.accent,
+                opacity: p,
+                transform: `scale(${0.6 + p * 0.4})`,
+              }}
+            />
+          );
+        })}
+      </div>
+      <div style={{ fontSize: 44, fontWeight: 900, color: "#FFFFFF" }}>{label}</div>
+    </AbsoluteFill>
+  );
+};
