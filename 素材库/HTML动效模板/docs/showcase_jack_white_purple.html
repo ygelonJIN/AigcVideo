@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>Jack快速 · 纯正白紫全景展板（直接绑定 ../jack_fast/tokens.css）</title>
+<link rel="stylesheet" href="../jack_fast/tokens.css" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0a0814; color: #f8fafc; font-family: var(--jf-font-ui); padding: 36px 28px 80px; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1460px; margin: 0 auto; }
+  .hero { border-bottom: 1px solid #241f42; padding-bottom: 20px; margin-bottom: 30px; }
+  .hero h1 { font-family: var(--jf-font-display); font-size: 30px; }
+  .hero h1 span { color: var(--sub-accent); }
+  .hero p { color: #94a3b8; font-size: 14px; margin-top: 8px; line-height: 1.6; max-width: 920px; }
+
+  .phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .p-col { background: #130f24; border: 1px solid #28204a; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; align-items: center; }
+  .p-lbl { width: 100%; font-size: 15px; font-weight: 800; color: var(--sub-accent); margin-bottom: 4px; }
+  .p-sub { width: 100%; font-size: 12px; color: #94a3b8; margin-bottom: 14px; line-height: 1.5; }
+
+  .phone { width: 410px; height: 730px; border-radius: 18px; overflow: hidden; border: 2px solid #352b63; box-shadow: 0 28px 64px rgba(0,0,0,0.65); }
+  .canvas {
+    width: var(--jf-canvas-w); height: var(--jf-canvas-h); transform: scale(0.38); transform-origin: top left;
+    position: relative; overflow: hidden;
+    background: url("../../人物底图/角色01/场景01_明亮客厅/01-A_浅蓝牛仔外套.png") center/cover no-repeat;
+  }
+
+  /* 直接对齐 tpl_jack_fast.html：纯裸两行大字顶栏（零色块底板） */
+  .top-title {
+    position: absolute; top: var(--jf-top-y0); left: 56px; right: 56px; height: var(--jf-top-h); z-index: 40;
+    display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+    font-family: var(--top-font); font-weight: 900; gap: 6px;
+  }
+  .tt-l1, .tt-l2 {
+    letter-spacing: var(--jf-tracking-tight); line-height: 1.15; white-space: nowrap;
+    paint-order: stroke fill; -webkit-text-stroke: var(--top-stroke); text-shadow: var(--top-shadow);
+  }
+  .tt-l1 { font-size: var(--top-l1-size); color: var(--top-l1-color); }
+  .tt-l2 { font-size: var(--top-l2-size); color: var(--top-l2-color); }
+
+  /* 组件安全区硬锁 y: 430–1080px */
+  .card-slot { position: absolute; top: var(--jf-card-top); left: var(--jf-safe-x); right: var(--jf-safe-x); height: var(--jf-card-max-h); z-index: 30; display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; }
+  .browser { background: var(--jf-surface); border-radius: var(--jf-radius-panel); overflow: hidden; box-shadow: var(--jf-shadow-card); border: 1px solid var(--jf-border); }
+  .b-bar { height: 34px; background: var(--jf-surface-sub); border-bottom: 1px solid var(--jf-border); display: flex; align-items: center; padding: 0 14px; gap: 7px; }
+  .b-dot { width: 9px; height: 9px; border-radius: 50%; }
+  .b-url { margin-left: 8px; font-size: 14px; color: var(--jf-muted); font-weight: 600; }
+  .b-img { width: 100%; height: 420px; object-fit: cover; object-position: top left; display: block; }
+  .tk-bar { background: var(--jf-surface); border-radius: var(--jf-radius-card); padding: 18px 24px; box-shadow: var(--jf-shadow-card); border: 1px solid var(--jf-border); display: flex; align-items: center; justify-content: space-between; }
+  .tk-tag { background: var(--jf-primary); color: var(--jf-on-video); font-size: var(--jf-fs-tag); font-weight: 800; padding: 6px 14px; border-radius: var(--jf-radius-tag); }
+  .tk-txt { font-family: var(--jf-font-display); font-size: 30px; font-weight: 900; color: var(--jf-ink); margin-left: 14px; }
+  .tk-num { font-family: var(--jf-font-num); font-size: 36px; font-weight: 900; color: var(--jf-primary); }
+
+  .rich { background: var(--jf-surface); border-radius: var(--jf-radius-panel); padding: 30px 32px; box-shadow: var(--jf-shadow-card); border: 1px solid var(--jf-border); color: var(--jf-ink); }
+  .r-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+  .r-title { font-family: var(--jf-font-display); font-size: var(--jf-fs-card-title); font-weight: 900; }
+  .r-badge { background: var(--jf-primary-soft); color: var(--jf-primary); border: 1px solid var(--jf-primary-border); font-family: var(--jf-font-num); font-size: var(--jf-fs-card-meta); font-weight: 800; padding: 6px 14px; border-radius: var(--jf-radius-tag); }
+  .k-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .k-box { background: var(--jf-surface-sub); border: 1px solid var(--jf-border); border-radius: var(--jf-radius-inner); padding: 18px; }
+  .k-box.hi { background: var(--jf-primary); border-color: var(--jf-primary); color: var(--jf-on-video); }
+  .k-lbl { font-size: 20px; color: var(--jf-muted); font-weight: 700; }
+  .k-box.hi .k-lbl { color: rgba(255,255,255,0.85); }
+  .k-val { font-family: var(--jf-font-num); font-size: 40px; font-weight: 900; margin-top: 6px; }
+
+  /* 直接对齐 subtitle_engine.js：顶对齐纯裸字 + 句内关键词放大换色（亮电光紫 + 少量正宗鲜红） */
+  .sub-zone {
+    position: absolute; top: var(--sub-zone-top); left: var(--sub-safe-x); right: var(--sub-safe-x); height: var(--sub-zone-h); z-index: 70;
+    display: flex; flex-direction: column; justify-content: flex-start; padding-top: 36px; gap: 18px;
+    font-family: var(--sub-font); font-weight: var(--sub-weight); color: var(--sub-color);
+  }
+  .s-line {
+    font-size: var(--sub-size-base); line-height: 1.18;
+    -webkit-text-stroke: var(--sub-stroke); paint-order: stroke fill; text-shadow: var(--sub-shadow);
+  }
+  .kw-p { color: var(--sub-accent); font-size: var(--sub-size-kw); margin: 0 4px; display: inline-block; }
+  .kw-r { color: var(--sub-danger); font-size: var(--sub-size-kw); margin: 0 4px; display: inline-block; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>Jack快速 · <span>纯正白紫</span> 全景展板（直接绑定 <code>jack_fast/tokens.css</code>）</h1>
+    <p>已同步最新定稿：顶栏改回纯裸两行大字（亮电光紫 <code>#9B87FF</code> + 纯白，零色块底板）；字幕回归经典裸字放大换色（亮电光紫为主，正宗鲜红 <code>#FF2E36</code> 仅极少数痛点点缀），顶对齐不挤跳、组件底线硬锁 <code>y ≤ 1080px</code> 零遮挡。</p>
+  </div>
+
+  <div class="phones">
+    <div class="p-col">
+      <div class="p-lbl">形态 1 · 原图无 focusBox + 独立结论条</div>
+      <div class="p-sub">原图完整清晰，下方白紫结论条，底线硬锁 1080px 与字幕零遮挡。</div>
+      <div class="phone">
+        <div class="canvas">
+          <div class="jf-scrim-top"></div><div class="jf-scrim-bottom"></div>
+          <div class="top-title"><div class="tt-l1">干外贸别盲发邮件</div><div class="tt-l2">3步直连采购WhatsApp</div></div>
+          <div class="card-slot">
+            <div class="browser">
+              <div class="b-bar"><span class="b-dot" style="background:#FF5F56"></span><span class="b-dot" style="background:#FFBD2E"></span><span class="b-dot" style="background:#27C93F"></span><span class="b-url">app.tradesail.io/contacts</span></div>
+              <img class="b-img" src="../../../产出/脚本09_锁定海外采购WhatsApp/03_外部B-roll素材/2.png" />
+            </div>
+            <div class="tk-bar">
+              <div style="display:flex;align-items:center;"><span class="tk-tag">STEP 02</span><span class="tk-txt">别加前台 · 直接筛采购决策人</span></div>
+              <span class="tk-num">直连</span>
+            </div>
+          </div>
+          <div class="sub-zone">
+            <div class="s-line" style="text-align:left;">别人给你一堆号<span class="kw-r">自己试</span></div>
+            <div class="s-line" style="text-align:right;">我们直接标出<span class="kw-p">哪些是通的</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-col">
+      <div class="p-lbl">形态 2 · 纯白底 + 电光紫实心主指标卡</div>
+      <div class="p-sub">纯白卡配 1px 细结构线 + 实心电光紫主指标格，干净无 PPT 感。</div>
+      <div class="phone">
+        <div class="canvas">
+          <div class="jf-scrim-top"></div><div class="jf-scrim-bottom"></div>
+          <div class="top-title"><div class="tt-l1">干外贸别盲发邮件</div><div class="tt-l2">3步直连采购WhatsApp</div></div>
+          <div class="card-slot">
+            <div class="rich">
+              <div class="r-head"><span class="r-title">海关采购轨迹核验</span><span class="r-badge">STEP 01</span></div>
+              <div class="k-grid">
+                <div class="k-box"><div class="k-lbl">近12月提单</div><div class="k-val">48单</div></div>
+                <div class="k-box"><div class="k-lbl">年均走柜</div><div class="k-val">16柜</div></div>
+                <div class="k-box hi"><div class="k-lbl">采购状态</div><div class="k-val">活跃</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="sub-zone">
+            <div class="s-line" style="text-align:left;">先看他到底买不买</div>
+            <div class="s-line" style="text-align:right;">一年几个柜<span class="kw-p">一翻就知道</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-col">
+      <div class="p-lbl">形态 3 · 开头纯口播 + 裸字放大换色字幕</div>
+      <div class="p-sub">纯裸顶栏 + 干净人物画面 + 亮电光紫放大关键词，清爽高级。</div>
+      <div class="phone">
+        <div class="canvas">
+          <div class="jf-scrim-top"></div><div class="jf-scrim-bottom"></div>
+          <div class="top-title"><div class="tt-l1">干外贸别盲发邮件</div><div class="tt-l2">3步直连采购WhatsApp</div></div>
+          <div class="sub-zone">
+            <div class="s-line" style="text-align:left;">干外贸最烦的</div>
+            <div class="s-line" style="text-align:right;">不是<span class="kw-p">没人回你</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

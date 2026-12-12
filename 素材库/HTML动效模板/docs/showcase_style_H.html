@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>精品流 · 100% 正版 style_H（直接绑定 ../style_H/tokens.css · 对齐脚本 05/06）</title>
+<link rel="stylesheet" href="../style_H/tokens.css" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0A152C; color: #fff; font-family: var(--h-font-ui); padding: 36px 28px 80px; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1460px; margin: 0 auto; }
+  .hero { border-bottom: 1px solid #243963; padding-bottom: 20px; margin-bottom: 30px; }
+  .hero h1 { font-family: var(--h-font-display); font-size: 30px; }
+  .hero h1 span { color: var(--h-yellow); }
+  .hero p { color: #cbd5e1; font-size: 14px; margin-top: 8px; line-height: 1.6; max-width: 920px; }
+
+  .sec-h { font-family: var(--h-font-display); font-size: 18px; margin: 34px 0 16px; display: flex; align-items: center; gap: 10px; }
+  .sec-h::before { content: ""; width: 8px; height: 18px; background: var(--h-coral); border-radius: 3px; }
+
+  .phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .p-col { background: #13254A; border: 1px solid #2b4478; border-radius: 16px; padding: 18px; display: flex; flex-direction: column; align-items: center; }
+  .p-lbl { width: 100%; font-size: 15px; font-weight: 800; color: var(--h-yellow); margin-bottom: 4px; }
+  .p-sub { width: 100%; font-size: 12px; color: #cbd5e1; margin-bottom: 14px; line-height: 1.5; }
+
+  .phone { width: 410px; height: 730px; border-radius: 18px; overflow: hidden; border: 2px solid #355491; box-shadow: 0 28px 64px rgba(0,0,0,0.55); }
+  .canvas { width: 1080px; height: 1920px; transform: scale(0.38); transform-origin: top left; position: relative; overflow: hidden; font-family: var(--h-font-display); }
+  .bg-blue { background: var(--h-bg); }
+  .bg-real { background: url("../../人物底图/角色01/场景01_明亮客厅/01-A_浅蓝牛仔外套.png") center/cover no-repeat; }
+  .scrim-t { position: absolute; top: 0; left: 0; right: 0; height: var(--h-scrim-top-h); background: var(--h-scrim-top); }
+  .scrim-b { position: absolute; bottom: 0; left: 0; right: 0; height: var(--h-scrim-bottom-h); background: var(--h-scrim-bottom); }
+
+  .top-title {
+    position: absolute; top: 165px; left: 64px; right: 64px; height: 225px; z-index: 40;
+    display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+    font-weight: 900; line-height: 1.15;
+    -webkit-text-stroke: var(--h-stroke-title); paint-order: stroke fill;
+    text-shadow: var(--h-shadow-title);
+  }
+  .tt1 { font-size: var(--h-fs-top-1); color: var(--h-yellow); }
+  .tt2 { font-size: var(--h-fs-top-2); color: var(--h-on-video); margin-top: 6px; }
+
+  /* 100% 还原脚本 05/06 dual_compare_card（含右上角 248x248 人物小头预留虚线示意） */
+  .mid-panel {
+    position: absolute; top: 446px; left: 64px; right: 64px; z-index: 30;
+    background: var(--h-cream); color: var(--h-navy-ink); border-radius: var(--h-radius-panel);
+    padding: 32px 38px 34px; box-shadow: var(--h-shadow-card);
+  }
+  .pip-slot {
+    position: absolute; top: 410px; right: 54px; width: 248px; height: 248px; border-radius: 50%;
+    border: 4px dashed rgba(255,225,105,0.75); background: rgba(19,37,74,0.35); z-index: 45;
+    display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 800; color: var(--h-yellow); text-align: center;
+  }
+  .pill { display: inline-block; background: var(--h-coral); color: var(--h-on-video); font-size: 24px; font-weight: 800; padding: 7px 18px; border-radius: var(--h-radius-tag); letter-spacing: 0.08em; }
+  .m-head { font-size: 46px; font-weight: 900; margin-top: 14px; line-height: 1.18; color: var(--h-navy-ink); }
+  .cmp-grid { display: flex; gap: 18px; margin-top: 20px; }
+  .col-box { flex: 1; background: var(--h-fact); border-radius: var(--h-radius-inner); padding: 22px 24px; display: flex; flex-direction: column; justify-content: space-between; min-height: 184px; }
+  .col-box.hi { background: var(--h-navy); color: var(--h-on-video); }
+  .col-tag { font-size: 23px; font-weight: 800; color: var(--h-ink-secondary); letter-spacing: 0.04em; }
+  .col-box.hi .col-tag { color: var(--h-yellow); }
+  .col-name { font-size: 36px; font-weight: 900; margin-top: 4px; color: var(--h-navy-ink); }
+  .col-box.hi .col-name { color: var(--h-on-video); }
+  .col-val { font-family: var(--h-font-num); font-size: 58px; font-weight: 900; margin-top: 10px; line-height: 1.05; color: var(--h-navy); }
+  .col-box.hi .col-val { color: var(--h-coral); }
+  .verdict { margin-top: 18px; background: var(--h-navy); border-radius: var(--h-radius-inner); padding: 18px 26px; display: flex; align-items: center; justify-content: space-between; }
+  .v-main { font-size: 34px; font-weight: 900; color: var(--h-yellow); }
+  .v-sub { font-size: 25px; font-weight: 800; color: var(--h-on-video); }
+
+  .float-card {
+    position: absolute; top: 436px; left: 64px; right: 64px; z-index: 30;
+    background: var(--h-cream); color: var(--h-navy-ink); border-radius: var(--h-radius-panel);
+    padding: 36px 40px; box-shadow: var(--h-shadow-card);
+  }
+  .f-facts { margin-top: 26px; display: flex; gap: 18px; }
+  .f-box { flex: 1; background: var(--h-fact); border-radius: var(--h-radius-fact); padding: 18px 22px; }
+  .f-lbl { font-size: 22px; font-weight: 700; color: var(--h-ink-secondary); }
+  .f-val { font-size: 36px; font-weight: 900; color: var(--h-navy); margin-top: 6px; }
+  .f-box.warn .f-val { color: var(--h-coral); }
+
+  .dim { position: absolute; inset: 0; background: rgba(14, 21, 37, 0.72); z-index: 20; }
+  .hero-num-wrap { position: absolute; top: 530px; left: 72px; right: 72px; z-index: 30; text-align: center; }
+  .hn-num { font-family: var(--h-font-num); font-size: 176px; font-weight: 900; color: var(--h-coral); line-height: 1; text-shadow: 0 18px 40px rgba(4,10,26,0.65); }
+  .hn-num span { color: var(--h-yellow); }
+  .hn-sub { font-size: 38px; font-weight: 900; color: var(--h-on-video); margin-top: 16px; }
+
+  .sub-zone {
+    position: absolute; top: 1170px; left: 72px; right: 72px; height: 360px; z-index: 70;
+    display: flex; flex-direction: column; justify-content: flex-start; padding-top: 36px; gap: 18px;
+    font-weight: 900; color: var(--h-on-video);
+    -webkit-text-stroke: var(--h-stroke-text); paint-order: stroke fill;
+    text-shadow: var(--h-shadow-text);
+  }
+  .sl { font-size: 56px; line-height: 1.18; }
+  .kw-y { color: var(--h-yellow); font-size: 88px; margin: 0 4px; }
+  .kw-c { color: var(--h-coral); font-size: 88px; margin: 0 4px; position: relative; z-index: 1; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>精品流 · <span>100% 正版 style_H</span> 全景展板（还原你拍板的高阶财经质感）</h1>
+    <p>完全还原 <code>style_board_explore_v2.html</code> 与 <code>dual_compare_card.html</code> 的正版语言：深钴海蓝全屏大面板 + 冷灰蓝 <code>#E9EEF6</code> 对比深钴蓝实心块 <code>#13254A</code> + 珊瑚橙 <code>4px</code> 利落方标 + 奶油黄核心结论，零粉嫩浅橙框、零多余边框；全屏卡片不再硬挖右上角小头空洞，居中大气铺满。</p>
+  </div>
+
+  <div class="sec-h">三种核心镜头形态同屏实景对比（全部严格零遮挡：卡片底线 ≤ 1080px / 字幕顶对齐 1170px）</div>
+  <div class="phones">
+    <!-- 1. 全屏深蓝大面板 -->
+    <div class="p-col">
+      <div class="p-lbl">形态 1 · 全屏深蓝大面板双数比对</div>
+      <div class="p-sub">正版 <code>#E9EEF6</code> vs 实心深钴蓝 <code>#13254A</code> 强反差，无小头空洞、居中大气。</div>
+      <div class="phone">
+        <div class="canvas bg-blue">
+          <div class="top-title"><div class="tt1">社保基数别瞎填</div><div class="tt2">两张表一比就露馅</div></div>
+          <div class="pip-slot">手动人物<br/>圆框区</div>
+          <div class="mid-panel">
+            <div style="padding-right:240px;"><div class="pill">两表穿透比对</div>
+            <div class="m-head">实发工资与申报基数严重倒挂</div></div>
+            <div class="cmp-grid">
+              <div class="col-box">
+                <div><div class="col-tag">个税申报</div><div class="col-name">月均实发</div></div>
+                <div class="col-val">12,800</div>
+              </div>
+              <div class="col-box hi">
+                <div><div class="col-tag">社保申报</div><div class="col-name">按最低基数</div></div>
+                <div class="col-val">4,200</div>
+              </div>
+            </div>
+            <div class="verdict"><span class="v-main">差额直接触发系统点名</span><span class="v-sub">倒挂 3.04 倍</span></div>
+          </div>
+          <div class="sub-zone">
+            <div class="sl" style="text-align:left;">按最低基数交<span class="kw-y">照样被点名</span></div>
+            <div class="sl" style="text-align:right;">奖金补贴年终奖<span class="kw-c">全得算进去</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. 真人 + 实色奶油白浮卡 -->
+    <div class="p-col">
+      <div class="p-lbl">形态 2 · 真人实拍 + 奶油白悬浮通知卡</div>
+      <div class="p-sub">纯实色奶油白 <code>#FFFDF7</code> 浮在人物上半区，0 透明玻璃、0 粗竖条、0 渐变。</div>
+      <div class="phone">
+        <div class="canvas bg-real">
+          <div class="scrim-t"></div><div class="scrim-b"></div>
+          <div class="top-title"><div class="tt1">社保基数别瞎填</div><div class="tt2">两张表一比就露馅</div></div>
+          <div class="float-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;"><span class="pill">核查预警单</span><span style="font-size:24px;font-weight:700;color:#516487;">系统自动比对异常</span></div>
+            <div class="m-head">只按基本工资报，年终奖全漏了</div>
+            <div class="f-facts">
+              <div class="f-box"><div class="f-lbl">法定口径</div><div class="f-val">去年月均实发</div></div>
+              <div class="f-box warn"><div class="f-lbl">常见踩雷</div><div class="f-val">只报最低基数</div></div>
+            </div>
+          </div>
+          <div class="sub-zone">
+            <div class="sl" style="text-align:left;">基数不是按最低报</div>
+            <div class="sl" style="text-align:right;">是按去年<span class="kw-y">月均实发</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. 压暗真人 + 巨型数字重击 -->
+    <div class="p-col">
+      <div class="p-lbl">形态 3 · 压暗聚光 + 巨型滚轮数据</div>
+      <div class="p-sub">引擎自动压暗人物背景，叠 210px 奶油黄巨型数字，视觉冲击力拉满。</div>
+      <div class="phone">
+        <div class="canvas bg-real">
+          <div class="dim"></div>
+          <div class="top-title"><div class="tt1">社保基数别瞎填</div><div class="tt2">两张表一比就露馅</div></div>
+          <div class="hero-num-wrap">
+            <div class="pill">滞纳金年化成本</div>
+            <div class="hn-num">18.25<span>%</span></div>
+            <div class="hn-sub">按日加收万分之五 · 远超经营贷</div>
+          </div>
+          <div class="sub-zone">
+            <div class="sl" style="text-align:center;">补缴还要加收<span class="kw-c">高额滞纳金</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

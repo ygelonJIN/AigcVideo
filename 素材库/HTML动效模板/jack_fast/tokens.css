@@ -1,190 +1,147 @@
 /* ==========================================================================
-   JACK FAST — GLOBAL DESIGN TOKENS (LOCKED: C · INDIGO PULSE v3)
-   精品流裸字光学承托 + 紫靛主调（红仅 ≤5% 点缀）+ 抬高黄金重心 + 全组件变量锁死
+   JACK FAST · 完整全局 Design Token（定稿：纯正白紫 SaaS 精致风 · 零黄色）
+   字体 / 字号 / 字距 / 描边粗细 / 安全区统一继承 ../engine/base_tokens.css
    ========================================================================== */
+@import url("../engine/base_tokens.css");
 
 :root {
-  /* 1. Typography 字体栈 */
-  --jf-font-display: 'Lantinghei SC', 'PingFang SC', 'Hiragino Sans GB', sans-serif;
-  --jf-font-ui: 'PingFang SC', 'Hiragino Sans GB', 'Helvetica Neue', sans-serif;
-  --jf-font-num: 'Avenir Next', 'DIN Alternate', 'Helvetica Neue', sans-serif;
+  /* ---------------- 1. 字体别名（与精品流 100% 一致） ---------------- */
+  --jf-font-display: var(--base-font-display);
+  --jf-font-ui:      var(--base-font-ui);
+  --jf-font-num:     var(--base-font-num);
+  --jf-font-en:      var(--base-font-en);
+  --jf-tracking-tight:  0.01em;       /* 取消负字距挤紧，对齐精品流清晰度 */
+  --jf-tracking-normal: 0.01em;
+  --jf-tracking-wide:   0.06em;
 
-  /* 2. Brand & Semantic Palette 品牌与语义色板（紫靛主导，红仅克制点缀） */
-  --jf-primary: #5B4BFF;            /* 品牌主紫靛 */
-  --jf-primary-deep: #3B2FD9;       /* 深紫靛 */
-  --jf-primary-light: #C4B5FD;      /* 冰紫亮字（裸字字幕与暗底高亮） */
-  --jf-primary-soft: #EEF0FF;       /* 极浅紫底（白卡内重点格） */
-  --jf-primary-border: rgba(91, 75, 255, 0.36);
+  /* ---------------- 2. 白紫专属色阶（纯白灰 65% · 深靛 20% · 电光紫 12% · 朱红/翠绿 ≤3%） ---------------- */
+  --jf-purple-50:  #F4F1FF;           /* 极浅紫高亮面 */
+  --jf-purple-100: #E8E2FF;           /* 浅紫标签底 */
+  --jf-purple-200: #CFC4FF;           /* 极细紫描边 */
+  --jf-purple-400: #7C5CFF;           /* 裸字高亮电光紫（饱满清晰不发淡） */
+  --jf-purple-500: #5B3DF5;           /* 卡片/徽章品牌主紫 */
+  --jf-purple-600: #4625E6;           /* 深紫聚焦 */
+  --jf-purple-900: #130B33;           /* 极深紫黑（描边/投影/深色条底） */
 
-  --jf-danger: #FF4D5E;             /* 珊瑚红（仅限细下划线/小红点/单字警示，禁大面积铺底） */
-  --jf-danger-soft: #FEF2F2;
-  --jf-success: #10B981;            /* 翠绿正向态 */
-  --jf-success-soft: #ECFDF5;
+  --jf-primary:        var(--jf-purple-500);
+  --jf-primary-deep:   var(--jf-purple-600);
+  --jf-primary-soft:   var(--jf-purple-50);
+  --jf-primary-border: rgba(91, 61, 245, 0.26);
 
-  /* 3. Surfaces & Neutrals 实色表面与中性字阶 */
-  --jf-surface: #FFFFFF;            /* 主卡片实色纯白 */
-  --jf-surface-sub: #F7F7FB;        /* 浏览器顶栏、表头、次级分组底 */
-  --jf-surface-dark: #141326;       /* 深靛暗底 */
-  --jf-ink: #111827;                /* 卡片主正文 */
-  --jf-ink-secondary: #374151;      /* 卡片次级正文 */
-  --jf-muted: #6B7280;              /* 辅助说明/坐标轴 */
-  --jf-border: #E5E7EB;
-  --jf-divider: #ECEEF3;
+  /* 明亮通透朱红 + 翠绿语义三件套 */
+  --jf-danger:         #FF5C4D;
+  --jf-danger-soft:    #FFF2F0;
+  --jf-danger-border:  rgba(255, 92, 77, 0.30);
+  --jf-success:        #10B981;
+  --jf-success-soft:   #ECFDF5;
+  --jf-success-border: rgba(16, 185, 129, 0.28);
 
-  /* 4. Chart & Data Viz Palette 图表/时间轴/过滤卡色阶 */
-  --jf-chart-main: var(--jf-primary);
-  --jf-chart-compare: #CBD5E1;
-  --jf-chart-highlight: var(--jf-success);
-  --jf-chart-alert: var(--jf-danger);
-  --jf-chart-grid: #E5E7EB;
-  --jf-chart-track: #ECEEF8;
+  /* 中性白灰阶 */
+  --jf-white:       #FFFFFF;
+  --jf-gray-50:     #F8F9FC;
+  --jf-gray-100:    #F1F3F9;
+  --jf-gray-200:    #E4E7F0;          /* 1px 极细结构线 */
+  --jf-gray-300:    #CBD2E1;
+  --jf-gray-500:    #64748B;
+  --jf-gray-700:    #334155;
+  --jf-gray-900:    #0F172A;
 
-  /* 5. Video Overlay Typography 精品流裸字光学承托（零字幕黑盒！） */
-  --jf-on-video: #FFFFFF;
-  --jf-on-video-sub: rgba(241, 245, 255, 0.92);
-  --jf-stroke-heavy: 2.2px rgba(18, 16, 46, 0.90);
-  --jf-stroke-normal: 1.8px rgba(18, 16, 46, 0.86);
-  --jf-stroke-light: 1.4px rgba(18, 16, 46, 0.80);
-  --jf-shadow-text: 2.5px 3.5px 0 rgba(18, 16, 46, 0.90), 0 8px 20px rgba(13, 12, 30, 0.42);
-  --jf-shadow-quote: 3px 4px 0 rgba(18, 16, 46, 0.92), 0 12px 30px rgba(13, 12, 30, 0.56);
+  --jf-surface:       var(--jf-white);
+  --jf-surface-sub:   var(--jf-gray-50);
+  --jf-surface-dark:  var(--jf-purple-900);
+  --jf-ink:           var(--jf-gray-900);
+  --jf-ink-secondary: var(--jf-gray-700);
+  --jf-muted:         var(--jf-gray-500);
+  --jf-border:        var(--jf-gray-200);
+  --jf-divider:       var(--jf-gray-100);
 
-  /* 6. Always-on Scrims 常驻四段平滑深靛暗纱（零闪烁） */
-  --jf-scrim-top-h: 700px;
-  --jf-scrim-bottom-h: 800px;
-  --jf-scrim-top: linear-gradient(
-    180deg,
-    rgba(16, 15, 38, 0.58) 0%,
-    rgba(16, 15, 38, 0.34) 34%,
-    rgba(16, 15, 38, 0.11) 68%,
-    rgba(16, 15, 38, 0) 100%
-  );
-  --jf-scrim-bottom: linear-gradient(
-    0deg,
-    rgba(16, 15, 38, 0.68) 0%,
-    rgba(16, 15, 38, 0.40) 36%,
-    rgba(16, 15, 38, 0.13) 70%,
-    rgba(16, 15, 38, 0) 100%
-  );
-  --jf-dim-backdrop: rgba(14, 13, 30, 0.86);
+  /* ---------------- 3. 专属圆角与多层物理阴影 ---------------- */
+  --jf-radius-panel: 16px;
+  --jf-radius-card:  14px;
+  --jf-radius-inner: 10px;
+  --jf-radius-tag:   6px;
+  --jf-radius-pill:  999px;
 
-  /* 7. Radius & Elevation 圆角与物理阴影 */
-  --jf-radius-card: 20px;
-  --jf-radius-inner: 14px;
-  --jf-radius-sm: 10px;
-  --jf-radius-hl: 10px;
-  --jf-radius-pill: 999px;
-  --jf-shadow-card: 0 22px 48px rgba(14, 13, 30, 0.34), 0 0 0 1.5px rgba(91, 75, 255, 0.24);
-  --jf-shadow-float: 0 12px 28px rgba(14, 13, 30, 0.24);
-  --jf-shadow-primary: 0 10px 26px rgba(91, 75, 255, 0.44);
+  --jf-shadow-card:
+    0 2px 6px rgba(15, 23, 42, 0.08),
+    0 18px 42px rgba(19, 11, 51, 0.26),
+    0 0 0 1px rgba(255, 255, 255, 0.85);
+  --jf-shadow-float:
+    0 2px 4px rgba(15, 23, 42, 0.06),
+    0 12px 28px rgba(19, 11, 51, 0.22);
+  --jf-shadow-primary: 0 6px 18px rgba(91, 61, 245, 0.34);
 
-  /* 8. Type Scale 字号阶梯（1080×1920 基准） */
-  --jf-fs-slam: 82px;
-  --jf-fs-slam-focus: 90px;
-  --jf-fs-quote: 78px;
-  --jf-fs-head-main: 62px;
-  --jf-fs-head-sub: 34px;
-  --jf-fs-tag: 24px;
-  --jf-fs-sub: 48px;                /* 无底盒裸字字幕稍大更利落 */
-  --jf-fs-card-title: 32px;
-  --jf-fs-card-num: 46px;
-  --jf-fs-card-body: 24px;
-  --jf-fs-card-meta: 20px;
+  /* ---------------- 4. 光学承托（描边粗细与阴影衰减对齐精品流！） ---------------- */
+  --jf-on-video:      #FFFFFF;
+  --jf-stroke-title:  var(--top-stroke-w) rgba(19, 11, 51, 0.85);
+  --jf-stroke-normal: var(--sub-stroke-w) rgba(19, 11, 51, 0.82);
+  --jf-shadow-title:  3px 4px 0 rgba(19, 11, 51, 0.92), 0 10px 24px rgba(12, 7, 34, 0.32);
+  --jf-shadow-text:   2.5px 3.5px 0 rgba(19, 11, 51, 0.90), 0 8px 18px rgba(12, 7, 34, 0.28);
 
-  /* 9. Canvas Safe Zones 9:16 竖屏安全区硬锁（整体抬高重心） */
-  --jf-canvas-w: 1080px;
-  --jf-canvas-h: 1920px;
-  --jf-safe-x: 68px;
-  --jf-safe-top: 185px;
-  --jf-card-bottom: 585px;          /* 抬高 120px 至胸腹黄金区，上方不挡脸，下方给裸字字幕留足空间 */
-  --jf-card-max-w: 892px;
-  --jf-sub-bottom: 355px;           /* 无底盒通透字幕黄金位（避开底栏 360px 区域） */
+  --jf-scrim-top-h:    var(--base-scrim-top-h);
+  --jf-scrim-bottom-h: var(--base-scrim-bottom-h);
+  --jf-scrim-top: linear-gradient(180deg,
+    rgba(20, 14, 52, 0.62) 0%,
+    rgba(20, 14, 52, 0.36) 45%,
+    rgba(20, 14, 52, 0.11) 72%,
+    rgba(20, 14, 52, 0) 100%);
+  --jf-scrim-bottom: linear-gradient(0deg,
+    rgba(20, 14, 52, 0.68) 0%,
+    rgba(20, 14, 52, 0.40) 55%,
+    rgba(20, 14, 52, 0) 100%);
+  --jf-dim-backdrop: rgba(16, 12, 42, 0.84);
+
+  /* ---------------- 5. 卡片字号与安全区（全部继承公共底盘） ---------------- */
+  --jf-fs-card-title: 34px;
+  --jf-fs-card-num:   42px;
+  --jf-fs-card-body:  24px;
+  --jf-fs-card-meta:  19px;
+  --jf-fs-tag:        21px;
+
+  --jf-canvas-w:      var(--base-canvas-w);
+  --jf-canvas-h:      var(--base-canvas-h);
+  --jf-safe-x:        var(--base-safe-x);
+  --jf-top-y0:        var(--base-top-y0);
+  --jf-top-h:         var(--base-top-h);
+  --jf-card-top:      var(--base-card-top);
+  --jf-card-max-h:    var(--base-card-max-h);
+  --jf-card-bottom-y: var(--base-card-bottom-y);
+
+  /* ---------------- 6. 顶栏与字幕配色（字号/字体/字距/描边粗细由公共底盘锁定） ---------------- */
+  --top-l1-color:    var(--jf-purple-400);
+  --top-l2-color:    #FFFFFF;
+  --top-stroke:      var(--jf-stroke-title);
+  --top-shadow:      var(--jf-shadow-title);
+  --top-scrim:       var(--jf-scrim-top);
+
+  --sub-color:       #FFFFFF;
+  --sub-color-light: #FFFFFF;
+  --sub-accent:      var(--jf-purple-400);
+  --sub-danger:      var(--jf-danger);
+  --sub-gold:        var(--jf-purple-400);
+  --sub-accent-light: var(--jf-purple-400);
+  --sub-gold-light:  var(--jf-purple-400);
+  --sub-box-bg:      var(--jf-purple-500);
+  --sub-box-radius:  10px;
+  --sub-stroke:      var(--jf-stroke-normal);
+  --sub-shadow:      var(--jf-shadow-text);
+  --sub-shadow-light: var(--jf-shadow-text);
+  --sub-marker:      var(--jf-purple-500);
+  --sub-marker-danger: var(--jf-danger);
+  --sub-marker-light: var(--jf-purple-500);
+  --sub-marker-radius: 99px;
+  --sub-tag-text:    #FFFFFF;
+  --sub-tag-text-light: #FFFFFF;
+  --sub-tag-radius:  8px;
+  --sub-tag-shadow:  0 10px 26px rgba(91, 61, 245, 0.42);
+  --sub-scrim:       var(--jf-scrim-bottom);
 }
 
-/* ==========================================================================
-   Shared Tokenized Overlay Primitives (Top Headline + Bare Subtitles)
-   ========================================================================== */
 .jf-scrim-top {
   position: absolute; top: 0; left: 0; width: 100%;
-  height: var(--jf-scrim-top-h); background: var(--jf-scrim-top);
-  pointer-events: none;
+  height: var(--jf-scrim-top-h); background: var(--jf-scrim-top); pointer-events: none; z-index: 5;
 }
 .jf-scrim-bottom {
   position: absolute; bottom: 0; left: 0; width: 100%;
-  height: var(--jf-scrim-bottom-h); background: var(--jf-scrim-bottom);
-  pointer-events: none;
-}
-
-.jf-head-tag {
-  display: inline-flex; align-items: center; gap: 8px;
-  background: var(--jf-primary); color: var(--jf-on-video);
-  font-family: var(--jf-font-ui); font-size: var(--jf-fs-tag); font-weight: 700;
-  padding: 6px 20px; border-radius: var(--jf-radius-pill);
-  box-shadow: var(--jf-shadow-primary); margin-bottom: 14px; letter-spacing: 0.8px;
-}
-.jf-head-main {
-  font-family: var(--jf-font-display); font-size: var(--jf-fs-head-main);
-  font-weight: 900; color: var(--jf-on-video);
-  -webkit-text-stroke: var(--jf-stroke-normal); paint-order: stroke fill;
-  text-shadow: var(--jf-shadow-text); line-height: 1.24; letter-spacing: 0.5px;
-}
-.jf-head-hl {
-  display: inline-block;
-  background: var(--jf-primary); color: var(--jf-on-video);
-  -webkit-text-stroke: 0; text-shadow: none;
-  padding: 2px 16px 4px; border-radius: var(--jf-radius-hl);
-  margin: 0 4px; box-shadow: var(--jf-shadow-primary);
-}
-.jf-head-sub {
-  margin-top: 10px; font-family: var(--jf-font-ui);
-  font-size: var(--jf-fs-head-sub); font-weight: 700;
-  color: var(--jf-on-video-sub);
-  -webkit-text-stroke: var(--jf-stroke-light); paint-order: stroke fill;
-  text-shadow: var(--jf-shadow-text); letter-spacing: 0.5px;
-}
-
-/* Bare Subtitle (精品流裸字动态字幕：整行统一纯白字号不局部放大 + 仅在核心词下划品牌主紫/珊瑚红细线) */
-.jf-sub-bare {
-  display: inline-block;
-  max-width: 944px;
-  font-family: var(--jf-font-display);
-  font-size: var(--jf-fs-sub);
-  font-weight: 900;
-  line-height: 1.32;
-  color: var(--jf-on-video);
-  -webkit-text-stroke: var(--jf-stroke-normal);
-  paint-order: stroke fill;
-  text-shadow: var(--jf-shadow-text);
-  letter-spacing: 0.6px;
-}
-/* 唯一高亮规范：保持纯白同字号 + 底部品牌主紫 #5B4BFF 利落细荧光划过（痛点为珊瑚红） */
-.jf-kw-marker {
-  position: relative;
-  display: inline-block;
-  color: var(--jf-on-video);
-  padding: 0 3px;
-  z-index: 1;
-}
-.jf-kw-marker::after {
-  content: "";
-  position: absolute;
-  left: -1px; right: -1px; bottom: 4px;
-  height: 18%;
-  background: var(--jf-primary);
-  border-radius: 4px;
-  z-index: -1;
-  transform-origin: left center;
-  transform: scaleX(var(--mk, 1));
-}
-.jf-kw-marker.danger::after {
-  background: var(--jf-danger);
-}
-.jf-sub-stack {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-.jf-sub-kinetic {
-  font-size: 60px;
-  line-height: 1.24;
+  height: var(--jf-scrim-bottom-h); background: var(--jf-scrim-bottom); pointer-events: none; z-index: 5;
 }

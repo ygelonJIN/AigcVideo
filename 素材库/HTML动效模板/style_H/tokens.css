@@ -1,0 +1,105 @@
+/* ==========================================================================
+   精品流 · 完整全局 Design Token（100% 锚定 Git f40c969 / 脚本 05-06 正版 style_H）
+   字体 / 字号 / 字距 / 描边粗细 / 安全区统一继承 ../engine/base_tokens.css
+   ========================================================================== */
+@import url("../engine/base_tokens.css");
+
+:root {
+  /* ---------------- 1. 字体别名（继承公共底盘） ---------------- */
+  --h-font-display: var(--base-font-display);
+  --h-font-ui:      var(--base-font-ui);
+  --h-font-num:     var(--base-font-num);
+  --h-font-en:      var(--base-font-en);
+
+  /* ---------------- 2. 正版 style_H 专属色板（脚本 05/06 原值） ---------------- */
+  --h-navy:          #13254A;         /* 深钴海蓝（全屏底起点 / 重点对照块 / 结论条） */
+  --h-navy-deep:     #0A152C;         /* 深钴海蓝终点 */
+  --h-navy-ink:      #0E1B36;         /* 卡片主正文墨蓝 */
+  --h-ink-secondary: #4A5E82;         /* 次级标签蓝灰 */
+  --h-muted:         #516487;         /* 辅助说明/备注蓝灰 */
+  --h-fact:          #E9EEF6;         /* 实色浅冷灰蓝（事实对照格底） */
+  --h-cream:         #FFFDF7;         /* 纯实色奶油白（主面板/悬浮卡，0 透明 0 渐变） */
+  --h-yellow:        #FFE169;         /* 奶油黄（顶栏第 1 行 / 字幕高亮 / 深底亮字） */
+  --h-coral:         #FF6B35;         /* 珊瑚橙（4px 方标 / 警示大数字 / 字幕痛点） */
+  --h-on-video:      #FFFFFF;
+
+  /* ---------------- 3. 全屏深蓝底（0 光斑、0 网格） ---------------- */
+  --h-bg:       linear-gradient(160deg, #13254A 0%, #0A152C 100%);
+  --h-bg-outro: linear-gradient(165deg, #162E5E 0%, #0D1C3B 55%, #071022 100%);
+
+  /* ---------------- 4. 专属圆角与单层干脆阴影 ---------------- */
+  --h-radius-panel: 16px;             /* 大面板 / 通知浮卡 */
+  --h-radius-card:  12px;             /* 悬浮条 */
+  --h-radius-inner: 10px;             /* 双数对照块 / 结论条 */
+  --h-radius-fact:  8px;              /* 通知卡事实格 */
+  --h-radius-tag:   4px;              /* 珊瑚橙实色方标 */
+  --h-shadow-card:  0 28px 60px rgba(0, 0, 0, 0.38);
+  --h-shadow-panel: 0 36px 84px rgba(4, 10, 26, 0.65);
+
+  /* ---------------- 5. 精进 A 光学承托（描边粗细继承公共底盘，只定深蓝阴影色） ---------------- */
+  --h-stroke-title: var(--top-stroke-w) rgba(14, 27, 54, 0.85);
+  --h-stroke-text:  var(--sub-stroke-w) rgba(14, 27, 54, 0.82);
+  --h-shadow-title: 3px 4px 0 rgba(14, 27, 54, 0.92), 0 10px 24px rgba(8, 16, 36, 0.32);
+  --h-shadow-text:  2.5px 3.5px 0 rgba(14, 27, 54, 0.90), 0 8px 18px rgba(8, 16, 36, 0.28);
+  --h-scrim-top-h:    var(--base-scrim-top-h);
+  --h-scrim-bottom-h: var(--base-scrim-bottom-h);
+  --h-scrim-top: linear-gradient(180deg,
+    rgba(9, 19, 42, 0.65) 0%,
+    rgba(11, 24, 54, 0.38) 45%,
+    rgba(11, 24, 54, 0.12) 72%,
+    rgba(11, 24, 54, 0) 100%);
+  --h-scrim-bottom: linear-gradient(0deg,
+    rgba(9, 19, 42, 0.68) 0%,
+    rgba(11, 24, 54, 0.42) 55%,
+    rgba(11, 24, 54, 0) 100%);
+
+  /* ---------------- 6. 卡片字号与精品流专属安全区（保留右上角手动小头区） ---------------- */
+  --h-fs-top-1:      var(--top-l1-size);
+  --h-fs-top-2:      var(--top-l2-size);
+  --h-fs-hero-num:   176px;
+  --h-fs-card-num:   58px;
+  --h-fs-card-title: 46px;
+  --h-fs-card-body:  27px;
+  --h-fs-tag:        24px;
+  --h-fs-meta:       23px;
+
+  --h-canvas-w:           var(--base-canvas-w);
+  --h-canvas-h:           var(--base-canvas-h);
+  --h-safe-x:             64px;
+  --h-top-title-y0:       var(--base-top-y0);
+  --h-top-title-y1:       390px;
+  --h-card-top-min:       436px;
+  --h-content-bottom-max: var(--base-card-bottom-y);
+  --h-pip-top:            410px;      /* 精品流全屏 HTML 右上角手动放人物圆框预留区 */
+  --h-pip-right:          54px;
+  --h-pip-size:           248px;
+
+  /* ---------------- 7. 顶栏与字幕配色（字号/字体/描边粗细由公共底盘锁定） ---------------- */
+  --top-l1-color:    var(--h-yellow);
+  --top-l2-color:    var(--h-on-video);
+  --top-stroke:      var(--h-stroke-title);
+  --top-shadow:      var(--h-shadow-title);
+  --top-scrim:       var(--h-scrim-top);
+
+  --sub-color:       #FFFFFF;
+  --sub-color-light: #FFFFFF;
+  --sub-accent:      var(--h-yellow);
+  --sub-danger:      var(--h-coral);
+  --sub-gold:        var(--h-yellow);
+  --sub-accent-light: var(--h-yellow);
+  --sub-gold-light:  var(--h-yellow);
+  --sub-box-bg:      var(--h-coral);
+  --sub-box-radius:  6px;
+  --sub-stroke:      var(--h-stroke-text);
+  --sub-shadow:      var(--h-shadow-text);
+  --sub-shadow-light: var(--h-shadow-text);
+  --sub-marker:      rgba(255, 107, 53, 0.85);
+  --sub-marker-danger: rgba(255, 107, 53, 0.85);
+  --sub-marker-light: rgba(255, 107, 53, 0.85);
+  --sub-marker-radius: 0;
+  --sub-tag-text:    var(--h-navy-ink);
+  --sub-tag-text-light: var(--h-navy-ink);
+  --sub-tag-radius:  6px;
+  --sub-tag-shadow:  0 10px 26px rgba(8, 16, 36, 0.45);
+  --sub-scrim:       var(--h-scrim-bottom);
+}

@@ -2,15 +2,16 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<title>style_H / outro_discuss - A3 定稿：景深对焦极简深蓝收尾（透明 .mov）</title>
+<title>style_H / outro_discuss - A3 定稿：景深对焦极简深蓝收尾（绑定 style_H/tokens.css）</title>
+<link rel="stylesheet" href="./tokens.css" />
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
-    width: 1080px;
-    height: 1920px;
+    width: var(--h-canvas-w);
+    height: var(--h-canvas-h);
     overflow: hidden;
     background: transparent;
-    font-family: 'Lantinghei SC', 'Hiragino Sans GB', 'Avenir Next', 'PingFang SC', sans-serif;
+    font-family: var(--h-font-display);
     -webkit-font-smoothing: antialiased;
   }
 
@@ -18,7 +19,7 @@
   .wash {
     position: absolute;
     inset: 0;
-    background: linear-gradient(165deg, #162E5E 0%, #0D1C3B 55%, #071022 100%);
+    background: var(--h-bg-outro);
     opacity: 0;
     will-change: opacity;
   }
@@ -49,7 +50,7 @@
   .l2 {
     font-size: 74px;
     font-weight: 900;
-    color: #FFFFFF;
+    color: var(--h-on-video);
     letter-spacing: 0.03em;
     line-height: 1.25;
     white-space: pre-line;
@@ -59,7 +60,7 @@
   .l3 {
     font-size: 74px;
     font-weight: 900;
-    color: #FFE169;
+    color: var(--h-yellow);
     letter-spacing: 0.03em;
     line-height: 1.25;
     margin-top: 18px;

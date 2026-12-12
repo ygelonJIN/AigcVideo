@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>公共字幕动画全集交互预览（已去竖条/对撞 + 修复顶对齐 + 再加 4 个新候选）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0b0d14; color: #f8fafc;
+    font-family: 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+    padding: 32px 28px 80px; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1460px; margin: 0 auto; }
+  .top-bar {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    border-bottom: 1px solid #22283d; padding-bottom: 20px; margin-bottom: 28px;
+  }
+  .top-bar h1 { font-family: 'Lantinghei SC', 'PingFang SC', sans-serif; font-size: 26px; }
+  .top-bar p { color: #94a3b8; font-size: 13px; margin-top: 6px; }
+  .skin-switch { display: flex; gap: 10px; }
+  .skin-btn {
+    border: 1.5px solid #334155; background: #141827; color: #cbd5e1;
+    padding: 10px 18px; border-radius: 10px; font-size: 14px; font-weight: 800; cursor: pointer;
+  }
+  .skin-btn.active-jack { background: #4625E6; border-color: #8B73FF; color: #fff; box-shadow: 0 6px 20px rgba(70,37,230,0.5); }
+  .skin-btn.active-h { background: #13254A; border-color: #FFE169; color: #FFE169; box-shadow: 0 6px 20px rgba(255,225,105,0.25); }
+
+  .sec { margin-top: 34px; }
+  .sec-h { font-family: 'Lantinghei SC', 'PingFang SC', sans-serif; font-size: 19px; margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+  .sec-sub { font-size: 13px; color: #94a3b8; margin-bottom: 18px; }
+  .pill-ok { background: #10B981; color: #fff; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 4px; }
+  .pill-new { background: #F59E0B; color: #111; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 4px; }
+  .pill-cur { background: #4625E6; color: #fff; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 4px; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .demo-card { background: #131724; border: 1px solid #252c42; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+  /* 顶对齐锚点演示：第二行出现时第一行纹丝不动！ */
+  .demo-stage {
+    height: 196px; position: relative; overflow: hidden;
+    background: radial-gradient(circle at 50% 35%, #2b3348 0%, #111521 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+    padding: 36px 20px 16px;
+  }
+  .demo-meta { padding: 12px 16px; border-top: 1px solid #20263a; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .demo-name { font-weight: 800; font-size: 14px; color: #fff; }
+  .demo-code { font-family: monospace; font-size: 12px; color: #94a3b8; background: #1b2135; padding: 2px 7px; border-radius: 4px; }
+  .demo-desc { padding: 0 16px 14px; font-size: 12px; color: #94a3b8; line-height: 1.5; }
+
+  body.skin-jack {
+    --c-text: #FFFFFF;
+    --c-stroke: 1.6px rgba(19,11,51,0.84);
+    --c-shadow: 2.5px 3.5px 0 rgba(19,11,51,0.90), 0 8px 18px rgba(12,7,34,0.32);
+    --c-acc-bg: #5B3DF5;
+    --c-acc-fg: #FFFFFF;
+    --c-acc-txt: #7C5CFF;   /* 裸字高亮：饱满电光紫，与 1.6px 细描边分界清晰 */
+    --c-dan-bg: #FF5C4D;
+    --c-dan-txt: #FF5C4D;   /* 明亮通透朱红，不粉不暗沉 */
+    --c-mk: #5B3DF5;
+    --c-tag-bg: #5B3DF5;
+    --c-tag-fg: #FFFFFF;
+  }
+  body.skin-h {
+    --c-text: #FFFFFF;
+    --c-stroke: 1.5px rgba(14,27,54,0.88);
+    --c-shadow: 2px 3px 0 rgba(14,27,54,0.92), 0 8px 18px rgba(8,16,36,0.35);
+    --c-acc-bg: #FFE169;
+    --c-acc-fg: #0E1B36;
+    --c-acc-txt: #FFE169;
+    --c-dan-bg: #FF6B35;
+    --c-dan-txt: #FF6B35;
+    --c-mk: rgba(255,107,53,0.82);
+    --c-tag-bg: #FFE169;
+    --c-tag-fg: #0E1B36;
+  }
+
+  .sub-txt {
+    font-family: 'Lantinghei SC', 'PingFang SC', sans-serif; font-weight: 900;
+    color: var(--c-text); -webkit-text-stroke: var(--c-stroke); paint-order: stroke fill;
+    text-shadow: var(--c-shadow); text-align: center; line-height: 1.24;
+  }
+  .kw-box {
+    display: inline-block; background: var(--c-acc-bg); color: var(--c-acc-fg);
+    -webkit-text-stroke: 0; text-shadow: none; padding: 1px 12px 4px; border-radius: 7px;
+    font-size: 1.26em; margin: 0 4px; vertical-align: baseline;
+  }
+  .kw-dan-box {
+    display: inline-block; background: var(--c-dan-bg); color: #fff;
+    -webkit-text-stroke: 0; text-shadow: none; padding: 1px 12px 4px; border-radius: 7px;
+    font-size: 1.26em; margin: 0 4px; vertical-align: baseline;
+  }
+  .kw-txt { color: var(--c-acc-txt); font-size: 1.48em; margin: 0 4px; display: inline-block; vertical-align: baseline; }
+  .kw-dan { color: var(--c-dan-txt); font-size: 1.48em; margin: 0 4px; display: inline-block; vertical-align: baseline; }
+  .kw-mk { position: relative; z-index: 1; display: inline-block; color: var(--c-acc-txt); font-size: 1.28em; margin: 0 3px; }
+  .kw-mk::after { content: ""; position: absolute; left: -3px; right: -3px; bottom: 3px; height: 24%; background: var(--c-mk); z-index: -1; border-radius: 2px; transform-origin: left; transform: scaleX(var(--p, 1)); }
+  .tag-p { display: inline-block; background: var(--c-tag-bg); color: var(--c-tag-fg); font-family: 'Lantinghei SC', sans-serif; font-weight: 900; font-size: 22px; padding: 6px 14px; border-radius: 6px; margin: 4px; }
+  .curtain-mask { overflow: hidden; display: inline-block; }
+</style>
+</head>
+<body class="skin-jack">
+<div class="wrap">
+  <div class="top-bar">
+    <div>
+      <h1>公共字幕动画全集交互预览（已修顶对齐防挤跳 · 已删竖条与对撞）</h1>
+      <p>注意看多行模式（<code>staggered</code> / <code>stack_clear</code>）：第二行出来时第一行纹丝不动！最下方新加了 4 个无竖条高定候选动画供你挑。</p>
+    </div>
+    <div class="skin-switch">
+      <button id="btnJack" class="skin-btn active-jack" onclick="setSkin('jack')">Jack · 浓郁白紫皮肤</button>
+      <button id="btnH" class="skin-btn" onclick="setSkin('h')">精品流 · style_H 皮肤</button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="pill-cur">全部已实装</span> 一、基础 6 种节奏模式（纯裸字 + 句内关键词放大变色，顶对齐不挤跳）</div>
+    <div class="sec-sub">如「按最低基数交 <strong>照样被点名</strong>」：默认全部走干净裸字、以主高亮色为主（紫/黄），红色仅极少数痛点词点缀。</div>
+    <div class="grid" id="gridBase"></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="pill-ok">全部已实装</span> 二、已新增实装的动画 / 模式（char_wave / tracking_snap / bounce_drop 等）</div>
+    <div class="sec-sub">已去掉你不要的 skew_slide 和 step_qa；以下全部已写入 <code>engine/subtitle_engine.js</code> 并接入自动轮换。</div>
+    <div class="grid" id="gridApproved"></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="pill-ok">全部已实装 · 3种前端高定样式</span> 三、已实装的高阶前端视觉样式（渐进染色 / SVG手绘弧线 / 立体叠影）</div>
+    <div class="sec-sub">已删掉你不要的斜角光刀、雾感透底和液态扫光；以下 3 个已全部写入 <code>engine/subtitle_engine.js</code> 并接入自动编排。</div>
+    <div class="grid" id="gridStyles"></div>
+  </div>
+</div>
+
+<script>
+function setSkin(s) {
+  document.body.className = s === "jack" ? "skin-jack" : "skin-h";
+  document.getElementById("btnJack").className = "skin-btn" + (s === "jack" ? " active-jack" : "");
+  document.getElementById("btnH").className = "skin-btn" + (s === "h" ? " active-h" : "");
+}
+const clamp = (v, a=0, b=1) => Math.max(a, Math.min(b, v));
+const eCubic = x => 1 - Math.pow(1 - clamp(x), 3);
+const eBack = x => { const t = clamp(x), c1 = 1.6, c3 = c1 + 1; return 1 + c3 * Math.pow(t-1,3) + c1 * Math.pow(t-1,2); };
+
+const DATA = {
+  approved: [
+    { id: "ap1", code: "box_highlight", name: "实色高光块（全片最多 1–2 次）", desc: "唯一带底块的关键词点睛样式，仅最重爆点偶尔用，绝不满屏滥用。",
+      render: (el, t) => { const p = eBack((t-0.15)/0.25); el.innerHTML = `<div class="sub-txt" style="font-size:24px;margin-top:20px;">直接筛出<span class="kw-box" style="transform:scale(${0.75+0.25*p});opacity:${clamp((t-0.15)/0.1)}">采购决策人</span></div>`; }},
+    { id: "ap2", code: "counter_punch", name: "上下巨型数字冲击（纯裸字）", desc: "上行超大主色数字炸出，下行精炼结论，适合一切数据句。",
+      render: (el, t) => { const p1 = eBack(t/0.24), p2 = eCubic((t-0.35)/0.22); el.innerHTML = `<div class="sub-txt"><div style="font-family:'Avenir Next',sans-serif;font-size:50px;color:var(--c-acc-txt);line-height:1;transform:scale(${0.75+0.25*p1});opacity:${clamp(t/0.1)}">733 封</div><div style="font-size:20px;margin-top:10px;opacity:${clamp((t-0.35)/0.15)};transform:translateY(${(1-p2)*10}px)">群发出去只打开了 19 封</div></div>`; }},
+    { id: "ap3", code: "type_reveal", name: "逐字快切打字机（纯裸字）", desc: "按字极速蹦出，适合数据揭秘与客观陈述。",
+      render: (el, t) => { const s = "海关有记录，一年几个柜一翻就知道"; const n = Math.min(s.length, Math.floor(t * 15)); el.innerHTML = `<div class="sub-txt" style="font-size:22px;margin-top:24px;">${s.slice(0,n)}</div>`; }},
+    { id: "ap5", code: "word_cascade", name: "逐词咬字弹入（纯裸字放大）", desc: "按词组依次弹入，关键词直接放大变主色，无背景色块。",
+      render: (el, t) => {
+        const ws = [
+          { t: "第二件", hi: false },
+          { t: "别加前台", hi: true },
+          { t: "直接筛采购", hi: false }
+        ];
+        el.innerHTML = `<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:baseline;margin-top:18px;">${ws.map((w,i)=>{
+          const lt = t - i * 0.28; if (lt < 0) return "";
+          const p = eBack(lt/0.20);
+          return `<span class="sub-txt" style="font-size:${w.hi?32:21}px;color:${w.hi?'var(--c-acc-txt)':'var(--c-text)'};opacity:${clamp(lt/0.08)};transform:translateY(${(1-p)*14}px)">${w.t}</span>`;
+        }).join("")}</div>`;
+      }},
+    { id: "ap6", code: "stamp_drop", name: "印章干脆重落（纯裸字）", desc: "短痛点 0.14s 干脆砸下并带微回弹，纯裸大字不套底框（少数痛点用红）。",
+      render: (el, t) => { const p = eCubic(t/0.14); const b = t > 0.14 && t < 0.24 ? Math.sin((t-0.14)*Math.PI*10)*2 : 0; el.innerHTML = `<div class="sub-txt" style="font-size:36px;margin-top:16px;opacity:${clamp(t/0.05)};transform:scale(${1.65-0.65*p}) translateY(${b}px);color:var(--c-dan-txt)">用不了直接删</div>`; }},
+    { id: "c1", code: "char_wave", name: "逐字波浪轻跃（已实装）", desc: "每个字间隔 0.04s 依次轻快弹起，支持句内放大主色词。",
+      render: (el, t) => {
+        const parts = [{s:"先看",hi:false},{s:"海关记录",hi:true},{s:"再加人",hi:false}];
+        let idx = 0;
+        const html = parts.map(pt => [...pt.s].map(ch => {
+          const lt = t - (idx++) * 0.045;
+          if (lt < 0) return `<span style="opacity:0">${ch}</span>`;
+          const p = eBack(lt / 0.22);
+          return `<span style="display:inline-block;font-size:${pt.hi?34:22}px;color:${pt.hi?'var(--c-acc-txt)':'var(--c-text)'};opacity:${clamp(lt/0.08)};transform:translateY(${(1-p)*22}px)">${ch}</span>`;
+        }).join("")).join("");
+        el.innerHTML = `<div class="sub-txt" style="margin-top:20px;">${html}</div>`;
+      }},
+    { id: "c2", code: "tracking_snap", name: "字距收拢聚焦（已实装）", desc: "文字先拉开字距再 0.28s 利落收拢聚焦，克制高级。",
+      render: (el, t) => {
+        const p = eCubic(t / 0.28);
+        el.innerHTML = `<div class="sub-txt" style="font-size:23px;margin-top:22px;opacity:${clamp(t/0.12)};letter-spacing:${((1-p)*14).toFixed(1)}px;">不是没客户，是<span class="kw-txt">没找对人</span></div>`;
+      }},
+    { id: "c5", code: "bounce_drop", name: "顶降轻弹落位（已实装）", desc: "文字从上方轻快落下带微弹性定格，与上浮形成反向节奏。",
+      render: (el, t) => {
+        const p = eBack(t / 0.24);
+        el.innerHTML = `<div class="sub-txt" style="font-size:23px;margin-top:20px;opacity:${clamp(t/0.1)};transform:translateY(${((1-p)*-28).toFixed(1)}px)">一键批量核验<span class="kw-txt">WhatsApp</span></div>`;
+      }},
+  ],
+  styles: [
+    { id: "st3", code: "wave_underline_svg", name: "SVG 手绘弧线笔触划过（已实装）", desc: "用 SVG stroke-dashoffset 在核心词下方灵动手绘一道弧线笔触。",
+      render: (el, t) => {
+        const p = eCubic((t - 0.18) / 0.45);
+        const off = (1 - p) * 240;
+        el.innerHTML = `<div class="sub-txt" style="font-size:22px;margin-top:16px;">不是没人回，是<span style="position:relative;display:inline-block;color:var(--c-acc-txt);font-size:32px;margin:0 4px;">找错了人<svg viewBox="0 0 220 22" style="position:absolute;left:-4px;bottom:-12px;width:calc(100% + 8px);height:16px;overflow:visible;"><path d="M4 15 Q 110 2, 216 12" fill="none" stroke="var(--c-acc-bg)" stroke-width="5" stroke-linecap="round" stroke-dasharray="240" stroke-dashoffset="${off.toFixed(1)}"/></svg></span></div>`;
+      }},
+    { id: "st5", code: "kinetic_shadow_layer", name: "多层立体错位叠影字（已实装）", desc: "核心大字背后拖出 2 层半透明主色立体错位叠影，杂志海报级质感。",
+      render: (el, t) => {
+        const p = eBack(t / 0.26);
+        const d1 = (4 * p).toFixed(1), d2 = (8 * p).toFixed(1);
+        el.innerHTML = `<div class="sub-txt" style="font-size:21px;margin-top:14px;">传统盲发打开率<div style="font-size:40px;color:#FFFFFF;margin-top:2px;-webkit-text-stroke:1px rgba(15,12,38,0.9);text-shadow:${d1}px ${d1}px 0 var(--c-acc-bg), ${d2}px ${d2}px 0 rgba(108,77,255,0.35);">仅 2.6%</div></div>`;
+      }},
+  ],
+  base: [
+    { id: "b1", code: "staggered", name: "错落双色 · 句内放大裸字", desc: "如「按最低基数交 照样被点名」：普通词小字 + 核心词放大变主色，顶对齐绝不挤跳！",
+      render: (el, t) => {
+        const p1 = eBack(t/0.22), lt2 = t - 0.75;
+        const p2 = eCubic(lt2/0.22);
+        el.innerHTML = `<div style="width:94%;display:flex;flex-direction:column;gap:12px;">
+          <div class="sub-txt" style="font-size:21px;text-align:left;opacity:${clamp(t/0.1)};transform:translateY(${(1-p1)*12}px)">按最低基数交<span class="kw-txt">照样被点名</span></div>
+          ${lt2 >= 0 ? `<div class="sub-txt" style="font-size:21px;text-align:right;opacity:${clamp(lt2/0.1)};transform:scale(${1.22-0.22*p2})">我们直接标出<span class="kw-txt">哪些是通的</span></div>` : ""}
+        </div>`;
+      }},
+    { id: "b2", code: "stack_clear", name: "阶梯堆叠 · 句内放大裸字", desc: "1→2→3 依次往下长（顶对齐不挤跳），关键词裸字明显放大变主色。",
+      render: (el, t) => {
+        const ls = [
+          `第一，先看<span class="kw-txt" style="font-size:1.55em;">买不买</span>`,
+          `第二，直接<span class="kw-txt" style="font-size:1.55em;">筛采购</span>`,
+          `第三，验通<span class="kw-txt" style="font-size:1.55em;">WhatsApp</span>`
+        ];
+        el.innerHTML = `<div style="display:flex;flex-direction:column;gap:6px;width:92%;">${ls.map((s,i)=>{
+          const lt = t - i * 0.55; if (lt < 0) return "";
+          const p = eBack(lt/0.22);
+          return `<div class="sub-txt" style="font-size:18px;text-align:left;padding-left:${i*14}px;opacity:${clamp(lt/0.12)};transform:translateY(${(1-p)*10}px)">${s}</div>`;
+        }).join("")}</div>`;
+      }},
+    { id: "b3", code: "flash_relay", name: "单句极速接力 · 句内放大裸字", desc: "快嘴短句，一句接一句干脆切换，核心词放大变主色。",
+      render: (el, t) => {
+        const idx = t < 1.2 ? 0 : 1, lt = idx === 0 ? t : t - 1.2, p = eBack(lt/0.2);
+        const h = idx === 0 ? `别再<span class="kw-txt">盲发邮件</span>` : `先看<span class="kw-txt">海关记录</span>`;
+        el.innerHTML = `<div class="sub-txt" style="font-size:23px;margin-top:18px;opacity:${clamp(lt/0.1)};transform:translateY(${(1-p)*14}px)">${h}</div>`;
+      }},
+    { id: "b4", code: "kinetic_pop", name: "居中蹦词（纯裸大字）", desc: "超大词居中重击砸入，默认主高亮色，仅极强痛点才用红。",
+      render: (el, t) => { const p = eCubic(t/0.2); el.innerHTML = `<div class="sub-txt" style="font-size:38px;margin-top:16px;opacity:${clamp(t/0.08)};transform:scale(${1.38-0.38*p});color:var(--c-dan-txt)">全白干！</div>`; }},
+    { id: "b5", code: "tag_burst", name: "概念标签阵列（偶尔用）", desc: "快速抛 3–4 个概念词时偶尔用，不与常规口播混用。",
+      render: (el, t) => {
+        const ts = ["查提单", "锁采购", "验活号", "直接聊"];
+        el.innerHTML = `<div style="display:flex;flex-wrap:wrap;justify-content:center;margin-top:12px;">${ts.map((s,i)=>{
+          const lt = t - i * 0.35; if (lt < 0) return "";
+          const p = eCubic(lt/0.18);
+          return `<span class="tag-p" style="opacity:${clamp(lt/0.08)};transform:scale(${1.3-0.3*p})">${s}</span>`;
+        }).join("")}</div>`;
+      }},
+    { id: "b6", code: "clean_anchor", name: "极简底栏稳态（纯裸字）", desc: "I2 全屏图卡时段自动降噪，克制不抢镜。",
+      render: (el, t) => { el.innerHTML = `<div class="sub-txt" style="font-size:19px;font-weight:700;margin-top:28px;opacity:${clamp(t/0.18)}">高密度图卡时段自动降噪为极简稳态字幕</div>`; }},
+  ]
+};
+
+function mount(id, list) {
+  const g = document.getElementById(id);
+  list.forEach(item => {
+    const c = document.createElement("div");
+    c.className = "demo-card";
+    c.innerHTML = `<div class="demo-stage" id="${item.id}"></div><div class="demo-meta"><span class="demo-name">${item.name}</span><span class="demo-code">${item.code}</span></div><div class="demo-desc">${item.desc}</div>`;
+    g.appendChild(c);
+  });
+}
+mount("gridApproved", DATA.approved);
+mount("gridStyles", DATA.styles);
+mount("gridBase", DATA.base);
+
+const all = [...DATA.approved, ...DATA.styles, ...DATA.base];
+const t0 = performance.now();
+(function loop(now) {
+  const t = ((now - t0) / 1000) % 2.6;
+  all.forEach(d => d.render(document.getElementById(d.id), t));
+  requestAnimationFrame(loop);
+})(t0);
+</script>
+</body>
+</html>
