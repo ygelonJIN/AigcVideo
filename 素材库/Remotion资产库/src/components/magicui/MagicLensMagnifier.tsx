@@ -16,7 +16,7 @@ import {
 
 export const MagicLensMagnifierSchema = z.object({
   theme: ThemeIdSchema.default("jack_purple"),
-  transparentBg: z.boolean().default(false),
+  transparentBg: z.boolean().default(true),
   url: z.string().default("app.tradesail.io/customs-audit"),
   heading: z.string().default("光学放大镜 · 锁定关键提单数据"),
   rows: z

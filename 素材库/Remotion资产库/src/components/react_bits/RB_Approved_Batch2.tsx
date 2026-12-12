@@ -16,7 +16,7 @@ import {
 
 const Base = {
   theme: ThemeIdSchema.default("jack_purple"),
-  transparentBg: z.boolean().default(false),
+  transparentBg: z.boolean().default(true),
 };
 
 // A38 (原 RB39): TextPressure 字重字宽呼吸挤压动态字
@@ -88,6 +88,7 @@ export const RB39TextPressure: React.FC<z.infer<typeof RB39TextPressureSchema>> 
 // A39 (原 RB53): StaggeredMenu 斜切色块幕布拉出全屏大纲
 export const RB53StaggeredMenuSchema = z.object({
   ...Base,
+  transparentBg: z.boolean().default(false),
   items: z.array(z.string()).default(["01 / 打破信息差", "02 / 锁死决策人", "03 / 合规拿大单"]),
 });
 export const RB53StaggeredMenu: React.FC<z.infer<typeof RB53StaggeredMenuSchema>> = ({

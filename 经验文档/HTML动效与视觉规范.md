@@ -30,7 +30,7 @@
 
 ### 2. 组件「资产库直选复用，不再每期现写」铁律
 - **彻底从现有资产库挑现成组件**：日常视频组件 **100% 从 `素材库/Remotion资产库/`（索引 `registry.json`，当前共 64 个已审定组件）直接挑选并修改文案/数据/主题参数复用**，不再每期现写一次性的 HTML 动效卡片；
-- **多皮肤与全透明直出**：Remotion 资产库内置三套皮肤 Token（`editorial_gold` / `jack_purple` / `apple_dark`）与 `transparentBg` 透明开关（纯浮空层默认 `true`，实体卡片/手机默认 `false` 且支持一键切透明），通过 `engine/build_video.py` 的 `remotionLayers` 自动渲染 ProRes 4444 透明 `.mov` 并缩放锚定进 `y: 430–1080px` 安全区（`centerY: 755`）；
+- **多皮肤与全透明直出（两头通吃铁律）**：Remotion 资产库内置三套皮肤 Token（`editorial_gold` / `jack_purple` / `apple_dark`），且 **除全屏扫屏转场（`A39`）外，全库 63 个组件及后续新增组件一律默认 `transparentBg: true`**——卡片/手机/图表本体不透明、外围 `1080×1920` 画布默认全透明，**既能直接叠在真人/B-roll 上，也能直接放到全屏 HTML 背景页上**（卡片外悬空大字统一用 `#FFFFFF`/`#F8FAFC` 配投影，严禁随 `t.ink` 变黑）。通过 `engine/build_video.py` 的 `remotionLayers` 自动渲染 ProRes 4444 透明 `.mov` 并缩放锚定进 `y: 430–1080px` 安全区（`centerY: 755`）；
 - **固定基础包装件保留**：仅精品流开场封面（`style_H/intro_cover.html`）、A3 片尾（`style_H/outro_discuss.html`）、通用常驻顶栏（`tpl_top_title.html`）、公共字幕引擎（`engine/subtitle_engine.js`），以及 `jack快速` 干净浏览器真图框（`jack_fast/tpl_jack_fast.html` 中的 `I1/I2/I3`）继续保留复用。
 
 ## 公共动态字幕动画库（`engine/subtitle_engine.js` · 持续扩充）

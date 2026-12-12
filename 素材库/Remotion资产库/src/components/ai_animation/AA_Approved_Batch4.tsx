@@ -7,7 +7,7 @@ import { StageShell, clamp } from "./_shared";
 /* ==================== A43 (原 AA91): 3 层 3D 视差产品窗口错位浮起 ==================== */
 export const AA91ParallaxWindowStackSchema = z.object({
   theme: ThemeIdSchema.default("apple_dark"),
-  transparentBg: z.boolean().default(false),
+  transparentBg: z.boolean().default(true),
   eyebrow: z.string().default("PARALLAX WORKSPACE"),
   windows: z
     .array(z.object({ app: z.string(), title: z.string(), metric: z.string(), delta: z.string() }))
@@ -85,7 +85,7 @@ export const AA91ParallaxWindowStack: React.FC<z.infer<typeof AA91ParallaxWindow
 /* ==================== A44 (原 AA104): 需求输入 → 瞬间生成标准方案 ==================== */
 export const AA104PromptToOutputCardSchema = z.object({
   theme: ThemeIdSchema.default("editorial_gold"),
-  transparentBg: z.boolean().default(false),
+  transparentBg: z.boolean().default(true),
   promptText: z.string().default("我想把个人手艺升级成正规高客单企业"),
   outputs: z.array(z.string()).default(["01 企业主体 + 对公财税全包", "02 高溢价产品矩阵与官网背书", "03 标准化 SOP 交付与合同风控"]),
 });
@@ -133,7 +133,7 @@ export const AA104PromptToOutputCard: React.FC<z.infer<typeof AA104PromptToOutpu
 /* ==================== A45 (原 AA106): 高定对公电子发票/结算单 ==================== */
 export const AA106InvoicePaymentPaidSchema = z.object({
   theme: ThemeIdSchema.default("jack_purple"),
-  transparentBg: z.boolean().default(false),
+  transparentBg: z.boolean().default(true),
   invoiceNo: z.string().default("INV-2026-0891"),
   client: z.string().default("华东精密制造集团有限公司"),
   amount: z.string().default("¥286,000.00"),
@@ -218,7 +218,7 @@ export const AA106InvoicePaymentPaid: React.FC<z.infer<typeof AA106InvoicePaymen
 /* ==================== A46 (原 AA115): 专业版能力对比矩阵 ==================== */
 export const AA115ChecklistCompareProSchema = z.object({
   theme: ThemeIdSchema.default("jack_purple"),
-  transparentBg: z.boolean().default(false),
+  transparentBg: z.boolean().default(true),
   title: z.string().default("为什么大客户只选正规企业"),
   rows: z
     .array(z.object({ dim: z.string(), solo: z.boolean(), corp: z.boolean() }))
@@ -271,7 +271,7 @@ export const AA115ChecklistComparePro: React.FC<z.infer<typeof AA115ChecklistCom
 /* ==================== A47 (原 AA119): 多层企业风控盾牌核验 ==================== */
 export const AA119SecurityShieldCheckSchema = z.object({
   theme: ThemeIdSchema.default("apple_dark"),
-  transparentBg: z.boolean().default(false),
+  transparentBg: z.boolean().default(true),
   title: z.string().default("四重企业合规安全盾"),
   checks: z.array(z.string()).default(["工商主体合法合规", "公私账彻底隔离", "专票税务全流程", "法务合同兜底"]),
 });
@@ -294,7 +294,7 @@ export const AA119SecurityShieldCheck: React.FC<z.infer<typeof AA119SecurityShie
           <path d="M120 12 L220 52 L220 132 C220 198 176 238 120 258 C64 238 20 198 20 132 L20 52 Z" fill={t.accent} stroke={t.accentSecondary} strokeWidth={8} />
           <path d="M80 136 L110 166 L166 102" fill="none" stroke="#FFFFFF" strokeWidth={16} strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-        <div style={{ fontSize: 50, fontWeight: 900, color: transparentBg ? t.ink : "#F8FAFC", marginBottom: 38 }}>{title}</div>
+        <div style={{ fontSize: 50, fontWeight: 900, color: "#F8FAFC", textShadow: "0 4px 18px rgba(0, 0, 0, 0.85)", marginBottom: 38 }}>{title}</div>
         <div style={{ width: "100%", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 22 }}>
           {checks.map((ck, idx) => {
             const sp = spring({ frame: frame - (16 + idx * 10), fps, config: { damping: 14, stiffness: 170 } });

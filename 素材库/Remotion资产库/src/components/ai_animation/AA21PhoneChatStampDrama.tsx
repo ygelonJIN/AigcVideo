@@ -6,7 +6,7 @@ import { StageShell, clamp } from "./_shared";
 
 export const AA21PhoneChatStampDramaSchema = z.object({
   theme: ThemeIdSchema.default("editorial_gold"),
-  transparentBg: z.boolean().default(false),
+  transparentBg: z.boolean().default(true),
   contactName: z.string().default("大客户采购总监"),
   messages: z
     .array(z.object({ fromSelf: z.boolean(), text: z.string() }))

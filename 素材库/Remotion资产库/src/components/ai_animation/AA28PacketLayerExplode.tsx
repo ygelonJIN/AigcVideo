@@ -6,7 +6,7 @@ import { StageShell } from "./_shared";
 
 export const AA28PacketLayerExplodeSchema = z.object({
   theme: ThemeIdSchema.default("apple_dark"),
-  transparentBg: z.boolean().default(false),
+  transparentBg: z.boolean().default(true),
   kicker: z.string().default("3D LAYER EXPLODE · PROTOCOL STACK"),
   title: z.string().default("全包企业化四层封装拆解"),
   layers: z
@@ -54,7 +54,7 @@ export const AA28PacketLayerExplode: React.FC<AA28PacketLayerExplodeProps> = ({
           style={{
             fontSize: 52,
             fontWeight: 900,
-            color: transparentBg ? t.ink : "#F8FAFC",
+            color: "#F8FAFC", textShadow: "0 4px 18px rgba(0, 0, 0, 0.85)",
           }}
         >
           {title}

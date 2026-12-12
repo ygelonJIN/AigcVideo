@@ -6,7 +6,7 @@ import { StageShell, clamp } from "./_shared";
 
 export const AA01StackedDataDeckSchema = z.object({
   theme: ThemeIdSchema.default("apple_dark"),
-  transparentBg: z.boolean().default(false),
+  transparentBg: z.boolean().default(true),
   eyebrow: z.string().default("STACKED DATA DECK"),
   headline: z.string().default("3组真实数据看懂增长拐点"),
   cards: z
@@ -93,7 +93,7 @@ export const AA01StackedDataDeck: React.FC<AA01StackedDataDeckProps> = ({
             fontSize: 52,
             fontWeight: 900,
             lineHeight: 1.18,
-            color: transparentBg ? t.ink : "#F8FAFC",
+            color: "#F8FAFC", textShadow: "0 4px 18px rgba(0, 0, 0, 0.85)",
           }}
         >
           {headline}

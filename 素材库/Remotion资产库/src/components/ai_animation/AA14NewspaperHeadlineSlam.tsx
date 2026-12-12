@@ -6,7 +6,7 @@ import { StageShell, clamp } from "./_shared";
 
 export const AA14NewspaperHeadlineSlamSchema = z.object({
   theme: ThemeIdSchema.default("editorial_gold"),
-  transparentBg: z.boolean().default(false),
+  transparentBg: z.boolean().default(true),
   masthead: z.string().default("THE ENTERPRISE DAILY"),
   issue: z.string().default("NO. 2026 · SPECIAL REPORT"),
   headline: z.string().default("90%手艺人卡死在\n个人接单天花板"),

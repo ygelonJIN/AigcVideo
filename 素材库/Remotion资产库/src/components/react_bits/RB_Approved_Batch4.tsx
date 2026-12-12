@@ -16,7 +16,7 @@ import {
 
 const Base = {
   theme: ThemeIdSchema.default("apple_dark"),
-  transparentBg: z.boolean().default(false),
+  transparentBg: z.boolean().default(true),
 };
 
 // RB93: SloshGauge 液态晃动水位仪表

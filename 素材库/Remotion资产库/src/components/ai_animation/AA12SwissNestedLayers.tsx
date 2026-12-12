@@ -6,7 +6,7 @@ import { StageShell } from "./_shared";
 
 export const AA12SwissNestedLayersSchema = z.object({
   theme: ThemeIdSchema.default("editorial_gold"),
-  transparentBg: z.boolean().default(false),
+  transparentBg: z.boolean().default(true),
   kicker: z.string().default("FIG. 05 / NESTED ARCHITECTURE"),
   title: z.string().default("三层企业护城河剖视图"),
   layers: z
@@ -68,7 +68,7 @@ export const AA12SwissNestedLayers: React.FC<AA12SwissNestedLayersProps> = ({
           style={{
             fontSize: 54,
             fontWeight: 900,
-            color: transparentBg ? t.ink : "#F8FAFC",
+            color: "#F8FAFC", textShadow: "0 4px 18px rgba(0, 0, 0, 0.85)",
             marginBottom: 42,
           }}
         >

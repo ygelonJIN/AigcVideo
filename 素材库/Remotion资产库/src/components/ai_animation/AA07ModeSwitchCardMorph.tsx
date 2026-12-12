@@ -6,7 +6,7 @@ import { StageShell } from "./_shared";
 
 export const AA07ModeSwitchCardMorphSchema = z.object({
   theme: ThemeIdSchema.default("editorial_gold"),
-  transparentBg: z.boolean().default(false),
+  transparentBg: z.boolean().default(true),
   modeALabel: z.string().default("个人散单模式"),
   modeBLabel: z.string().default("企业全包模式"),
   modeAItems: z.array(z.string()).default(["私账收款风险高", "大客户无法开发票", "停工就没有收入"]),

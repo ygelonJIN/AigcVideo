@@ -16,7 +16,7 @@ import {
 
 const BaseProps = {
   theme: ThemeIdSchema.default("apple_dark"),
-  transparentBg: z.boolean().default(false),
+  transparentBg: z.boolean().default(true),
 };
 
 // A07 (原 M15): 海外社媒/推特真实动态证明卡 (tweet-card.tsx)

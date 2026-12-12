@@ -16,7 +16,7 @@ import {
 
 export const MagicIPhoneShowcaseSchema = z.object({
   theme: ThemeIdSchema.default("jack_purple"),
-  transparentBg: z.boolean().default(false),
+  transparentBg: z.boolean().default(true),
   contactName: z.string().default("Ahmed · Dubai Procurement"),
   contactStatus: z.string().default("WhatsApp 已验通 · 在线"),
   messages: z

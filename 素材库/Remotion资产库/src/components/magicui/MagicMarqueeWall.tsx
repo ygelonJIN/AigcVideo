@@ -16,7 +16,7 @@ import {
 
 export const MagicMarqueeWallSchema = z.object({
   theme: ThemeIdSchema.default("apple_dark"),
-  transparentBg: z.boolean().default(false),
+  transparentBg: z.boolean().default(true),
   eyebrow: z.string().default("REAL CLIENT RESULTS"),
   heading: z.string().default("30+ 行业老板正在用这套打法"),
   row1: z

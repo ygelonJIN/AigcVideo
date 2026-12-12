@@ -6,7 +6,7 @@ import { StageShell } from "./_shared";
 
 export const AA19PhoneLockNotificationsSchema = z.object({
   theme: ThemeIdSchema.default("apple_dark"),
-  transparentBg: z.boolean().default(false),
+  transparentBg: z.boolean().default(true),
   timeText: z.string().default("09:41"),
   dateText: z.string().default("12月12日 星期六"),
   notifications: z

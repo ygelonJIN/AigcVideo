@@ -6,7 +6,7 @@ import { StageShell, clamp } from "./_shared";
 
 export const AA16EvidenceCorkboardSchema = z.object({
   theme: ThemeIdSchema.default("apple_dark"),
-  transparentBg: z.boolean().default(false),
+  transparentBg: z.boolean().default(true),
   caseTitle: z.string().default("CASE #04 · 利润流失真相追查"),
   clues: z
     .array(z.object({ code: z.string(), title: z.string(), detail: z.string() }))

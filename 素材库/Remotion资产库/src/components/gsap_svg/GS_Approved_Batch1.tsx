@@ -16,12 +16,12 @@ import {
 
 const BaseEditorial = {
   theme: ThemeIdSchema.default("editorial_gold"),
-  transparentBg: z.boolean().default(false),
+  transparentBg: z.boolean().default(true),
 };
 
 const BaseDark = {
   theme: ThemeIdSchema.default("apple_dark"),
-  transparentBg: z.boolean().default(false),
+  transparentBg: z.boolean().default(true),
 };
 
 // A58 (GS15): RoughBoxCallout 财务明细单 + 红笔手绘框死异常项

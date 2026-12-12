@@ -6,7 +6,7 @@ import { StageShell, clamp } from "./_shared";
 
 export const AA29ScholarNotebookCardSchema = z.object({
   theme: ThemeIdSchema.default("jack_purple"),
-  transparentBg: z.boolean().default(false),
+  transparentBg: z.boolean().default(true),
   chapterTag: z.string().default("NOTE #07 · 核心拆解笔记"),
   title: z.string().default("手艺人破局的 3 条铁律"),
   notes: z

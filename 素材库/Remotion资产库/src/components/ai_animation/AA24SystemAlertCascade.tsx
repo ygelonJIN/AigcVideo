@@ -6,7 +6,7 @@ import { StageShell, clamp } from "./_shared";
 
 export const AA24SystemAlertCascadeSchema = z.object({
   theme: ThemeIdSchema.default("apple_dark"),
-  transparentBg: z.boolean().default(false),
+  transparentBg: z.boolean().default(true),
   alerts: z
     .array(z.object({ code: z.string(), title: z.string(), msg: z.string() }))
     .default([

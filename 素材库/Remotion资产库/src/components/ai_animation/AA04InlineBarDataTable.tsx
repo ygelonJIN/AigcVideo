@@ -6,7 +6,7 @@ import { StageShell, clamp } from "./_shared";
 
 export const AA04InlineBarDataTableSchema = z.object({
   theme: ThemeIdSchema.default("apple_dark"),
-  transparentBg: z.boolean().default(false),
+  transparentBg: z.boolean().default(true),
   header: z.string().default("五维商业化能力评估"),
   subHeader: z.string().default("INLINE BAR BENCHMARK · 满格100分"),
   rows: z
@@ -77,7 +77,7 @@ export const AA04InlineBarDataTable: React.FC<AA04InlineBarDataTableProps> = ({
             style={{
               fontSize: 54,
               fontWeight: 900,
-              color: transparentBg ? t.ink : "#F8FAFC",
+              color: "#F8FAFC", textShadow: "0 4px 18px rgba(0, 0, 0, 0.85)",
             }}
           >
             {header}

@@ -6,7 +6,7 @@ import { StageShell } from "./_shared";
 
 export const AA13SwissDualColumnCompareSchema = z.object({
   theme: ThemeIdSchema.default("apple_dark"),
-  transparentBg: z.boolean().default(false),
+  transparentBg: z.boolean().default(true),
   kicker: z.string().default("FIG. 06 / DUAL COLUMN"),
   title: z.string().default("单兵作战 vs 全包企业化"),
   leftTitle: z.string().default("传统单干"),

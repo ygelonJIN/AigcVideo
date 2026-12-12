@@ -6,7 +6,7 @@ import { StageShell, clamp } from "./_shared";
 
 export const AA06AuroraTrackCarouselSchema = z.object({
   theme: ThemeIdSchema.default("jack_purple"),
-  transparentBg: z.boolean().default(false),
+  transparentBg: z.boolean().default(true),
   tag: z.string().default("AURORA FOCUS TRACK"),
   title: z.string().default("为什么专业手艺人必须"),
   highlightWord: z.string().default("产品化 + 公司化"),

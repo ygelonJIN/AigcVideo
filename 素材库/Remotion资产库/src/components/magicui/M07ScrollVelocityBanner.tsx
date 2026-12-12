@@ -15,7 +15,7 @@ import {
 
 export const M07ScrollVelocityBannerSchema = z.object({
   theme: ThemeIdSchema.default("jack_purple"),
-  transparentBg: z.boolean().default(false),
+  transparentBg: z.boolean().default(true),
   lineTop: z.string().default("直连采购 · 拒绝盲发 · 精准变现 · "),
   lineMid: z.string().default("DIRECT BUYER · ZERO MIDDLEMAN · "),
   lineBot: z.string().default("合规出海 · 拿大柜订单 · 高客单成交 · "),

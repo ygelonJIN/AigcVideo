@@ -6,7 +6,7 @@ import { StageShell, clamp } from "./_shared";
 
 export const AA22PhoneLandscapeDashSchema = z.object({
   theme: ThemeIdSchema.default("apple_dark"),
-  transparentBg: z.boolean().default(false),
+  transparentBg: z.boolean().default(true),
   dashTitle: z.string().default("LANDSCAPE TELEMETRY · 实时看板"),
   bars: z.array(z.number()).default([38, 52, 61, 74, 88, 96]),
   metricBig: z.string().default("99.4%"),

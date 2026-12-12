@@ -16,7 +16,7 @@ import {
 
 const Base = {
   theme: ThemeIdSchema.default("apple_dark"),
-  transparentBg: z.boolean().default(false),
+  transparentBg: z.boolean().default(true),
 };
 
 // A32 (原 RB02): SplitFlapText 机场航班机械翻牌字

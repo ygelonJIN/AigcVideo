@@ -7,7 +7,7 @@ import { StageShell, clamp } from "./_shared";
 /* ==================== A35 (原 AA33): 热敏小票逐行打印账单 ==================== */
 export const AA33ReceiptCostBreakdownSchema = z.object({
   theme: ThemeIdSchema.default("jack_purple"),
-  transparentBg: z.boolean().default(false),
+  transparentBg: z.boolean().default(true),
   storeName: z.string().default("手艺人隐形成本清单"),
   items: z
     .array(z.object({ label: z.string(), cost: z.string() }))
@@ -136,7 +136,7 @@ export const AA33ReceiptCostBreakdown: React.FC<z.infer<typeof AA33ReceiptCostBr
 /* ==================== A36 (原 AA48): 知识星云图谱多级辐射 ==================== */
 export const AA48PhoneKnowledgeNebulaSchema = z.object({
   theme: ThemeIdSchema.default("apple_dark"),
-  transparentBg: z.boolean().default(false),
+  transparentBg: z.boolean().default(true),
   coreNode: z.string().default("全包中枢"),
   satellites: z.array(z.string()).default(["工商主体", "财税合规", "合同风控", "品牌官网", "标准SOP", "线索增长"]),
 });
@@ -238,7 +238,7 @@ export const AA48PhoneKnowledgeNebula: React.FC<z.infer<typeof AA48PhoneKnowledg
 /* ==================== A37 (原 AA52): 90 秒数据纪录片横条竞速 ==================== */
 export const AA52DocumentaryStatBarSchema = z.object({
   theme: ThemeIdSchema.default("apple_dark"),
-  transparentBg: z.boolean().default(false),
+  transparentBg: z.boolean().default(true),
   kicker: z.string().default("DOCUMENTARY DATA RACE"),
   title: z.string().default("不同经营形态年均净利对比"),
   bars: z
@@ -312,7 +312,7 @@ export const AA52DocumentaryStatBar: React.FC<z.infer<typeof AA52DocumentaryStat
 /* ==================== A41 (原 AA86): 多屏幕斜切瀑布流演示 ==================== */
 export const AA86MultiScreenFlowSchema = z.object({
   theme: ThemeIdSchema.default("jack_purple"),
-  transparentBg: z.boolean().default(false),
+  transparentBg: z.boolean().default(true),
   title: z.string().default("全套企业数字化交付界面"),
   screens: z
     .array(z.object({ tag: z.string(), title: z.string(), stat: z.string() }))
@@ -335,7 +335,7 @@ export const AA86MultiScreenFlow: React.FC<z.infer<typeof AA86MultiScreenFlowSch
 
   return (
     <StageShell theme={theme} transparentBg={transparentBg} grid>
-      <div style={{ position: "absolute", top: 220, left: 60, right: 60, fontSize: 50, fontWeight: 900, color: transparentBg ? t.ink : "#F8FAFC" }}>
+      <div style={{ position: "absolute", top: 220, left: 60, right: 60, fontSize: 50, fontWeight: 900, color: "#F8FAFC", textShadow: "0 4px 18px rgba(0, 0, 0, 0.85)" }}>
         {title}
       </div>
       <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", justifyContent: "center", gap: 32, padding: "120px 64px 0" }}>

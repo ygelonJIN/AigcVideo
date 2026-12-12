@@ -6,7 +6,7 @@ import { StageShell } from "./_shared";
 
 export const AA05Coverflow3DStageSchema = z.object({
   theme: ThemeIdSchema.default("apple_dark"),
-  transparentBg: z.boolean().default(false),
+  transparentBg: z.boolean().default(true),
   eyebrow: z.string().default("3D CARD THEATER · COVERFLOW"),
   cards: z
     .array(
@@ -187,7 +187,7 @@ export const AA05Coverflow3DStage: React.FC<AA05Coverflow3DStageProps> = ({
           style={{
             fontSize: 36,
             fontWeight: 800,
-            color: transparentBg ? t.ink : "#F8FAFC",
+            color: "#F8FAFC", textShadow: "0 4px 18px rgba(0, 0, 0, 0.85)",
             textAlign: "center",
           }}
         >

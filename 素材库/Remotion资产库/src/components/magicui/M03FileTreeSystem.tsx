@@ -16,7 +16,7 @@ import {
 
 export const M03FileTreeSystemSchema = z.object({
   theme: ThemeIdSchema.default("jack_purple"),
-  transparentBg: z.boolean().default(false),
+  transparentBg: z.boolean().default(true),
   heading: z.string().default("交付给你一整套可落地的企业资产"),
   rootFolder: z.string().default("手艺人商业化全包交付/"),
   entries: z

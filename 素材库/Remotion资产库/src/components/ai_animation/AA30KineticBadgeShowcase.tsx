@@ -6,7 +6,7 @@ import { StageShell } from "./_shared";
 
 export const AA30KineticBadgeShowcaseSchema = z.object({
   theme: ThemeIdSchema.default("editorial_gold"),
-  transparentBg: z.boolean().default(false),
+  transparentBg: z.boolean().default(true),
   eyebrow: z.string().default("MILESTONE UNLOCKED"),
   badgeCode: z.string().default("PRO"),
   title: z.string().default("企业全包合规认证达成"),
@@ -120,7 +120,7 @@ export const AA30KineticBadgeShowcase: React.FC<AA30KineticBadgeShowcaseProps> =
           style={{
             fontSize: 54,
             fontWeight: 900,
-            color: transparentBg ? t.ink : "#F8FAFC",
+            color: "#F8FAFC", textShadow: "0 4px 18px rgba(0, 0, 0, 0.85)",
             textAlign: "center",
             marginBottom: 42,
           }}

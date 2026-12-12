@@ -6,7 +6,7 @@ import { StageShell, clamp } from "./_shared";
 
 export const AA03TrendSparklineCardSchema = z.object({
   theme: ThemeIdSchema.default("jack_purple"),
-  transparentBg: z.boolean().default(false),
+  transparentBg: z.boolean().default(true),
   badge: z.string().default("REVENUE VELOCITY"),
   title: z.string().default("企业化转型后月营收曲线"),
   peakLabel: z.string().default("峰值 ¥186万/月"),
