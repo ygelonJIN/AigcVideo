@@ -6,7 +6,8 @@
   "scripts": {
     "studio": "remotion studio",
     "render": "remotion render",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "lint:colors": "node scripts/lint_colors.mjs"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.290",

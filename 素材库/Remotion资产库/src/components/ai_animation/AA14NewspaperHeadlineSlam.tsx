@@ -5,7 +5,7 @@ import { FONT_MONO, THEMES, ThemeIdSchema } from "../../themes/tokens";
 import { StageShell, clamp } from "./_shared";
 
 export const AA14NewspaperHeadlineSlamSchema = z.object({
-  theme: ThemeIdSchema.default("editorial_gold"),
+  theme: ThemeIdSchema.default("jingpin"),
   transparentBg: z.boolean().default(true),
   masthead: z.string().default("THE ENTERPRISE DAILY"),
   issue: z.string().default("NO. 2026 · SPECIAL REPORT"),
@@ -62,12 +62,12 @@ export const AA14NewspaperHeadlineSlam: React.FC<AA14NewspaperHeadlineSlamProps>
           style={{
             position: "relative",
             width: "100%",
-            background: t.isDark ? "#F3EEE3" : "#FFFFFF",
-            color: "#181715",
+            background: t.paper,
+            color: t.paperInk,
             borderRadius: t.radiusInner,
             padding: "56px 52px 62px",
             boxShadow: "0 48px 110px rgba(0,0,0,0.65)",
-            border: "3px solid #181715",
+            border: `3px solid ${t.paperInk}`,
             transform: `scale(${scale}) rotate(${rot}deg)`,
             opacity: interpolate(slamSp, [0, 0.25], [0, 1], clamp),
           }}
@@ -76,12 +76,12 @@ export const AA14NewspaperHeadlineSlam: React.FC<AA14NewspaperHeadlineSlamProps>
           <div
             style={{
               textAlign: "center",
-              borderBottom: "6px double #181715",
+              borderBottom: `6px double ${t.paperInk}`,
               paddingBottom: 20,
               marginBottom: 22,
             }}
           >
-            <div style={{ fontFamily: FONT_MONO, fontSize: 18, letterSpacing: "0.26em", color: "#555" }}>
+            <div style={{ fontFamily: FONT_MONO, fontSize: 18, letterSpacing: "0.26em", color: t.inkMuted }}>
               {issue}
             </div>
             <div style={{ fontSize: 54, fontWeight: 900, letterSpacing: "0.06em", marginTop: 8 }}>
@@ -111,7 +111,7 @@ export const AA14NewspaperHeadlineSlam: React.FC<AA14NewspaperHeadlineSlamProps>
               display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
-              background: "rgba(255, 92, 77, 0.06)",
+              background: t.dangerSoft,
             }}
           >
             <div
@@ -134,9 +134,9 @@ export const AA14NewspaperHeadlineSlam: React.FC<AA14NewspaperHeadlineSlamProps>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 28, marginTop: 34 }}>
             {[0, 1].map((col) => (
               <div key={col} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-                <div style={{ height: 14, background: "#181715", opacity: 0.16, width: "100%" }} />
-                <div style={{ height: 14, background: "#181715", opacity: 0.14, width: "92%" }} />
-                <div style={{ height: 14, background: "#181715", opacity: 0.12, width: "78%" }} />
+                <div style={{ height: 14, background: t.paperInk, opacity: 0.16, width: "100%" }} />
+                <div style={{ height: 14, background: t.paperInk, opacity: 0.14, width: "92%" }} />
+                <div style={{ height: 14, background: t.paperInk, opacity: 0.12, width: "78%" }} />
               </div>
             ))}
           </div>

@@ -15,74 +15,8 @@ import {
 } from "../../themes/tokens";
 
 const Base = {
-  theme: ThemeIdSchema.default("jack_purple"),
+  theme: ThemeIdSchema.default("jack"),
   transparentBg: z.boolean().default(true),
-};
-
-// A38 (原 RB39): TextPressure 字重字宽呼吸挤压动态字
-export const RB39TextPressureSchema = z.object({
-  ...Base,
-  transparentBg: z.boolean().default(true),
-  word: z.string().default("IMPACT"),
-  chinese: z.string().default("三秒引爆强痛点"),
-});
-export const RB39TextPressure: React.FC<z.infer<typeof RB39TextPressureSchema>> = ({
-  theme,
-  transparentBg,
-  word,
-  chinese,
-}) => {
-  const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
-  const t = THEMES[theme];
-  const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-  const focus = (frame * 0.14) % word.length;
-  return (
-    <AbsoluteFill
-      style={{
-        backgroundColor: transparentBg ? "transparent" : t.bgCanvas,
-        justifyContent: "center",
-        alignItems: "center",
-        fontFamily: FONT_MONO,
-        opacity: exit,
-      }}
-    >
-      <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
-        {word.split("").map((ch, i) => {
-          const d = Math.abs(i - focus);
-          const sy = Math.max(0.85, 1.55 - d * 0.35);
-          return (
-            <span
-              key={i}
-              style={{
-                fontSize: 164,
-                fontWeight: 900,
-                color: d < 0.7 ? t.accent : "#FFFFFF",
-                transform: `scaleY(${sy})`,
-                display: "inline-block",
-              }}
-            >
-              {ch}
-            </span>
-          );
-        })}
-      </div>
-      <div
-        style={{
-          marginTop: 46,
-          fontFamily: FONT_DISPLAY,
-          fontSize: 52,
-          fontWeight: 900,
-          color: "#FFFFFF",
-        }}
-      >
-        {chinese}
-      </div>
-    </AbsoluteFill>
-  );
 };
 
 // A39 (原 RB53): StaggeredMenu 斜切色块幕布拉出全屏大纲

@@ -131,7 +131,7 @@ export const RB99CallChip: React.FC<z.infer<typeof RB99CallChipSchema>> = ({
           width: 880,
           padding: "32px 40px",
           borderRadius: t.radiusPill,
-          backgroundColor: "#121521",
+          backgroundColor: t.surfaceDark,
           border: `2.5px solid ${t.success}`,
           boxShadow: t.cardShadow,
           display: "flex",

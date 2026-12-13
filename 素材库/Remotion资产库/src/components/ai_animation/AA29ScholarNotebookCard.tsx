@@ -5,7 +5,7 @@ import { FONT_MONO, THEMES, ThemeIdSchema } from "../../themes/tokens";
 import { StageShell, clamp } from "./_shared";
 
 export const AA29ScholarNotebookCardSchema = z.object({
-  theme: ThemeIdSchema.default("jack_purple"),
+  theme: ThemeIdSchema.default("jack"),
   transparentBg: z.boolean().default(true),
   chapterTag: z.string().default("NOTE #07 · 核心拆解笔记"),
   title: z.string().default("手艺人破局的 3 条铁律"),
@@ -56,13 +56,13 @@ export const AA29ScholarNotebookCard: React.FC<AA29ScholarNotebookCardProps> = (
             width: "100%",
             minHeight: 1120,
             borderRadius: t.radiusCard,
-            background: t.isDark ? "#FBF8F1" : "#FFFDF7",
-            color: "#1E1D1A",
+            background: t.paper,
+            color: t.paperInk,
             backgroundImage:
-              "repeating-linear-gradient(to bottom, transparent 0px, transparent 62px, rgba(91,61,245,0.14) 63px)",
+              `repeating-linear-gradient(to bottom, transparent 0px, transparent 62px, ${t.gridColor} 63px)`,
             padding: "76px 56px 84px 104px",
             boxShadow: "0 44px 100px rgba(0,0,0,0.5)",
-            border: "2px solid rgba(30,29,26,0.18)",
+            border: `2px solid ${t.border}`,
             transform: `translateY(${interpolate(pageSp, [0, 1], [80, 0])}px) rotate(-1deg)`,
             opacity: pageSp,
           }}
@@ -90,7 +90,7 @@ export const AA29ScholarNotebookCard: React.FC<AA29ScholarNotebookCardProps> = (
               top: 0,
               bottom: 0,
               width: 3,
-              background: "rgba(255,92,77,0.45)",
+              background: t.dangerSoft,
             }}
           />
           {Array.from({ length: 12 }).map((_, idx) => (
@@ -103,7 +103,7 @@ export const AA29ScholarNotebookCard: React.FC<AA29ScholarNotebookCardProps> = (
                 width: 26,
                 height: 26,
                 borderRadius: "50%",
-                background: transparentBg ? "rgba(15, 23, 42, 0.72)" : t.bgCanvas,
+                background: transparentBg ? t.dimBackdrop : t.bgCanvas,
                 boxShadow: "inset 0 2px 5px rgba(0,0,0,0.45)",
               }}
             />
@@ -154,7 +154,7 @@ export const AA29ScholarNotebookCard: React.FC<AA29ScholarNotebookCardProps> = (
                     fontSize: 34,
                     fontWeight: 800,
                     lineHeight: 1.5,
-                    color: "#22211D",
+                    color: t.paperInk,
                     opacity: sp,
                     transform: `translateX(${interpolate(sp, [0, 1], [36, 0])}px)`,
                   }}
@@ -173,8 +173,8 @@ export const AA29ScholarNotebookCard: React.FC<AA29ScholarNotebookCardProps> = (
               bottom: -36,
               width: 440,
               padding: "32px 34px",
-              background: "#FEF08A",
-              color: "#1E1D1A",
+              background: t.highlight,
+              color: t.onHighlight,
               borderRadius: 8,
               boxShadow: "0 20px 44px rgba(0,0,0,0.32)",
               fontSize: 28,

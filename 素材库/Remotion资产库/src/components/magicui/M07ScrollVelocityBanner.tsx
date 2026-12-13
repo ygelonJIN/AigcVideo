@@ -14,7 +14,7 @@ import {
 } from "../../themes/tokens";
 
 export const M07ScrollVelocityBannerSchema = z.object({
-  theme: ThemeIdSchema.default("jack_purple"),
+  theme: ThemeIdSchema.default("jack"),
   transparentBg: z.boolean().default(true),
   lineTop: z.string().default("直连采购 · 拒绝盲发 · 精准变现 · "),
   lineMid: z.string().default("DIRECT BUYER · ZERO MIDDLEMAN · "),

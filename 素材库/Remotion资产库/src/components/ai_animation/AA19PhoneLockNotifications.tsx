@@ -53,7 +53,7 @@ export const AA19PhoneLockNotifications: React.FC<AA19PhoneLockNotificationsProp
             width: 680,
             height: 1380,
             borderRadius: 76,
-            background: "#0B0D14",
+            background: t.deviceBody,
             border: `10px solid ${t.borderStrong}`,
             boxShadow: `0 50px 120px rgba(0,0,0,0.65), 0 0 60px ${t.accentGlow}`,
             padding: "28px 28px",
@@ -67,7 +67,7 @@ export const AA19PhoneLockNotifications: React.FC<AA19PhoneLockNotificationsProp
             style={{
               position: "absolute",
               inset: 0,
-              background: `radial-gradient(circle at 25% 20%, ${t.accent} 0%, transparent 55%), radial-gradient(circle at 80% 75%, ${t.accentSecondary} 0%, transparent 52%), #0A0D18`,
+              background: `radial-gradient(circle at 25% 20%, ${t.accent} 0%, transparent 55%), radial-gradient(circle at 80% 75%, ${t.accentSecondary} 0%, transparent 52%), ${t.deviceScreen}`,
               opacity: 0.72,
             }}
           />
@@ -115,8 +115,8 @@ export const AA19PhoneLockNotifications: React.FC<AA19PhoneLockNotificationsProp
                   key={idx}
                   style={{
                     borderRadius: t.radiusCard,
-                    background: "rgba(255,255,255,0.94)",
-                    color: "#11131C",
+                    background: t.surface,
+                    color: t.ink,
                     padding: "26px 28px",
                     boxShadow: "0 18px 40px rgba(0,0,0,0.35)",
                     transform: `translateY(${interpolate(sp, [0, 1], [120, 0])}px) scale(${interpolate(sp, [0, 1], [0.88, 1])})`,
@@ -140,12 +140,12 @@ export const AA19PhoneLockNotifications: React.FC<AA19PhoneLockNotificationsProp
                     >
                       ● {n.app}
                     </span>
-                    <span style={{ fontFamily: FONT_MONO, fontSize: 20, color: "#64748B" }}>
+                    <span style={{ fontFamily: FONT_MONO, fontSize: 20, color: t.inkMuted }}>
                       {n.time}
                     </span>
                   </div>
                   <div style={{ fontSize: 30, fontWeight: 900, marginBottom: 6 }}>{n.title}</div>
-                  <div style={{ fontSize: 25, color: "#475569", lineHeight: 1.35 }}>{n.body}</div>
+                  <div style={{ fontSize: 25, color: t.inkSecondary, lineHeight: 1.35 }}>{n.body}</div>
                 </div>
               );
             })}

@@ -15,7 +15,7 @@ import {
 } from "../../themes/tokens";
 
 export const MagicLensMagnifierSchema = z.object({
-  theme: ThemeIdSchema.default("jack_purple"),
+  theme: ThemeIdSchema.default("jack"),
   transparentBg: z.boolean().default(true),
   url: z.string().default("app.tradesail.io/customs-audit"),
   heading: z.string().default("光学放大镜 · 锁定关键提单数据"),
@@ -82,9 +82,9 @@ export const MagicLensMagnifier: React.FC<MagicLensMagnifierProps> = ({
           gap: 10,
         }}
       >
-        <span style={{ width: 12, height: 12, borderRadius: "50%", backgroundColor: "#FF5F56" }} />
-        <span style={{ width: 12, height: 12, borderRadius: "50%", backgroundColor: "#FFBD2E" }} />
-        <span style={{ width: 12, height: 12, borderRadius: "50%", backgroundColor: "#27C93F" }} />
+        {t.windowDots.map((dot, idx) => (
+          <span key={idx} style={{ width: 12, height: 12, borderRadius: "50%", backgroundColor: dot }} />
+        ))}
         <span
           style={{
             marginLeft: 14,

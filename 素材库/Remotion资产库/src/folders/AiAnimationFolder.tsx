@@ -1,25 +1,14 @@
 import React from "react";
 import { Composition } from "remotion";
+import { SfxComposition } from "../utils/SfxComposition";
 import {
   AA01StackedDataDeck,
   AA01StackedDataDeckSchema,
 } from "../components/ai_animation/AA01StackedDataDeck";
 import {
-  AA03TrendSparklineCard,
-  AA03TrendSparklineCardSchema,
-} from "../components/ai_animation/AA03TrendSparklineCard";
-import {
-  AA04InlineBarDataTable,
-  AA04InlineBarDataTableSchema,
-} from "../components/ai_animation/AA04InlineBarDataTable";
-import {
   AA05Coverflow3DStage,
   AA05Coverflow3DStageSchema,
 } from "../components/ai_animation/AA05Coverflow3DStage";
-import {
-  AA06AuroraTrackCarousel,
-  AA06AuroraTrackCarouselSchema,
-} from "../components/ai_animation/AA06AuroraTrackCarousel";
 import {
   AA07ModeSwitchCardMorph,
   AA07ModeSwitchCardMorphSchema,
@@ -28,10 +17,6 @@ import {
   AA12SwissNestedLayers,
   AA12SwissNestedLayersSchema,
 } from "../components/ai_animation/AA12SwissNestedLayers";
-import {
-  AA13SwissDualColumnCompare,
-  AA13SwissDualColumnCompareSchema,
-} from "../components/ai_animation/AA13SwissDualColumnCompare";
 import {
   AA14NewspaperHeadlineSlam,
   AA14NewspaperHeadlineSlamSchema,
@@ -65,14 +50,8 @@ import {
   AA29ScholarNotebookCardSchema,
 } from "../components/ai_animation/AA29ScholarNotebookCard";
 import {
-  AA30KineticBadgeShowcase,
-  AA30KineticBadgeShowcaseSchema,
-} from "../components/ai_animation/AA30KineticBadgeShowcase";
-import {
   AA33ReceiptCostBreakdown,
   AA33ReceiptCostBreakdownSchema,
-  AA48PhoneKnowledgeNebula,
-  AA48PhoneKnowledgeNebulaSchema,
   AA52DocumentaryStatBar,
   AA52DocumentaryStatBarSchema,
   AA86MultiScreenFlow,
@@ -99,56 +78,44 @@ import {
   AA128PerspectiveCardFanSchema,
   AA135KnowledgeGraphCluster,
   AA135KnowledgeGraphClusterSchema,
-  AA138FinancialReportTable,
-  AA138FinancialReportTableSchema,
   AA139EditorialPullQuoteGrid,
   AA139EditorialPullQuoteGridSchema,
   AA140PatentCertShowcase,
   AA140PatentCertShowcaseSchema,
   AA164MindMapBranchGrow,
   AA164MindMapBranchGrowSchema,
-  AA167GroupedBarQuarter,
-  AA167GroupedBarQuarterSchema,
 } from "../components/ai_animation/AA_Approved_Batch5";
 
 export const AiAnimationApprovedItems: React.FC = () => {
   return (
     <>
-      <Composition id="A15-AAStackedDataDeck" component={AA01StackedDataDeck} schema={AA01StackedDataDeckSchema} defaultProps={AA01StackedDataDeckSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
-      <Composition id="A16-AATrendSparklineCard" component={AA03TrendSparklineCard} schema={AA03TrendSparklineCardSchema} defaultProps={AA03TrendSparklineCardSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <Composition id="A17-AAInlineBarDataTable" component={AA04InlineBarDataTable} schema={AA04InlineBarDataTableSchema} defaultProps={AA04InlineBarDataTableSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <Composition id="A18-AACoverflow3DStage" component={AA05Coverflow3DStage} schema={AA05Coverflow3DStageSchema} defaultProps={AA05Coverflow3DStageSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
-      <Composition id="A19-AAAuroraTrackCarousel" component={AA06AuroraTrackCarousel} schema={AA06AuroraTrackCarouselSchema} defaultProps={AA06AuroraTrackCarouselSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <Composition id="A20-AAModeSwitchCardMorph" component={AA07ModeSwitchCardMorph} schema={AA07ModeSwitchCardMorphSchema} defaultProps={AA07ModeSwitchCardMorphSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <Composition id="A21-AASwissNestedLayers" component={AA12SwissNestedLayers} schema={AA12SwissNestedLayersSchema} defaultProps={AA12SwissNestedLayersSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <Composition id="A22-AASwissDualColumnCompare" component={AA13SwissDualColumnCompare} schema={AA13SwissDualColumnCompareSchema} defaultProps={AA13SwissDualColumnCompareSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <Composition id="A23-AANewspaperHeadlineSlam" component={AA14NewspaperHeadlineSlam} schema={AA14NewspaperHeadlineSlamSchema} defaultProps={AA14NewspaperHeadlineSlamSchema.parse({})} durationInFrames={96} fps={30} width={1080} height={1920} />
-      <Composition id="A24-AAEvidenceCorkboard" component={AA16EvidenceCorkboard} schema={AA16EvidenceCorkboardSchema} defaultProps={AA16EvidenceCorkboardSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
-      <Composition id="A25-AAPhoneLockNotifications" component={AA19PhoneLockNotifications} schema={AA19PhoneLockNotificationsSchema} defaultProps={AA19PhoneLockNotificationsSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
-      <Composition id="A26-AAPhoneChatStampDrama" component={AA21PhoneChatStampDrama} schema={AA21PhoneChatStampDramaSchema} defaultProps={AA21PhoneChatStampDramaSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
-      <Composition id="A27-AAPhoneLandscapeDash" component={AA22PhoneLandscapeDash} schema={AA22PhoneLandscapeDashSchema} defaultProps={AA22PhoneLandscapeDashSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <Composition id="A28-AASystemAlertCascade" component={AA24SystemAlertCascade} schema={AA24SystemAlertCascadeSchema} defaultProps={AA24SystemAlertCascadeSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
-      <Composition id="A29-AAPacketLayerExplode" component={AA28PacketLayerExplode} schema={AA28PacketLayerExplodeSchema} defaultProps={AA28PacketLayerExplodeSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <Composition id="A30-AAScholarNotebookCard" component={AA29ScholarNotebookCard} schema={AA29ScholarNotebookCardSchema} defaultProps={AA29ScholarNotebookCardSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <Composition id="A31-AAKineticBadgeShowcase" component={AA30KineticBadgeShowcase} schema={AA30KineticBadgeShowcaseSchema} defaultProps={AA30KineticBadgeShowcaseSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <Composition id="A35-AAReceiptCostBreakdown" component={AA33ReceiptCostBreakdown} schema={AA33ReceiptCostBreakdownSchema} defaultProps={AA33ReceiptCostBreakdownSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <Composition id="A36-AAPhoneKnowledgeNebula" component={AA48PhoneKnowledgeNebula} schema={AA48PhoneKnowledgeNebulaSchema} defaultProps={AA48PhoneKnowledgeNebulaSchema.parse({})} durationInFrames={110} fps={30} width={1080} height={1920} />
-      <Composition id="A37-AADocumentaryStatBar" component={AA52DocumentaryStatBar} schema={AA52DocumentaryStatBarSchema} defaultProps={AA52DocumentaryStatBarSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <Composition id="A41-AAMultiScreenFlow" component={AA86MultiScreenFlow} schema={AA86MultiScreenFlowSchema} defaultProps={AA86MultiScreenFlowSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <Composition id="A43-AAParallaxWindowStack" component={AA91ParallaxWindowStack} schema={AA91ParallaxWindowStackSchema} defaultProps={AA91ParallaxWindowStackSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <Composition id="A44-AAPromptToOutputCard" component={AA104PromptToOutputCard} schema={AA104PromptToOutputCardSchema} defaultProps={AA104PromptToOutputCardSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <Composition id="A45-AAInvoicePaymentPaid" component={AA106InvoicePaymentPaid} schema={AA106InvoicePaymentPaidSchema} defaultProps={AA106InvoicePaymentPaidSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <Composition id="A46-AAChecklistComparePro" component={AA115ChecklistComparePro} schema={AA115ChecklistCompareProSchema} defaultProps={AA115ChecklistCompareProSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <Composition id="A47-AASecurityShieldCheck" component={AA119SecurityShieldCheck} schema={AA119SecurityShieldCheckSchema} defaultProps={AA119SecurityShieldCheckSchema.parse({})} durationInFrames={100} fps={30} width={1080} height={1920} />
-      <Composition id="A51-AABankWireTransferCard" component={AA121BankWireTransferCard} schema={AA121BankWireTransferCardSchema} defaultProps={AA121BankWireTransferCardSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <Composition id="A52-AAIsometricStackCards" component={AA126IsometricStackCards} schema={AA126IsometricStackCardsSchema} defaultProps={AA126IsometricStackCardsSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <Composition id="A53-AAPerspectiveCardFan" component={AA128PerspectiveCardFan} schema={AA128PerspectiveCardFanSchema} defaultProps={AA128PerspectiveCardFanSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <Composition id="A54-AAKnowledgeGraphCluster" component={AA135KnowledgeGraphCluster} schema={AA135KnowledgeGraphClusterSchema} defaultProps={AA135KnowledgeGraphClusterSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <Composition id="A55-AAFinancialReportTable" component={AA138FinancialReportTable} schema={AA138FinancialReportTableSchema} defaultProps={AA138FinancialReportTableSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <Composition id="A56-AAEditorialPullQuoteGrid" component={AA139EditorialPullQuoteGrid} schema={AA139EditorialPullQuoteGridSchema} defaultProps={AA139EditorialPullQuoteGridSchema.parse({})} durationInFrames={100} fps={30} width={1080} height={1920} />
-      <Composition id="A57-AAPatentCertShowcase" component={AA140PatentCertShowcase} schema={AA140PatentCertShowcaseSchema} defaultProps={AA140PatentCertShowcaseSchema.parse({})} durationInFrames={100} fps={30} width={1080} height={1920} />
-      <Composition id="A62-AAMindMapBranchGrow" component={AA164MindMapBranchGrow} schema={AA164MindMapBranchGrowSchema} defaultProps={AA164MindMapBranchGrowSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <Composition id="A63-AAGroupedBarQuarter" component={AA167GroupedBarQuarter} schema={AA167GroupedBarQuarterSchema} defaultProps={AA167GroupedBarQuarterSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A15-AAStackedDataDeck" component={AA01StackedDataDeck} schema={AA01StackedDataDeckSchema} defaultProps={AA01StackedDataDeckSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A18-AACoverflow3DStage" component={AA05Coverflow3DStage} schema={AA05Coverflow3DStageSchema} defaultProps={AA05Coverflow3DStageSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A20-AAModeSwitchCardMorph" component={AA07ModeSwitchCardMorph} schema={AA07ModeSwitchCardMorphSchema} defaultProps={AA07ModeSwitchCardMorphSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A21-AASwissNestedLayers" component={AA12SwissNestedLayers} schema={AA12SwissNestedLayersSchema} defaultProps={AA12SwissNestedLayersSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A23-AANewspaperHeadlineSlam" component={AA14NewspaperHeadlineSlam} schema={AA14NewspaperHeadlineSlamSchema} defaultProps={AA14NewspaperHeadlineSlamSchema.parse({})} durationInFrames={96} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A24-AAEvidenceCorkboard" component={AA16EvidenceCorkboard} schema={AA16EvidenceCorkboardSchema} defaultProps={AA16EvidenceCorkboardSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A25-AAPhoneLockNotifications" component={AA19PhoneLockNotifications} schema={AA19PhoneLockNotificationsSchema} defaultProps={AA19PhoneLockNotificationsSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A26-AAPhoneChatStampDrama" component={AA21PhoneChatStampDrama} schema={AA21PhoneChatStampDramaSchema} defaultProps={AA21PhoneChatStampDramaSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A27-AAPhoneLandscapeDash" component={AA22PhoneLandscapeDash} schema={AA22PhoneLandscapeDashSchema} defaultProps={AA22PhoneLandscapeDashSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A28-AASystemAlertCascade" component={AA24SystemAlertCascade} schema={AA24SystemAlertCascadeSchema} defaultProps={AA24SystemAlertCascadeSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A29-AAPacketLayerExplode" component={AA28PacketLayerExplode} schema={AA28PacketLayerExplodeSchema} defaultProps={AA28PacketLayerExplodeSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A30-AAScholarNotebookCard" component={AA29ScholarNotebookCard} schema={AA29ScholarNotebookCardSchema} defaultProps={AA29ScholarNotebookCardSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A35-AAReceiptCostBreakdown" component={AA33ReceiptCostBreakdown} schema={AA33ReceiptCostBreakdownSchema} defaultProps={AA33ReceiptCostBreakdownSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A37-AADocumentaryStatBar" component={AA52DocumentaryStatBar} schema={AA52DocumentaryStatBarSchema} defaultProps={AA52DocumentaryStatBarSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A41-AAMultiScreenFlow" component={AA86MultiScreenFlow} schema={AA86MultiScreenFlowSchema} defaultProps={AA86MultiScreenFlowSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A43-AAParallaxWindowStack" component={AA91ParallaxWindowStack} schema={AA91ParallaxWindowStackSchema} defaultProps={AA91ParallaxWindowStackSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A44-AAPromptToOutputCard" component={AA104PromptToOutputCard} schema={AA104PromptToOutputCardSchema} defaultProps={AA104PromptToOutputCardSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A45-AAInvoicePaymentPaid" component={AA106InvoicePaymentPaid} schema={AA106InvoicePaymentPaidSchema} defaultProps={AA106InvoicePaymentPaidSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A46-AAChecklistComparePro" component={AA115ChecklistComparePro} schema={AA115ChecklistCompareProSchema} defaultProps={AA115ChecklistCompareProSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A47-AASecurityShieldCheck" component={AA119SecurityShieldCheck} schema={AA119SecurityShieldCheckSchema} defaultProps={AA119SecurityShieldCheckSchema.parse({})} durationInFrames={100} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A51-AABankWireTransferCard" component={AA121BankWireTransferCard} schema={AA121BankWireTransferCardSchema} defaultProps={AA121BankWireTransferCardSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A52-AAIsometricStackCards" component={AA126IsometricStackCards} schema={AA126IsometricStackCardsSchema} defaultProps={AA126IsometricStackCardsSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A53-AAPerspectiveCardFan" component={AA128PerspectiveCardFan} schema={AA128PerspectiveCardFanSchema} defaultProps={AA128PerspectiveCardFanSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A54-AAKnowledgeGraphCluster" component={AA135KnowledgeGraphCluster} schema={AA135KnowledgeGraphClusterSchema} defaultProps={AA135KnowledgeGraphClusterSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A56-AAEditorialPullQuoteGrid" component={AA139EditorialPullQuoteGrid} schema={AA139EditorialPullQuoteGridSchema} defaultProps={AA139EditorialPullQuoteGridSchema.parse({})} durationInFrames={100} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A57-AAPatentCertShowcase" component={AA140PatentCertShowcase} schema={AA140PatentCertShowcaseSchema} defaultProps={AA140PatentCertShowcaseSchema.parse({})} durationInFrames={100} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A62-AAMindMapBranchGrow" component={AA164MindMapBranchGrow} schema={AA164MindMapBranchGrowSchema} defaultProps={AA164MindMapBranchGrowSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
     </>
   );
 };

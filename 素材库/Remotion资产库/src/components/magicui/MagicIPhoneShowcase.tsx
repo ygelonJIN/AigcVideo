@@ -15,7 +15,7 @@ import {
 } from "../../themes/tokens";
 
 export const MagicIPhoneShowcaseSchema = z.object({
-  theme: ThemeIdSchema.default("jack_purple"),
+  theme: ThemeIdSchema.default("jack"),
   transparentBg: z.boolean().default(true),
   contactName: z.string().default("Ahmed · Dubai Procurement"),
   contactStatus: z.string().default("WhatsApp 已验通 · 在线"),
@@ -80,7 +80,7 @@ export const MagicIPhoneShowcase: React.FC<MagicIPhoneShowcaseProps> = ({
           height: 1100,
           borderRadius: 72,
           padding: 18,
-          background: "linear-gradient(145deg, #3A3D4D 0%, #141620 45%, #2B2E3D 100%)",
+          background: `linear-gradient(145deg, ${t.deviceBezel} 0%, ${t.deviceBody} 45%, ${t.deviceBezel} 100%)`,
           boxShadow: `0 50px 120px rgba(0,0,0,0.75), 0 0 80px ${t.accentGlow}, inset 0 0 0 2px rgba(255,255,255,0.22)`,
           transform: `translateY(${interpolate(enter, [0, 1], [140, -30])}px) rotateY(${tiltY}deg) rotateX(${tiltX}deg) scale(${interpolate(enter, [0, 1], [0.85, 1])})`,
         }}
@@ -92,7 +92,7 @@ export const MagicIPhoneShowcase: React.FC<MagicIPhoneShowcaseProps> = ({
             width: "100%",
             height: "100%",
             borderRadius: 56,
-            backgroundColor: "#0B141A",
+            backgroundColor: t.deviceScreen,
             overflow: "hidden",
             display: "flex",
             flexDirection: "column",
@@ -117,7 +117,7 @@ export const MagicIPhoneShowcase: React.FC<MagicIPhoneShowcaseProps> = ({
           <div
             style={{
               padding: "74px 26px 20px",
-              backgroundColor: "#1F2C34",
+              backgroundColor: t.surfaceDark,
               borderBottom: "1px solid rgba(255,255,255,0.08)",
               display: "flex",
               alignItems: "center",
@@ -144,7 +144,7 @@ export const MagicIPhoneShowcase: React.FC<MagicIPhoneShowcaseProps> = ({
               <div style={{ fontSize: 24, fontWeight: 800, color: "#FFFFFF" }}>
                 {contactName}
               </div>
-              <div style={{ fontSize: 17, fontWeight: 700, color: "#25D366", marginTop: 3 }}>
+              <div style={{ fontSize: 17, fontWeight: 700, color: t.success, marginTop: 3 }}>
                 ● {contactStatus}
               </div>
             </div>
@@ -177,7 +177,7 @@ export const MagicIPhoneShowcase: React.FC<MagicIPhoneShowcaseProps> = ({
                     borderRadius: t.radiusInner,
                     borderBottomRightRadius: isMe ? 6 : 22,
                     borderBottomLeftRadius: isMe ? 22 : 6,
-                    backgroundColor: isMe ? "#005C4B" : "#202C33",
+                    backgroundColor: isMe ? t.accent : t.surfaceDark,
                     color: "#FFFFFF",
                     fontSize: 24,
                     lineHeight: 1.4,

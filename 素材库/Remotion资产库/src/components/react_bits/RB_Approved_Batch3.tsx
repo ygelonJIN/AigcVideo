@@ -15,7 +15,7 @@ import {
 
 // A42 (原 RB67): FerrofluidCore 磁流体黑科技脉动核心
 export const RB67FerrofluidCoreSchema = z.object({
-  theme: ThemeIdSchema.default("jack_purple"),
+  theme: ThemeIdSchema.default("jack"),
   transparentBg: z.boolean().default(true),
   coreNum: z.string().default("10×"),
   label: z.string().default("商业杠杆放大倍数"),
@@ -53,7 +53,7 @@ export const RB67FerrofluidCore: React.FC<z.infer<typeof RB67FerrofluidCoreSchem
           width: 520,
           height: 520,
           borderRadius: `${r1}% ${r2}% ${r3}% ${r4}% / ${r4}% ${r3}% ${r2}% ${r1}%`,
-          background: `radial-gradient(circle at 32% 28%, ${t.accentSecondary}, ${t.accent} 55%, #070812 100%)`,
+          background: `radial-gradient(circle at 32% 28%, ${t.accentSecondary}, ${t.accent} 55%, ${t.bgCanvas} 100%)`,
           boxShadow: t.showGlow && !transparentBg ? `0 0 90px ${t.accentGlow}` : t.cardShadow,
           display: "flex",
           flexDirection: "column",

@@ -76,7 +76,7 @@ export const RB02SplitFlapText: React.FC<z.infer<typeof RB02SplitFlapTextSchema>
                 width: 148,
                 height: 210,
                 borderRadius: t.radiusInner,
-                backgroundColor: "#141724",
+                backgroundColor: t.surfaceDark,
                 border: `${t.borderWidth}px solid ${locked ? t.accent : t.border}`,
                 boxShadow: t.cardShadow,
                 display: "flex",
@@ -96,7 +96,7 @@ export const RB02SplitFlapText: React.FC<z.infer<typeof RB02SplitFlapTextSchema>
                   right: 0,
                   top: "50%",
                   height: 3,
-                  backgroundColor: "#05060B",
+                  backgroundColor: t.bgCanvas,
                 }}
               />
             </div>

@@ -53,6 +53,7 @@ def render_html_to_video(
     bg_override: Optional[str] = None,
     config_path: Optional[Path] = None,
     audio_path: Optional[Path] = None,
+    premultiply: bool = False,
 ) -> None:
     if not html_path.exists():
         raise FileNotFoundError(f"找不到 HTML 文件: {html_path}")
@@ -76,11 +77,14 @@ def render_html_to_video(
             "-map", "0:v:0", "-map", "1:a:0",
             "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
         ] if audio_path is not None else []
+        vf_args = ["-vf", "premultiply=inplace=1"] if premultiply else []
         ffmpeg_cmd = [
             "ffmpeg", "-y",
             "-f", "image2pipe", "-vcodec", "png", "-r", str(fps), "-i", "-",
             *audio_inputs,
-            "-c:v", "prores_ks", "-profile:v", "4444", "-pix_fmt", "yuva444p10le",
+            *vf_args,
+            "-c:v", "prores_ks", "-profile:v", "4444", "-pix_fmt", "yuva444p10le", "-vendor", "apl0",
+            "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709",
             *audio_codec,
             "-movflags", "+faststart",
             str(output_path),
@@ -168,6 +172,7 @@ def main() -> None:
     parser.add_argument("--width", type=int, default=1080, help="画布宽度（默认 1080）")
     parser.add_argument("--height", type=int, default=1920, help="画布高度（默认 1920）")
     parser.add_argument("--transparent", action="store_true", help="输出透明通道 ProRes 4444 .mov")
+    parser.add_argument("--premultiply", action="store_true", help="透明 MOV 启用预乘 Alpha（导进剪映防羽化白边）")
     parser.add_argument("--bg", type=str, default=None, help="强制覆盖背景色（例如 '#00FF00' 绿幕）")
     parser.add_argument("--config", type=Path, default=None, help="注入模板的 JSON 配置文件路径")
     parser.add_argument("--audio", type=Path, default=None, help="可选：封装进输出的音频文件路径（.wav/.mp3）")
@@ -184,6 +189,7 @@ def main() -> None:
         bg_override=args.bg,
         config_path=args.config,
         audio_path=args.audio,
+        premultiply=args.premultiply,
     )
 
 

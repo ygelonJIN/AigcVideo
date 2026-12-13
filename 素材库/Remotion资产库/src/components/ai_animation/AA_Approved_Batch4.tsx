@@ -57,9 +57,9 @@ export const AA91ParallaxWindowStack: React.FC<z.infer<typeof AA91ParallaxWindow
             >
               <div style={{ padding: "16px 26px", background: t.surfaceSub, borderBottom: `1px solid ${t.border}`, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                 <div style={{ display: "flex", gap: 10 }}>
-                  <div style={{ width: 12, height: 12, borderRadius: "50%", background: t.danger }} />
-                  <div style={{ width: 12, height: 12, borderRadius: "50%", background: "#F59E0B" }} />
-                  <div style={{ width: 12, height: 12, borderRadius: "50%", background: t.success }} />
+                  {t.windowDots.map((dot, idx) => (
+                    <div key={idx} style={{ width: 12, height: 12, borderRadius: "50%", background: dot }} />
+                  ))}
                 </div>
                 <span style={{ fontFamily: FONT_MONO, fontSize: 18, color: t.inkMuted, fontWeight: 700 }}>{w.app}</span>
               </div>
@@ -84,7 +84,7 @@ export const AA91ParallaxWindowStack: React.FC<z.infer<typeof AA91ParallaxWindow
 
 /* ==================== A44 (原 AA104): 需求输入 → 瞬间生成标准方案 ==================== */
 export const AA104PromptToOutputCardSchema = z.object({
-  theme: ThemeIdSchema.default("editorial_gold"),
+  theme: ThemeIdSchema.default("jingpin"),
   transparentBg: z.boolean().default(true),
   promptText: z.string().default("我想把个人手艺升级成正规高客单企业"),
   outputs: z.array(z.string()).default(["01 企业主体 + 对公财税全包", "02 高溢价产品矩阵与官网背书", "03 标准化 SOP 交付与合同风控"]),
@@ -132,7 +132,7 @@ export const AA104PromptToOutputCard: React.FC<z.infer<typeof AA104PromptToOutpu
 
 /* ==================== A45 (原 AA106): 高定对公电子发票/结算单 ==================== */
 export const AA106InvoicePaymentPaidSchema = z.object({
-  theme: ThemeIdSchema.default("jack_purple"),
+  theme: ThemeIdSchema.default("jack"),
   transparentBg: z.boolean().default(true),
   invoiceNo: z.string().default("INV-2026-0891"),
   client: z.string().default("华东精密制造集团有限公司"),
@@ -217,7 +217,7 @@ export const AA106InvoicePaymentPaid: React.FC<z.infer<typeof AA106InvoicePaymen
 
 /* ==================== A46 (原 AA115): 专业版能力对比矩阵 ==================== */
 export const AA115ChecklistCompareProSchema = z.object({
-  theme: ThemeIdSchema.default("jack_purple"),
+  theme: ThemeIdSchema.default("jack"),
   transparentBg: z.boolean().default(true),
   title: z.string().default("为什么大客户只选正规企业"),
   rows: z

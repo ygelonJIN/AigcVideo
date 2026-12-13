@@ -15,7 +15,7 @@ import {
 } from "../../themes/tokens";
 
 const BaseOverlayEditorial = {
-  theme: ThemeIdSchema.default("editorial_gold"),
+  theme: ThemeIdSchema.default("jingpin"),
   transparentBg: z.boolean().default(true),
 };
 

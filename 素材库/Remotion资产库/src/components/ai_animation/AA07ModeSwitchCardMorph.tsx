@@ -5,7 +5,7 @@ import { FONT_MONO, THEMES, ThemeIdSchema } from "../../themes/tokens";
 import { StageShell } from "./_shared";
 
 export const AA07ModeSwitchCardMorphSchema = z.object({
-  theme: ThemeIdSchema.default("editorial_gold"),
+  theme: ThemeIdSchema.default("jingpin"),
   transparentBg: z.boolean().default(true),
   modeALabel: z.string().default("个人散单模式"),
   modeBLabel: z.string().default("企业全包模式"),
@@ -75,7 +75,7 @@ export const AA07ModeSwitchCardMorph: React.FC<AA07ModeSwitchCardMorphProps> = (
               borderRadius: t.radiusPill,
               background: isModeB ? t.accent : t.danger,
               transform: `translateX(${switchSp * 378}px)`,
-              boxShadow: `0 10px 28px ${isModeB ? t.accentGlow : "rgba(255,92,77,0.4)"}`,
+              boxShadow: `0 10px 28px ${isModeB ? t.accentGlow : t.dangerSoft}`,
             }}
           />
           <div

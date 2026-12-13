@@ -1,5 +1,5 @@
 {
-  "version": "1.16.0",
+  "version": "1.21.0",
   "engine": "remotion",
   "themes": [
     "apple_dark",
@@ -17,15 +17,6 @@
       "supportsTransparent": true
     },
     {
-      "code": "A02",
-      "id": "A02-MagicKineticTextSlam",
-      "sourceLib": "magicui-main",
-      "name": "3D 翻转极光炸场大字",
-      "layerType": "pure_overlay",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
       "code": "A03",
       "id": "A03-MagicMarqueeWall",
       "sourceLib": "magicui-main",
@@ -39,15 +30,6 @@
       "id": "A04-MagicLensMagnifier",
       "sourceLib": "magicui-main",
       "name": "光学放大镜局部聚焦界面",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A05",
-      "id": "A05-MagicFileTreeSystem",
-      "sourceLib": "magicui-main",
-      "name": "企业交付资产文件树展开",
       "layerType": "floating_object",
       "defaultTransparent": true,
       "supportsTransparent": true
@@ -80,38 +62,11 @@
       "supportsTransparent": true
     },
     {
-      "code": "A09",
-      "id": "A09-MagicMacDockShowcase",
-      "sourceLib": "magicui-main",
-      "name": "Mac Dock 波浪放大工具栈",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A10",
-      "id": "A10-MagicGlyphMatrixDecode",
-      "sourceLib": "magicui-main",
-      "name": "字形矩阵加密解码大字",
-      "layerType": "pure_overlay",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
       "code": "A11",
       "id": "A11-MagicHeroVideoDialog",
       "sourceLib": "magicui-main",
       "name": "景深视频播放弹窗",
       "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A12",
-      "id": "A12-MagicIconCloudOrbit",
-      "sourceLib": "magicui-main",
-      "name": "3D 球面悬浮平台图标云",
-      "layerType": "pure_overlay",
       "defaultTransparent": true,
       "supportsTransparent": true
     },
@@ -143,37 +98,10 @@
       "supportsTransparent": true
     },
     {
-      "code": "A16",
-      "id": "A16-AATrendSparklineCard",
-      "sourceLib": "AI_Animation-master",
-      "name": "趋势贝塞尔折线描边论证卡",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A17",
-      "id": "A17-AAInlineBarDataTable",
-      "sourceLib": "AI_Animation-master",
-      "name": "行内迷你条形五维对比表",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
       "code": "A18",
       "id": "A18-AACoverflow3DStage",
       "sourceLib": "AI_Animation-master",
       "name": "3D Coverflow 卡片剧场轮播",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A19",
-      "id": "A19-AAAuroraTrackCarousel",
-      "sourceLib": "AI_Animation-master",
-      "name": "极光呼吸焦点卡+荧光笔高亮",
       "layerType": "floating_object",
       "defaultTransparent": true,
       "supportsTransparent": true
@@ -192,15 +120,6 @@
       "id": "A21-AASwissNestedLayers",
       "sourceLib": "AI_Animation-master",
       "name": "瑞士三层同心嵌套架构剖视",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A22",
-      "id": "A22-AASwissDualColumnCompare",
-      "sourceLib": "AI_Animation-master",
-      "name": "瑞士双列硬核对照表",
       "layerType": "floating_object",
       "defaultTransparent": true,
       "supportsTransparent": true
@@ -278,15 +197,6 @@
       "supportsTransparent": true
     },
     {
-      "code": "A31",
-      "id": "A31-AAKineticBadgeShowcase",
-      "sourceLib": "AI_Animation-master",
-      "name": "3D徽章解锁+放射光环认证",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
       "code": "A32",
       "id": "A32-RBSplitFlapText",
       "sourceLib": "react-bits-main.zip",
@@ -305,28 +215,10 @@
       "supportsTransparent": true
     },
     {
-      "code": "A34",
-      "id": "A34-RBMechanicalCounter",
-      "sourceLib": "react-bits-main.zip",
-      "name": "机械滚轮大数字计数器",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
       "code": "A35",
       "id": "A35-AAReceiptCostBreakdown",
       "sourceLib": "AI_Animation-master",
       "name": "热敏小票逐行打印隐形成本账单",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A36",
-      "id": "A36-AAPhoneKnowledgeNebula",
-      "sourceLib": "AI_Animation-master",
-      "name": "知识星云图谱多级辐射",
       "layerType": "floating_object",
       "defaultTransparent": true,
       "supportsTransparent": true
@@ -337,15 +229,6 @@
       "sourceLib": "AI_Animation-master",
       "name": "90秒数据纪录片横条竞速",
       "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A38",
-      "id": "A38-RBTextPressure",
-      "sourceLib": "react-bits-main.zip",
-      "name": "字重字宽呼吸挤压动态字",
-      "layerType": "pure_overlay",
       "defaultTransparent": true,
       "supportsTransparent": true
     },
@@ -494,15 +377,6 @@
       "supportsTransparent": true
     },
     {
-      "code": "A55",
-      "id": "A55-AAFinancialReportTable",
-      "sourceLib": "AI_Animation-master",
-      "name": "上市公司财报级业绩表",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
       "code": "A56",
       "id": "A56-AAEditorialPullQuoteGrid",
       "sourceLib": "AI_Animation-master",
@@ -516,24 +390,6 @@
       "id": "A57-AAPatentCertShowcase",
       "sourceLib": "AI_Animation-master",
       "name": "核心壁垒认证证书",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A58",
-      "id": "A58-GSRoughBoxCallout",
-      "sourceLib": "GSAP-master+rough-notation",
-      "name": "财务明细单红笔手绘框死异常项",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A59",
-      "id": "A59-GSRoughArrowDiagram",
-      "sourceLib": "GSAP-master+rough-notation",
-      "name": "白板手绘因果箭头流程",
       "layerType": "floating_object",
       "defaultTransparent": true,
       "supportsTransparent": true
@@ -566,19 +422,316 @@
       "supportsTransparent": true
     },
     {
-      "code": "A63",
-      "id": "A63-AAGroupedBarQuarter",
-      "sourceLib": "AI_Animation-master",
-      "name": "季度双柱分组同比对照",
+      "code": "A65",
+      "id": "A65-GSFloatSparklineRibbon",
+      "sourceLib": "GSAP-master+rough-notation",
+      "name": "纯透明悬浮折线峰值标注（无底板）",
+      "layerType": "pure_overlay",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A69",
+      "id": "A69-GLCardDealFan",
+      "sourceLib": "gl-transitions-master",
+      "name": "荷官发牌三卡扇形甩出",
       "layerType": "floating_object",
       "defaultTransparent": true,
       "supportsTransparent": true
     },
     {
-      "code": "A65",
-      "id": "A65-GSFloatSparklineRibbon",
-      "sourceLib": "GSAP-master+rough-notation",
-      "name": "纯透明悬浮折线峰值标注（无底板）",
+      "code": "A70",
+      "id": "A70-GLAccordionFoldReveal",
+      "sourceLib": "gl-transitions-master",
+      "name": "手风琴三折弹性展开",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A72",
+      "id": "A72-GLComicPanelsGrid",
+      "sourceLib": "gl-transitions-master",
+      "name": "杂志分镜三格连续揭晓",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A74",
+      "id": "A74-GLDeviceMacBookPro",
+      "sourceLib": "devices.css-master",
+      "name": "MacBook Pro开盖演示台（支持imageUrl）",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A75",
+      "id": "A75-GLDeviceProDisplayXDR",
+      "sourceLib": "devices.css-master",
+      "name": "Pro Display XDR高定大屏看板（支持imageUrl）",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A76",
+      "id": "A76-GLDeviceIPhone14Pro",
+      "sourceLib": "devices.css-master",
+      "name": "iPhone 14 Pro灵动岛真机展示（支持imageUrl）",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A77",
+      "id": "A77-GLDeviceEcosystemTrio",
+      "sourceLib": "devices.css-master",
+      "name": "桌面+平板+手机三端全家桶同框",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A78",
+      "id": "A78-GLOglParticleWaveGrid",
+      "sourceLib": "ogl-master",
+      "name": "3D波浪粒子点阵核心指标",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A80",
+      "id": "A80-GLOglHelixChain",
+      "sourceLib": "ogl-master",
+      "name": "商业合规双螺旋上升链",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A81",
+      "id": "A81-GLOglFlowmapRibbon",
+      "sourceLib": "ogl-master",
+      "name": "丝绸流光里程碑飘带",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A82",
+      "id": "A82-GLOglHologramBarTower",
+      "sourceLib": "ogl-master",
+      "name": "全息立体业绩柱塔",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A84",
+      "id": "A84-GLPolaroidSnapshot",
+      "sourceLib": "gl-transitions-master",
+      "name": "拍立得白边相纸闪光定格",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A85",
+      "id": "A85-GLLaptopPhonePair",
+      "sourceLib": "devices.css-master",
+      "name": "笔电与手机跨端协同双机展示",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A86",
+      "id": "A86-GLNotificationStackPhone",
+      "sourceLib": "devices.css-master",
+      "name": "iPhone锁屏自动化通知消息堆叠",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A88",
+      "id": "A88-GLOglShadowPillarStage",
+      "sourceLib": "ogl-master",
+      "name": "3D立体投影三大支柱柱状舞台",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A89",
+      "id": "A89-GLOglPostBloomCounter",
+      "sourceLib": "ogl-master",
+      "name": "霓虹辉光规模突破大数字计数器",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A90",
+      "id": "A90-GLOglSceneGraphTree",
+      "sourceLib": "ogl-master",
+      "name": "主体股权与业务树状架构图",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A92",
+      "id": "A92-GLLiquidFillLevel",
+      "sourceLib": "gl-transitions-master",
+      "name": "液位波浪注满百分比槽",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A93",
+      "id": "A93-DUTimelineDelivery",
+      "sourceLib": "daisyui-master.zip",
+      "name": "从个体手艺到公司运转中轴交错时间轴",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A94",
+      "id": "A94-DUBreadcrumbsPath",
+      "sourceLib": "daisyui-master.zip",
+      "name": "企业合规档案层级面包屑路径",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A95",
+      "id": "A95-DUNavbarCommandHeader",
+      "sourceLib": "daisyui-master.zip",
+      "name": "全包服务中枢命令导航栏自动检索",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A98",
+      "id": "A98-DUListDeliverables",
+      "sourceLib": "daisyui-master.zip",
+      "name": "首月核心实体交付物清单列表",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A99",
+      "id": "A99-DUChatConsultFlow",
+      "sourceLib": "daisyui-master.zip",
+      "name": "手艺人老板与全包顾问双边对话流",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A100",
+      "id": "A100-TMChatHeadsChain",
+      "sourceLib": "react-motion-master",
+      "name": "五步企业化节点弹性链式联动",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A101",
+      "id": "A101-TMElasticBarComparison",
+      "sourceLib": "motion-main",
+      "name": "个人作坊与企业化全包弹性柱状对比",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A102",
+      "id": "A102-PXLottieGearInterlock",
+      "sourceLib": "lottie-web-master",
+      "name": "商业化/企业化/合规化三齿轮精密咬合引擎",
+      "layerType": "pure_overlay",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A103",
+      "id": "A103-OVGrowthBars",
+      "sourceLib": "overlay-studio",
+      "name": "前后两柱涨幅对比+贴纸+右侧要点列",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A104",
+      "id": "A104-VGImageLoupeZoom",
+      "sourceLib": "yet-another-react-lightbox",
+      "name": "真图圆形放大镜追踪（带自定义标题与放大倍率）",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A105",
+      "id": "A105-VGImageCropZoomIn",
+      "sourceLib": "yet-another-react-lightbox",
+      "name": "真图矩形局部拉近特写（带标签与焦点坐标）",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A106",
+      "id": "A106-VGImageStatBadge",
+      "sourceLib": "yet-another-react-lightbox",
+      "name": "真图配右上角弹跳数据角标",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A107",
+      "id": "A107-VGNivoFunnelConvert",
+      "sourceLib": "nivo",
+      "name": "客户转化四层漏斗模型（全字段可配）",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A108",
+      "id": "A108-VGNivoGroupedBar",
+      "sourceLib": "nivo",
+      "name": "季度人效分组对比柱图（双图例+数据数组可配）",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A109",
+      "id": "A109-VGNivoDivergingBar",
+      "sourceLib": "nivo",
+      "name": "正负收益双向蝴蝶对比柱图（全指标可配）",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A110",
+      "id": "A110-VGPyramidLayers",
+      "sourceLib": "visual-metaphors",
+      "name": "企业三层金字塔结构（合规底盘/SOP/品牌可配）",
       "layerType": "pure_overlay",
       "defaultTransparent": true,
       "supportsTransparent": true

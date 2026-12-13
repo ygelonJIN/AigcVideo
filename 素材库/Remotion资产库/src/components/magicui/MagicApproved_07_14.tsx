@@ -87,7 +87,7 @@ export const MagicTweetCardProof: React.FC<z.infer<typeof MagicTweetCardProofSch
           </div>
           <div>
             <div style={{ fontSize: 32, fontWeight: 900, color: t.ink }}>
-              {author} <span style={{ color: "#38BDF8" }}>✓</span>
+              {author} <span style={{ color: t.accentSecondary }}>✓</span>
             </div>
             <div style={{ fontSize: 22, color: t.inkMuted, fontWeight: 700 }}>{handle}</div>
           </div>
@@ -185,98 +185,6 @@ export const MagicCoolModeEmojiBurst: React.FC<z.infer<typeof MagicCoolModeEmoji
         }}
       >
         {centerText}
-      </div>
-    </AbsoluteFill>
-  );
-};
-
-// A09 (原 M19): Mac Dock 波浪放大工具栈 (dock.tsx)
-export const MagicMacDockShowcaseSchema = z.object({
-  ...BaseProps,
-  heading: z.string().default("一站式打通全链路工具栈"),
-  apps: z
-    .array(z.object({ icon: z.string(), name: z.string() }))
-    .default([
-      { icon: "🚢", name: "海关" },
-      { icon: "🔍", name: "决策人" },
-      { icon: "💬", name: "WA验通" },
-      { icon: "📊", name: "CRM" },
-      { icon: "💳", name: "合规收款" },
-    ]),
-});
-export const MagicMacDockShowcase: React.FC<z.infer<typeof MagicMacDockShowcaseSchema>> = ({
-  theme,
-  transparentBg,
-  heading,
-  apps,
-}) => {
-  const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
-  const t = THEMES[theme];
-  const enter = spring({ frame, fps, config: { damping: 14, stiffness: 120 } });
-  const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-  const focus = (frame * 0.09) % apps.length;
-  return (
-    <AbsoluteFill
-      style={{
-        backgroundColor: transparentBg ? "transparent" : t.bgCanvas,
-        justifyContent: "center",
-        alignItems: "center",
-        fontFamily: FONT_DISPLAY,
-        opacity: enter * exit,
-      }}
-    >
-      <div style={{ fontSize: 52, fontWeight: 900, color: "#FFFFFF", marginBottom: 70 }}>
-        {heading}
-      </div>
-      <div
-        style={{
-          display: "flex",
-          alignItems: "flex-end",
-          gap: 24,
-          padding: "26px 36px",
-          borderRadius: t.radiusCard,
-          backgroundColor: t.surface,
-          border: `1.5px solid ${t.borderStrong}`,
-          boxShadow: "0 30px 80px rgba(0,0,0,0.6)",
-        }}
-      >
-        {apps.map((a, i) => {
-          const dist = Math.abs(i - focus);
-          const sc = Math.max(1, 1.48 - dist * 0.35);
-          return (
-            <div
-              key={i}
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                gap: 12,
-                transform: `scale(${sc}) translateY(${-(sc - 1) * 40}px)`,
-              }}
-            >
-              <div
-                style={{
-                  width: 110,
-                  height: 110,
-                  borderRadius: t.radiusCard,
-                  backgroundColor: t.surfaceSub,
-                  border: `2px solid ${dist < 0.6 ? t.accent : t.border}`,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontSize: 52,
-                }}
-              >
-                {a.icon}
-              </div>
-              <span style={{ fontSize: 20, fontWeight: 800, color: t.ink }}>{a.name}</span>
-            </div>
-          );
-        })}
       </div>
     </AbsoluteFill>
   );
@@ -383,7 +291,7 @@ export const MagicHeroVideoDialog: React.FC<z.infer<typeof MagicHeroVideoDialogS
           width: 920,
           height: 560,
           borderRadius: t.radiusCard,
-          background: `linear-gradient(135deg, ${t.surface}, #0B0D14)`,
+          background: `linear-gradient(135deg, ${t.surface}, ${t.bgCanvas})`,
           border: `2px solid ${t.borderStrong}`,
           boxShadow: `0 40px 100px rgba(0,0,0,0.75), 0 0 80px ${t.accentGlow}`,
           display: "flex",
@@ -436,83 +344,6 @@ export const MagicHeroVideoDialog: React.FC<z.infer<typeof MagicHeroVideoDialogS
         >
           {durationBadge}
         </div>
-      </div>
-    </AbsoluteFill>
-  );
-};
-
-// A12 (原 M25): 3D 球面悬浮图标云 (icon-cloud.tsx)
-export const MagicIconCloudOrbitSchema = z.object({
-  ...BaseProps,
-  transparentBg: z.boolean().default(true),
-  heading: z.string().default("全渠道流量与交付平台全打通"),
-  tags: z
-    .array(z.string())
-    .default(["抖音", "TikTok", "WhatsApp", "LinkedIn", "海关数据", "独立站", "微信私域", "小红书", "YouTube", "邮件营销"]),
-});
-export const MagicIconCloudOrbit: React.FC<z.infer<typeof MagicIconCloudOrbitSchema>> = ({
-  theme,
-  transparentBg,
-  heading,
-  tags,
-}) => {
-  const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
-  const t = THEMES[theme];
-  const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
-  const r = 340;
-  return (
-    <AbsoluteFill
-      style={{
-        backgroundColor: transparentBg ? "transparent" : t.bgCanvas,
-        justifyContent: "center",
-        alignItems: "center",
-        fontFamily: FONT_DISPLAY,
-        opacity: exit,
-      }}
-    >
-      <div style={{ position: "absolute", top: 270, fontSize: 48, fontWeight: 900, color: "#FFFFFF" }}>
-        {heading}
-      </div>
-      <div style={{ position: "relative", width: 820, height: 820 }}>
-        {tags.map((tag, i) => {
-          const phi = Math.acos(-1 + (2 * i + 1) / tags.length);
-          const theta = Math.sqrt(tags.length * Math.PI) * phi + frame * 0.035;
-          const x = r * Math.cos(theta) * Math.sin(phi);
-          const y = r * Math.sin(theta) * Math.sin(phi) * 0.72;
-          const zVal = r * Math.cos(phi);
-          const scale = interpolate(zVal, [-r, r], [0.68, 1.32]);
-          const op = interpolate(zVal, [-r, r], [0.35, 1]);
-          return (
-            <div
-              key={i}
-              style={{
-                position: "absolute",
-                left: 410 + x - 86,
-                top: 410 + y - 34,
-                width: 172,
-                height: 68,
-                borderRadius: t.radiusPill,
-                backgroundColor: t.surface,
-                border: `2px solid ${zVal > 0 ? t.accent : t.border}`,
-                color: t.ink,
-                fontSize: 26,
-                fontWeight: 900,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                transform: `scale(${scale})`,
-                opacity: op,
-                zIndex: Math.round(zVal + r),
-              }}
-            >
-              {tag}
-            </div>
-          );
-        })}
       </div>
     </AbsoluteFill>
   );
@@ -595,7 +426,7 @@ export const MagicPointerClickGuide: React.FC<z.infer<typeof MagicPointerClickGu
           filter: "drop-shadow(0 8px 16px rgba(0,0,0,0.6))",
         }}
       >
-        <path d="M4 2 L20 12 L13 14 L10 21 Z" fill="#FFFFFF" stroke="#111" strokeWidth="1.5" />
+        <path d="M4 2 L20 12 L13 14 L10 21 Z" fill="#FFFFFF" stroke="#000000" strokeWidth="1.5" />
       </svg>
     </AbsoluteFill>
   );

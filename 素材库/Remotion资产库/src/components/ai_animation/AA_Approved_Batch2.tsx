@@ -6,7 +6,7 @@ import { StageShell, clamp } from "./_shared";
 
 /* ==================== A35 (原 AA33): 热敏小票逐行打印账单 ==================== */
 export const AA33ReceiptCostBreakdownSchema = z.object({
-  theme: ThemeIdSchema.default("jack_purple"),
+  theme: ThemeIdSchema.default("jack"),
   transparentBg: z.boolean().default(true),
   storeName: z.string().default("手艺人隐形成本清单"),
   items: z
@@ -44,8 +44,8 @@ export const AA33ReceiptCostBreakdown: React.FC<z.infer<typeof AA33ReceiptCostBr
           inset: 0,
           display: "flex",
           flexDirection: "column",
+          justifyContent: "center",
           alignItems: "center",
-          paddingTop: 260,
         }}
       >
         <div
@@ -63,8 +63,8 @@ export const AA33ReceiptCostBreakdown: React.FC<z.infer<typeof AA33ReceiptCostBr
             width: 760,
             maxHeight: printH,
             overflow: "hidden",
-            background: "#FCFBF7",
-            color: "#1B1B19",
+            background: t.paper,
+            color: t.paperInk,
             padding: "46px 46px 56px",
             boxShadow: "0 36px 80px rgba(0,0,0,0.45)",
             borderBottomLeftRadius: t.radiusInner,
@@ -74,12 +74,12 @@ export const AA33ReceiptCostBreakdown: React.FC<z.infer<typeof AA33ReceiptCostBr
           <div
             style={{
               textAlign: "center",
-              borderBottom: "3px dashed #1B1B19",
+              borderBottom: `3px dashed ${t.paperInk}`,
               paddingBottom: 24,
               marginBottom: 30,
             }}
           >
-            <div style={{ fontFamily: FONT_MONO, fontSize: 20, color: "#666" }}>RECEIPT #2026-AUDIT</div>
+            <div style={{ fontFamily: FONT_MONO, fontSize: 20, color: t.inkMuted }}>RECEIPT #2026-AUDIT</div>
             <div style={{ fontSize: 44, fontWeight: 900, marginTop: 8 }}>{storeName}</div>
           </div>
 
@@ -103,7 +103,7 @@ export const AA33ReceiptCostBreakdown: React.FC<z.infer<typeof AA33ReceiptCostBr
 
           <div
             style={{
-              borderTop: "3px dashed #1B1B19",
+              borderTop: `3px dashed ${t.paperInk}`,
               paddingTop: 28,
               display: "flex",
               justifyContent: "space-between",
@@ -134,108 +134,6 @@ export const AA33ReceiptCostBreakdown: React.FC<z.infer<typeof AA33ReceiptCostBr
 };
 
 /* ==================== A36 (原 AA48): 知识星云图谱多级辐射 ==================== */
-export const AA48PhoneKnowledgeNebulaSchema = z.object({
-  theme: ThemeIdSchema.default("apple_dark"),
-  transparentBg: z.boolean().default(true),
-  coreNode: z.string().default("全包中枢"),
-  satellites: z.array(z.string()).default(["工商主体", "财税合规", "合同风控", "品牌官网", "标准SOP", "线索增长"]),
-});
-
-export const AA48PhoneKnowledgeNebula: React.FC<z.infer<typeof AA48PhoneKnowledgeNebulaSchema>> = ({
-  theme,
-  transparentBg,
-  coreNode,
-  satellites,
-}) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const t = THEMES[theme];
-
-  const cx = 540;
-  const cy = 960;
-  const r = 340;
-  const coreSp = spring({ frame, fps, config: { damping: 14, stiffness: 150 } });
-
-  return (
-    <StageShell theme={theme} transparentBg={transparentBg} grid>
-      <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
-        {satellites.slice(0, 6).map((_, idx) => {
-          const angle = (idx / 6) * Math.PI * 2 - Math.PI / 2 + frame * 0.005;
-          const x = cx + Math.cos(angle) * r;
-          const y = cy + Math.sin(angle) * r;
-          const lineP = interpolate(frame, [10 + idx * 8, 24 + idx * 8], [0, 1], clamp);
-          return (
-            <line
-              key={idx}
-              x1={cx}
-              y1={cy}
-              x2={cx + (x - cx) * lineP}
-              y2={cy + (y - cy) * lineP}
-              stroke={t.accent}
-              strokeWidth={3}
-              strokeDasharray="8 8"
-              opacity={0.75}
-            />
-          );
-        })}
-      </svg>
-
-      <div
-        style={{
-          position: "absolute",
-          left: cx,
-          top: cy,
-          width: 240,
-          height: 240,
-          borderRadius: "50%",
-          background: t.accent,
-          color: "#FFFFFF",
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          fontSize: 42,
-          fontWeight: 900,
-          boxShadow: t.showGlow ? `0 0 60px ${t.accentGlow}` : t.cardShadow,
-          transform: `translate(-50%, -50%) scale(${coreSp})`,
-        }}
-      >
-        {coreNode}
-      </div>
-
-      {satellites.slice(0, 6).map((sat, idx) => {
-        const angle = (idx / 6) * Math.PI * 2 - Math.PI / 2 + frame * 0.005;
-        const x = cx + Math.cos(angle) * r;
-        const y = cy + Math.sin(angle) * r;
-        const sp = spring({ frame: frame - (14 + idx * 8), fps, config: { damping: 13, stiffness: 170 } });
-
-        return (
-          <div
-            key={idx}
-            style={{
-              position: "absolute",
-              left: x,
-              top: y,
-              padding: "22px 30px",
-              borderRadius: t.radiusCard,
-              background: t.surface,
-              border: `${t.borderWidth}px solid ${t.borderStrong}`,
-              boxShadow: t.cardShadow,
-              fontSize: 30,
-              fontWeight: 900,
-              color: t.ink,
-              transform: `translate(-50%, -50%) scale(${sp})`,
-              whiteSpace: "nowrap",
-            }}
-          >
-            {sat}
-          </div>
-        );
-      })}
-    </StageShell>
-  );
-};
-
-/* ==================== A37 (原 AA52): 90 秒数据纪录片横条竞速 ==================== */
 export const AA52DocumentaryStatBarSchema = z.object({
   theme: ThemeIdSchema.default("apple_dark"),
   transparentBg: z.boolean().default(true),
@@ -311,7 +209,7 @@ export const AA52DocumentaryStatBar: React.FC<z.infer<typeof AA52DocumentaryStat
 
 /* ==================== A41 (原 AA86): 多屏幕斜切瀑布流演示 ==================== */
 export const AA86MultiScreenFlowSchema = z.object({
-  theme: ThemeIdSchema.default("jack_purple"),
+  theme: ThemeIdSchema.default("jack"),
   transparentBg: z.boolean().default(true),
   title: z.string().default("全套企业数字化交付界面"),
   screens: z

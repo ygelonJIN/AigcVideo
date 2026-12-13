@@ -1,0 +1,87 @@
+import React, { useMemo } from "react";
+import { Audio, Composition, Sequence, getRemotionEnvironment, staticFile } from "remotion";
+import sfxMapRaw from "./sfx_map.json";
+
+export interface SfxEvent {
+  frame: number;
+  sfx: string;
+  volume?: number;
+}
+
+interface SfxEntry {
+  sfx?: string;
+  events?: SfxEvent[];
+}
+
+const SFX_MAP: Record<string, SfxEntry> = sfxMapRaw as Record<string, SfxEntry>;
+
+export function resolveSfxEvents(compId: string, override?: string): SfxEvent[] {
+  if (override) {
+    return [{ frame: 0, sfx: override, volume: 0.78 }];
+  }
+  const hit = SFX_MAP[compId];
+  if (hit?.events && hit.events.length > 0) {
+    return hit.events;
+  }
+  if (hit?.sfx) {
+    return [{ frame: 0, sfx: hit.sfx, volume: 0.78 }];
+  }
+  return [];
+}
+
+export interface SfxCompositionProps {
+  id: string;
+  component: React.ComponentType<any>;
+  schema?: any;
+  defaultProps?: any;
+  durationInFrames: number;
+  fps: number;
+  width: number;
+  height: number;
+  previewSfx?: string;
+}
+
+/**
+ * 仅在 Remotion Studio (localhost:3300) 预览时按多卡点时间轴播放自研 .wav 音效；
+ * 命令行渲染透明 .mov 时自动静音，由 build_video.py 按同一份 sfx_map.json 统一混音，绝不重音。
+ */
+export const SfxComposition: React.FC<SfxCompositionProps> = ({
+  component: Comp,
+  id,
+  previewSfx,
+  durationInFrames,
+  ...rest
+}) => {
+  const events = resolveSfxEvents(id, previewSfx);
+  const Wrapped = useMemo(() => {
+    const Inner: React.FC<any> = (props) => {
+      const env = getRemotionEnvironment();
+      return (
+        <>
+          <Comp {...props} />
+          {env.isStudio &&
+            events
+              .filter((ev) => ev.frame >= 0 && ev.frame < durationInFrames)
+              .map((ev, idx) => (
+                <Sequence key={`${ev.frame}-${idx}`} from={ev.frame} layout="none">
+                  <Audio
+                    src={staticFile(`sfx/${ev.sfx}`)}
+                    volume={ev.volume ?? 0.75}
+                  />
+                </Sequence>
+              ))}
+        </>
+      );
+    };
+    return Inner;
+  }, [Comp, events, durationInFrames]);
+
+  return (
+    <Composition
+      id={id}
+      component={Wrapped}
+      durationInFrames={durationInFrames}
+      {...(rest as any)}
+    />
+  );
+};

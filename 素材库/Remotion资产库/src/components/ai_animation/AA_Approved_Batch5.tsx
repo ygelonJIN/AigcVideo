@@ -6,7 +6,7 @@ import { StageShell, clamp } from "./_shared";
 
 /* ==================== A51 (原 AA121): 对公银行大额转账回单 ==================== */
 export const AA121BankWireTransferCardSchema = z.object({
-  theme: ThemeIdSchema.default("jack_purple"),
+  theme: ThemeIdSchema.default("jack"),
   transparentBg: z.boolean().default(true),
   bankName: z.string().default("中国招商银行 · 对公电子回单"),
   payer: z.string().default("某上市科技集团有限公司"),
@@ -149,7 +149,7 @@ export const AA126IsometricStackCards: React.FC<z.infer<typeof AA126IsometricSta
 
 /* ==================== A53 (原 AA128): 3D 透视扇形产品界面展开 ==================== */
 export const AA128PerspectiveCardFanSchema = z.object({
-  theme: ThemeIdSchema.default("editorial_gold"),
+  theme: ThemeIdSchema.default("jingpin"),
   transparentBg: z.boolean().default(true),
   title: z.string().default("全套企业级数字化资产交付"),
   cards: z.array(z.object({ tag: z.string(), name: z.string() })).default([
@@ -274,64 +274,8 @@ export const AA135KnowledgeGraphCluster: React.FC<z.infer<typeof AA135KnowledgeG
     </StageShell>
   );
 };
-
-/* ==================== A55 (原 AA138): 上市公司财报级业绩表 ==================== */
-export const AA138FinancialReportTableSchema = z.object({
-  theme: ThemeIdSchema.default("editorial_gold"),
-  transparentBg: z.boolean().default(true),
-  reportTitle: z.string().default("企业化转型年度财报摘要"),
-  rows: z
-    .array(z.object({ item: z.string(), before: z.string(), after: z.string(), growth: z.string() }))
-    .default([
-      { item: "年度总营收", before: "¥36万", after: "¥240万", growth: "+566%" },
-      { item: "平均客单价", before: "¥1.8万", after: "¥12.5万", growth: "+594%" },
-      { item: "合规净利率", before: "28%", after: "54%", growth: "+26pt" },
-    ]),
-});
-
-export const AA138FinancialReportTable: React.FC<z.infer<typeof AA138FinancialReportTableSchema>> = ({
-  theme,
-  transparentBg,
-  reportTitle,
-  rows,
-}) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const t = THEMES[theme];
-
-  return (
-    <StageShell theme={theme} transparentBg={transparentBg} grid>
-      <div style={{ position: "absolute", inset: 0, display: "flex", justifyContent: "center", alignItems: "center", padding: "0 52px" }}>
-        <div style={{ width: "100%", borderRadius: t.radiusCard, background: t.surface, border: `${t.borderWidth}px solid ${t.borderStrong}`, boxShadow: t.cardShadow, padding: "52px 40px" }}>
-          <div style={{ fontFamily: FONT_MONO, fontSize: 20, color: t.accent, fontWeight: 900, marginBottom: 10 }}>ANNUAL FINANCIAL STATEMENT</div>
-          <div style={{ fontSize: 44, fontWeight: 900, color: t.ink, marginBottom: 38 }}>{reportTitle}</div>
-          <div style={{ display: "grid", gridTemplateColumns: "1.2fr 1fr 1fr 1fr", paddingBottom: 16, borderBottom: `2px solid ${t.ink}`, fontFamily: FONT_MONO, fontSize: 22, fontWeight: 900, color: t.inkMuted }}>
-            <span>指标项</span>
-            <span>转型前</span>
-            <span style={{ color: t.accent }}>转型后</span>
-            <span style={{ textAlign: "right" }}>增幅</span>
-          </div>
-          {rows.map((r, idx) => {
-            const sp = spring({ frame: frame - (10 + idx * 14), fps, config: { damping: 14, stiffness: 155 } });
-            return (
-              <div key={idx} style={{ display: "grid", gridTemplateColumns: "1.2fr 1fr 1fr 1fr", padding: "30px 0", borderBottom: `1px solid ${t.border}`, alignItems: "center", opacity: sp }}>
-                <span style={{ fontSize: 28, fontWeight: 900, color: t.ink }}>{r.item}</span>
-                <span style={{ fontFamily: FONT_MONO, fontSize: 26, color: t.inkMuted }}>{r.before}</span>
-                <span style={{ fontFamily: FONT_MONO, fontSize: 30, fontWeight: 900, color: t.accent }}>{r.after}</span>
-                <span style={{ fontFamily: FONT_MONO, fontSize: 26, fontWeight: 900, color: t.success, textAlign: "right" }}>{r.growth}</span>
-              </div>
-            );
-          })}
-          <div style={{ marginTop: 12, borderTop: `4px double ${t.ink}` }} />
-        </div>
-      </div>
-    </StageShell>
-  );
-};
-
-/* ==================== A56 (原 AA139): 华尔街日报级非对称排版页 ==================== */
 export const AA139EditorialPullQuoteGridSchema = z.object({
-  theme: ThemeIdSchema.default("jack_purple"),
+  theme: ThemeIdSchema.default("jack"),
   transparentBg: z.boolean().default(true),
   bigNumber: z.string().default("87%"),
   headline: z.string().default("头部 B 端采购方明确要求\n供应商必须具备正规企业公户"),
@@ -371,7 +315,7 @@ export const AA139EditorialPullQuoteGrid: React.FC<z.infer<typeof AA139Editorial
 
 /* ==================== A57 (原 AA140): 核心壁垒认证证书展示 ==================== */
 export const AA140PatentCertShowcaseSchema = z.object({
-  theme: ThemeIdSchema.default("editorial_gold"),
+  theme: ThemeIdSchema.default("jingpin"),
   transparentBg: z.boolean().default(true),
   certTitle: z.string().default("企业化合规全包交付证书"),
   pillars: z.array(z.string()).default(["正规工商与银行公户架构", "全套标准化法务风控合同", "可复制团队交付 SOP 体系"]),
@@ -452,52 +396,3 @@ export const AA164MindMapBranchGrow: React.FC<z.infer<typeof AA164MindMapBranchG
   );
 };
 
-/* ==================== A63 (原 AA167): 季度双柱分组同比图 ==================== */
-export const AA167GroupedBarQuarterSchema = z.object({
-  theme: ThemeIdSchema.default("jack_purple"),
-  transparentBg: z.boolean().default(true),
-  title: z.string().default("季度签约额同比双柱对照"),
-});
-
-export const AA167GroupedBarQuarter: React.FC<z.infer<typeof AA167GroupedBarQuarterSchema>> = ({
-  theme,
-  transparentBg,
-  title,
-}) => {
-  const frame = useCurrentFrame();
-  const t = THEMES[theme];
-  const data = [
-    { q: "Q1", a: 120, b: 220 },
-    { q: "Q2", a: 130, b: 290 },
-    { q: "Q3", a: 115, b: 360 },
-    { q: "Q4", a: 140, b: 430 },
-  ];
-
-  return (
-    <StageShell theme={theme} transparentBg={transparentBg} grid>
-      <div style={{ position: "absolute", inset: 0, display: "flex", justifyContent: "center", alignItems: "center", padding: "0 56px" }}>
-        <div style={{ width: "100%", borderRadius: t.radiusCard, background: t.surface, border: `${t.borderWidth}px solid ${t.borderStrong}`, boxShadow: t.cardShadow, padding: "54px 44px" }}>
-          <div style={{ fontSize: 46, fontWeight: 900, color: t.ink, marginBottom: 24 }}>{title}</div>
-          <div style={{ display: "flex", gap: 30, marginBottom: 42, fontSize: 24, fontWeight: 800 }}>
-            <span style={{ color: t.inkMuted }}>■ 转型前（单干）</span>
-            <span style={{ color: t.accent }}>■ 转型后（企业全包）</span>
-          </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 26, height: 460, alignItems: "flex-end" }}>
-            {data.map((d, idx) => {
-              const p = interpolate(frame, [10 + idx * 10, 44 + idx * 10], [0, 1], clamp);
-              return (
-                <div key={idx} style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
-                  <div style={{ display: "flex", alignItems: "flex-end", gap: 10, height: 430 }}>
-                    <div style={{ width: 58, height: d.a * p, borderRadius: 6, background: t.borderStrong }} />
-                    <div style={{ width: 58, height: d.b * p, borderRadius: 6, background: t.accent }} />
-                  </div>
-                  <div style={{ fontFamily: FONT_MONO, fontSize: 24, fontWeight: 900, color: t.ink, marginTop: 18 }}>{d.q}</div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-    </StageShell>
-  );
-};
