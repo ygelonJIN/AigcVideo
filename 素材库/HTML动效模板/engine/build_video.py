@@ -453,12 +453,13 @@ def main():
         if key in cfg:
             resolved[key] = [to_abs(x, plan) for x in cfg[key]]
     LAYOUT_PRESETS = {
-        "full_top":        {"box": [32, 405, 1016, 735],  "align": "center"},
+        "full_top":        {"box": [32, 420, 1016, 740],  "align": "center"},
+        "corner_bl":       {"box": [32, 740, 540, 430],   "align": "left"},
+        "corner_br":       {"box": [508, 740, 540, 430],  "align": "right"},
+        # 以下为旧脚本兼容保留
         "full_center":     {"box": [32, 460, 1016, 1000], "align": "center"},
         "multi_top":       {"box": [32, 405, 640, 735],   "align": "left"},
         "multi_bottom":    {"box": [32, 1170, 1016, 560], "align": "center"},
-        "multi_stack_top": {"box": [32, 405, 1016, 735],  "align": "center"},
-        "multi_stack_bot": {"box": [32, 1170, 1016, 560], "align": "center"},
     }
     def _resolve_broll_val(val):
         if not isinstance(val, str) or val.startswith(("http://", "https://", "data:", "/")):

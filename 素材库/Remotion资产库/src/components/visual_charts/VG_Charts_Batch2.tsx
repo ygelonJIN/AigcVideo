@@ -121,15 +121,15 @@ export const VGOdometerZeroCounter: React.FC<z.infer<typeof VGOdometerZeroCounte
   const badgeP = spring({ frame: Math.max(0, frame - 55), fps, config: { damping: 12, stiffness: 160 } });
   return (
     <VGStage theme={theme} transparentBg={transparentBg}>
-      <div style={{ ...vgBox(t), padding: "44px 40px", display: "flex", flexDirection: "column", alignItems: "center", gap: 20 }}>
-        <div style={{ fontSize: 26, fontWeight: 800, color: t.inkSecondary }}>{label}</div>
-        <div style={{ display: "flex", alignItems: "baseline", gap: 14, padding: "24px 48px", borderRadius: t.radiusCard, backgroundColor: t.surfaceDark, border: `2px solid ${t.accent}` }}>
-          <span style={{ fontSize: 112, fontWeight: 900, fontFamily: FONT_MONO, color: endNum < startNum ? t.highlight : t.accent, lineHeight: 1 }}>
+      <div style={{ ...vgBox(t), maxWidth: 740, margin: "0 auto", padding: "44px 36px", display: "flex", flexDirection: "column", alignItems: "center", gap: 22 }}>
+        <div style={{ fontSize: 32, fontWeight: 900, color: t.ink }}>{label}</div>
+        <div style={{ display: "flex", alignItems: "baseline", gap: 14, padding: "24px 44px", borderRadius: t.radiusCard, backgroundColor: t.surfaceDark, border: `2.5px solid ${t.accent}` }}>
+          <span style={{ fontSize: 116, fontWeight: 900, fontFamily: FONT_MONO, color: endNum < startNum ? t.highlight : t.accent, lineHeight: 1 }}>
             {val}
           </span>
-          <span style={{ fontSize: 28, fontWeight: 800, color: "#FFFFFF" }}>{unit}</span>
+          <span style={{ fontSize: 32, fontWeight: 800, color: "#FFFFFF" }}>{unit}</span>
         </div>
-        <div style={{ padding: "10px 24px", borderRadius: t.radiusPill, backgroundColor: t.accent, color: vgFg(t), fontSize: 22, fontWeight: 900, transform: `scale(${badgeP})` }}>
+        <div style={{ padding: "12px 26px", borderRadius: t.radiusPill, backgroundColor: t.accent, color: vgFg(t), fontSize: 26, fontWeight: 900, transform: `scale(${badgeP})` }}>
           {subNote}
         </div>
       </div>

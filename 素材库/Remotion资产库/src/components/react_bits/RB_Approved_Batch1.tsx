@@ -34,8 +34,9 @@ export const RB02SplitFlapText: React.FC<z.infer<typeof RB02SplitFlapTextSchema>
   sub,
 }) => {
   const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
+  const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
+  const pop = spring({ frame, fps, config: { damping: 14, stiffness: 145 } });
   const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
@@ -48,16 +49,17 @@ export const RB02SplitFlapText: React.FC<z.infer<typeof RB02SplitFlapTextSchema>
         justifyContent: "center",
         alignItems: "center",
         fontFamily: FONT_MONO,
-        opacity: transparentBg ? exit : 1,
+        opacity: (transparentBg ? exit : 1) * pop,
       }}
     >
       <div
         style={{
-          fontSize: 24,
+          fontSize: 26,
           fontWeight: 900,
-          letterSpacing: "0.24em",
+          letterSpacing: "0.22em",
           color: t.accentSecondary,
-          marginBottom: 34,
+          textShadow: "0 4px 16px rgba(0,0,0,0.85)",
+          marginBottom: 30,
         }}
       >
         {label}
@@ -107,9 +109,10 @@ export const RB02SplitFlapText: React.FC<z.infer<typeof RB02SplitFlapTextSchema>
         style={{
           marginTop: 42,
           fontFamily: FONT_DISPLAY,
-          fontSize: 40,
+          fontSize: 42,
           fontWeight: 900,
           color: "#FFFFFF",
+          textShadow: "0 4px 18px rgba(0,0,0,0.85)",
         }}
       >
         {sub}

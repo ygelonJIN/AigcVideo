@@ -81,13 +81,14 @@ export const RB93SloshGauge: React.FC<z.infer<typeof RB93SloshGaugeSchema>> = ({
             fontFamily: FONT_MONO,
             fontSize: 136,
             fontWeight: 900,
-            color: "#FFFFFF",
+            color: curPct >= 48 ? "#FFFFFF" : t.ink,
+            textShadow: curPct >= 48 ? "0 4px 16px rgba(0,0,0,0.45)" : "none",
           }}
         >
           {curPct}%
         </div>
       </div>
-      <div style={{ marginTop: 42, fontSize: 46, fontWeight: 900, color: "#FFFFFF" }}>
+      <div style={{ marginTop: 38, fontSize: 48, fontWeight: 900, color: "#FFFFFF", textShadow: "0 4px 18px rgba(0,0,0,0.85)" }}>
         {label}
       </div>
     </AbsoluteFill>
@@ -128,11 +129,11 @@ export const RB99CallChip: React.FC<z.infer<typeof RB99CallChipSchema>> = ({
     >
       <div
         style={{
-          width: 880,
-          padding: "32px 40px",
+          width: 780,
+          padding: "28px 36px",
           borderRadius: t.radiusPill,
           backgroundColor: t.surfaceDark,
-          border: `2.5px solid ${t.success}`,
+          border: `3px solid ${t.success}`,
           boxShadow: t.cardShadow,
           display: "flex",
           alignItems: "center",
@@ -140,15 +141,15 @@ export const RB99CallChip: React.FC<z.infer<typeof RB99CallChipSchema>> = ({
           transform: `scale(${pop})`,
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
           <div
             style={{
-              width: 92,
-              height: 92,
+              width: 86,
+              height: 86,
               borderRadius: "50%",
               backgroundColor: t.success,
               color: "#FFF",
-              fontSize: 42,
+              fontSize: 40,
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -158,8 +159,8 @@ export const RB99CallChip: React.FC<z.infer<typeof RB99CallChipSchema>> = ({
             📞
           </div>
           <div>
-            <div style={{ fontSize: 36, fontWeight: 900, color: "#FFFFFF" }}>{caller}</div>
-            <div style={{ marginTop: 6, fontSize: 24, fontWeight: 700, color: t.success }}>
+            <div style={{ fontSize: 38, fontWeight: 900, color: "#FFFFFF" }}>{caller}</div>
+            <div style={{ marginTop: 6, fontSize: 26, fontWeight: 700, color: t.success }}>
               {status}
             </div>
           </div>
@@ -193,8 +194,9 @@ export const RB115LatticeLoader: React.FC<z.infer<typeof RB115LatticeLoaderSchem
   label,
 }) => {
   const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
+  const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
+  const pop = spring({ frame, fps, config: { damping: 14, stiffness: 140 } });
   const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
@@ -206,18 +208,18 @@ export const RB115LatticeLoader: React.FC<z.infer<typeof RB115LatticeLoaderSchem
         justifyContent: "center",
         alignItems: "center",
         fontFamily: FONT_DISPLAY,
-        opacity: transparentBg ? exit : 1,
+        opacity: (transparentBg ? exit : 1) * pop,
       }}
     >
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 54px)", gap: 24, marginBottom: 56 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 58px)", gap: 24, marginBottom: 46, transform: `scale(${pop})` }}>
         {Array.from({ length: 16 }, (_, i) => {
           const p = 0.25 + 0.75 * Math.abs(Math.sin(frame * 0.18 + i * 0.45));
           return (
             <div
               key={i}
               style={{
-                width: 54,
-                height: 54,
+                width: 58,
+                height: 58,
                 borderRadius: t.radiusInner,
                 backgroundColor: t.accent,
                 opacity: p,
@@ -227,7 +229,7 @@ export const RB115LatticeLoader: React.FC<z.infer<typeof RB115LatticeLoaderSchem
           );
         })}
       </div>
-      <div style={{ fontSize: 44, fontWeight: 900, color: "#FFFFFF" }}>{label}</div>
+      <div style={{ fontSize: 46, fontWeight: 900, color: "#FFFFFF", textShadow: "0 4px 18px rgba(0,0,0,0.85)" }}>{label}</div>
     </AbsoluteFill>
   );
 };

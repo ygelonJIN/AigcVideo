@@ -448,28 +448,31 @@
    "start": 4.567,
    "end": 8.583,
    "scene": "中段全屏动效",
-   "scale": 0.54,
-   "x": 20,
-   "centerY": 800,
+   "layout": "corner_bl",
    "compositionId": "A23-AANewspaperHeadlineSlam",
    "props": {
     "theme": "jingpin",
-    "transparentBg": false,
+    "transparentBg": true,
     "masthead": "用工合规红线警示",
     "issue": "NO.2026 · 实质重于形式",
     "headline": "形式三统一\n照样算假外包",
     "statValue": "高危",
     "statCaption": "合同工资个税看似一致，实质用工仍归原企业",
     "stampText": "实质违法"
-   }
+   },
+   "box": [
+    32,
+    740,
+    540,
+    430
+   ],
+   "align": "left"
   },
   {
    "start": 8.583,
    "end": 12.6,
    "scene": "中段全屏动效",
-   "scale": 0.64,
-   "x": 20,
-   "centerY": 880,
+   "layout": "full_top",
    "compositionId": "A24-AAEvidenceCorkboard",
    "props": {
     "theme": "jingpin",
@@ -497,39 +500,25 @@
       "detail": "薪酬标准与涨薪谁拍板"
      }
     ]
-   }
-  },
-  {
-   "start": 8.583,
-   "end": 12.6,
-   "scene": "中段全屏动效",
-   "scale": 0.56,
-   "x": 40,
-   "centerY": 1460,
-   "compositionId": "A126-VGEntityRelationWeb",
-   "props": {
-    "theme": "jingpin",
-    "transparentBg": true,
-    "centerLabel": "实质用工",
-    "nodes": [
-     "谁招人",
-     "谁派活",
-     "谁考勤",
-     "谁定薪"
-    ]
-   }
+   },
+   "box": [
+    32,
+    420,
+    1016,
+    740
+   ],
+   "align": "center"
   },
   {
    "start": 12.6,
    "end": 16.617,
    "scene": "中段全屏动效",
-   "scale": 0.78,
-   "centerY": 950,
+   "layout": "full_top",
    "compositionId": "A46-AAChecklistComparePro",
    "props": {
     "theme": "jingpin",
     "transparentBg": false,
-    "title": "真假外包法院审查六要件",
+    "title": "真假外包法院审查六要件（占4条即假外包）",
     "rows": [
      {
       "dim": "招聘面试",
@@ -552,42 +541,24 @@
       "corp": "仅收人头服务费"
      }
     ]
-   }
-  },
-  {
-   "start": 13.9,
-   "end": 16.617,
-   "scene": "中段全屏动效",
-   "scale": 0.8,
-   "centerY": 1490,
-   "compositionId": "A121-VGValueSplitBar100",
-   "props": {
-    "theme": "jingpin",
-    "transparentBg": true,
-    "title": "法院审查红线：占四条即假外包",
-    "segments": [
-     {
-      "label": "仅占1-3条（整改风险）",
-      "pct": 33
-     },
-     {
-      "label": "占4条以上（认定假外包）",
-      "pct": 67
-     }
-    ]
-   }
+   },
+   "box": [
+    32,
+    420,
+    1016,
+    740
+   ],
+   "align": "center"
   },
   {
    "start": 16.617,
    "end": 20.633,
    "scene": "中段全屏动效",
-   "scale": 0.76,
-   "x": 20,
-   "centerY": 940,
+   "layout": "corner_bl",
    "compositionId": "A35-AAReceiptCostBreakdown",
    "props": {
     "theme": "jingpin",
-    "transparentBg": false,
+    "transparentBg": true,
     "storeName": "异地外包拒赔真实账单",
     "items": [
      {
@@ -605,30 +576,20 @@
     ],
     "totalLabel": "企业自赔总额",
     "totalValue": "140万元"
-   }
-  },
-  {
-   "start": 17.717,
-   "end": 20.633,
-   "scene": "中段全屏动效",
-   "scale": 0.76,
-   "centerY": 1480,
-   "compositionId": "A118-VGNonlinearCostCurve3D",
-   "props": {
-    "theme": "jingpin",
-    "transparentBg": true,
-    "title": "异地参保出险自赔飙升",
-    "calloutNum": "140万",
-    "calloutDesc": "基金拒赔 · 企业一审二审全败自掏"
-   }
+   },
+   "box": [
+    32,
+    740,
+    540,
+    430
+   ],
+   "align": "left"
   },
   {
    "start": 21.033,
    "end": 24.65,
    "scene": "中段全屏动效",
-   "scale": 0.56,
-   "x": 20,
-   "centerY": 830,
+   "layout": "corner_br",
    "compositionId": "A123-VGMetricDeltaPair",
    "props": {
     "theme": "jingpin",
@@ -638,15 +599,20 @@
     "rightTitle": "员工经济补偿",
     "rightNum": "N+1",
     "deltaBadge": "叠加按实重缴补缴"
-   }
+   },
+   "box": [
+    508,
+    740,
+    540,
+    430
+   ],
+   "align": "right"
   },
   {
    "start": 24.65,
    "end": 28.667,
    "scene": "中段全屏动效",
-   "scale": 0.56,
-   "x": 20,
-   "centerY": 830,
+   "layout": "full_top",
    "compositionId": "A47-AASecurityShieldCheck",
    "props": {
     "theme": "jingpin",
@@ -658,19 +624,24 @@
      "管理移交：排班考勤奖惩退工全交出",
      "风险自担：外包方承担工伤争议成本"
     ]
-   }
+   },
+   "box": [
+    32,
+    420,
+    1016,
+    740
+   ],
+   "align": "center"
   },
   {
    "start": 28.667,
    "end": 32.683,
    "scene": "中段全屏动效",
-   "scale": 0.56,
-   "x": 20,
-   "centerY": 830,
+   "layout": "corner_br",
    "compositionId": "A20-AAModeSwitchCardMorph",
    "props": {
     "theme": "jingpin",
-    "transparentBg": false,
+    "transparentBg": true,
     "modeALabel": "长期稳定用工",
     "modeBLabel": "临时兼职用工",
     "modeAItems": [
@@ -683,7 +654,14 @@
      "企业发放社保补贴",
      "严禁第三方挂靠代缴"
     ]
-   }
+   },
+   "box": [
+    508,
+    740,
+    540,
+    430
+   ],
+   "align": "right"
   }
  ],
  "topTitle": "04_HTML动效/02_顶栏常驻标题_透明.png"

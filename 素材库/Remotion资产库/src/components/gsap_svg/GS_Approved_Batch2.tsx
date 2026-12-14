@@ -36,17 +36,37 @@ export const GS72FloatSparklineRibbon: React.FC<z.infer<typeof GS72FloatSparklin
   const pop = spring({ frame: frame - 30, fps, config: { damping: 12, stiffness: 150 } });
   const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
-    <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, fontFamily: FONT_DISPLAY, opacity: transparentBg ? exit : 1 }}>
-      <svg viewBox="0 0 1080 1920" style={{ width: "100%", height: "100%", filter: "drop-shadow(0 8px 22px rgba(0,0,0,0.85))" }}>
-        <path d="M 60 1440 L 240 1390 L 420 1410 L 620 1280 L 800 1190 L 940 1040" fill="none" stroke={t.accent} strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="1150" strokeDashoffset={1150 * (1 - draw)} />
-        {frame >= 30 && (
-          <g opacity={pop}>
-            <circle cx="940" cy="1040" r="20" fill="#FFFFFF" />
-            <circle cx="940" cy="1040" r="42" fill="none" stroke={t.accent} strokeWidth="5" />
-          </g>
-        )}
-      </svg>
-      <div style={{ position: "absolute", right: 110, top: 940, fontFamily: FONT_MONO, fontSize: 54, fontWeight: 900, color: "#FFFFFF", textShadow: "0 6px 24px rgba(0,0,0,0.95)", opacity: pop, transform: `scale(${0.8 + pop * 0.2})` }}>{peakLabel}</div>
+    <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, opacity: transparentBg ? exit : 1 }}>
+      <div style={{ position: "relative", width: 820, height: 340 }}>
+        <svg viewBox="0 0 820 340" style={{ width: "100%", height: "100%", overflow: "visible", filter: "drop-shadow(0 8px 22px rgba(0,0,0,0.85))" }}>
+          <path d="M 40 280 L 180 235 L 330 250 L 500 155 L 650 110 L 760 40" fill="none" stroke={t.accent} strokeWidth="14" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="960" strokeDashoffset={960 * (1 - draw)} />
+          {frame >= 26 && (
+            <g opacity={pop}>
+              <circle cx="760" cy="40" r="18" fill="#FFFFFF" />
+              <circle cx="760" cy="40" r="38" fill="none" stroke={t.accent} strokeWidth="6" />
+            </g>
+          )}
+        </svg>
+        <div
+          style={{
+            position: "absolute",
+            right: 24,
+            top: -28,
+            padding: "10px 24px",
+            borderRadius: t.radiusPill,
+            backgroundColor: t.accent,
+            fontFamily: FONT_MONO,
+            fontSize: 44,
+            fontWeight: 900,
+            color: "#FFFFFF",
+            boxShadow: "0 12px 32px rgba(0,0,0,0.45)",
+            opacity: pop,
+            transform: `scale(${0.8 + pop * 0.2})`,
+          }}
+        >
+          {peakLabel}
+        </div>
+      </div>
     </AbsoluteFill>
   );
 };

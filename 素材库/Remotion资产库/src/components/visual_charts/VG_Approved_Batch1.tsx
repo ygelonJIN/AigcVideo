@@ -83,9 +83,9 @@ export const VG13ImageStatBadge: React.FC<z.infer<typeof VG13ImageStatBadgeSchem
     <VGStage theme={theme} transparentBg={transparentBg}>
       <div style={{ position: "relative", width: 936, height: 580 }}>
         <div style={{ ...vgBox(t), height: "100%" }}><VGPhoto imageUrl={imageUrl} variant="after" t={t} /></div>
-        <div style={{ position: "absolute", top: -28, right: -16, padding: "22px 34px", borderRadius: t.radiusCard, backgroundColor: t.accent, color: vgFg(t), boxShadow: "0 20px 50px rgba(0,0,0,0.5)", transform: `scale(${p}) rotate(3deg)` }}>
-          <div style={{ fontSize: 54, fontWeight: 900, fontFamily: FONT_MONO, lineHeight: 1 }}>{statNum}</div>
-          <div style={{ fontSize: 22, fontWeight: 800, marginTop: 6 }}>{statSub}</div>
+        <div style={{ position: "absolute", top: -28, right: -16, padding: "24px 36px", borderRadius: t.radiusCard, backgroundColor: t.accent, color: vgFg(t), boxShadow: "0 20px 50px rgba(0,0,0,0.5)", transform: `scale(${p}) rotate(3deg)` }}>
+          <div style={{ fontSize: 58, fontWeight: 900, fontFamily: FONT_MONO, lineHeight: 1 }}>{statNum}</div>
+          <div style={{ fontSize: 26, fontWeight: 800, marginTop: 6 }}>{statSub}</div>
         </div>
       </div>
     </VGStage>
@@ -279,13 +279,13 @@ export const VG74PyramidLayers: React.FC<z.infer<typeof VG74PyramidLayersSchema>
   const p3 = spring({ frame: Math.max(0, frame - 24), fps });
   return (
     <VGStage theme={theme} transparentBg={transparentBg}>
-      <svg width="820" height="580" viewBox="0 0 820 580">
+      <svg width="700" height="530" viewBox="80 35 660 500" style={{ overflow: "visible" }}>
         <polygon points="100,520 720,520 620,370 200,370" fill={t.success} opacity={p1} />
-        <text x="410" y="460" textAnchor="middle" fill="#FFFFFF" fontSize="36" fontWeight="900" opacity={p1}>{baseLayer}</text>
+        <text x="410" y="460" textAnchor="middle" fill="#FFFFFF" fontSize="38" fontWeight="900" opacity={p1}>{baseLayer}</text>
         <polygon points="210,355 610,355 510,205 310,205" fill={t.accentSecondary} opacity={p2} />
-        <text x="410" y="295" textAnchor="middle" fill="#FFFFFF" fontSize="36" fontWeight="900" opacity={p2}>{midLayer}</text>
-        <polygon points="320,190 500,190 410,50" fill={t.accent} opacity={p3} />
-        <text x="410" y="155" textAnchor="middle" fill="#FFFFFF" fontSize="32" fontWeight="900" opacity={p3}>{topLayer}</text>
+        <text x="410" y="295" textAnchor="middle" fill="#FFFFFF" fontSize="38" fontWeight="900" opacity={p2}>{midLayer}</text>
+        <polygon points="300,190 520,190 410,45" fill={t.accent} opacity={p3} />
+        <text x="410" y="152" textAnchor="middle" fill="#FFFFFF" fontSize="34" fontWeight="900" opacity={p3}>{topLayer}</text>
       </svg>
     </VGStage>
   );

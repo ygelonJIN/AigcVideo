@@ -22,16 +22,16 @@ export const VGPriceSlashTransform: React.FC<z.infer<typeof VGPriceSlashTransfor
   const newP = spring({ frame: Math.max(0, frame - 30), fps, config: { damping: 12, stiffness: 140 } });
   return (
     <VGStage theme={theme} transparentBg={transparentBg}>
-      <div style={{ ...vgBox(t), padding: "40px 36px", display: "flex", flexDirection: "column", alignItems: "center", gap: 22 }}>
-        <div style={{ fontSize: 28, fontWeight: 800, color: t.inkSecondary }}>{title}</div>
-        <div style={{ position: "relative", fontSize: 54, fontWeight: 800, fontFamily: FONT_MONO, color: t.inkMuted }}>
+      <div style={{ ...vgBox(t), maxWidth: 740, margin: "0 auto", padding: "42px 36px", display: "flex", flexDirection: "column", alignItems: "center", gap: 24 }}>
+        <div style={{ fontSize: 32, fontWeight: 900, color: t.ink }}>{title}</div>
+        <div style={{ position: "relative", fontSize: 60, fontWeight: 800, fontFamily: FONT_MONO, color: t.inkMuted }}>
           {oldValue}
-          <div style={{ position: "absolute", left: 0, top: "50%", width: `${slashW}%`, height: 6, backgroundColor: t.danger, transform: "rotate(-6deg)" }} />
+          <div style={{ position: "absolute", left: 0, top: "50%", width: `${slashW}%`, height: 7, backgroundColor: t.danger, transform: "rotate(-6deg)" }} />
         </div>
-        <div style={{ fontSize: 84, fontWeight: 900, fontFamily: FONT_MONO, color: t.accent, transform: `scale(${newP})`, lineHeight: 1 }}>
+        <div style={{ fontSize: 96, fontWeight: 900, fontFamily: FONT_MONO, color: t.accent, transform: `scale(${newP})`, lineHeight: 1 }}>
           {newValue}
         </div>
-        <div style={{ padding: "10px 24px", borderRadius: t.radiusPill, backgroundColor: t.accentSoft, color: t.accent, fontSize: 23, fontWeight: 800 }}>
+        <div style={{ padding: "12px 26px", borderRadius: t.radiusPill, backgroundColor: t.accentSoft, color: t.accent, fontSize: 26, fontWeight: 900 }}>
           {note}
         </div>
       </div>

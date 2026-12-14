@@ -53,15 +53,6 @@
       "supportsTransparent": true
     },
     {
-      "code": "A08",
-      "id": "A08-MagicCoolModeEmojiBurst",
-      "sourceLib": "magicui-main",
-      "name": "高能 Emoji 喷泉爆发卡",
-      "layerType": "pure_overlay",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
       "code": "A11",
       "id": "A11-MagicHeroVideoDialog",
       "sourceLib": "magicui-main",
@@ -296,15 +287,6 @@
       "supportsTransparent": true
     },
     {
-      "code": "A48",
-      "id": "A48-RBSloshGauge",
-      "sourceLib": "react-bits-main.zip",
-      "name": "液态晃动水位仪表",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
       "code": "A49",
       "id": "A49-RBCallChip",
       "sourceLib": "react-bits-main.zip",
@@ -476,15 +458,6 @@
       "supportsTransparent": true
     },
     {
-      "code": "A78",
-      "id": "A78-GLOglParticleWaveGrid",
-      "sourceLib": "ogl-master",
-      "name": "3D波浪粒子点阵核心指标",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
       "code": "A80",
       "id": "A80-GLOglHelixChain",
       "sourceLib": "ogl-master",
@@ -498,15 +471,6 @@
       "id": "A81-GLOglFlowmapRibbon",
       "sourceLib": "ogl-master",
       "name": "丝绸流光里程碑飘带",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A82",
-      "id": "A82-GLOglHologramBarTower",
-      "sourceLib": "ogl-master",
-      "name": "全息立体业绩柱塔",
       "layerType": "floating_object",
       "defaultTransparent": true,
       "supportsTransparent": true
@@ -552,15 +516,6 @@
       "id": "A90-GLOglSceneGraphTree",
       "sourceLib": "ogl-master",
       "name": "主体股权与业务树状架构图",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A92",
-      "id": "A92-GLLiquidFillLevel",
-      "sourceLib": "gl-transitions-master",
-      "name": "液位波浪注满百分比槽",
       "layerType": "floating_object",
       "defaultTransparent": true,
       "supportsTransparent": true
@@ -782,15 +737,6 @@
       "supportsTransparent": true
     },
     {
-      "code": "A119",
-      "id": "A119-VGOdometerZeroCounter",
-      "sourceLib": "visual-charts",
-      "name": "机械滚轮归零/飙升大数字计数器",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
       "code": "A120",
       "id": "A120-VGRankRaceBars",
       "sourceLib": "visual-charts",
@@ -818,15 +764,6 @@
       "supportsTransparent": true
     },
     {
-      "code": "A123",
-      "id": "A123-VGMetricDeltaPair",
-      "sourceLib": "visual-charts",
-      "name": "左右双大数字+中间倍差胶囊",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
       "code": "A124",
       "id": "A124-VGPriceSlashTransform",
       "sourceLib": "visual-metaphors",
@@ -849,15 +786,6 @@
       "id": "A128-VGPipelineStepBar",
       "sourceLib": "visual-metaphors",
       "name": "5节点全自动流水线进度条",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A129",
-      "id": "A129-VGIconMatrixCheck",
-      "sourceLib": "visual-metaphors",
-      "name": "6宫格能力矩阵依次点亮",
       "layerType": "floating_object",
       "defaultTransparent": true,
       "supportsTransparent": true

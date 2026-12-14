@@ -2,6 +2,7 @@ import React from "react";
 import {
   AbsoluteFill,
   interpolate,
+  spring,
   useCurrentFrame,
   useVideoConfig,
 } from "remotion";
@@ -28,8 +29,9 @@ export const RB67FerrofluidCore: React.FC<z.infer<typeof RB67FerrofluidCoreSchem
   label,
 }) => {
   const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
+  const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
+  const pop = spring({ frame, fps, config: { damping: 13, stiffness: 140 } });
   const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
@@ -45,13 +47,13 @@ export const RB67FerrofluidCore: React.FC<z.infer<typeof RB67FerrofluidCoreSchem
         justifyContent: "center",
         alignItems: "center",
         fontFamily: FONT_DISPLAY,
-        opacity: transparentBg ? exit : 1,
+        opacity: (transparentBg ? exit : 1) * pop,
       }}
     >
       <div
         style={{
-          width: 520,
-          height: 520,
+          width: 480,
+          height: 480,
           borderRadius: `${r1}% ${r2}% ${r3}% ${r4}% / ${r4}% ${r3}% ${r2}% ${r1}%`,
           background: `radial-gradient(circle at 32% 28%, ${t.accentSecondary}, ${t.accent} 55%, ${t.bgCanvas} 100%)`,
           boxShadow: t.showGlow && !transparentBg ? `0 0 90px ${t.accentGlow}` : t.cardShadow,
@@ -59,7 +61,7 @@ export const RB67FerrofluidCore: React.FC<z.infer<typeof RB67FerrofluidCoreSchem
           flexDirection: "column",
           justifyContent: "center",
           alignItems: "center",
-          transform: `rotate(${frame * 1.2}deg)`,
+          transform: `scale(${pop}) rotate(${frame * 1.2}deg)`,
         }}
       >
         <div style={{ transform: `rotate(${-frame * 1.2}deg)`, textAlign: "center" }}>

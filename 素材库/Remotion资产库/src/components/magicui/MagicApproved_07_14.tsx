@@ -291,7 +291,7 @@ export const MagicHeroVideoDialog: React.FC<z.infer<typeof MagicHeroVideoDialogS
           width: 920,
           height: 560,
           borderRadius: t.radiusCard,
-          background: `linear-gradient(135deg, ${t.surface}, ${t.bgCanvas})`,
+          background: `linear-gradient(135deg, ${t.surfaceDark}, ${t.bgCanvas})`,
           border: `2px solid ${t.borderStrong}`,
           boxShadow: `0 40px 100px rgba(0,0,0,0.75), 0 0 80px ${t.accentGlow}`,
           display: "flex",
@@ -365,6 +365,7 @@ export const MagicPointerClickGuide: React.FC<z.infer<typeof MagicPointerClickGu
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
+  const pop = spring({ frame, fps, config: { damping: 14, stiffness: 150 } });
   const move = spring({ frame: frame - 8, fps, config: { damping: 18, stiffness: 85 } });
   const clicked = frame >= 42;
   const clickRipple = interpolate(frame, [42, 62], [0, 1], {
@@ -375,8 +376,8 @@ export const MagicPointerClickGuide: React.FC<z.infer<typeof MagicPointerClickGu
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const px = interpolate(move, [0, 1], [860, 560]);
-  const py = interpolate(move, [0, 1], [1340, 970]);
+  const px = interpolate(move, [0, 1], [340, 110]);
+  const py = interpolate(move, [0, 1], [190, 42]);
   return (
     <AbsoluteFill
       style={{
@@ -384,50 +385,54 @@ export const MagicPointerClickGuide: React.FC<z.infer<typeof MagicPointerClickGu
         justifyContent: "center",
         alignItems: "center",
         fontFamily: FONT_DISPLAY,
-        opacity: transparentBg ? exit : 1,
+        opacity: (transparentBg ? exit : 1) * pop,
       }}
     >
-      <div
-        style={{
-          padding: "36px 64px",
-          borderRadius: t.radiusCard,
-          backgroundColor: clicked ? t.success : t.accent,
-          color: "#FFF",
-          fontSize: 44,
-          fontWeight: 900,
-          boxShadow: `0 24px 70px ${clicked ? t.success : t.accent}66`,
-          transform: `scale(${frame >= 40 && frame <= 45 ? 0.92 : 1})`,
-        }}
-      >
-        {clicked ? doneText : btnText}
-      </div>
-      {clicked && (
+      <div style={{ position: "relative", display: "inline-flex", justifyContent: "center", alignItems: "center" }}>
         <div
           style={{
-            position: "absolute",
-            left: 560 - clickRipple * 120,
-            top: 970 - clickRipple * 120,
-            width: clickRipple * 240,
-            height: clickRipple * 240,
-            borderRadius: "50%",
-            border: "4px solid #FFF",
-            opacity: 1 - clickRipple,
+            padding: "36px 64px",
+            borderRadius: t.radiusCard,
+            backgroundColor: clicked ? t.success : t.accent,
+            color: "#FFF",
+            fontSize: 44,
+            fontWeight: 900,
+            boxShadow: `0 24px 70px ${clicked ? t.success : t.accent}66`,
+            transform: `scale(${frame >= 40 && frame <= 45 ? 0.92 : 1})`,
           }}
-        />
-      )}
-      <svg
-        width="64"
-        height="64"
-        viewBox="0 0 24 24"
-        style={{
-          position: "absolute",
-          left: px,
-          top: py,
-          filter: "drop-shadow(0 8px 16px rgba(0,0,0,0.6))",
-        }}
-      >
-        <path d="M4 2 L20 12 L13 14 L10 21 Z" fill="#FFFFFF" stroke="#000000" strokeWidth="1.5" />
-      </svg>
+        >
+          {clicked ? doneText : btnText}
+        </div>
+        {clicked && (
+          <div
+            style={{
+              position: "absolute",
+              left: "50%",
+              top: "50%",
+              width: clickRipple * 240,
+              height: clickRipple * 240,
+              transform: "translate(-50%, -50%)",
+              borderRadius: "50%",
+              border: "4px solid #FFF",
+              opacity: 1 - clickRipple,
+              pointerEvents: "none",
+            }}
+          />
+        )}
+        <svg
+          width="64"
+          height="64"
+          viewBox="0 0 24 24"
+          style={{
+            position: "absolute",
+            left: `calc(50% + ${px}px)`,
+            top: `calc(50% + ${py}px)`,
+            filter: "drop-shadow(0 8px 16px rgba(0,0,0,0.6))",
+          }}
+        >
+          <path d="M4 2 L20 12 L13 14 L10 21 Z" fill="#FFFFFF" stroke="#000000" strokeWidth="1.5" />
+        </svg>
+      </div>
     </AbsoluteFill>
   );
 };
@@ -446,8 +451,9 @@ export const MagicPulsatingCTARing: React.FC<z.infer<typeof MagicPulsatingCTARin
   sub,
 }) => {
   const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
+  const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
+  const pop = spring({ frame, fps, config: { damping: 12, stiffness: 150 } });
   const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
@@ -460,10 +466,10 @@ export const MagicPulsatingCTARing: React.FC<z.infer<typeof MagicPulsatingCTARin
         justifyContent: "center",
         alignItems: "center",
         fontFamily: FONT_DISPLAY,
-        opacity: transparentBg ? exit : 1,
+        opacity: (transparentBg ? exit : 1) * pop,
       }}
     >
-      <div style={{ position: "relative", display: "flex", justifyContent: "center", alignItems: "center" }}>
+      <div style={{ position: "relative", display: "flex", justifyContent: "center", alignItems: "center", transform: `scale(${pop})` }}>
         <div
           style={{
             position: "absolute",
@@ -487,7 +493,7 @@ export const MagicPulsatingCTARing: React.FC<z.infer<typeof MagicPulsatingCTARin
           {ctaText}
         </div>
       </div>
-      <div style={{ marginTop: 46, fontSize: 34, fontWeight: 800, color: "#FFFFFF" }}>{sub}</div>
+      <div style={{ marginTop: 46, fontSize: 36, fontWeight: 900, color: "#FFFFFF", textShadow: "0 4px 18px rgba(0,0,0,0.85)" }}>{sub}</div>
     </AbsoluteFill>
   );
 };

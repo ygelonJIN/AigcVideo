@@ -73,10 +73,10 @@ export const VGBrollRoundedCard: React.FC<z.infer<typeof VGBrollRoundedCardSchem
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 20, transform: `scale(${interpolate(p, [0, 1], [0.92, 1])})`, opacity: p }}>
         <div style={{ ...vgBox(t), height, position: "relative" }}>
           <VGMedia videoUrl={videoUrl} imageUrl={imageUrl} variant="after" t={t} />
-          <div style={{ position: "absolute", top: 22, left: 22, padding: "8px 20px", borderRadius: t.radiusPill, backgroundColor: t.accent, color: vgFg(t), fontSize: 22, fontWeight: 900 }}>
+          <div style={{ position: "absolute", top: 22, left: 22, padding: "10px 22px", borderRadius: t.radiusPill, backgroundColor: t.accent, color: vgFg(t), fontSize: 26, fontWeight: 900 }}>
             {badge}
           </div>
-          <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, padding: "48px 28px 24px", background: "linear-gradient(to top, rgba(0,0,0,0.82), rgba(0,0,0,0))", color: "#FFFFFF", fontSize: 28, fontWeight: 800 }}>
+          <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, padding: "48px 28px 24px", background: "linear-gradient(to top, rgba(0,0,0,0.82), rgba(0,0,0,0))", color: "#FFFFFF", fontSize: 32, fontWeight: 800 }}>
             {caption}
           </div>
         </div>
@@ -215,11 +215,13 @@ export const VGBrollFocusWindow: React.FC<z.infer<typeof VGBrollFocusWindowSchem
   theme, transparentBg, videoUrl, imageUrl, recLabel, metricTag, caption,
 }) => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
   const t = THEMES[theme];
+  const pop = spring({ frame, fps, config: { damping: 15, stiffness: 130 } });
   const blink = Math.floor(frame / 12) % 2 === 0 ? 1 : 0.35;
   return (
     <VGStage theme={theme} transparentBg={transparentBg}>
-      <div style={{ width: 936, height: 580, position: "relative", borderRadius: t.radiusCard, overflow: "hidden", border: `3px solid ${t.borderStrong}`, boxShadow: t.cardShadow, fontFamily: FONT_DISPLAY }}>
+      <div style={{ width: 936, height: 580, position: "relative", borderRadius: t.radiusCard, overflow: "hidden", border: `3px solid ${t.borderStrong}`, boxShadow: t.cardShadow, fontFamily: FONT_DISPLAY, transform: `scale(${interpolate(pop, [0, 1], [0.92, 1])})`, opacity: pop }}>
         <VGMedia videoUrl={videoUrl} imageUrl={imageUrl} variant="dashboard" t={t} />
         {/* 四角取景框线 */}
         {[
@@ -230,14 +232,14 @@ export const VGBrollFocusWindow: React.FC<z.infer<typeof VGBrollFocusWindowSchem
         ].map((st, idx) => (
           <div key={idx} style={{ position: "absolute", width: 34, height: 34, ...st }} />
         ))}
-        <div style={{ position: "absolute", top: 34, left: 40, display: "flex", alignItems: "center", gap: 10, padding: "6px 14px", borderRadius: t.radiusTag, backgroundColor: "rgba(0,0,0,0.72)", color: "#FFFFFF", fontSize: 18, fontWeight: 800, fontFamily: FONT_MONO }}>
+        <div style={{ position: "absolute", top: 34, left: 40, display: "flex", alignItems: "center", gap: 10, padding: "8px 16px", borderRadius: t.radiusTag, backgroundColor: "rgba(0,0,0,0.75)", color: "#FFFFFF", fontSize: 22, fontWeight: 800, fontFamily: FONT_MONO }}>
           <span style={{ width: 10, height: 10, borderRadius: "50%", backgroundColor: t.danger, opacity: blink }} />
           {recLabel}
         </div>
-        <div style={{ position: "absolute", top: 34, right: 40, padding: "6px 14px", borderRadius: t.radiusTag, backgroundColor: "rgba(0,0,0,0.72)", color: "#FFFFFF", fontSize: 18, fontWeight: 700, fontFamily: FONT_MONO }}>
+        <div style={{ position: "absolute", top: 34, right: 40, padding: "8px 16px", borderRadius: t.radiusTag, backgroundColor: "rgba(0,0,0,0.75)", color: "#FFFFFF", fontSize: 22, fontWeight: 700, fontFamily: FONT_MONO }}>
           {metricTag}
         </div>
-        <div style={{ position: "absolute", bottom: 34, left: 40, padding: "10px 20px", borderRadius: t.radiusInner, backgroundColor: t.accent, color: vgFg(t), fontSize: 24, fontWeight: 900 }}>
+        <div style={{ position: "absolute", bottom: 34, left: 40, padding: "12px 24px", borderRadius: t.radiusInner, backgroundColor: t.accent, color: vgFg(t), fontSize: 28, fontWeight: 900 }}>
           {caption}
         </div>
       </div>
