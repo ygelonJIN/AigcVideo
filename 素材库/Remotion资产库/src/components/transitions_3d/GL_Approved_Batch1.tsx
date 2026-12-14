@@ -21,12 +21,12 @@ const BaseEditorial = {
 };
 
 const BaseJack = {
-  theme: ThemeIdSchema.default("jack"),
+  theme: ThemeIdSchema.default("jingpin"),
   transparentBg: z.boolean().default(true),
 };
 
 const BaseDark = {
-  theme: ThemeIdSchema.default("apple_dark"),
+  theme: ThemeIdSchema.default("jingpin"),
   transparentBg: z.boolean().default(true),
 };
 

@@ -11,7 +11,7 @@ import {
 } from "../../themes/tokens";
 
 export const ovBaseProps = {
-  theme: ThemeIdSchema.default("apple_dark"),
+  theme: ThemeIdSchema.default("jingpin"),
   transparentBg: z.boolean().default(true),
 };
 

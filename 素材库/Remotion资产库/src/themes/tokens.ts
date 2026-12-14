@@ -6,14 +6,13 @@ import { z } from "zod";
  * 颜色一律从两套 HTML Design Token 1:1 映射，严禁在组件里写死任何色值：
  *   - jingpin（精品流）← 素材库/HTML动效模板/style_H/tokens.css   （深钴海蓝 + 奶油白 + 奶油黄 + 珊瑚橙，零绿零金）
  *   - jack   （jack快速）← 素材库/HTML动效模板/jack_fast/tokens.css （纯正白紫 + 朱红/翠绿语义色 ≤3%，零黄）
- *   - apple_dark：通用演示暗色（不用于两条正式工作流）
  * 字体栈 ← 素材库/HTML动效模板/engine/base_tokens.css
  *
  * 组件里需要颜色时只能用 t.xxx；黑白阴影 rgba(0,0,0,a) / rgba(255,255,255,a) 与 #FFFFFF 悬空字例外。
  * `npm run lint:colors` 会拦截任何写死色值。
  */
 
-export const ThemeIdSchema = z.enum(["jingpin", "jack", "apple_dark"]);
+export const ThemeIdSchema = z.enum(["jingpin", "jack"]);
 export type ThemeId = z.infer<typeof ThemeIdSchema>;
 
 export interface ThemeTokens {
@@ -195,52 +194,6 @@ export const THEMES: Record<ThemeId, ThemeTokens> = {
       "0 2px 6px rgba(15, 23, 42, 0.08), 0 18px 42px rgba(19, 11, 51, 0.26)", // --jf-shadow-card
     showGlow: true,
     showGrid: false,
-  },
-  apple_dark: {
-    id: "apple_dark",
-    name: "通用演示暗色",
-    source: "（无对应 HTML Token，仅用于资产库演示）",
-    bgCanvas: "#05060B",
-    bgFull: "linear-gradient(160deg, #0B0D18 0%, #05060B 100%)",
-    surface: "rgba(18, 20, 30, 0.92)",
-    surfaceSub: "rgba(28, 31, 46, 0.92)",
-    surfaceDark: "#0B0D18",
-    border: "rgba(255, 255, 255, 0.12)",
-    borderStrong: "rgba(255, 255, 255, 0.24)",
-    ink: "#F8FAFC",
-    inkSecondary: "#CBD5E1",
-    inkMuted: "#94A3B8",
-    onAccent: "#FFFFFF",
-    onHighlight: "#05060B",
-    onVideo: "#FFFFFF",
-    accent: "#6366F1",
-    accentSecondary: "#38BDF8",
-    accentSoft: "rgba(99, 102, 241, 0.16)",
-    highlight: "#38BDF8",
-    accentGlow: "rgba(99, 102, 241, 0.45)",
-    danger: "#FF5C4D",
-    dangerSoft: "rgba(255, 92, 77, 0.14)",
-    success: "#22C55E",
-    successSoft: "rgba(34, 197, 94, 0.14)",
-    chart: ["#6366F1", "#38BDF8", "#A78BFA", "#22C55E"],
-    paper: "#F3F4F6",
-    paperInk: "#111827",
-    stamp: "#FF5C4D",
-    deviceBody: "#141418",
-    deviceBezel: "#1B1B1F",
-    deviceScreen: "#0D0E12",
-    windowDots: ["#FF5C4D", "#94A3B8", "#38BDF8"],
-    dimBackdrop: "rgba(5, 6, 11, 0.8)",
-    gridColor: "rgba(255, 255, 255, 0.06)",
-    isDark: true,
-    radiusCard: 24,
-    radiusInner: 16,
-    radiusPill: 999,
-    radiusTag: 8,
-    borderWidth: 2,
-    cardShadow: "0 36px 90px rgba(0, 0, 0, 0.48)",
-    showGlow: true,
-    showGrid: true,
   },
 };
 

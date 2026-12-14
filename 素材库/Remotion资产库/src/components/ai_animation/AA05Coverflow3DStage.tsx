@@ -5,7 +5,7 @@ import { FONT_MONO, THEMES, ThemeIdSchema } from "../../themes/tokens";
 import { StageShell } from "./_shared";
 
 export const AA05Coverflow3DStageSchema = z.object({
-  theme: ThemeIdSchema.default("apple_dark"),
+  theme: ThemeIdSchema.default("jingpin"),
   transparentBg: z.boolean().default(true),
   eyebrow: z.string().default("3D CARD THEATER · COVERFLOW"),
   cards: z

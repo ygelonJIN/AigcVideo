@@ -15,7 +15,7 @@ import {
 } from "../../themes/tokens";
 
 const Base = {
-  theme: ThemeIdSchema.default("jack"),
+  theme: ThemeIdSchema.default("jingpin"),
   transparentBg: z.boolean().default(true),
 };
 

@@ -12,11 +12,11 @@ import {
 } from "../../themes/tokens";
 
 export const BaseDark = {
-  theme: ThemeIdSchema.default("apple_dark"),
+  theme: ThemeIdSchema.default("jingpin"),
   transparentBg: z.boolean().default(true),
 };
 export const BaseJack = {
-  theme: ThemeIdSchema.default("jack"),
+  theme: ThemeIdSchema.default("jingpin"),
   transparentBg: z.boolean().default(true),
 };
 export const BaseEditorial = {

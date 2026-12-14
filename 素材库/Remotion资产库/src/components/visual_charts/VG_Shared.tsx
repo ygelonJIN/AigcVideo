@@ -4,7 +4,7 @@ import { z } from "zod";
 import { FONT_DISPLAY, FONT_MONO, THEMES, ThemeId, ThemeIdSchema, ThemeTokens } from "../../themes/tokens";
 
 export const vgBase = {
-  theme: ThemeIdSchema.default("apple_dark"),
+  theme: ThemeIdSchema.default("jingpin"),
   transparentBg: z.boolean().default(true),
 };
 

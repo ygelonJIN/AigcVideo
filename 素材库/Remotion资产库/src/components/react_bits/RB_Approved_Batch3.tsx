@@ -16,7 +16,7 @@ import {
 
 // A42 (原 RB67): FerrofluidCore 磁流体黑科技脉动核心
 export const RB67FerrofluidCoreSchema = z.object({
-  theme: ThemeIdSchema.default("jack"),
+  theme: ThemeIdSchema.default("jingpin"),
   transparentBg: z.boolean().default(true),
   coreNum: z.string().default("10×"),
   label: z.string().default("商业杠杆放大倍数"),

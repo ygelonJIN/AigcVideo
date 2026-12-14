@@ -6,7 +6,7 @@ import { StageShell, clamp } from "./_shared";
 
 /* ==================== A51 (原 AA121): 对公银行大额转账回单 ==================== */
 export const AA121BankWireTransferCardSchema = z.object({
-  theme: ThemeIdSchema.default("jack"),
+  theme: ThemeIdSchema.default("jingpin"),
   transparentBg: z.boolean().default(true),
   bankName: z.string().default("中国招商银行 · 对公电子回单"),
   payer: z.string().default("某上市科技集团有限公司"),
@@ -94,7 +94,7 @@ export const AA121BankWireTransferCard: React.FC<z.infer<typeof AA121BankWireTra
 
 /* ==================== A52 (原 AA126): 等距 3D 悬浮能力叠层 ==================== */
 export const AA126IsometricStackCardsSchema = z.object({
-  theme: ThemeIdSchema.default("apple_dark"),
+  theme: ThemeIdSchema.default("jingpin"),
   transparentBg: z.boolean().default(true),
   title: z.string().default("四层立体企业化架构"),
   layers: z.array(z.string()).default(["顶层：高溢价品牌获客", "中层：标准 SOP 团队交付", "风控：合同与财税合规", "底座：正规企业主体公户"]),
@@ -214,7 +214,7 @@ export const AA128PerspectiveCardFan: React.FC<z.infer<typeof AA128PerspectiveCa
 
 /* ==================== A54 (原 AA135): 三核企业知识图谱聚类 ==================== */
 export const AA135KnowledgeGraphClusterSchema = z.object({
-  theme: ThemeIdSchema.default("apple_dark"),
+  theme: ThemeIdSchema.default("jingpin"),
   transparentBg: z.boolean().default(true),
   title: z.string().default("三大核心支柱联动图谱"),
   hubs: z.array(z.string()).default(["商业化", "企业化", "合规化"]),
@@ -275,7 +275,7 @@ export const AA135KnowledgeGraphCluster: React.FC<z.infer<typeof AA135KnowledgeG
   );
 };
 export const AA139EditorialPullQuoteGridSchema = z.object({
-  theme: ThemeIdSchema.default("jack"),
+  theme: ThemeIdSchema.default("jingpin"),
   transparentBg: z.boolean().default(true),
   bigNumber: z.string().default("87%"),
   headline: z.string().default("头部 B 端采购方明确要求\n供应商必须具备正规企业公户"),
@@ -355,7 +355,7 @@ export const AA140PatentCertShowcase: React.FC<z.infer<typeof AA140PatentCertSho
 
 /* ==================== A62 (原 AA164): 思维导图分枝生长 ==================== */
 export const AA164MindMapBranchGrowSchema = z.object({
-  theme: ThemeIdSchema.default("apple_dark"),
+  theme: ThemeIdSchema.default("jingpin"),
   transparentBg: z.boolean().default(true),
   root: z.string().default("一站式全包"),
   branches: z.array(z.string()).default(["定位与高价产品包装", "正规主体与公户财税", "标准团队与 SOP 交付"]),

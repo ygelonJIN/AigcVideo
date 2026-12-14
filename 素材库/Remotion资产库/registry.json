@@ -2,9 +2,8 @@
   "version": "1.21.0",
   "engine": "remotion",
   "themes": [
-    "apple_dark",
-    "jack_purple",
-    "editorial_gold"
+    "jingpin",
+    "jack"
   ],
   "approved": [
     {
