@@ -40,7 +40,7 @@ export const GS16RoughArrowDiagram: React.FC<z.infer<typeof GS16RoughArrowDiagra
   const a1 = spring({ frame: frame - 14, fps, config: { damping: 16, stiffness: 90 } });
   const a2 = spring({ frame: frame - 30, fps, config: { damping: 16, stiffness: 90 } });
   return (
-    <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, padding: "0 56px", opacity: exit }}>
+    <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, padding: "0 56px", opacity: transparentBg ? exit : 1 }}>
       <div style={{ width: "100%", padding: "54px 44px", borderRadius: t.radiusCard, backgroundColor: t.paper, color: t.paperInk, boxShadow: t.cardShadow, backgroundImage: `radial-gradient(${t.gridColor} 1.5px, transparent 1.5px)`, backgroundSize: "26px 26px" }}>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}>
           {nodes.map((n, i) => {
@@ -82,7 +82,7 @@ export const GS17EditorialAuditStamp: React.FC<z.infer<typeof GS17EditorialAudit
   const stamp = spring({ frame: frame - 36, fps, config: { damping: 10, stiffness: 180 } });
   const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
-    <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, padding: "0 56px", opacity: exit }}>
+    <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, padding: "0 56px", opacity: transparentBg ? exit : 1 }}>
       <div style={{ position: "relative", width: "100%", padding: "54px 46px", borderRadius: t.radiusInner, backgroundColor: t.paper, color: t.paperInk, boxShadow: t.cardShadow, border: `2px solid ${t.border}` }}>
         <div style={{ fontFamily: FONT_MONO, fontSize: 20, fontWeight: 900, color: t.inkMuted, marginBottom: 10 }}>AUDIT REPORT // NO.2026-09</div>
         <div style={{ fontSize: 48, fontWeight: 900, marginBottom: 34, borderBottom: `3px solid ${t.paperInk}`, paddingBottom: 18 }}>{title}</div>
@@ -124,7 +124,7 @@ export const GS26MagnifyChartPeak: React.FC<z.infer<typeof GS26MagnifyChartPeakS
   const pop = spring({ frame: frame - 32, fps, config: { damping: 12, stiffness: 150 } });
   const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
-    <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, padding: "0 56px", opacity: exit }}>
+    <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, padding: "0 56px", opacity: transparentBg ? exit : 1 }}>
       <div style={{ width: "100%", padding: "46px 40px", borderRadius: t.radiusCard, backgroundColor: t.surface, border: `${t.borderWidth}px solid ${t.borderStrong}`, boxShadow: t.cardShadow }}>
         <div style={{ fontSize: 44, fontWeight: 900, color: t.ink, marginBottom: 22 }}>{title}</div>
         <svg viewBox="0 0 840 440" style={{ width: "100%", height: 440 }}>

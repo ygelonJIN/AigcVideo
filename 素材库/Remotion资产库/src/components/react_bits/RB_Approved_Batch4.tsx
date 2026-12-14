@@ -49,7 +49,7 @@ export const RB93SloshGauge: React.FC<z.infer<typeof RB93SloshGaugeSchema>> = ({
         justifyContent: "center",
         alignItems: "center",
         fontFamily: FONT_DISPLAY,
-        opacity: exit,
+        opacity: transparentBg ? exit : 1,
       }}
     >
       <div
@@ -123,7 +123,7 @@ export const RB99CallChip: React.FC<z.infer<typeof RB99CallChipSchema>> = ({
         justifyContent: "center",
         alignItems: "center",
         fontFamily: FONT_DISPLAY,
-        opacity: exit,
+        opacity: transparentBg ? exit : 1,
       }}
     >
       <div
@@ -206,7 +206,7 @@ export const RB115LatticeLoader: React.FC<z.infer<typeof RB115LatticeLoaderSchem
         justifyContent: "center",
         alignItems: "center",
         fontFamily: FONT_DISPLAY,
-        opacity: exit,
+        opacity: transparentBg ? exit : 1,
       }}
     >
       <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 54px)", gap: 24, marginBottom: 56 }}>

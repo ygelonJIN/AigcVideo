@@ -28,6 +28,17 @@ MIN_PHRASE = 3       # 少于这个字数并入相邻短句
 
 # ---------------------------------------------------------------- 音频分析
 def ffprobe_duration(path: Path) -> float:
+    """优先取视频流时长（与剪映时间轴对齐）；无视频流时退回容器 format=duration。"""
+    try:
+        v_out = subprocess.check_output([
+            "ffprobe", "-v", "error", "-select_streams", "v:0",
+            "-show_entries", "stream=duration",
+            "-of", "default=noprint_wrappers=1:nokey=1", str(path)],
+            stderr=subprocess.DEVNULL).decode().strip()
+        if v_out and v_out != "N/A":
+            return float(v_out)
+    except Exception:
+        pass
     out = subprocess.check_output([
         "ffprobe", "-v", "error", "-show_entries", "format=duration",
         "-of", "default=noprint_wrappers=1:nokey=1", str(path)]).decode().strip()

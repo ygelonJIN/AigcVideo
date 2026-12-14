@@ -52,7 +52,7 @@ export const GL03CardDealFan: React.FC<z.infer<typeof GL03CardDealFanSchema>> = 
   const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
   return (
-    <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, padding: "0 48px", opacity: exit }}>
+    <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, padding: "0 48px", opacity: transparentBg ? exit : 1 }}>
       <div style={{ fontSize: 48, fontWeight: 900, color: "#F8FAFC", textShadow: "0 4px 18px rgba(0,0,0,0.85)", marginBottom: 42, textAlign: "center" }}>{title}</div>
       <div style={{ display: "flex", gap: 20, width: "100%", justifyContent: "center" }}>
         {cards.map((c, i) => {
@@ -96,7 +96,7 @@ export const GL04AccordionFoldReveal: React.FC<z.infer<typeof GL04AccordionFoldR
   const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
   return (
-    <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, padding: "0 52px", perspective: 1400, opacity: exit }}>
+    <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, padding: "0 52px", perspective: 1400, opacity: transparentBg ? exit : 1 }}>
       <div style={{ fontSize: 48, fontWeight: 900, color: "#F8FAFC", textShadow: "0 4px 18px rgba(0,0,0,0.85)", marginBottom: 38 }}>{title}</div>
       <div style={{ width: "100%", display: "flex", flexDirection: "column", gap: 18 }}>
         {panels.map((p, i) => {
@@ -137,7 +137,7 @@ export const GL06ComicPanelsGrid: React.FC<z.infer<typeof GL06ComicPanelsGridSch
   const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
   return (
-    <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, padding: "0 48px", opacity: exit }}>
+    <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, padding: "0 48px", opacity: transparentBg ? exit : 1 }}>
       <div style={{ width: "100%", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
         {panels.map((p, i) => {
           const sp = spring({ frame: frame - (4 + i * 11), fps, config: { damping: 14, stiffness: 130 } });
@@ -178,7 +178,7 @@ export const GL11DeviceMacBookPro: React.FC<z.infer<typeof GL11DeviceMacBookProS
   const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
   return (
-    <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, perspective: 1400, opacity: exit }}>
+    <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, perspective: 1400, opacity: transparentBg ? exit : 1 }}>
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
         <div style={{ width: 860, height: 540, borderRadius: "28px 28px 8px 8px", backgroundColor: t.deviceScreen, border: `4px solid ${t.deviceBezel}`, padding: "22px 18px 18px", boxShadow: t.cardShadow, transformOrigin: "bottom center", transform: `rotateX(${rx}deg)`, position: "relative" }}>
           <div style={{ position: "absolute", top: 0, left: "50%", transform: "translateX(-50%)", width: 110, height: 18, borderRadius: "0 0 10px 10px", backgroundColor: t.deviceScreen, zIndex: 3 }} />
@@ -237,7 +237,7 @@ export const GL12DeviceProDisplayXDR: React.FC<z.infer<typeof GL12DeviceProDispl
   const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
   return (
-    <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, opacity: exit }}>
+    <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, opacity: transparentBg ? exit : 1 }}>
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", transform: `scale(${0.86 + sp * 0.14})`, opacity: sp }}>
         <div style={{ width: 920, height: 550, borderRadius: 16, backgroundColor: t.deviceScreen, border: `12px solid ${t.deviceBezel}`, boxShadow: t.cardShadow, overflow: "hidden" }}>
           {imageUrl ? (
@@ -289,7 +289,7 @@ export const GL14DeviceIPhone14Pro: React.FC<z.infer<typeof GL14DeviceIPhone14Pr
   const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
   return (
-    <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, opacity: exit }}>
+    <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, opacity: transparentBg ? exit : 1 }}>
       <div style={{ width: 520, height: 1040, borderRadius: 72, backgroundColor: t.deviceBody, border: `10px solid ${t.deviceBezel}`, padding: 14, boxShadow: t.cardShadow, transform: `scale(${0.82 + sp * 0.18})`, opacity: sp, position: "relative" }}>
         <div style={{ width: "100%", height: "100%", borderRadius: 56, backgroundColor: t.surface, overflow: "hidden", position: "relative", display: "flex", flexDirection: "column" }}>
           <div style={{ position: "absolute", top: 20, left: "50%", transform: "translateX(-50%)", width: 148, height: 38, borderRadius: 99, backgroundColor: t.deviceScreen, zIndex: 5 }} />
@@ -335,7 +335,7 @@ export const GL17DeviceEcosystemTrio: React.FC<z.infer<typeof GL17DeviceEcosyste
   const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
   return (
-    <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, opacity: exit }}>
+    <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, opacity: transparentBg ? exit : 1 }}>
       <div style={{ fontSize: 44, fontWeight: 900, color: "#F8FAFC", textShadow: "0 4px 18px rgba(0,0,0,0.85)", marginBottom: 40 }}>{title}</div>
       <div style={{ position: "relative", width: 920, height: 620 }}>
         <div style={{ position: "absolute", left: 70, top: 20, width: 780, height: 470, borderRadius: 24, backgroundColor: t.deviceBody, border: `10px solid ${t.deviceBezel}`, padding: 28, boxShadow: t.cardShadow, opacity: sp1, transform: `scale(${0.86 + sp1 * 0.14})` }}>
@@ -380,7 +380,7 @@ export const GL23OglParticleWaveGrid: React.FC<z.infer<typeof GL23OglParticleWav
   const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
   return (
-    <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, padding: "0 52px", opacity: exit }}>
+    <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, padding: "0 52px", opacity: transparentBg ? exit : 1 }}>
       <div style={{ width: "100%", padding: "54px 44px", borderRadius: t.radiusCard, backgroundColor: t.surfaceDark, border: `2px solid ${t.accent}`, boxShadow: t.cardShadow, textAlign: "center", opacity: sp }}>
         <svg viewBox="0 0 800 220" style={{ width: "100%", height: 200, marginBottom: 24 }}>
           {Array.from({ length: 16 }, (_, x) =>
@@ -421,7 +421,7 @@ export const GL26OglHelixChain: React.FC<z.infer<typeof GL26OglHelixChainSchema>
   const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
   return (
-    <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, padding: "0 48px", opacity: exit }}>
+    <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, padding: "0 48px", opacity: transparentBg ? exit : 1 }}>
       <div style={{ fontSize: 42, fontWeight: 900, color: "#F8FAFC", textShadow: "0 4px 18px rgba(0,0,0,0.85)", marginBottom: 42, textAlign: "center" }}>{title}</div>
       <div style={{ width: "100%", display: "flex", flexDirection: "column", gap: 30 }}>
         {pairs.map((pr, i) => {
@@ -459,7 +459,7 @@ export const GL27OglFlowmapRibbon: React.FC<z.infer<typeof GL27OglFlowmapRibbonS
   const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
   return (
-    <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, padding: "0 48px", opacity: exit }}>
+    <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, padding: "0 48px", opacity: transparentBg ? exit : 1 }}>
       <div style={{ width: "100%", padding: "50px 38px", borderRadius: t.radiusCard, backgroundColor: t.surface, border: `${t.borderWidth}px solid ${t.borderStrong}`, boxShadow: t.cardShadow }}>
         <div style={{ fontSize: 40, fontWeight: 900, color: t.ink, marginBottom: 24 }}>{title}</div>
         <svg viewBox="0 0 860 320" style={{ width: "100%", height: 300 }}>
@@ -505,7 +505,7 @@ export const GL28OglHologramBarTower: React.FC<z.infer<typeof GL28OglHologramBar
   const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
   return (
-    <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, padding: "0 48px", opacity: exit }}>
+    <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, padding: "0 48px", opacity: transparentBg ? exit : 1 }}>
       <div style={{ width: "100%", padding: "50px 40px", borderRadius: t.radiusCard, backgroundColor: t.surfaceDark, border: `2px solid ${t.accent}`, boxShadow: t.cardShadow }}>
         <div style={{ fontSize: 42, fontWeight: 900, color: "#FFFFFF", textAlign: "center", marginBottom: 38 }}>{title}</div>
         <div style={{ height: 420, display: "flex", justifyContent: "space-around", alignItems: "flex-end", borderBottom: `3px solid ${t.accent}`, paddingBottom: 16 }}>

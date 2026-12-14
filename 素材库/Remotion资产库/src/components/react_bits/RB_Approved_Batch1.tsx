@@ -48,7 +48,7 @@ export const RB02SplitFlapText: React.FC<z.infer<typeof RB02SplitFlapTextSchema>
         justifyContent: "center",
         alignItems: "center",
         fontFamily: FONT_MONO,
-        opacity: exit,
+        opacity: transparentBg ? exit : 1,
       }}
     >
       <div
@@ -150,7 +150,7 @@ export const RB12BounceCards: React.FC<z.infer<typeof RB12BounceCardsSchema>> = 
         justifyContent: "center",
         alignItems: "center",
         fontFamily: FONT_DISPLAY,
-        opacity: exit,
+        opacity: transparentBg ? exit : 1,
       }}
     >
       <div style={{ position: "absolute", top: 320, fontSize: 56, fontWeight: 900, color: "#FFFFFF" }}>
@@ -245,7 +245,7 @@ export const RB17MechanicalCounter: React.FC<z.infer<typeof RB17MechanicalCounte
         justifyContent: "center",
         alignItems: "center",
         fontFamily: FONT_MONO,
-        opacity: exit,
+        opacity: transparentBg ? exit : 1,
       }}
     >
       <div style={{ display: "flex", gap: 18 }}>

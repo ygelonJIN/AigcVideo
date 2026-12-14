@@ -1362,5 +1362,102 @@
         "volume": 0.82
       }
     ]
+  },
+  "A130-ProChinaRouteMap": {
+    "sfx": "音效02_切卡转场Whoosh.wav",
+    "events": [
+      { "frame": 0, "sfx": "音效02_切卡转场Whoosh.wav", "volume": 0.72 },
+      { "frame": 16, "sfx": "音效11_数据上升Rise.wav", "volume": 0.65 },
+      { "frame": 36, "sfx": "音效05_干货高亮Ding.wav", "volume": 0.78 }
+    ]
+  },
+  "A131-ProChinaRegionalHeat": {
+    "sfx": "音效02_切卡转场Whoosh.wav",
+    "events": [
+      { "frame": 0, "sfx": "音效02_切卡转场Whoosh.wav", "volume": 0.72 },
+      { "frame": 20, "sfx": "音效04_数字与浮层弹出Pop.wav", "volume": 0.74 },
+      { "frame": 42, "sfx": "音效05_干货高亮Ding.wav", "volume": 0.78 }
+    ]
+  },
+  "A132-ProDonutBreakdown": {
+    "sfx": "音效02_切卡转场Whoosh.wav",
+    "events": [
+      { "frame": 0, "sfx": "音效02_切卡转场Whoosh.wav", "volume": 0.72 },
+      { "frame": 18, "sfx": "音效11_数据上升Rise.wav", "volume": 0.68 },
+      { "frame": 42, "sfx": "音效05_干货高亮Ding.wav", "volume": 0.78 }
+    ]
+  },
+  "A133-ProStackedCostBar": {
+    "sfx": "音效02_切卡转场Whoosh.wav",
+    "events": [
+      { "frame": 0, "sfx": "音效02_切卡转场Whoosh.wav", "volume": 0.72 },
+      { "frame": 14, "sfx": "音效04_数字与浮层弹出Pop.wav", "volume": 0.72 },
+      { "frame": 52, "sfx": "音效05_干货高亮Ding.wav", "volume": 0.8 }
+    ]
+  },
+  "A134-ProTremorKpiGrid": {
+    "sfx": "音效02_切卡转场Whoosh.wav",
+    "events": [
+      { "frame": 0, "sfx": "音效02_切卡转场Whoosh.wav", "volume": 0.72 },
+      { "frame": 14, "sfx": "音效04_数字与浮层弹出Pop.wav", "volume": 0.74 },
+      { "frame": 38, "sfx": "音效05_干货高亮Ding.wav", "volume": 0.78 }
+    ]
+  },
+  "A135-ProOrderFunnelDashboard": {
+    "sfx": "音效02_切卡转场Whoosh.wav",
+    "events": [
+      { "frame": 0, "sfx": "音效02_切卡转场Whoosh.wav", "volume": 0.72 },
+      { "frame": 20, "sfx": "音效04_数字与浮层弹出Pop.wav", "volume": 0.72 },
+      { "frame": 42, "sfx": "音效05_干货高亮Ding.wav", "volume": 0.78 }
+    ]
+  },
+  "A136-ProTaxSocialCompareUI": {
+    "sfx": "音效02_切卡转场Whoosh.wav",
+    "events": [
+      { "frame": 0, "sfx": "音效02_切卡转场Whoosh.wav", "volume": 0.72 },
+      { "frame": 16, "sfx": "音效12_报错警报Alert.wav", "volume": 0.68 },
+      { "frame": 52, "sfx": "音效03_压暗重音Hit.wav", "volume": 0.8 }
+    ]
+  },
+  "A137-ProEquityPenetrationGraph": {
+    "sfx": "音效02_切卡转场Whoosh.wav",
+    "events": [
+      { "frame": 0, "sfx": "音效02_切卡转场Whoosh.wav", "volume": 0.72 },
+      { "frame": 24, "sfx": "音效04_数字与浮层弹出Pop.wav", "volume": 0.74 },
+      { "frame": 46, "sfx": "音效13_金属解锁Unlock.wav", "volume": 0.78 }
+    ]
+  },
+  "A138-ProTaxCostCalculator": {
+    "sfx": "音效02_切卡转场Whoosh.wav",
+    "events": [
+      { "frame": 0, "sfx": "音效02_切卡转场Whoosh.wav", "volume": 0.72 },
+      { "frame": 18, "sfx": "音效09_机械齿轮Tick.wav", "volume": 0.65 },
+      { "frame": 54, "sfx": "音效05_干货高亮Ding.wav", "volume": 0.84 }
+    ]
+  },
+  "A139-ProOfficialInvoiceCard": {
+    "sfx": "音效02_切卡转场Whoosh.wav",
+    "events": [
+      { "frame": 0, "sfx": "音效02_切卡转场Whoosh.wav", "volume": 0.7 },
+      { "frame": 26, "sfx": "音效07_自查清单高亮Ding高音.wav", "volume": 0.75 },
+      { "frame": 48, "sfx": "音效08_印章重砸Stamp.wav", "volume": 0.85 }
+    ]
+  },
+  "A140-ProWeChatDealThread": {
+    "sfx": "音效02_切卡转场Whoosh.wav",
+    "events": [
+      { "frame": 8, "sfx": "音效04_数字与浮层弹出Pop.wav", "volume": 0.72 },
+      { "frame": 26, "sfx": "音效04_数字与浮层弹出Pop.wav", "volume": 0.72 },
+      { "frame": 44, "sfx": "音效04_数字与浮层弹出Pop.wav", "volume": 0.72 },
+      { "frame": 62, "sfx": "音效05_干货高亮Ding.wav", "volume": 0.82 }
+    ]
+  },
+  "A141-ProMilestoneGantt": {
+    "sfx": "音效02_切卡转场Whoosh.wav",
+    "events": [
+      { "frame": 0, "sfx": "音效02_切卡转场Whoosh.wav", "volume": 0.72 },
+      { "frame": 18, "sfx": "音效11_数据上升Rise.wav", "volume": 0.68 },
+      { "frame": 48, "sfx": "音效05_干货高亮Ding.wav", "volume": 0.8 }
+    ]
   }
 }

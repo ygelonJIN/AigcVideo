@@ -1,0 +1,335 @@
+{
+  "profile": "jack",
+  "fps": 30,
+  "autoTrim": true,
+  "topTitle": null,
+  "bgm": "BGM_通用底乐.wav",
+  "bgmMuteRanges": [
+    { "clip": 1, "start": 0.0, "end": 1.45 }
+  ],
+  "clips": [
+    {
+      "text": "外贸人最贵的成本从来不是广告费，而是你的时间！",
+      "highlight": ["最贵的成本", "你的时间"],
+      "danger": ["最贵的成本"]
+    },
+    {
+      "text": "找客户、查海关、发开发信、做报价、盯订单、催生产，",
+      "highlight": ["找客户", "发开发信", "催生产"]
+    },
+    {
+      "text": "一个业务员一天干不完的活，现在交给自动化外贸员工！",
+      "highlight": ["干不完的活", "自动化外贸员工"],
+      "danger": ["干不完的活"]
+    },
+    {
+      "text": "找客户多狠？9000万海外企业，150多国海关数据，",
+      "highlight": ["9000万海外企业", "150多国海关数据"]
+    },
+    {
+      "text": "还有最新广交会、全球展会、聚合搜索，地图也能挖门店！",
+      "highlight": ["最新广交会", "全球展会", "地图也能挖门店"]
+    },
+    {
+      "text": "找到了还得会聊，任务智能体、线索智能体全天候待命，",
+      "highlight": ["任务智能体", "线索智能体", "全天候待命"]
+    },
+    {
+      "text": "邮件任务、WhatsApp群发、国际短信，不用守在电脑前！",
+      "highlight": ["WhatsApp群发", "国际短信", "不用守在电脑前"]
+    },
+    {
+      "text": "客户来了接得住才算生意，AI一键建独立站还能接支付，",
+      "highlight": ["AI一键建独立站", "接支付"]
+    },
+    {
+      "text": "WhatsApp企业版自带翻译机器人，视频会议也带实时字幕！",
+      "highlight": ["翻译机器人", "实时字幕"]
+    },
+    {
+      "text": "后面的活它也不甩锅，CRM管客户、商机、报价和订单，",
+      "highlight": ["CRM", "商机、报价和订单"]
+    },
+    {
+      "text": "ERP管工单、采购、库存和财务，车间报工和报表全在里面！",
+      "highlight": ["ERP", "车间报工和报表"]
+    },
+    {
+      "text": "所以它不是工具，是一条从找到买家到收到货款的全流程，",
+      "highlight": ["找到买家", "收到货款", "全流程"]
+    },
+    {
+      "text": "中间不用换五个系统，更不用来回导八次表格！",
+      "highlight": ["五个系统", "八次表格"],
+      "danger": ["五个系统", "八次表格"]
+    },
+    {
+      "text": "八大模块43项功能，只要一顿饭钱，而且ERP免费哦！",
+      "highlight": ["八大模块43项功能", "一顿饭钱", "ERP免费"]
+    },
+    {
+      "text": "不知道你的品卖到哪？评论区打「出海」，免费做买家调研！",
+      "highlight": ["评论区打「出海」", "免费做买家调研"]
+    }
+  ],
+  "remotionLayers": [
+    {
+      "clip": 1,
+      "start": 1.45,
+      "end": 3.95,
+      "scale": 0.84,
+      "centerY": 760,
+      "compositionId": "A56-AAEditorialPullQuoteGrid",
+      "props": {
+        "theme": "jack",
+        "transparentBg": true,
+        "bigNumber": "时间",
+        "headline": "外贸人最贵的成本从来不是广告费",
+        "source": "效率决定利润上限"
+      }
+    },
+    {
+      "clip": 2,
+      "start": 0.0,
+      "end": 2.20,
+      "scale": 1.0,
+      "centerY": 960,
+      "scene": "中段全屏动效",
+      "compositionId": "A06-MagicScrollVelocityBanner",
+      "props": {
+        "theme": "jack",
+        "transparentBg": false,
+        "lineTop": "找客户 · 查海关 · 发开发信",
+        "lineMid": "做报价 · 盯订单 · 催生产",
+        "lineBot": "一个业务员一天根本干不完"
+      }
+    },
+    {
+      "clip": 2,
+      "start": 2.20,
+      "endClip": 3,
+      "end": 0.65,
+      "scale": 1.0,
+      "centerY": 960,
+      "scene": "中段全屏动效",
+      "compositionId": "A39-RBStaggeredMenu",
+      "props": {
+        "theme": "jack",
+        "transparentBg": false,
+        "items": [
+          "自动化外贸员工",
+          "8大模块 · 43项功能",
+          "找买家到收货款全闭环",
+          "ERP 永久免费"
+        ]
+      }
+    },
+    {
+      "clip": 4,
+      "start": 0.0,
+      "end": 2.30,
+      "scale": 1.0,
+      "centerY": 960,
+      "scene": "中段全屏动效",
+      "compositionId": "A78-GLOglParticleWaveGrid",
+      "props": {
+        "theme": "jack",
+        "transparentBg": false,
+        "stat": "9000万+",
+        "caption": "海外企业库 · 覆盖150多国海关数据"
+      }
+    },
+    {
+      "clip": 4,
+      "start": 2.30,
+      "endClip": 5,
+      "end": 0.50,
+      "scale": 1.0,
+      "centerY": 960,
+      "scene": "中段全屏动效",
+      "compositionId": "A95-DUNavbarCommandHeader",
+      "props": {
+        "theme": "jack",
+        "transparentBg": false,
+        "eyebrow": "全网多维获客",
+        "title": "6大获客引擎一键直达",
+        "brand": "自动化外贸员工",
+        "query": "广交会 / 全球展会 / 地图挖门店",
+        "resultsLabel": "已聚合实时买家数据源",
+        "results": [
+          { "title": "9000万海外企业库", "dept": "海关覆盖150+国" },
+          { "title": "最新广交会 & 全球展会", "dept": "AI聚合搜索直连" },
+          { "title": "全球地图下沉挖门店", "dept": "精准锁定终端买家" }
+        ]
+      }
+    },
+    {
+      "clip": 5,
+      "start": 0.50,
+      "end": 4.09,
+      "scale": 1.0,
+      "centerY": 960,
+      "scene": "中段全屏动效",
+      "compositionId": "A94-DUBreadcrumbsPath",
+      "props": {
+        "theme": "jack",
+        "transparentBg": false,
+        "eyebrow": "全渠道获客路径",
+        "title": "4大线索引擎层层筛锁",
+        "crumbs": ["9000万企业", "150国海关", "广交会/展会", "地图挖门店"],
+        "statusNote": "AI聚合搜索 · 精准锁定下沉终端买家"
+      }
+    },
+    {
+      "clip": 7,
+      "start": 0.0,
+      "end": 2.30,
+      "scale": 1.0,
+      "centerY": 960,
+      "scene": "中段全屏动效",
+      "compositionId": "A41-AAMultiScreenFlow",
+      "props": {
+        "theme": "jack",
+        "transparentBg": false,
+        "title": "全天候自动化触达矩阵",
+        "screens": [
+          { "tag": "智能体", "title": "自动任务智能体", "stat": "24H 自动跑" },
+          { "tag": "线索", "title": "获客线索智能体", "stat": "自动筛选" },
+          { "tag": "多渠道", "title": "邮件 / WhatsApp / 短信", "stat": "按节奏群发" }
+        ]
+      }
+    },
+    {
+      "clip": 7,
+      "start": 2.30,
+      "endClip": 8,
+      "end": 0.70,
+      "scale": 1.0,
+      "centerY": 960,
+      "scene": "中段全屏动效",
+      "compositionId": "A43-AAParallaxWindowStack",
+      "props": {
+        "theme": "jack",
+        "transparentBg": false,
+        "eyebrow": "接得住才算生意",
+        "windows": [
+          { "app": "AI 建站", "title": "一键生成外贸独立站", "metric": "即刻上线", "delta": "0门槛" },
+          { "app": "海外收款", "title": "支持多币种海外支付", "metric": "直连收款", "delta": "安全合规" },
+          { "app": "承接转化", "title": "询盘自动沉淀私域", "metric": "全自动", "delta": "+300%" }
+        ]
+      }
+    },
+    {
+      "clip": 9,
+      "start": 0.0,
+      "end": 4.10,
+      "scale": 1.0,
+      "centerY": 960,
+      "scene": "中段全屏动效",
+      "compositionId": "A86-GLNotificationStackPhone",
+      "props": {
+        "theme": "jack",
+        "transparentBg": false,
+        "title": "跨语言无障碍沟通",
+        "notif1": "WhatsApp 企业版：已自动翻译西班牙语询盘",
+        "notif2": "AI 接待机器人：已按报价单自动回复买家",
+        "notif3": "视频会议助手：已开启实时双语字幕"
+      }
+    },
+    {
+      "clip": 10,
+      "start": 0.0,
+      "end": 2.65,
+      "scale": 1.0,
+      "centerY": 960,
+      "scene": "中段全屏动效",
+      "compositionId": "A20-AAModeSwitchCardMorph",
+      "props": {
+        "theme": "jack",
+        "transparentBg": false,
+        "modeALabel": "CRM 销售全管",
+        "modeBLabel": "ERP 生产全管",
+        "modeAItems": [
+          "客户档案集中沉淀",
+          "商机跟进不漏单",
+          "智能报价一键生成",
+          "订单进度实时追踪"
+        ],
+        "modeBItems": [
+          "工单采购库存全管",
+          "财务对账清清楚楚",
+          "车间报工扫码直录",
+          "经营报表自动生成"
+        ]
+      }
+    },
+    {
+      "clip": 10,
+      "start": 2.65,
+      "endClip": 11,
+      "end": 1.40,
+      "scale": 1.0,
+      "centerY": 960,
+      "scene": "中段全屏动效",
+      "compositionId": "A98-DUListDeliverables",
+      "props": {
+        "theme": "jack",
+        "transparentBg": false,
+        "eyebrow": "ERP 生产与财务全管",
+        "title": "工单采购库存报表全闭环",
+        "items": [
+          { "idx": "01", "title": "工单与采购管理", "owner": "ERP", "status": "自动流转" },
+          { "idx": "02", "title": "库存与财务核算", "owner": "ERP", "status": "实时对账" },
+          { "idx": "03", "title": "车间报工与报表中心", "owner": "ERP", "status": "永久免费" }
+        ]
+      }
+    },
+    {
+      "clip": 13,
+      "start": 0.15,
+      "end": 3.65,
+      "scale": 0.84,
+      "centerY": 760,
+      "compositionId": "A100-TMChatHeadsChain",
+      "props": {
+        "theme": "jack",
+        "transparentBg": true,
+        "eyebrow": "一条跑通的全流程",
+        "title": "告别5个系统8次导表",
+        "nodes": ["找买家", "自动聊", "独立站", "CRM/ERP", "收货款"]
+      }
+    },
+    {
+      "clip": 14,
+      "start": 0.15,
+      "end": 2.40,
+      "scale": 0.84,
+      "centerY": 760,
+      "compositionId": "A33-RBBounceCards",
+      "props": {
+        "theme": "jack",
+        "transparentBg": true,
+        "heading": "一顿饭钱全包",
+        "cards": [
+          { "tag": "全栈能力", "title": "8大模块 · 43项功能" },
+          { "tag": "超低门槛", "title": "只要一顿饭的价格" },
+          { "tag": "重磅福利", "title": "ERP 模块永久免费" }
+        ]
+      }
+    },
+    {
+      "clip": 15,
+      "start": 0.15,
+      "end": 3.75,
+      "scale": 0.84,
+      "centerY": 760,
+      "compositionId": "A14-MagicPulsatingCTARing",
+      "props": {
+        "theme": "jack",
+        "transparentBg": true,
+        "ctaText": "评论区打「出海」",
+        "sub": "免费做一份海外买家调研"
+      }
+    }
+  ]
+}

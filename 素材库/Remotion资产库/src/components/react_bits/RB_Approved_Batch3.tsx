@@ -45,7 +45,7 @@ export const RB67FerrofluidCore: React.FC<z.infer<typeof RB67FerrofluidCoreSchem
         justifyContent: "center",
         alignItems: "center",
         fontFamily: FONT_DISPLAY,
-        opacity: exit,
+        opacity: transparentBg ? exit : 1,
       }}
     >
       <div

@@ -38,6 +38,7 @@ import { TransitionMotionApprovedItems, TransitionMotionFolder } from "./folders
 import { PixiLottieApprovedItems, PixiLottieFolder } from "./folders/PixiLottieFolder";
 import { OverlayStudioApprovedItems, OverlayStudioFolder } from "./folders/OverlayStudioFolder";
 import { VisualChartsApprovedItems, VisualChartsFolder } from "./folders/VisualChartsFolder";
+import { ProCommercialApprovedItems, ProCommercialFolder } from "./folders/ProCommercialFolder";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -61,6 +62,7 @@ export const RemotionRoot: React.FC = () => {
         <PixiLottieApprovedItems />
         <OverlayStudioApprovedItems />
         <VisualChartsApprovedItems />
+        <ProCommercialApprovedItems />
       </Folder>
       <ReactBitsFolder />
       <GsapSvgFolder />
@@ -70,6 +72,7 @@ export const RemotionRoot: React.FC = () => {
       <PixiLottieFolder />
       <OverlayStudioFolder />
       <VisualChartsFolder />
+      <ProCommercialFolder />
     </>
   );
 };

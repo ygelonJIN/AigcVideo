@@ -1,0 +1,683 @@
+{
+ "profile": "jack",
+ "duration": 60.903,
+ "fps": 30,
+ "timeline": [
+  {
+   "clip": 1,
+   "file": "01_镜1.mp4",
+   "start": 0.0,
+   "dur": 4.096,
+   "trim": [
+    0.0,
+    4.096
+   ],
+   "speed": 1.0
+  },
+  {
+   "clip": 2,
+   "file": "02_镜2.mp4",
+   "start": 4.096,
+   "dur": 3.853,
+   "trim": [
+    0.243,
+    4.096
+   ],
+   "speed": 1.0
+  },
+  {
+   "clip": 3,
+   "file": "03_镜3.mp4",
+   "start": 7.949,
+   "dur": 4.051,
+   "trim": [
+    0.045,
+    4.096
+   ],
+   "speed": 1.0
+  },
+  {
+   "clip": 4,
+   "file": "04_镜4.mp4",
+   "start": 12.0,
+   "dur": 4.096,
+   "trim": [
+    0.0,
+    4.096
+   ],
+   "speed": 1.0
+  },
+  {
+   "clip": 5,
+   "file": "05_镜5.mp4",
+   "start": 16.096,
+   "dur": 4.096,
+   "trim": [
+    0.0,
+    4.096
+   ],
+   "speed": 1.0
+  },
+  {
+   "clip": 6,
+   "file": "06_镜6.mp4",
+   "start": 20.192,
+   "dur": 4.096,
+   "trim": [
+    0.0,
+    4.096
+   ],
+   "speed": 1.0
+  },
+  {
+   "clip": 7,
+   "file": "07_镜7.mp4",
+   "start": 24.288,
+   "dur": 4.096,
+   "trim": [
+    0.0,
+    4.096
+   ],
+   "speed": 1.0
+  },
+  {
+   "clip": 8,
+   "file": "08_镜8.mp4",
+   "start": 28.384,
+   "dur": 4.046,
+   "trim": [
+    0.05,
+    4.096
+   ],
+   "speed": 1.0
+  },
+  {
+   "clip": 9,
+   "file": "09_镜9.mp4",
+   "start": 32.43,
+   "dur": 4.096,
+   "trim": [
+    0.0,
+    4.096
+   ],
+   "speed": 1.0
+  },
+  {
+   "clip": 10,
+   "file": "10_镜10.mp4",
+   "start": 36.526,
+   "dur": 4.096,
+   "trim": [
+    0.0,
+    4.096
+   ],
+   "speed": 1.0
+  },
+  {
+   "clip": 11,
+   "file": "11_镜11.mp4",
+   "start": 40.622,
+   "dur": 4.096,
+   "trim": [
+    0.0,
+    4.096
+   ],
+   "speed": 1.0
+  },
+  {
+   "clip": 12,
+   "file": "12_镜12.mp4",
+   "start": 44.718,
+   "dur": 4.096,
+   "trim": [
+    0.0,
+    4.096
+   ],
+   "speed": 1.0
+  },
+  {
+   "clip": 13,
+   "file": "13_镜13.mp4",
+   "start": 48.814,
+   "dur": 3.99,
+   "trim": [
+    0.107,
+    4.096
+   ],
+   "speed": 1.0
+  },
+  {
+   "clip": 14,
+   "file": "14_镜14.mp4",
+   "start": 52.804,
+   "dur": 4.096,
+   "trim": [
+    0.0,
+    4.096
+   ],
+   "speed": 1.0
+  },
+  {
+   "clip": 15,
+   "file": "15_镜15.mp4",
+   "start": 56.9,
+   "dur": 4.004,
+   "trim": [
+    0.092,
+    4.096
+   ],
+   "speed": 1.0
+  }
+ ],
+ "subtitles": [
+  {
+   "mode": "stack_clear",
+   "anim": "wipe",
+   "start": 0.0,
+   "end": 2.653,
+   "lines": [
+    {
+     "text": "外贸人最贵的成本",
+     "at": 0.0,
+     "highlight": "最贵的成本",
+     "accent": "danger",
+     "kwAnim": "kw_slam"
+    },
+    {
+     "text": "从来不是广告费",
+     "at": 1.377
+    }
+   ]
+  },
+  {
+   "mode": "kinetic_pop",
+   "anim": "bounce_drop",
+   "start": 2.653,
+   "end": 4.096,
+   "lines": [
+    {
+     "text": "而是你的时间！",
+     "at": 2.653,
+     "highlight": "你的时间"
+    }
+   ]
+  },
+  {
+   "mode": "word_cascade",
+   "start": 4.116,
+   "end": 6.131,
+   "words": [
+    {
+     "text": "找客户",
+     "at": 0.02,
+     "accent": "accent",
+     "box": false
+    },
+    {
+     "text": "查海关",
+     "at": 0.621,
+     "accent": null,
+     "box": false
+    },
+    {
+     "text": "发开发信",
+     "at": 1.222,
+     "accent": "accent",
+     "box": false
+    }
+   ],
+   "lines": []
+  },
+  {
+   "mode": "stack_clear",
+   "anim": "rise",
+   "start": 6.131,
+   "end": 7.288,
+   "lines": [
+    {
+     "text": "做报价",
+     "at": 6.131
+    },
+    {
+     "text": "盯订单",
+     "at": 6.687
+    }
+   ]
+  },
+  {
+   "mode": "flash_relay",
+   "anim": "stamp_drop",
+   "start": 7.288,
+   "end": 7.949,
+   "lines": [
+    {
+     "text": "催生产",
+     "at": 7.288,
+     "highlight": "催生产",
+     "kwAnim": "wave_underline_svg"
+    }
+   ]
+  },
+  {
+   "mode": "staggered",
+   "anim": "stamp_drop",
+   "start": 7.969,
+   "end": 12.0,
+   "lines": [
+    {
+     "text": "一个业务员一天干不完的活",
+     "at": 7.969,
+     "highlight": "干不完的活",
+     "accent": "danger",
+     "kwAnim": "wave_underline_svg"
+    },
+    {
+     "text": "现在交给自动化外贸员工！",
+     "at": 9.994,
+     "highlight": "自动化外贸员工",
+     "kwAnim": "wave_underline_svg"
+    }
+   ]
+  },
+  {
+   "mode": "kinetic_pop",
+   "anim": "bounce_drop",
+   "start": 12.0,
+   "end": 13.059,
+   "lines": [
+    {
+     "text": "找客户多狠？",
+     "at": 12.0
+    }
+   ]
+  },
+  {
+   "mode": "staggered",
+   "anim": "pop",
+   "start": 13.059,
+   "end": 16.096,
+   "lines": [
+    {
+     "text": "9000万海外企业",
+     "at": 13.059,
+     "highlight": "9000万海外企业",
+     "kwAnim": "kinetic_shadow_layer"
+    },
+    {
+     "text": "150多国海关数据",
+     "at": 14.488,
+     "highlight": "150多国海关数据",
+     "kwAnim": "kinetic_shadow_layer"
+    }
+   ]
+  },
+  {
+   "mode": "word_cascade",
+   "start": 16.096,
+   "end": 18.827,
+   "words": [
+    {
+     "text": "还有最新广交会",
+     "at": 0.0,
+     "accent": "accent",
+     "box": false
+    },
+    {
+     "text": "全球展会",
+     "at": 1.185,
+     "accent": "accent",
+     "box": false
+    },
+    {
+     "text": "聚合搜索",
+     "at": 1.939,
+     "accent": null,
+     "box": false
+    }
+   ],
+   "lines": []
+  },
+  {
+   "mode": "kinetic_pop",
+   "anim": "bounce_drop",
+   "start": 18.827,
+   "end": 20.192,
+   "lines": [
+    {
+     "text": "地图也能挖门店！",
+     "at": 18.827,
+     "highlight": "地图也能挖门店"
+    }
+   ]
+  },
+  {
+   "mode": "staggered",
+   "anim": "flip",
+   "start": 20.192,
+   "end": 22.404,
+   "lines": [
+    {
+     "text": "找到了还得会聊",
+     "at": 20.192
+    },
+    {
+     "text": "任务智能体",
+     "at": 21.7,
+     "highlight": "任务智能体",
+     "kwAnim": "wave_underline_svg"
+    }
+   ]
+  },
+  {
+   "mode": "type_reveal",
+   "anim": "blur_in",
+   "start": 22.404,
+   "end": 24.288,
+   "lines": [
+    {
+     "text": "线索智能体全天候待命",
+     "at": 22.404,
+     "highlight": "线索智能体"
+    }
+   ]
+  },
+  {
+   "mode": "stack_clear",
+   "anim": "rise",
+   "start": 24.288,
+   "end": 26.376,
+   "lines": [
+    {
+     "text": "邮件任务",
+     "at": 24.288
+    },
+    {
+     "text": "WhatsApp群发",
+     "at": 24.878,
+     "highlight": "WhatsApp群发",
+     "kwAnim": "kw_slam"
+    }
+   ]
+  },
+  {
+   "mode": "flash_relay",
+   "anim": "stamp_drop",
+   "start": 26.376,
+   "end": 27.219,
+   "lines": [
+    {
+     "text": "国际短信",
+     "at": 26.376,
+     "highlight": "国际短信",
+     "kwAnim": "kinetic_shadow_layer"
+    }
+   ]
+  },
+  {
+   "mode": "kinetic_pop",
+   "anim": "bounce_drop",
+   "start": 27.219,
+   "end": 28.384,
+   "lines": [
+    {
+     "text": "不用守在电脑前！",
+     "at": 27.219,
+     "highlight": "不用守在电脑前"
+    }
+   ]
+  },
+  {
+   "mode": "staggered",
+   "anim": "tracking_snap",
+   "start": 28.404,
+   "end": 31.489,
+   "lines": [
+    {
+     "text": "客户来了接得住才算生意",
+     "at": 28.404
+    },
+    {
+     "text": "AI一键建独立站",
+     "at": 30.359,
+     "highlight": "AI一键建独立站",
+     "kwAnim": "marker"
+    }
+   ]
+  },
+  {
+   "mode": "type_reveal",
+   "anim": "bounce_drop",
+   "start": 31.489,
+   "end": 32.43,
+   "lines": [
+    {
+     "text": "还能接支付",
+     "at": 31.489,
+     "highlight": "接支付"
+    }
+   ]
+  },
+  {
+   "mode": "staggered",
+   "anim": "pop",
+   "start": 32.43,
+   "end": 34.927,
+   "lines": [
+    {
+     "text": "WhatsApp企",
+     "at": 32.43
+    },
+    {
+     "text": "业版自带翻译机器人",
+     "at": 33.607,
+     "highlight": "翻译机器人",
+     "kwAnim": "wave_underline_svg"
+    }
+   ]
+  },
+  {
+   "mode": "flash_relay",
+   "anim": "slam",
+   "start": 34.927,
+   "end": 36.526,
+   "lines": [
+    {
+     "text": "视频会议也带实时字幕！",
+     "at": 34.927,
+     "highlight": "实时字幕"
+    }
+   ]
+  },
+  {
+   "mode": "stack_clear",
+   "anim": "wipe",
+   "start": 36.526,
+   "end": 39.598,
+   "lines": [
+    {
+     "text": "后面的活它也不甩锅",
+     "at": 36.526
+    },
+    {
+     "text": "CRM管客户、商机",
+     "at": 38.118,
+     "highlight": "CRM",
+     "kwAnim": "kw_slam"
+    }
+   ]
+  },
+  {
+   "mode": "flash_relay",
+   "anim": "flip",
+   "start": 39.598,
+   "end": 40.622,
+   "lines": [
+    {
+     "text": "报价和订单",
+     "at": 39.598
+    }
+   ]
+  },
+  {
+   "mode": "staggered",
+   "anim": "blur_in",
+   "start": 40.622,
+   "end": 42.903,
+   "lines": [
+    {
+     "text": "ERP管工单、采购",
+     "at": 40.622,
+     "highlight": "ERP",
+     "kwAnim": "marker"
+    },
+    {
+     "text": "库存和财务",
+     "at": 41.896
+    }
+   ]
+  },
+  {
+   "mode": "flash_relay",
+   "anim": "rise",
+   "start": 42.903,
+   "end": 44.718,
+   "lines": [
+    {
+     "text": "车间报工和报表全在里面！",
+     "at": 42.903,
+     "highlight": "车间报工和报表"
+    }
+   ]
+  },
+  {
+   "mode": "staggered",
+   "anim": "stamp_drop",
+   "start": 44.718,
+   "end": 47.356,
+   "lines": [
+    {
+     "text": "所以它不是工具",
+     "at": 44.718
+    },
+    {
+     "text": "是一条从找到买家到",
+     "at": 45.965,
+     "highlight": "找到买家",
+     "kwAnim": "wave_underline_svg"
+    }
+   ]
+  },
+  {
+   "mode": "type_reveal",
+   "anim": "tracking_snap",
+   "start": 47.356,
+   "end": 48.814,
+   "lines": [
+    {
+     "text": "收到货款的全流程",
+     "at": 47.356,
+     "highlight": "收到货款"
+    }
+   ]
+  },
+  {
+   "mode": "stack_clear",
+   "anim": "bounce_drop",
+   "start": 48.834,
+   "end": 52.804,
+   "lines": [
+    {
+     "text": "中间不用换五个系统",
+     "at": 48.834,
+     "highlight": "五个系统",
+     "accent": "danger",
+     "kwAnim": "kw_slam"
+    },
+    {
+     "text": "更不用来回导八次表格！",
+     "at": 50.721,
+     "highlight": "八次表格",
+     "accent": "danger",
+     "kwAnim": "kw_slam"
+    }
+   ]
+  },
+  {
+   "mode": "staggered",
+   "anim": "slam",
+   "start": 52.804,
+   "end": 55.57,
+   "lines": [
+    {
+     "text": "八大模块43项功能",
+     "at": 52.804,
+     "highlight": "八大模块43项功能",
+     "kwAnim": "marker"
+    },
+    {
+     "text": "只要一顿饭钱",
+     "at": 54.292,
+     "highlight": "一顿饭钱",
+     "kwAnim": "marker"
+    }
+   ]
+  },
+  {
+   "mode": "type_reveal",
+   "anim": "wipe",
+   "start": 55.57,
+   "end": 56.9,
+   "lines": [
+    {
+     "text": "而且ERP免费哦！",
+     "at": 55.57,
+     "highlight": "ERP免费"
+    }
+   ]
+  },
+  {
+   "mode": "staggered",
+   "anim": "flip",
+   "start": 56.92,
+   "end": 59.176,
+   "lines": [
+    {
+     "text": "不知道你的品卖到哪？",
+     "at": 56.92
+    },
+    {
+     "text": "滴滴我",
+     "at": 58.673,
+     "highlight": "滴滴我",
+     "kwAnim": "wave_underline_svg"
+    }
+   ]
+  },
+  {
+   "mode": "flash_relay",
+   "anim": "blur_in",
+   "start": 59.176,
+   "end": 60.903,
+   "lines": [
+    {
+     "text": "帮您免费做市场调研！",
+     "at": 59.176,
+     "highlight": "免费做市场调研"
+    }
+   ]
+  }
+ ],
+ "cards": [],
+ "flashes": [
+  {
+   "at": 4.116,
+   "duration": 0.14
+  },
+  {
+   "at": 36.546,
+   "duration": 0.14
+  }
+ ],
+ "remotionLayers": [],
+ "topTitle": null
+}

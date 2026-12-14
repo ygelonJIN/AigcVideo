@@ -84,6 +84,34 @@ def ensure_remotion_bundle(bundle_dir: Path) -> Path:
     return bundle_dir
 
 
+def probe_alpha_bbox(mov_path: Path, sample_t: float) -> tuple[int, int, int, int]:
+    """扫描透明 MOV 稳态帧的非透明包围盒 (x, y, w, h)，消除不同组件内部边距差异。"""
+    raw = subprocess.check_output([
+        "ffmpeg", "-ss", f"{max(0.0, sample_t):.3f}", "-i", str(mov_path),
+        "-vframes", "1", "-f", "rawvideo", "-pix_fmt", "rgba", "-"
+    ], stderr=subprocess.DEVNULL)
+    if len(raw) < W * H * 4:
+        return (0, 0, W, H)
+    min_x, min_y, max_x, max_y = W, H, 0, 0
+    step = 4
+    for y in range(0, H, step):
+        row = y * W * 4
+        for x in range(0, W, step):
+            if raw[row + x * 4 + 3] > 4:
+                if x < min_x: min_x = x
+                if x > max_x: max_x = x
+                if y < min_y: min_y = y
+                if y > max_y: max_y = y
+    if max_x <= min_x or max_y <= min_y:
+        return (0, 0, W, H)
+    pad = 24
+    bx = max(0, (min_x - pad) // 2 * 2)
+    by = max(0, (min_y - pad) // 2 * 2)
+    ex = min(W, (max_x + pad + 1) // 2 * 2)
+    ey = min(H, (max_y + pad + 1) // 2 * 2)
+    return (bx, by, max(2, ex - bx), max(2, ey - by))
+
+
 def render_remotion_layer(ly: dict, cache_dir: Path, bundle_dir: Path, skip_render: bool) -> Path:
     cid = ly["compositionId"]
     props = dict(ly.get("props", {}))
@@ -424,9 +452,78 @@ def main():
     for key in ("cards", "headlines", "flashes", "dimRanges", "layers", "remotionLayers"):
         if key in cfg:
             resolved[key] = [to_abs(x, plan) for x in cfg[key]]
+    LAYOUT_PRESETS = {
+        "full_top":        {"box": [32, 405, 1016, 735],  "align": "center"},
+        "full_center":     {"box": [32, 460, 1016, 1000], "align": "center"},
+        "multi_top":       {"box": [32, 405, 640, 735],   "align": "left"},
+        "multi_bottom":    {"box": [32, 1170, 1016, 560], "align": "center"},
+        "multi_stack_top": {"box": [32, 405, 1016, 735],  "align": "center"},
+        "multi_stack_bot": {"box": [32, 1170, 1016, 560], "align": "center"},
+    }
+    def _resolve_broll_val(val):
+        if not isinstance(val, str) or val.startswith(("http://", "https://", "data:", "/")):
+            return val
+        cand = proj / val
+        if not cand.exists():
+            cand = proj / "03_外部B-roll素材" / Path(val).name
+        if not cand.exists():
+            return val
+        ext = cand.suffix.lower()
+        if ext in (".png", ".jpg", ".jpeg", ".webp"):
+            import base64 as _b64
+            mime = "image/jpeg" if ext in (".jpg", ".jpeg") else f"image/{ext.lstrip('.')}"
+            return f"data:{mime};base64,{_b64.b64encode(cand.read_bytes()).decode('ascii')}"
+        broll_pub = REMOTION_ROOT / "public" / "_broll"
+        broll_pub.mkdir(parents=True, exist_ok=True)
+        dst = broll_pub / cand.name
+        if not dst.exists() or dst.stat().st_size != cand.stat().st_size:
+            shutil.copy2(cand, dst)
+        return f"/_broll/{cand.name}"
+
+    if resolved.get("remotionLayers"):
+        for ly in resolved["remotionLayers"]:
+            preset = LAYOUT_PRESETS.get(ly.get("layout", ""))
+            if preset:
+                for pk, pv in preset.items():
+                    ly.setdefault(pk, pv)
+            props = ly.get("props", {})
+            for bk in ("imageUrl", "videoUrl", "leftImageUrl", "rightImageUrl", "leftVideoUrl", "rightVideoUrl"):
+                if bk in props:
+                    props[bk] = _resolve_broll_val(props[bk])
+            if isinstance(props.get("mediaUrls"), list):
+                props["mediaUrls"] = [_resolve_broll_val(u) for u in props["mediaUrls"]]
     for key in ("urlLabel", "topTitle", "lightRanges", "theme"):
         if key in cfg:
             resolved[key] = cfg[key]
+
+    # 校验：已退库组件拦截 + 单组件/多组件安全区提醒
+    if resolved.get("remotionLayers"):
+        reg_file = REMOTION_ROOT / "registry.json"
+        if reg_file.exists():
+            approved_ids = {it["id"] for it in json.loads(reg_file.read_text(encoding="utf-8")).get("approved", [])}
+            bad_ids = [ly["compositionId"] for ly in resolved["remotionLayers"] if ly.get("compositionId") not in approved_ids]
+            if bad_ids:
+                print(f"⚠️  选角警告：以下组件已从 registry.json 退库或未入库，请更换：{', '.join(bad_ids)}")
+        rl = resolved["remotionLayers"]
+        for ly in rl:
+            ls = float(ly.get("start", 0.0))
+            le = float(ly.get("end", ls + 3.5))
+            peers = sum(1 for o in rl if min(le, float(o.get("end", float(o.get("start", 0.0)) + 3.5))) - max(ls, float(o.get("start", 0.0))) > 0.15)
+            if "box" in ly:
+                ty, th = int(ly["box"][1]), int(ly["box"][3])
+                if ty < 390:
+                    print(f"⚠️  顶栏碰撞风险：{ly['compositionId']}（{ls:.2f}s）box y={ty}px < 390px！")
+                if peers == 1 and ty + th > 1170:
+                    print(f"ℹ️  单组件排版提示：{ly['compositionId']}（{ls:.2f}s）为单组件但底部 {ty+th}px > 1170px，建议留出字幕区。")
+            else:
+                sc = float(ly.get("scale", 1.0))
+                cy = int(ly["centerY"]) if "centerY" in ly else (int(ly.get("y", 0)) + int(round(H * sc / 2)))
+                est_top = cy - (H * sc / 2) + 250 * sc
+                if est_top < 390:
+                    print(f"⚠️  顶栏碰撞风险：{ly['compositionId']}（{ls:.2f}s）估算顶部 y≈{int(est_top)}px < 390px，请调小 scale 或增大 centerY！")
+                if peers == 1 and cy > 960 and sc > 0.72:
+                    print(f"ℹ️  单组件排版提示：{ly['compositionId']}（{ls:.2f}s）为单组件但 centerY={cy} 偏下，单组件建议避开 390px 顶栏与 1170px 字幕区并给数字人留大空间（多组件同屏才建议下探覆盖）。")
+
     (fx_dir / "_resolved.json").write_text(json.dumps(resolved, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"时间轴：{len(plan)} 镜，正片 {body_end:.2f}s，总长 {total:.2f}s，字幕 {len(subtitles)} 条 → 04_HTML动效/_resolved.json")
     if args.resolve_only:
@@ -446,9 +543,20 @@ def main():
         if not (args.skip_render and sub_mov.exists()):
             run([sys.executable, str(RENDER), str(PROFILES["jingpin"]["subtitle_tpl"]), str(sub_mov),
                  "--config", str(sub_cfg), "--duration", f"{total:.3f}", "--fps", str(fps),
-                 "--transparent"], quiet=False)
+                 "--transparent", "--premultiply"], quiet=False)
         # 合成 1 条整片顶层包装 MOV（开场带音 + 常驻顶栏 + 动态花字字幕 + A3片尾带音）
-        wrap_mov = fx_dir / f"00_全片顶层包装_透明带音效{tag}.mov"
+        def _next_free_mov(p: Path) -> Path:
+            if not p.exists():
+                return p
+            v = 2
+            while True:
+                cand = p.with_name(f"{p.stem}_v{v}{p.suffix}")
+                if not cand.exists():
+                    print(f"⚠️  检测到同名旧文件，已自动改名为 {cand.name}（防剪映路径缓存引发音频撕裂）")
+                    return cand
+                v += 1
+
+        wrap_mov = _next_free_mov(fx_dir / f"00_全片顶层包装_透明带音效{tag}.mov")
         intro_f = resolve_file(cfg["intro"]["mov"], proj) if cfg.get("intro", {}).get("mov") else None
         top_f = resolve_file(cfg["topTitle"], proj) if cfg.get("topTitle") else None
         outro_f = resolve_file(outro["mov"], proj) if outro and outro.get("mov") else None
@@ -462,10 +570,10 @@ def main():
                 "-i", str(outro_f),
             ]
             w_v = [
-                "[0:v][1:v]overlay=0:0:format=rgb:eof_action=pass[w1]",
-                f"[2:v]setpts=PTS+1.000/TB[topv]",
-                f"[w1][topv]overlay=0:0:format=rgb:enable='between(t,1.000,{outro_at:.3f})':eof_action=pass[w2]",
-                f"[w2][3:v]overlay=0:0:format=rgb:enable='between(t,0.000,1.050)':eof_action=pass[w3]",
+                "[1:v]null[w1]",
+                f"[w1][3:v]overlay=0:0:format=rgb:enable='between(t,0.000,1.050)':eof_action=pass[w2]",
+                f"[2:v]format=rgba,fade=t=in:st=0.08:d=0.18:alpha=1[topv]",
+                f"[w2][topv]overlay=0:0:format=rgb:enable='between(t,0.000,{outro_at:.3f})':eof_action=pass[w3]",
                 f"[4:v]setpts=PTS+{outro_at:.3f}/TB[outv]",
                 f"[w3][outv]overlay=0:0:format=rgb:enable='between(t,{outro_at:.3f},{total:.3f})':eof_action=pass,trim=0:{total:.3f},format=yuva444p10le[vout]",
             ]
@@ -555,46 +663,84 @@ def main():
                     mode_tag = "全屏" if is_fs else "透明"
                     at_tag = f"{scene_start:05.2f}s"
                     label_tag = str(gkey) if is_scene else "组合"
-                    out_mov = fx_dir / (f"01_{gkey}_{mode_tag}带音效.mov" if str(gkey) == "中段全屏动效" else f"{at_tag}_{label_tag}_{mode_tag}带音效.mov")
-                    bg_src = f"color=c=0x0A152C:s={W}x{H}:r={fps}:d={scene_dur:.3f},format=rgba" if is_fs else f"color=c=black@0.0:s={W}x{H}:r={fps}:d={scene_dur:.3f},format=rgba"
+                    out_mov = _next_free_mov(fx_dir / (f"01_{gkey}_{mode_tag}带音效.mov" if str(gkey) == "中段全屏动效" else f"{at_tag}_{label_tag}_{mode_tag}带音效.mov"))
+                    # 底板始终全透明，由各组件自身 transparentBg 控制是否实底覆盖底层人物，空档期自动硬切回人物全屏
+                    bg_src = f"color=c=black@0.0:s={W}x{H}:r={fps}:d={scene_dur:.3f},format=rgba"
                     in_args = ["-f", "lavfi", "-i", bg_src]
                     vparts = ["[0:v]null[base0]"]
                     cur = "base0"
-                    sfx_inputs, sfx_parts, sfx_labels = [], [], []
+                    sfx_inputs, sfx_parts, sfx_labels, sfx_specs = [], [], [], []
+                    v_idx = 1
                     for i_ly, ly in enumerate(layers_in_group, 1):
                         ly_render = dict(ly)
-                        ly_render["props"] = {**ly.get("props", {}), "transparentBg": True}
+                        ly_render["props"] = dict(ly.get("props", {}))
+                        sc = float(ly.get("scale", 1.0))
+                        has_box = "box" in ly
+                        need_fs_bg = (ly_render["props"].get("transparentBg") is False) and (has_box or abs(sc - 1.0) > 1e-3)
+                        if need_fs_bg:
+                            ly_render["props"]["transparentBg"] = True
                         raw_mov = render_remotion_layer(ly_render, cache_dir, bundle_dir, args.skip_render)
-                        in_args += ["-i", str(raw_mov)]
                         at_s = round(float(ly.get("start", ly.get("at", scene_start))) - scene_start, 3)
                         end_s = round(float(ly.get("end", scene_end)) - scene_start, 3)
                         slot_dur = max(0.1, end_s - at_s)
                         raw_dur = ffprobe_duration(raw_mov)
-                        pad_f = f"tpad=stop_mode=clone:stop_duration={slot_dur - raw_dur + 0.100:.3f}," if slot_dur > raw_dur + 0.05 else ""
-                        sc = float(ly.get("scale", 1.0))
-                        sw, sh = (int(round(W * sc)) // 2 * 2, int(round(H * sc)) // 2 * 2) if abs(sc - 1.0) > 1e-3 else (W, H)
-                        scale_f = f"scale={sw}:{sh}:flags=lanczos," if abs(sc - 1.0) > 1e-3 else ""
-                        ox = int(ly.get("x", (W - sw) // 2))
-                        oy = int(ly["centerY"] - sh // 2) if "centerY" in ly else int(ly.get("y", (H - sh) // 2))
-                        vparts.append(f"[{i_ly}:v]{pad_f}{scale_f}setpts=PTS+{at_s:.3f}/TB[ov{i_ly}]")
+                        raw_frames = int(round(raw_dur * fps))
+                        hard_cut = ly.get("hardCut", True) and (ly_render["props"].get("transparentBg") is True)
+                        if hard_cut and raw_frames > 20:
+                            keep_frames = raw_frames - 11
+                            eff_dur = keep_frames / float(fps)
+                            trim_f = f"trim=end_frame={keep_frames},"
+                        else:
+                            eff_dur = raw_dur
+                            trim_f = ""
+                        pad_f = f"{trim_f}tpad=stop_mode=clone:stop_duration={slot_dur - eff_dur + 0.100:.3f}," if slot_dur > eff_dur + 0.02 else trim_f
+                        if has_box and (ly_render["props"].get("transparentBg") is True):
+                            tx, ty, tw, th = [int(v) for v in ly["box"]]
+                            bx, by, bw, bh = probe_alpha_bbox(raw_mov, max(0.2, eff_dur - 0.15))
+                            k = min(tw / float(bw), th / float(bh))
+                            sw = max(2, int(round(bw * k)) // 2 * 2)
+                            sh = max(2, int(round(bh * k)) // 2 * 2)
+                            crop_f = f"crop={bw}:{bh}:{bx}:{by},"
+                            scale_f = f"scale={sw}:{sh}:flags=lanczos,"
+                            al = ly.get("align", "center")
+                            ox = tx if al == "left" else (tx + tw - sw if al == "right" else tx + (tw - sw) // 2)
+                            oy = ty
+                        else:
+                            crop_f = ""
+                            sw, sh = (int(round(W * sc)) // 2 * 2, int(round(H * sc)) // 2 * 2) if abs(sc - 1.0) > 1e-3 else (W, H)
+                            scale_f = f"scale={sw}:{sh}:flags=lanczos," if abs(sc - 1.0) > 1e-3 else ""
+                            ox = int(ly.get("x", (W - sw) // 2))
+                            oy = int(ly["centerY"] - sh // 2) if "centerY" in ly else int(ly.get("y", (H - sh) // 2))
+                        if need_fs_bg:
+                            th_name = ly_render["props"].get("theme", "jingpin")
+                            fs_hex = "0xFFFFFF" if th_name == "jack" else "0x0A152C"
+                            in_args += ["-f", "lavfi", "-i", f"color=c={fs_hex}@1.0:s={W}x{H}:r={fps}:d={scene_dur:.3f},format=rgba"]
+                            vparts.append(f"[{cur}][{v_idx}:v]overlay=0:0:enable='between(t,{at_s:.3f},{end_s:.3f})':eof_action=pass[fs{i_ly}]")
+                            cur = f"fs{i_ly}"
+                            v_idx += 1
+                        in_args += ["-i", str(raw_mov)]
+                        vparts.append(f"[{v_idx}:v]{pad_f}{crop_f}{scale_f}setpts=PTS+{at_s:.3f}/TB[ov{i_ly}]")
                         vparts.append(f"[{cur}][ov{i_ly}]overlay=x={ox}:y={oy}:format=rgb:enable='between(t,{at_s:.3f},{end_s:.3f})':eof_action=pass[b{i_ly}]")
                         cur = f"b{i_ly}"
+                        v_idx += 1
                         for ev in sfx_map.get(ly["compositionId"], {}).get("events", []):
                             wav = SFX_DIR / ev["sfx"]
                             if not wav.exists():
                                 continue
-                            sfx_inputs += ["-i", str(wav)]
                             ms = int(round((at_s + float(ev["frame"]) / float(fps)) * 1000))
                             vol = float(ev.get("volume", 0.7))
-                            a_idx = len(layers_in_group) + len(sfx_labels) + 1
-                            sfx_parts.append(f"[{a_idx}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,volume={vol},adelay={ms}|{ms}[s{len(sfx_labels) + 1}]")
-                            sfx_labels.append(f"[s{len(sfx_labels) + 1}]")
+                            sfx_specs.append((wav, ms, vol))
+                    for i_sfx, (wav, ms, vol) in enumerate(sfx_specs, 1):
+                        sfx_inputs += ["-i", str(wav)]
+                        a_idx = v_idx + i_sfx - 1
+                        sfx_parts.append(f"[{a_idx}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,volume={vol},adelay={ms}|{ms}[s{i_sfx}]")
+                        sfx_labels.append(f"[s{i_sfx}]")
                     vparts.append(f"[{cur}]trim=0:{scene_dur:.3f},format=yuva444p10le[vout]")
                     if sfx_labels:
                         sfx_parts.append(f"{''.join(sfx_labels)}amix=inputs={len(sfx_labels)}:duration=longest:dropout_transition=0:normalize=0,apad,alimiter=limit=0.95[aout]")
                     else:
                         in_args += ["-f", "lavfi", "-i", f"anullsrc=r=48000:cl=stereo:d={scene_dur:.3f}"]
-                        a_idx = len(layers_in_group) + 1
+                        a_idx = v_idx
                         sfx_parts.append(f"[{a_idx}:a]anull[aout]")
                     all_parts = ";".join(vparts + sfx_parts)
                     run(["ffmpeg", "-y", *in_args, *sfx_inputs, "-filter_complex", all_parts,

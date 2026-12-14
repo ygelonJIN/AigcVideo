@@ -56,7 +56,7 @@ export const GL38PolaroidSnapshot: React.FC<z.infer<typeof GL38PolaroidSnapshotS
         justifyContent: "center",
         alignItems: "center",
         fontFamily: FONT_DISPLAY,
-        opacity: exit,
+        opacity: transparentBg ? exit : 1,
       }}
     >
       <div

@@ -1,0 +1,89 @@
+{
+  "profile": "jack",
+  "fps": 30,
+  "autoTrim": true,
+  "topTitle": null,
+  "bgm": "BGM_通用底乐.wav",
+  "bgmMuteRanges": [
+    { "clip": 1, "start": 0.0, "end": 1.45 }
+  ],
+  "clips": [
+    {
+      "effects": [{ "type": "snap_zoom", "startScale": 1.00, "endScale": 1.22, "at": 1.45, "moveDur": 0.24, "focusY": 0.30 }],
+      "text": "外贸人最贵的成本从来不是广告费，而是你的时间！",
+      "highlight": ["最贵的成本", "你的时间"],
+      "danger": ["最贵的成本"]
+    },
+    {
+      "effects": [{ "type": "snap_zoom", "startScale": 1.24, "endScale": 1.00, "at": 0.04, "moveDur": 0.24, "focusY": 0.30 }],
+      "text": "找客户、查海关、发开发信、做报价、盯订单、催生产，",
+      "highlight": ["找客户", "发开发信", "催生产"]
+    },
+    {
+      "text": "一个业务员一天干不完的活，现在交给自动化外贸员工！",
+      "highlight": ["干不完的活", "自动化外贸员工"],
+      "danger": ["干不完的活"]
+    },
+    {
+      "effects": [{ "type": "snap_zoom", "startScale": 1.00, "endScale": 1.22, "at": 1.20, "moveDur": 0.22, "focusY": 0.30 }],
+      "text": "找客户多狠？9000万海外企业，150多国海关数据，",
+      "highlight": ["9000万海外企业", "150多国海关数据"]
+    },
+    {
+      "text": "还有最新广交会、全球展会、聚合搜索，地图也能挖门店！",
+      "highlight": ["最新广交会", "全球展会", "地图也能挖门店"]
+    },
+    {
+      "zoom": 1.18,
+      "text": "找到了还得会聊，任务智能体、线索智能体全天候待命，",
+      "highlight": ["任务智能体", "线索智能体", "全天候待命"]
+    },
+    {
+      "text": "邮件任务、WhatsApp群发、国际短信，不用守在电脑前！",
+      "highlight": ["WhatsApp群发", "国际短信", "不用守在电脑前"]
+    },
+    {
+      "effects": [{ "type": "snap_zoom", "startScale": 1.00, "endScale": 1.22, "at": 1.40, "moveDur": 0.24, "focusY": 0.30 }],
+      "text": "客户来了接得住才算生意，AI一键建独立站还能接支付，",
+      "highlight": ["AI一键建独立站", "接支付"]
+    },
+    {
+      "text": "WhatsApp企业版自带翻译机器人，视频会议也带实时字幕！",
+      "highlight": ["翻译机器人", "实时字幕"]
+    },
+    {
+      "effects": [{ "type": "snap_zoom", "startScale": 1.22, "endScale": 1.00, "at": 0.04, "moveDur": 0.24, "focusY": 0.30 }],
+      "text": "后面的活它也不甩锅，CRM管客户、商机、报价和订单，",
+      "highlight": ["CRM", "商机、报价和订单"]
+    },
+    {
+      "text": "ERP管工单、采购、库存和财务，车间报工和报表全在里面！",
+      "highlight": ["ERP", "车间报工和报表"]
+    },
+    {
+      "zoom": 1.16,
+      "text": "所以它不是工具，是一条从找到买家到收到货款的全流程，",
+      "highlight": ["找到买家", "收到货款", "全流程"]
+    },
+    {
+      "text": "中间不用换五个系统，更不用来回导八次表格！",
+      "highlight": ["五个系统", "八次表格"],
+      "danger": ["五个系统", "八次表格"]
+    },
+    {
+      "effects": [{ "type": "snap_zoom", "startScale": 1.00, "endScale": 1.22, "at": 1.45, "moveDur": 0.24, "focusY": 0.30 }],
+      "text": "八大模块43项功能，只要一顿饭钱，而且ERP免费哦！",
+      "highlight": ["八大模块43项功能", "一顿饭钱", "ERP免费"]
+    },
+    {
+      "text": "不知道你的品卖到哪？滴滴我，帮您免费做市场调研！",
+      "highlight": ["滴滴我", "免费做市场调研"]
+    }
+  ],
+  "flashes": [
+    { "clip": 2, "at": 0.02, "duration": 0.14 },
+    { "clip": 10, "at": 0.02, "duration": 0.14 }
+  ],
+  "cards": [],
+  "remotionLayers": []
+}

@@ -155,7 +155,7 @@ export const MagicCoolModeEmojiBurst: React.FC<z.infer<typeof MagicCoolModeEmoji
         alignItems: "center",
         fontFamily: FONT_DISPLAY,
         overflow: "hidden",
-        opacity: exit,
+        opacity: transparentBg ? exit : 1,
       }}
     >
       {particles.map((p, i) => (
@@ -225,7 +225,7 @@ export const MagicGlyphMatrixDecode: React.FC<z.infer<typeof MagicGlyphMatrixDec
         justifyContent: "center",
         alignItems: "center",
         fontFamily: FONT_MONO,
-        opacity: exit,
+        opacity: transparentBg ? exit : 1,
       }}
     >
       <div
@@ -384,7 +384,7 @@ export const MagicPointerClickGuide: React.FC<z.infer<typeof MagicPointerClickGu
         justifyContent: "center",
         alignItems: "center",
         fontFamily: FONT_DISPLAY,
-        opacity: exit,
+        opacity: transparentBg ? exit : 1,
       }}
     >
       <div
@@ -460,7 +460,7 @@ export const MagicPulsatingCTARing: React.FC<z.infer<typeof MagicPulsatingCTARin
         justifyContent: "center",
         alignItems: "center",
         fontFamily: FONT_DISPLAY,
-        opacity: exit,
+        opacity: transparentBg ? exit : 1,
       }}
     >
       <div style={{ position: "relative", display: "flex", justifyContent: "center", alignItems: "center" }}>

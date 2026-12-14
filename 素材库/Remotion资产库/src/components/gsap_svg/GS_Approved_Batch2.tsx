@@ -36,7 +36,7 @@ export const GS72FloatSparklineRibbon: React.FC<z.infer<typeof GS72FloatSparklin
   const pop = spring({ frame: frame - 30, fps, config: { damping: 12, stiffness: 150 } });
   const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
-    <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, fontFamily: FONT_DISPLAY, opacity: exit }}>
+    <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, fontFamily: FONT_DISPLAY, opacity: transparentBg ? exit : 1 }}>
       <svg viewBox="0 0 1080 1920" style={{ width: "100%", height: "100%", filter: "drop-shadow(0 8px 22px rgba(0,0,0,0.85))" }}>
         <path d="M 60 1440 L 240 1390 L 420 1410 L 620 1280 L 800 1190 L 940 1040" fill="none" stroke={t.accent} strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="1150" strokeDashoffset={1150 * (1 - draw)} />
         {frame >= 30 && (

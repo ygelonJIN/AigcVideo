@@ -44,7 +44,7 @@ export const RB53StaggeredMenu: React.FC<z.infer<typeof RB53StaggeredMenuSchema>
         backgroundColor: transparentBg ? "transparent" : t.bgCanvas,
         fontFamily: FONT_DISPLAY,
         overflow: "hidden",
-        opacity: exit,
+        opacity: transparentBg ? exit : 1,
       }}
     >
       <div
@@ -112,7 +112,7 @@ export const RB54ClickSparkBurst: React.FC<z.infer<typeof RB54ClickSparkBurstSch
         justifyContent: "center",
         alignItems: "center",
         fontFamily: FONT_DISPLAY,
-        opacity: exit,
+        opacity: transparentBg ? exit : 1,
       }}
     >
       {Array.from({ length: 16 }, (_, i) => {

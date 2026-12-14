@@ -35,22 +35,22 @@ const GROUP_ORDER = [
 
 function classifyGroup(item) {
   const s = `${item.id} ${item.name}`.toLowerCase();
-  if (/receipt|invoice|wire|financial|patent|audit|stamp|newspaper|corkboard|notebook|polaroid|roughbox/.test(s)) {
+  if (/receipt|invoice|wire|financial|patent|audit|stamp|newspaper|corkboard|notebook|polaroid|roughbox|taxsocialcompare/.test(s)) {
     return "单据与合规实证";
   }
   if (/iphone|phone|macbook|display|ecosystem|laptop|tweet|chat|callchip|notification|video/.test(s)) {
     return "真机与社媒对话";
   }
-  if (/sparkline|statbar|slosh|liquid|counter|bar|chart|peak|particlewave|hologram|bloom|groupedbar/.test(s)) {
+  if (/sparkline|statbar|slosh|liquid|counter|bar|chart|peak|particlewave|hologram|bloom|groupedbar|donut|stacked|kpi|dashboard|chinaroutemap|regionalheat/.test(s)) {
     return "数据图表与指标";
   }
-  if (/compare|clash|vs|modeswitch|alert|staggeredmenu|scrollvelocity|textpressure|pullquote/.test(s)) {
+  if (/compare|clash|vs|modeswitch|alert|staggeredmenu|scrollvelocity|textpressure|pullquote|taxcostcalculator/.test(s)) {
     return "对比与痛点破局";
   }
-  if (/timeline|breadcrumb|deliverable|prompttooutput|helix|flowmap|clothesline|chatheads|mindmap/.test(s)) {
+  if (/timeline|breadcrumb|deliverable|prompttooutput|helix|flowmap|clothesline|chatheads|mindmap|gantt/.test(s)) {
     return "流程与交付路径";
   }
-  if (/filetree|nested|packet|shield|isometric|knowledge|scenegraph|fogdepth|megamenu|pillar|gear/.test(s)) {
+  if (/filetree|nested|packet|shield|isometric|knowledge|scenegraph|fogdepth|megamenu|pillar|gear|equitypenetration/.test(s)) {
     return "体系架构与协同";
   }
   if (/marquee|dock|cloud|deck|coverflow|aurora|bounce|multiscreen|parallax|fan|deal|accordion|domino|comic|origami/.test(s)) {

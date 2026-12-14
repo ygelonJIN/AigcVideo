@@ -55,7 +55,7 @@ export const M07ScrollVelocityBanner: React.FC<M07ScrollVelocityBannerProps> = (
         alignItems: "center",
         fontFamily: FONT_DISPLAY,
         overflow: "hidden",
-        opacity: fadeIn * fadeOut,
+        opacity: transparentBg ? fadeIn * fadeOut : fadeIn,
       }}
     >
       <div

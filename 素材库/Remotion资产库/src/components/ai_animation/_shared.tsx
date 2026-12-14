@@ -31,7 +31,7 @@ export const StageShell: React.FC<{
         fontFamily: FONT_DISPLAY,
         color: t.ink,
         overflow: "hidden",
-        opacity: exit,
+        opacity: transparentBg ? exit : 1,
         ...style,
       }}
     >

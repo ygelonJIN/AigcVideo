@@ -72,7 +72,7 @@ export const DuStage: React.FC<{
         alignItems: "center",
         fontFamily: FONT_DISPLAY,
         padding: "0 56px",
-        opacity: exit,
+        opacity: transparentBg ? exit : 1,
         overflow: "hidden",
       }}
     >

@@ -197,15 +197,6 @@
       "supportsTransparent": true
     },
     {
-      "code": "A32",
-      "id": "A32-RBSplitFlapText",
-      "sourceLib": "react-bits-main.zip",
-      "name": "机场航班机械翻牌字",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
       "code": "A33",
       "id": "A33-RBBounceCards",
       "sourceLib": "react-bits-main.zip",
@@ -239,15 +230,6 @@
       "name": "斜切色块幕布全屏大纲",
       "layerType": "wipe_transition",
       "defaultTransparent": false,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A40",
-      "id": "A40-RBClickSparkBurst",
-      "sourceLib": "react-bits-main.zip",
-      "name": "卡点星火四溅爆炸高光",
-      "layerType": "pure_overlay",
-      "defaultTransparent": true,
       "supportsTransparent": true
     },
     {
@@ -566,15 +548,6 @@
       "supportsTransparent": true
     },
     {
-      "code": "A89",
-      "id": "A89-GLOglPostBloomCounter",
-      "sourceLib": "ogl-master",
-      "name": "霓虹辉光规模突破大数字计数器",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
       "code": "A90",
       "id": "A90-GLOglSceneGraphTree",
       "sourceLib": "ogl-master",
@@ -733,6 +706,267 @@
       "sourceLib": "visual-metaphors",
       "name": "企业三层金字塔结构（合规底盘/SOP/品牌可配）",
       "layerType": "pure_overlay",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A111",
+      "id": "A111-VGBrollFullscreenDim",
+      "sourceLib": "broll-container",
+      "name": "全屏B-roll压暗容器（供上层透明图表覆盖）",
+      "layerType": "broll_container",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A112",
+      "id": "A112-VGBrollRoundedCard",
+      "sourceLib": "broll-container",
+      "name": "圆角悬浮B-roll媒体卡（支持videoUrl/imageUrl）",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A113",
+      "id": "A113-VGBrollSplitCompare",
+      "sourceLib": "broll-container",
+      "name": "双画面B-roll分屏对比（改造前vs改造后）",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A114",
+      "id": "A114-VGBrollMultiCutGrid",
+      "sourceLib": "broll-container",
+      "name": "多镜头B-roll节拍轮播切换框",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A115",
+      "id": "A115-VGBrollFilmstripScroll",
+      "sourceLib": "broll-container",
+      "name": "横向胶片式B-roll连续切片展示带",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A116",
+      "id": "A116-VGBrollFocusWindow",
+      "sourceLib": "broll-container",
+      "name": "带取景框与参数的实拍视频特写窗",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A117",
+      "id": "A117-VGCeilingDualCurve",
+      "sourceLib": "visual-charts",
+      "name": "单干vs系统双曲线+天花板警示卡",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A118",
+      "id": "A118-VGNonlinearCostCurve3D",
+      "sourceLib": "visual-charts",
+      "name": "3D透视非线性飙升成本双曲线+放大卡",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A119",
+      "id": "A119-VGOdometerZeroCounter",
+      "sourceLib": "visual-charts",
+      "name": "机械滚轮归零/飙升大数字计数器",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A120",
+      "id": "A120-VGRankRaceBars",
+      "sourceLib": "visual-charts",
+      "name": "多主体横向条形排名赛跑对比",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A121",
+      "id": "A121-VGValueSplitBar100",
+      "sourceLib": "visual-charts",
+      "name": "百元/百分比价值拆解动态横条",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A122",
+      "id": "A122-VGAreaTrendPulse",
+      "sourceLib": "visual-charts",
+      "name": "发光面积渐变趋势折线+峰值脉冲锚点",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A123",
+      "id": "A123-VGMetricDeltaPair",
+      "sourceLib": "visual-charts",
+      "name": "左右双大数字+中间倍差胶囊",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A124",
+      "id": "A124-VGPriceSlashTransform",
+      "sourceLib": "visual-metaphors",
+      "name": "旧数字划掉缩放变为新数字",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A126",
+      "id": "A126-VGEntityRelationWeb",
+      "sourceLib": "visual-metaphors",
+      "name": "中心主体向外辐射连线关系网图谱",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A128",
+      "id": "A128-VGPipelineStepBar",
+      "sourceLib": "visual-metaphors",
+      "name": "5节点全自动流水线进度条",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A129",
+      "id": "A129-VGIconMatrixCheck",
+      "sourceLib": "visual-metaphors",
+      "name": "6宫格能力矩阵依次点亮",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A130",
+      "id": "A130-ProChinaRouteMap",
+      "sourceLib": "pro-commercial",
+      "name": "中国跨区业务流向飞线图（总部辐射多城）",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A131",
+      "id": "A131-ProChinaRegionalHeat",
+      "sourceLib": "pro-commercial",
+      "name": "中国七大区热力地图+重点城市Top4排行榜",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A132",
+      "id": "A132-ProDonutBreakdown",
+      "sourceLib": "pro-commercial",
+      "name": "高质感环形占比图+右侧4项联动明细卡",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A133",
+      "id": "A133-ProStackedCostBar",
+      "sourceLib": "pro-commercial",
+      "name": "多期100%堆叠成本与净利结构柱图",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A134",
+      "id": "A134-ProTremorKpiGrid",
+      "sourceLib": "pro-commercial",
+      "name": "Tremor质感2×2高密度KPI仪表盘（含折线与进度）",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A135",
+      "id": "A135-ProOrderFunnelDashboard",
+      "sourceLib": "pro-commercial",
+      "name": "高密度SaaS经营后台实时订单与回款监控板",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A136",
+      "id": "A136-ProTaxSocialCompareUI",
+      "sourceLib": "pro-commercial",
+      "name": "电子税务局个税与社保基数自动比对预警界面",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A137",
+      "id": "A137-ProEquityPenetrationGraph",
+      "sourceLib": "pro-commercial",
+      "name": "企查查式双层股权穿透与风险隔离防火墙拓扑图",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A138",
+      "id": "A138-ProTaxCostCalculator",
+      "sourceLib": "pro-commercial",
+      "name": "老板算账器单干高税vs企业合规实时差额对比",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A139",
+      "id": "A139-ProOfficialInvoiceCard",
+      "sourceLib": "pro-commercial",
+      "name": "高仿真数电增值税专用发票亮证核验卡",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A140",
+      "id": "A140-ProWeChatDealThread",
+      "sourceLib": "pro-commercial",
+      "name": "真实微信工作群客户谈判多轮对话推进卡",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true
+    },
+    {
+      "code": "A141",
+      "id": "A141-ProMilestoneGantt",
+      "sourceLib": "pro-commercial",
+      "name": "30天企业化全包落地分阶段甘特排期图",
+      "layerType": "floating_object",
       "defaultTransparent": true,
       "supportsTransparent": true
     }
