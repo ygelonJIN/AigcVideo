@@ -124,5 +124,36 @@ export const VGPhoto: React.FC<{
   );
 };
 
+export interface HollowHole {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  radius?: number;
+}
+
+/** 通用透明镂空舞台：洞外用主题底色实底遮罩（盖住多余 B-roll 边缘与底层人物），洞内 Alpha=0 透出下层 BrollTrack */
+export const HollowCutoutStage: React.FC<{
+  t: ThemeTokens;
+  maskId: string;
+  holes: HollowHole[];
+  children?: React.ReactNode;
+}> = ({ t, maskId, holes, children }) => (
+  <AbsoluteFill style={{ backgroundColor: "transparent", fontFamily: FONT_DISPLAY, overflow: "hidden" }}>
+    <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+      <defs>
+        <mask id={maskId}>
+          <rect width="1080" height="1920" fill="#FFFFFF" />
+          {holes.map((h, i) => (
+            <rect key={i} x={h.x} y={h.y} width={h.width} height={h.height} rx={h.radius ?? t.radiusCard} fill="#000000" />
+          ))}
+        </mask>
+      </defs>
+      <rect width="1080" height="1920" fill={t.bgCanvas} mask={`url(#${maskId})`} />
+    </svg>
+    {children}
+  </AbsoluteFill>
+);
+
 export { FONT_DISPLAY, FONT_MONO, THEMES };
 export type { ThemeTokens, ThemeId };

@@ -517,7 +517,7 @@ def main():
                     print(f"⚠️  顶栏碰撞风险：{ly['compositionId']}（{ls:.2f}s）box y={ty}px < 390px！")
                 if peers == 1 and ty + th > 1170:
                     print(f"ℹ️  单组件排版提示：{ly['compositionId']}（{ls:.2f}s）为单组件但底部 {ty+th}px > 1170px，建议留出字幕区。")
-            else:
+            elif not ly.get("props", {}).get("hollowMode"):
                 sc = float(ly.get("scale", 1.0))
                 cy = int(ly["centerY"]) if "centerY" in ly else (int(ly.get("y", 0)) + int(round(H * sc / 2)))
                 est_top = cy - (H * sc / 2) + 250 * sc
@@ -564,35 +564,51 @@ def main():
         outro_f = resolve_file(outro["mov"], proj) if outro and outro.get("mov") else None
         if intro_f and top_f and outro_f and intro_f.exists() and top_f.exists() and outro_f.exists():
             outro_at = float(outro["_at"])
-            w_in = [
-                "-f", "lavfi", "-i", f"color=c=black@0.0:s={W}x{H}:r={fps}:d={total:.3f},format=rgba",
-                "-i", str(sub_mov),
-                "-loop", "1", "-t", f"{outro_at:.3f}", "-i", str(top_f),
-                "-i", str(intro_f),
-                "-i", str(outro_f),
-            ]
-            w_v = [
-                "[1:v]null[w1]",
-                f"[w1][3:v]overlay=0:0:format=rgb:enable='between(t,0.000,1.050)':eof_action=pass[w2]",
-                f"[2:v]format=rgba,fade=t=in:st=0.08:d=0.18:alpha=1[topv]",
-                f"[w2][topv]overlay=0:0:format=rgb:enable='between(t,0.000,{outro_at:.3f})':eof_action=pass[w3]",
-                f"[4:v]setpts=PTS+{outro_at:.3f}/TB[outv]",
-                f"[w3][outv]overlay=0:0:format=rgb:enable='between(t,{outro_at:.3f},{total:.3f})':eof_action=pass,trim=0:{total:.3f},format=yuva444p10le[vout]",
-            ]
+            if not args.two_mov:
+                w_in = [
+                    "-f", "lavfi", "-i", f"color=c=black@0.0:s={W}x{H}:r={fps}:d={total:.3f},format=rgba",
+                    "-i", str(sub_mov),
+                    "-i", str(intro_f),
+                    "-i", str(outro_f),
+                ]
+                w_v = [
+                    "[1:v]null[w1]",
+                    f"[w1][2:v]overlay=0:0:format=rgb:enable='between(t,0.000,1.050)':eof_action=pass[w3]",
+                    f"[3:v]setpts=PTS+{outro_at:.3f}/TB[outv]",
+                    f"[w3][outv]overlay=0:0:format=rgb:enable='between(t,{outro_at:.3f},{total:.3f})':eof_action=pass,trim=0:{total:.3f},format=yuva444p10le[vout]",
+                ]
+                audio_base_idx = 4
+            else:
+                w_in = [
+                    "-f", "lavfi", "-i", f"color=c=black@0.0:s={W}x{H}:r={fps}:d={total:.3f},format=rgba",
+                    "-i", str(sub_mov),
+                    "-loop", "1", "-t", f"{outro_at:.3f}", "-i", str(top_f),
+                    "-i", str(intro_f),
+                    "-i", str(outro_f),
+                ]
+                w_v = [
+                    "[1:v]null[w1]",
+                    f"[w1][3:v]overlay=0:0:format=rgb:enable='between(t,0.000,1.050)':eof_action=pass[w2]",
+                    f"[2:v]format=rgba,fade=t=in:st=0.08:d=0.18:alpha=1[topv]",
+                    f"[w2][topv]overlay=0:0:format=rgb:enable='between(t,0.000,{outro_at:.3f})':eof_action=pass[w3]",
+                    f"[4:v]setpts=PTS+{outro_at:.3f}/TB[outv]",
+                    f"[w3][outv]overlay=0:0:format=rgb:enable='between(t,{outro_at:.3f},{total:.3f})':eof_action=pass,trim=0:{total:.3f},format=yuva444p10le[vout]",
+                ]
+                audio_base_idx = 5
             w_a_in, w_a_parts, w_a_labels = [], [], []
-            intro_wav = SFX_DIR / "开场_先停一下_定稿带音效.wav"
-            outro_wav = SFX_DIR / "片尾_A3定稿音效.wav"
-            for idx_w, (wf, delay_s) in enumerate(((intro_wav, 0.0), (outro_wav, outro_at)), 5):
+            intro_wav = resolve_file(cfg["intro"]["sfx"], proj) if cfg.get("intro", {}).get("sfx") else (SFX_DIR / "开场_先停一下_定稿带音效.wav")
+            outro_wav = resolve_file(outro["sfx"], proj) if (outro and outro.get("sfx")) else (SFX_DIR / "片尾_A3定稿音效.wav")
+            for idx_w, (wf, delay_s) in enumerate(((intro_wav, 0.0), (outro_wav, outro_at)), audio_base_idx):
                 if wf.exists():
                     w_a_in += ["-i", str(wf)]
                     ms = int(round(delay_s * 1000))
-                    w_a_parts.append(f"[{4 + len(w_a_labels) + 1}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,adelay={ms}|{ms}[wa{idx_w}]")
+                    w_a_parts.append(f"[{audio_base_idx + len(w_a_labels)}:a]aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo,adelay={ms}|{ms}[wa{idx_w}]")
                     w_a_labels.append(f"[wa{idx_w}]")
             if w_a_labels:
                 w_a_parts.append(f"{''.join(w_a_labels)}amix=inputs={len(w_a_labels)}:duration=longest:dropout_transition=0:normalize=0,apad,alimiter=limit=0.95[aout]")
             else:
                 w_a_in += ["-f", "lavfi", "-i", f"anullsrc=r=48000:cl=stereo:d={total:.3f}"]
-                w_a_parts.append("[5:a]anull[aout]")
+                w_a_parts.append(f"[{audio_base_idx}:a]anull[aout]")
             run(["ffmpeg", "-y", *w_in, *w_a_in, "-filter_complex", ";".join(w_v + w_a_parts),
                  "-map", "[vout]", "-map", "[aout]",
                  "-c:v", "prores_ks", "-profile:v", "4444", "-qscale:v", "9", "-pix_fmt", "yuva444p10le", "-vendor", "apl0",
@@ -642,7 +658,7 @@ def main():
                     if not card_mov.exists():
                         raw_dur = ffprobe_duration(raw_mov)
                         raw_frames = int(round(raw_dur * fps))
-                        hard_cut = ly.get("hardCut", True) and (ly_render["props"].get("transparentBg") is True)
+                        hard_cut = ly.get("hardCut", True)
                         if hard_cut and raw_frames > 20:
                             keep_frames = raw_frames - 11
                             eff_dur = keep_frames / float(fps)
@@ -650,7 +666,7 @@ def main():
                         else:
                             eff_dur = raw_dur
                             trim_f = ""
-                        pad_f = f"{trim_f}tpad=stop_mode=clone:stop_duration={slot_dur - eff_dur + 0.100:.3f}," if slot_dur > eff_dur + 0.02 else trim_f
+                        pad_f = f"{trim_f}tpad=stop_mode=clone:stop_duration={max(0.100, slot_dur - eff_dur + 0.100):.3f},"
                         if has_box and (ly_render["props"].get("transparentBg") is True):
                             tx, ty, tw, th = [int(v) for v in ly["box"]]
                             bx, by, bw, bh = probe_alpha_bbox(raw_mov, max(0.2, eff_dur - 0.15))
@@ -670,9 +686,10 @@ def main():
                             oy = int(ly["centerY"] - sh // 2) if "centerY" in ly else int(ly.get("y", (H - sh) // 2))
                         th_name = ly_render["props"].get("theme", "jingpin")
                         fs_hex = "0xFFFFFF" if th_name == "jack" else "0x0A152C"
-                        bg_src = f"color=c={fs_hex}@1.0:s={W}x{H}:r={fps}:d={slot_dur:.3f},format=rgba" if need_fs_bg else f"color=c=black@0.0:s={W}x{H}:r={fps}:d={slot_dur:.3f},format=rgba"
+                        bg_src = f"color=c={fs_hex}@1.0:s={W}x{H}:r={fps}:d={slot_dur + 0.100:.3f},format=rgba" if need_fs_bg else f"color=c=black@0.0:s={W}x{H}:r={fps}:d={slot_dur + 0.100:.3f},format=rgba"
                         c_in = ["-f", "lavfi", "-i", bg_src, "-i", str(raw_mov)]
-                        c_v = [f"[1:v]{pad_f}{crop_f}{scale_f}setpts=PTS-STARTPTS[ov]", f"[0:v][ov]overlay=x={ox}:y={oy}:format=rgb:eof_action=pass,trim=0:{slot_dur:.3f},format=yuva444p10le[vout]"]
+                        out_d = slot_dur + 0.050
+                        c_v = [f"[1:v]{pad_f}{crop_f}{scale_f}setpts=PTS-STARTPTS[ov]", f"[0:v][ov]overlay=x={ox}:y={oy}:format=rgb:eof_action=pass,trim=0:{out_d:.3f},format=yuva444p10le[vout]"]
                         c_sfx_parts, c_sfx_labels = [], []
                         for i_ev, ev in enumerate(events, 1):
                             wav = SFX_DIR / ev["sfx"]
@@ -693,7 +710,7 @@ def main():
                              "-map", "[vout]", "-map", "[aout]",
                              "-c:v", "prores_ks", "-profile:v", "4444", "-qscale:v", "9", "-pix_fmt", "yuva444p10le", "-vendor", "apl0",
                              "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
-                             "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "2", "-movflags", "+faststart", "-t", f"{slot_dur:.3f}", str(card_mov)])
+                             "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "2", "-movflags", "+faststart", "-t", f"{out_d:.3f}", str(card_mov)])
                     draft_cards.append({"mov": card_mov, "start": st, "end": ed})
             else:
                 by_group = defaultdict(list)
@@ -774,7 +791,7 @@ def main():
                             slot_dur = max(0.1, end_s - at_s)
                             raw_dur = ffprobe_duration(raw_mov)
                             raw_frames = int(round(raw_dur * fps))
-                            hard_cut = ly.get("hardCut", True) and (ly_render["props"].get("transparentBg") is True)
+                            hard_cut = ly.get("hardCut", True)
                             if hard_cut and raw_frames > 20:
                                 keep_frames = raw_frames - 11
                                 eff_dur = keep_frames / float(fps)
@@ -782,7 +799,7 @@ def main():
                             else:
                                 eff_dur = raw_dur
                                 trim_f = ""
-                            pad_f = f"{trim_f}tpad=stop_mode=clone:stop_duration={slot_dur - eff_dur + 0.100:.3f}," if slot_dur > eff_dur + 0.02 else trim_f
+                            pad_f = f"{trim_f}tpad=stop_mode=clone:stop_duration={max(0.100, slot_dur - eff_dur + 0.100):.3f},"
                             if has_box and (ly_render["props"].get("transparentBg") is True):
                                 tx, ty, tw, th = [int(v) for v in ly["box"]]
                                 bx, by, bw, bh = probe_alpha_bbox(raw_mov, max(0.2, eff_dur - 0.15))
@@ -855,7 +872,39 @@ def main():
             from jianying_draft_exporter import export_jianying_draft
             bgm_p = aud_dir / "BGM_通用底乐.wav"
             w_mov = wrap_mov if ("wrap_mov" in locals() and wrap_mov.exists()) else None
-            export_jianying_draft(proj.name, plan, draft_cards, w_mov, bgm_p if bgm_p.exists() else None)
+            broll_items = [
+                {**to_abs(b, plan), "file": str(resolve_file(b["file"], proj))}
+                for b in cfg.get("brollTracks", [])
+                if b.get("file") and resolve_file(b["file"], proj).exists()
+            ]
+            pip_items = [to_abs(p_it, plan) for p_it in cfg.get("pipRanges", [])]
+            cam_zooms = [to_abs(z_it, plan) for z_it in cfg.get("cameraZooms", [])]
+            top_p = resolve_file(cfg["topTitle"], proj) if cfg.get("topTitle") else None
+            top_d = float(outro["_at"]) if outro else body_end
+            top_fade_mov = None
+            if top_p and top_p.exists():
+                top_fade_mov = fx_dir / "02_顶栏常驻标题_渐显.mov"
+                if not top_fade_mov.exists() or top_p.stat().st_mtime > top_fade_mov.stat().st_mtime:
+                    run(["ffmpeg", "-y", "-loop", "1", "-t", "1.050", "-i", str(top_p),
+                         "-vf", "format=rgba,fade=t=in:st=0.08:d=0.18:alpha=1,premultiply=inplace=1,format=yuva444p10le",
+                         "-c:v", "prores_ks", "-profile:v", "4444", "-qscale:v", "9", "-pix_fmt", "yuva444p10le", "-vendor", "apl0",
+                         "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+                         "-an", "-t", "1.050", str(top_fade_mov)])
+            export_jianying_draft(
+                proj.name,
+                plan,
+                draft_cards,
+                w_mov,
+                bgm_p if bgm_p.exists() else None,
+                top_title_path=top_p if (top_p and top_p.exists()) else None,
+                top_title_dur=top_d,
+                top_fade_mov=top_fade_mov if (top_fade_mov and top_fade_mov.exists()) else None,
+                broll_items=broll_items,
+                pip_items=pip_items,
+                camera_zooms=cam_zooms,
+                bgm_volume=float(cfg.get("bgmVolume", 0.507)),
+                total_dur=total,
+            )
         print(f"DONE (剪映散件导出完成) → {fx_dir}")
         return
 

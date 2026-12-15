@@ -8,12 +8,8 @@ import {
   useVideoConfig,
 } from "remotion";
 import { z } from "zod";
-import {
-  FONT_DISPLAY,
-  FONT_MONO,
-  THEMES,
-  ThemeIdSchema,
-} from "../../themes/tokens";
+import { FONT_DISPLAY, FONT_MONO, THEMES, ThemeIdSchema } from "../../themes/tokens";
+import { HollowCutoutStage } from "../visual_charts/VG_Shared";
 
 const BaseEditorial = {
   theme: ThemeIdSchema.default("jingpin"),
@@ -161,6 +157,7 @@ export const GL11DeviceMacBookProSchema = z.object({
   title: z.string().default("一键导出海关采购决策人名单"),
   metric: z.string().default("31 条精准直连"),
   imageUrl: z.string().default(""),
+  hollowMode: z.boolean().default(false),
 });
 export const GL11DeviceMacBookPro: React.FC<z.infer<typeof GL11DeviceMacBookProSchema>> = ({
   theme,
@@ -169,6 +166,7 @@ export const GL11DeviceMacBookPro: React.FC<z.infer<typeof GL11DeviceMacBookProS
   title,
   metric,
   imageUrl,
+  hollowMode,
 }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
@@ -176,6 +174,27 @@ export const GL11DeviceMacBookPro: React.FC<z.infer<typeof GL11DeviceMacBookProS
   const open = spring({ frame: frame - 4, fps, config: { damping: 15, stiffness: 85 } });
   const rx = interpolate(open, [0, 1], [-65, 0]);
   const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+
+  if (hollowMode) {
+    return (
+      <HollowCutoutStage t={t} maskId="a74-hollow-mask" holes={[{ x: 132, y: 524, width: 816, height: 454, radius: 8 }]}>
+        <div style={{ position: "absolute", left: 50, top: 460, width: 980, display: "flex", flexDirection: "column", alignItems: "center" }}>
+          <div style={{ width: 860, height: 540, borderRadius: "28px 28px 8px 8px", border: `4px solid ${t.deviceBezel}`, padding: "22px 18px 18px", boxShadow: `0 0 0 18px ${t.deviceScreen} inset`, position: "relative" }}>
+            <div style={{ position: "absolute", top: 0, left: "50%", transform: "translateX(-50%)", width: 110, height: 18, borderRadius: "0 0 10px 10px", backgroundColor: t.deviceScreen, zIndex: 3 }} />
+            <div style={{ width: "100%", height: 38, borderRadius: "12px 12px 0 0", backgroundColor: t.surfaceSub, borderBottom: `1px solid ${t.border}`, display: "flex", alignItems: "center", padding: "0 16px", gap: 8 }}>
+              {t.windowDots.map((dot, idx) => (
+                <span key={idx} style={{ width: 10, height: 10, borderRadius: "50%", backgroundColor: dot }} />
+              ))}
+              <span style={{ marginLeft: 12, fontFamily: FONT_MONO, fontSize: 16, color: t.inkMuted }}>{url}</span>
+            </div>
+          </div>
+          <div style={{ width: 980, height: 26, borderRadius: "4px 4px 18px 18px", background: `linear-gradient(180deg, ${t.borderStrong} 0%, ${t.deviceBezel} 100%)`, boxShadow: "0 20px 50px rgba(0,0,0,0.45)", display: "flex", justifyContent: "center" }}>
+            <div style={{ width: 140, height: 8, borderRadius: "0 0 8px 8px", backgroundColor: t.deviceBody }} />
+          </div>
+        </div>
+      </HollowCutoutStage>
+    );
+  }
 
   return (
     <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, perspective: 1400, opacity: transparentBg ? exit : 1 }}>
@@ -222,6 +241,7 @@ export const GL12DeviceProDisplayXDRSchema = z.object({
     { k: "大客户留存", v: "89%" },
   ]),
   imageUrl: z.string().default(""),
+  hollowMode: z.boolean().default(false),
 });
 export const GL12DeviceProDisplayXDR: React.FC<z.infer<typeof GL12DeviceProDisplayXDRSchema>> = ({
   theme,
@@ -229,12 +249,25 @@ export const GL12DeviceProDisplayXDR: React.FC<z.infer<typeof GL12DeviceProDispl
   headline,
   kpis,
   imageUrl,
+  hollowMode,
 }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
   const sp = spring({ frame, fps, config: { damping: 16, stiffness: 100 } });
   const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+
+  if (hollowMode) {
+    return (
+      <HollowCutoutStage t={t} maskId="a75-hollow-mask" holes={[{ x: 92, y: 452, width: 896, height: 526, radius: 6 }]}>
+        <div style={{ position: "absolute", left: 80, top: 440, width: 920, display: "flex", flexDirection: "column", alignItems: "center", opacity: sp }}>
+          <div style={{ width: 920, height: 550, borderRadius: 16, border: `12px solid ${t.deviceBezel}`, boxShadow: t.cardShadow }} />
+          <div style={{ width: 96, height: 120, background: `linear-gradient(90deg, ${t.deviceBezel}, ${t.borderStrong}, ${t.deviceBezel})` }} />
+          <div style={{ width: 320, height: 18, borderRadius: 6, background: `linear-gradient(180deg, ${t.borderStrong}, ${t.deviceBezel})` }} />
+        </div>
+      </HollowCutoutStage>
+    );
+  }
 
   return (
     <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, opacity: transparentBg ? exit : 1 }}>
@@ -273,6 +306,7 @@ export const GL14DeviceIPhone14ProSchema = z.object({
   status: z.string().default("✓ 号码有效 · 在线可直聊"),
   detail: z.string().default("已跳过前台 · 直达采购总监"),
   imageUrl: z.string().default(""),
+  hollowMode: z.boolean().default(false),
 });
 export const GL14DeviceIPhone14Pro: React.FC<z.infer<typeof GL14DeviceIPhone14ProSchema>> = ({
   theme,
@@ -281,12 +315,23 @@ export const GL14DeviceIPhone14Pro: React.FC<z.infer<typeof GL14DeviceIPhone14Pr
   status,
   detail,
   imageUrl,
+  hollowMode,
 }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
   const sp = spring({ frame, fps, config: { damping: 14, stiffness: 115 } });
   const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+
+  if (hollowMode) {
+    return (
+      <HollowCutoutStage t={t} maskId="a76-hollow-mask" holes={[{ x: 365, y: 440, width: 350, height: 700, radius: 42 }]}>
+        <div style={{ position: "absolute", left: 345, top: 420, width: 390, height: 740, borderRadius: 56, border: `10px solid ${t.deviceBezel}`, boxShadow: `0 0 0 10px ${t.deviceBody} inset, ${t.cardShadow}`, opacity: sp }}>
+          <div style={{ position: "absolute", top: 24, left: "50%", transform: "translateX(-50%)", width: 120, height: 30, borderRadius: 99, backgroundColor: t.deviceScreen }} />
+        </div>
+      </HollowCutoutStage>
+    );
+  }
 
   return (
     <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, opacity: transparentBg ? exit : 1 }}>

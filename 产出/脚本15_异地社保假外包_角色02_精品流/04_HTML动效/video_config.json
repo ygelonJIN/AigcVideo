@@ -1,0 +1,211 @@
+{
+  "profile": "jingpin",
+  "fps": 30,
+  "autoTrim": true,
+  "topTitle": "04_HTML动效/02_顶栏常驻标题_透明.png",
+  "intro": {
+    "mov": "04_HTML动效/01_开场封面_透明.mov",
+    "dur": 1.05,
+    "lead": 0.55,
+    "sfx": "05_音频与字幕/开场_先停一下_新男声.wav"
+  },
+  "outro": {
+    "mov": "04_HTML动效/04_片尾A3_透明.mov",
+    "dur": 2.5,
+    "overlap": 0.35
+  },
+  "clips": [
+    {
+      "trim": [0.0, 4.533],
+      "text": "员工在上海上班，社保却交在安徽，很多老板以为这很安全。",
+      "highlight": ["上海上班", "社保却交在安徽"]
+    },
+    {
+      "text": "签外包合同、代发工资、报个税，看似三统一，照样算假外包！",
+      "highlight": ["三统一", "假外包"],
+      "danger": ["假外包"]
+    },
+    {
+      "text": "法律认的不是合同，而是谁招人、谁派活、谁考勤、谁定工资！",
+      "highlight": ["谁招人", "谁派活", "谁考勤", "谁定工资"]
+    },
+    {
+      "text": "法院查六件事，工位、打卡、工具、发票占四条，就是假外包。",
+      "highlight": ["占四条", "假外包"],
+      "danger": ["假外包"]
+    },
+    {
+      "text": "总监异地参保突发意外，基金拒赔，公司硬赔一百四十万！",
+      "highlight": ["基金拒赔", "一百四十万"],
+      "danger": ["基金拒赔", "一百四十万"]
+    },
+    {
+      "text": "重缴补缴不算完，骗保罚两到五倍，员工还能要求经济补偿！",
+      "highlight": ["两到五倍", "经济补偿"],
+      "danger": ["两到五倍", "经济补偿"]
+    },
+    {
+      "text": "真外包必须满足三条：人保同城、关系真实、管理权真交出去。",
+      "highlight": ["人保同城", "关系真实", "管理权真交出去"]
+    },
+    {
+      "text": "异地长期设分公司，临时兼职走灵活就业发补贴，别代缴。",
+      "highlight": ["设分公司", "灵活就业发补贴", "别代缴"],
+      "danger": ["别代缴"]
+    },
+    {
+      "text": "记住一句话：人在你手上管，社保就不该在别人名下！",
+      "highlight": ["人在你手上管", "不该在别人名下"]
+    }
+  ],
+  "brollTracks": [
+    {
+      "clip": 4,
+      "start": 0.0,
+      "endClip": 5,
+      "end": 0.0,
+      "file": "03_外部B-roll素材/镜4_Broll占位.png",
+      "scale": 1.0,
+      "transformX": 0.0,
+      "transformY": 0.0
+    }
+  ],
+  "pipRanges": [
+    { "clip": 2, "start": 0.0, "endClip": 3, "end": 0.0, "scale": 0.30, "transformX": 0.62, "transformY": 0.36 },
+    { "clip": 3, "start": 0.0, "endClip": 4, "end": 0.0, "scale": 0.30, "transformX": 0.62, "transformY": 0.36 },
+    { "clip": 4, "start": 0.0, "endClip": 5, "end": 0.0, "scale": 0.30, "transformX": 0.62, "transformY": 0.36 },
+    { "clip": 5, "start": 0.0, "endClip": 6, "end": 0.0, "scale": 0.30, "transformX": 0.62, "transformY": 0.36 },
+    { "clip": 7, "start": 0.0, "endClip": 8, "end": 0.0, "scale": 0.30, "transformX": 0.62, "transformY": 0.36 },
+    { "clip": 8, "start": 0.0, "endClip": 9, "end": 0.0, "scale": 0.30, "transformX": 0.62, "transformY": 0.36 }
+  ],
+  "remotionLayers": [
+    {
+      "clip": 2,
+      "start": 0.0,
+      "endClip": 3,
+      "end": 0.0,
+      "layout": "full_top",
+      "compositionId": "A23-AANewspaperHeadlineSlam",
+      "props": {
+        "theme": "jingpin",
+        "transparentBg": false,
+        "masthead": "用工合规红线警示",
+        "issue": "NO.2026 · 实质重于形式",
+        "headline": "形式三统一\n照样算假外包",
+        "statValue": "高危",
+        "statCaption": "签外包合同、代发工资、报个税，实质用工仍归原企业",
+        "stampText": "实质违法"
+      }
+    },
+    {
+      "clip": 3,
+      "start": 0.0,
+      "endClip": 4,
+      "end": 0.0,
+      "layout": "full_top",
+      "compositionId": "A24-AAEvidenceCorkboard",
+      "props": {
+        "theme": "jingpin",
+        "transparentBg": false,
+        "caseTitle": "法律认定谁在管人（4条铁证）",
+        "clues": [
+          { "code": "01", "title": "谁招的人", "detail": "岗位JD与面试录用是谁做" },
+          { "code": "02", "title": "谁派的活", "detail": "日常工作指令听谁安排" },
+          { "code": "03", "title": "谁考的勤", "detail": "门禁工牌打卡归哪边" },
+          { "code": "04", "title": "谁定的薪", "detail": "薪酬绩效与涨薪谁拍板" }
+        ]
+      }
+    },
+    {
+      "clip": 4,
+      "start": 0.0,
+      "endClip": 5,
+      "end": 0.0,
+      "compositionId": "A112-VGBrollRoundedCard",
+      "props": {
+        "theme": "jingpin",
+        "transparentBg": true,
+        "hollowMode": true,
+        "badge": "法院核查六项线索",
+        "caption": "工位 · 打卡 · 工具 · 发票（占4条即假外包）",
+        "height": 580
+      }
+    },
+    {
+      "clip": 5,
+      "start": 0.0,
+      "endClip": 6,
+      "end": 0.0,
+      "layout": "full_top",
+      "compositionId": "A35-AAReceiptCostBreakdown",
+      "props": {
+        "theme": "jingpin",
+        "transparentBg": false,
+        "storeName": "异地参保工伤拒赔真实账单",
+        "items": [
+          { "label": "参保主体", "cost": "异地人力公司" },
+          { "label": "工伤基金", "cost": "核查后拒绝赔付" },
+          { "label": "法律结果", "cost": "实际用工方兜底" }
+        ],
+        "totalLabel": "公司硬赔总额",
+        "totalValue": "140万元"
+      }
+    },
+    {
+      "clip": 6,
+      "start": 0.3,
+      "end": 3.3,
+      "layout": "corner_bl",
+      "compositionId": "A118-VGNonlinearCostCurve3D",
+      "props": {
+        "theme": "jingpin",
+        "transparentBg": true,
+        "title": "假外包连带违法代价",
+        "calloutNum": "2–5倍",
+        "calloutDesc": "重缴补缴 + 骗保罚款 + 员工经济补偿"
+      }
+    },
+    {
+      "clip": 7,
+      "start": 0.0,
+      "endClip": 8,
+      "end": 0.0,
+      "layout": "full_top",
+      "compositionId": "A47-AASecurityShieldCheck",
+      "props": {
+        "theme": "jingpin",
+        "transparentBg": false,
+        "title": "真外包必须同时满足三条红线",
+        "checks": [
+          "人保同城：工作地与参保地一致",
+          "关系真实：劳动合同与用工主体一致",
+          "管理权交出：按业务结果而非人头结算"
+        ]
+      }
+    },
+    {
+      "clip": 8,
+      "start": 0.0,
+      "endClip": 9,
+      "end": 0.0,
+      "layout": "full_top",
+      "compositionId": "A20-AAModeSwitchCardMorph",
+      "props": {
+        "theme": "jingpin",
+        "transparentBg": false,
+        "modeALabel": "违规代缴（假外包）",
+        "modeBLabel": "合规异地用工",
+        "modeAItems": [
+          "异地挂靠人力公司代缴",
+          "社保与用工地长期分离",
+          "工伤拒赔+2至5倍罚款"
+        ],
+        "modeBItems": [
+          "长期用工：当地设分公司",
+          "临时兼职：走灵活就业",
+          "合规发放补贴，严禁代缴"
+        ]
+      }
+    }
+  ]
+}

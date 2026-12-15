@@ -1,0 +1,631 @@
+{
+ "profile": "jingpin",
+ "duration": 39.237,
+ "fps": 30,
+ "timeline": [
+  {
+   "clip": 1,
+   "file": "01_镜1.mp4",
+   "start": 0.55,
+   "dur": 4.533,
+   "trim": [
+    0.0,
+    4.533
+   ],
+   "speed": 1.0
+  },
+  {
+   "clip": 2,
+   "file": "02_镜2.mp4",
+   "start": 5.083,
+   "dur": 4.033,
+   "trim": [
+    0.0,
+    4.033
+   ],
+   "speed": 1.0
+  },
+  {
+   "clip": 3,
+   "file": "03_镜3.mp4",
+   "start": 9.116,
+   "dur": 4.033,
+   "trim": [
+    0.0,
+    4.033
+   ],
+   "speed": 1.0
+  },
+  {
+   "clip": 4,
+   "file": "04_镜4.mp4",
+   "start": 13.149,
+   "dur": 4.032,
+   "trim": [
+    0.0,
+    4.032
+   ],
+   "speed": 1.0
+  },
+  {
+   "clip": 5,
+   "file": "05_镜5.mp4",
+   "start": 17.181,
+   "dur": 4.033,
+   "trim": [
+    0.0,
+    4.033
+   ],
+   "speed": 1.0
+  },
+  {
+   "clip": 6,
+   "file": "06_镜6.mp4",
+   "start": 21.214,
+   "dur": 4.033,
+   "trim": [
+    0.0,
+    4.033
+   ],
+   "speed": 1.0
+  },
+  {
+   "clip": 7,
+   "file": "07_镜7.mp4",
+   "start": 25.248,
+   "dur": 3.97,
+   "trim": [
+    0.063,
+    4.033
+   ],
+   "speed": 1.0
+  },
+  {
+   "clip": 8,
+   "file": "08_镜8.mp4",
+   "start": 29.217,
+   "dur": 4.033,
+   "trim": [
+    0.0,
+    4.033
+   ],
+   "speed": 1.0
+  },
+  {
+   "clip": 9,
+   "file": "09_镜9.mp4",
+   "start": 33.25,
+   "dur": 3.837,
+   "trim": [
+    0.171,
+    4.007
+   ],
+   "speed": 1.0
+  }
+ ],
+ "subtitles": [
+  {
+   "mode": "stack_clear",
+   "anim": "wipe",
+   "start": 1.058,
+   "end": 3.666,
+   "lines": [
+    {
+     "text": "员工在上海上班",
+     "at": 1.058,
+     "highlight": "上海上班",
+     "kwAnim": "kw_slam"
+    },
+    {
+     "text": "社保却交在安徽",
+     "at": 2.199,
+     "highlight": "社保却交在安徽",
+     "kwAnim": "kw_slam"
+    }
+   ]
+  },
+  {
+   "mode": "flash_relay",
+   "anim": "flip",
+   "start": 3.666,
+   "end": 5.083,
+   "lines": [
+    {
+     "text": "很多老板以为这很安全",
+     "at": 3.666
+    }
+   ]
+  },
+  {
+   "mode": "word_cascade",
+   "start": 5.083,
+   "end": 7.115,
+   "words": [
+    {
+     "text": "签外包合同",
+     "at": 0.0,
+     "accent": null,
+     "box": false
+    },
+    {
+     "text": "代发工资",
+     "at": 0.789,
+     "accent": null,
+     "box": false
+    },
+    {
+     "text": "报个税",
+     "at": 1.486,
+     "accent": null,
+     "box": false
+    }
+   ],
+   "lines": []
+  },
+  {
+   "mode": "type_reveal",
+   "anim": "rise",
+   "start": 7.115,
+   "end": 8.097,
+   "lines": [
+    {
+     "text": "看似三统一",
+     "at": 7.115,
+     "highlight": "三统一"
+    }
+   ]
+  },
+  {
+   "mode": "kinetic_pop",
+   "anim": "bounce_drop",
+   "start": 8.097,
+   "end": 9.116,
+   "lines": [
+    {
+     "text": "照样算假外包！",
+     "at": 8.097,
+     "highlight": "假外包",
+     "accent": "danger"
+    }
+   ]
+  },
+  {
+   "mode": "staggered",
+   "anim": "stamp_drop",
+   "start": 9.116,
+   "end": 11.209,
+   "lines": [
+    {
+     "text": "法律认的不是合同",
+     "at": 9.116
+    },
+    {
+     "text": "而是谁招人",
+     "at": 10.299,
+     "highlight": "谁招人",
+     "kwAnim": "wave_underline_svg"
+    }
+   ]
+  },
+  {
+   "mode": "word_cascade",
+   "start": 11.209,
+   "end": 13.149,
+   "words": [
+    {
+     "text": "谁派活",
+     "at": 2.093,
+     "accent": "accent",
+     "box": false
+    },
+    {
+     "text": "谁考勤",
+     "at": 2.639,
+     "accent": "accent",
+     "box": false
+    },
+    {
+     "text": "谁定工资！",
+     "at": 3.185,
+     "accent": "accent",
+     "box": false
+    }
+   ],
+   "lines": []
+  },
+  {
+   "mode": "stack_clear",
+   "anim": "bounce_drop",
+   "start": 13.149,
+   "end": 16.223,
+   "lines": [
+    {
+     "text": "法院查六件事，工位、打卡、工具",
+     "at": 13.149
+    },
+    {
+     "text": "发票占四条",
+     "at": 15.094,
+     "highlight": "占四条",
+     "kwAnim": "kw_slam"
+    }
+   ]
+  },
+  {
+   "mode": "kinetic_pop",
+   "anim": "bounce_drop",
+   "start": 16.223,
+   "end": 17.181,
+   "lines": [
+    {
+     "text": "就是假外包",
+     "at": 16.223,
+     "highlight": "假外包",
+     "accent": "danger"
+    }
+   ]
+  },
+  {
+   "mode": "staggered",
+   "anim": "slam",
+   "start": 17.181,
+   "end": 19.853,
+   "lines": [
+    {
+     "text": "总监异地参保突发意外",
+     "at": 17.181
+    },
+    {
+     "text": "基金拒赔",
+     "at": 18.899,
+     "highlight": "基金拒赔",
+     "accent": "danger",
+     "kwAnim": "marker"
+    }
+   ]
+  },
+  {
+   "mode": "flash_relay",
+   "anim": "wipe",
+   "start": 19.853,
+   "end": 21.214,
+   "lines": [
+    {
+     "text": "公司硬赔一百四十万！",
+     "at": 19.853,
+     "highlight": "一百四十万",
+     "accent": "danger"
+    }
+   ]
+  },
+  {
+   "mode": "staggered",
+   "anim": "flip",
+   "start": 21.214,
+   "end": 23.476,
+   "lines": [
+    {
+     "text": "重缴补缴不算完",
+     "at": 21.214
+    },
+    {
+     "text": "骗保罚两到五倍",
+     "at": 22.607,
+     "highlight": "两到五倍",
+     "accent": "danger",
+     "kwAnim": "wave_underline_svg"
+    }
+   ]
+  },
+  {
+   "mode": "type_reveal",
+   "anim": "blur_in",
+   "start": 23.476,
+   "end": 25.248,
+   "lines": [
+    {
+     "text": "员工还能要求经济补偿！",
+     "at": 23.476,
+     "highlight": "经济补偿",
+     "accent": "danger"
+    }
+   ]
+  },
+  {
+   "mode": "stack_clear",
+   "anim": "rise",
+   "start": 25.268,
+   "end": 27.314,
+   "lines": [
+    {
+     "text": "真外包必须满足三条",
+     "at": 25.268
+    },
+    {
+     "text": "人保同城",
+     "at": 26.814,
+     "highlight": "人保同城",
+     "kwAnim": "kw_slam"
+    }
+   ]
+  },
+  {
+   "mode": "flash_relay",
+   "anim": "stamp_drop",
+   "start": 27.314,
+   "end": 27.976,
+   "lines": [
+    {
+     "text": "关系真实",
+     "at": 27.314,
+     "highlight": "关系真实",
+     "kwAnim": "kinetic_shadow_layer"
+    }
+   ]
+  },
+  {
+   "mode": "flash_relay",
+   "anim": "tracking_snap",
+   "start": 27.976,
+   "end": 29.217,
+   "lines": [
+    {
+     "text": "管理权真交出去",
+     "at": 27.976,
+     "highlight": "管理权真交出去",
+     "kwAnim": "marker"
+    }
+   ]
+  },
+  {
+   "mode": "staggered",
+   "anim": "tracking_snap",
+   "start": 29.217,
+   "end": 32.63,
+   "lines": [
+    {
+     "text": "异地长期设分公司",
+     "at": 29.217,
+     "highlight": "设分公司",
+     "kwAnim": "marker"
+    },
+    {
+     "text": "临时兼职走灵活就业发补贴",
+     "at": 30.474,
+     "highlight": "灵活就业发补贴",
+     "kwAnim": "marker"
+    }
+   ]
+  },
+  {
+   "mode": "kinetic_pop",
+   "anim": "bounce_drop",
+   "start": 32.63,
+   "end": 33.25,
+   "lines": [
+    {
+     "text": "别代缴",
+     "at": 32.63,
+     "highlight": "别代缴",
+     "accent": "danger"
+    }
+   ]
+  },
+  {
+   "mode": "staggered",
+   "anim": "pop",
+   "start": 33.27,
+   "end": 35.36,
+   "lines": [
+    {
+     "text": "记住一句话",
+     "at": 33.27
+    },
+    {
+     "text": "人在你手上管",
+     "at": 34.134,
+     "highlight": "人在你手上管",
+     "kwAnim": "wave_underline_svg"
+    }
+   ]
+  },
+  {
+   "mode": "flash_relay",
+   "anim": "slam",
+   "start": 35.36,
+   "end": 37.087,
+   "lines": [
+    {
+     "text": "社保就不该在别人名下！",
+     "at": 35.36,
+     "highlight": "不该在别人名下"
+    }
+   ]
+  }
+ ],
+ "remotionLayers": [
+  {
+   "start": 5.083,
+   "end": 9.116,
+   "layout": "full_top",
+   "compositionId": "A23-AANewspaperHeadlineSlam",
+   "props": {
+    "theme": "jingpin",
+    "transparentBg": false,
+    "masthead": "用工合规红线警示",
+    "issue": "NO.2026 · 实质重于形式",
+    "headline": "形式三统一\n照样算假外包",
+    "statValue": "高危",
+    "statCaption": "签外包合同、代发工资、报个税，实质用工仍归原企业",
+    "stampText": "实质违法"
+   },
+   "box": [
+    32,
+    420,
+    1016,
+    740
+   ],
+   "align": "center"
+  },
+  {
+   "start": 9.116,
+   "end": 13.149,
+   "layout": "full_top",
+   "compositionId": "A24-AAEvidenceCorkboard",
+   "props": {
+    "theme": "jingpin",
+    "transparentBg": false,
+    "caseTitle": "法律认定谁在管人（4条铁证）",
+    "clues": [
+     {
+      "code": "01",
+      "title": "谁招的人",
+      "detail": "岗位JD与面试录用是谁做"
+     },
+     {
+      "code": "02",
+      "title": "谁派的活",
+      "detail": "日常工作指令听谁安排"
+     },
+     {
+      "code": "03",
+      "title": "谁考的勤",
+      "detail": "门禁工牌打卡归哪边"
+     },
+     {
+      "code": "04",
+      "title": "谁定的薪",
+      "detail": "薪酬绩效与涨薪谁拍板"
+     }
+    ]
+   },
+   "box": [
+    32,
+    420,
+    1016,
+    740
+   ],
+   "align": "center"
+  },
+  {
+   "start": 13.149,
+   "end": 17.181,
+   "compositionId": "A112-VGBrollRoundedCard",
+   "props": {
+    "theme": "jingpin",
+    "transparentBg": true,
+    "hollowMode": true,
+    "badge": "法院核查六项线索",
+    "caption": "工位 · 打卡 · 工具 · 发票（占4条即假外包）",
+    "height": 580
+   }
+  },
+  {
+   "start": 17.181,
+   "end": 21.214,
+   "layout": "full_top",
+   "compositionId": "A35-AAReceiptCostBreakdown",
+   "props": {
+    "theme": "jingpin",
+    "transparentBg": false,
+    "storeName": "异地参保工伤拒赔真实账单",
+    "items": [
+     {
+      "label": "参保主体",
+      "cost": "异地人力公司"
+     },
+     {
+      "label": "工伤基金",
+      "cost": "核查后拒绝赔付"
+     },
+     {
+      "label": "法律结果",
+      "cost": "实际用工方兜底"
+     }
+    ],
+    "totalLabel": "公司硬赔总额",
+    "totalValue": "140万元"
+   },
+   "box": [
+    32,
+    420,
+    1016,
+    740
+   ],
+   "align": "center"
+  },
+  {
+   "start": 21.514,
+   "end": 24.514,
+   "layout": "corner_bl",
+   "compositionId": "A118-VGNonlinearCostCurve3D",
+   "props": {
+    "theme": "jingpin",
+    "transparentBg": true,
+    "title": "假外包连带违法代价",
+    "calloutNum": "2–5倍",
+    "calloutDesc": "重缴补缴 + 骗保罚款 + 员工经济补偿"
+   },
+   "box": [
+    32,
+    740,
+    540,
+    430
+   ],
+   "align": "left"
+  },
+  {
+   "start": 25.248,
+   "end": 29.217,
+   "layout": "full_top",
+   "compositionId": "A47-AASecurityShieldCheck",
+   "props": {
+    "theme": "jingpin",
+    "transparentBg": false,
+    "title": "真外包必须同时满足三条红线",
+    "checks": [
+     "人保同城：工作地与参保地一致",
+     "关系真实：劳动合同与用工主体一致",
+     "管理权交出：按业务结果而非人头结算"
+    ]
+   },
+   "box": [
+    32,
+    420,
+    1016,
+    740
+   ],
+   "align": "center"
+  },
+  {
+   "start": 29.217,
+   "end": 33.25,
+   "layout": "full_top",
+   "compositionId": "A20-AAModeSwitchCardMorph",
+   "props": {
+    "theme": "jingpin",
+    "transparentBg": false,
+    "modeALabel": "违规代缴（假外包）",
+    "modeBLabel": "合规异地用工",
+    "modeAItems": [
+     "异地挂靠人力公司代缴",
+     "社保与用工地长期分离",
+     "工伤拒赔+2至5倍罚款"
+    ],
+    "modeBItems": [
+     "长期用工：当地设分公司",
+     "临时兼职：走灵活就业",
+     "合规发放补贴，严禁代缴"
+    ]
+   },
+   "box": [
+    32,
+    420,
+    1016,
+    740
+   ],
+   "align": "center"
+  }
+ ],
+ "topTitle": "04_HTML动效/02_顶栏常驻标题_透明.png"
+}

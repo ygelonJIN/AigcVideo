@@ -2,7 +2,7 @@ import React from "react";
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { z } from "zod";
 import { FONT_MONO, THEMES } from "../../themes/tokens";
-import { vgBase, vgBox, vgFg, VGPhoto, VGStage, VGTitle } from "./VG_Shared";
+import { HollowCutoutStage, vgBase, vgBox, vgFg, VGPhoto, VGStage, VGTitle } from "./VG_Shared";
 
 // A104 (VG04): 真图圆形放大镜追踪
 export const VG04ImageLoupeZoomSchema = z.object({
@@ -11,14 +11,27 @@ export const VG04ImageLoupeZoomSchema = z.object({
   label: z.string().default("关键数据局部放大"),
   badge: z.string().default("LOUPE ZOOM"),
   zoomScale: z.number().min(1.2).max(3).default(1.75),
+  hollowMode: z.boolean().default(false),
 });
 export const VG04ImageLoupeZoom: React.FC<z.infer<typeof VG04ImageLoupeZoomSchema>> = ({
-  theme, transparentBg, imageUrl, label, badge, zoomScale,
+  theme, transparentBg, imageUrl, label, badge, zoomScale, hollowMode,
 }) => {
   const frame = useCurrentFrame();
   const t = THEMES[theme];
   const lx = interpolate(frame, [0, 75], [220, 690], { extrapolateRight: "clamp" });
   const ly = 290 + Math.sin(frame * 0.09) * 70;
+  if (hollowMode) {
+    return (
+      <HollowCutoutStage t={t} maskId="a104-hollow-mask" holes={[{ x: 72, y: 515, width: 936, height: 560 }]}>
+        <div style={{ position: "absolute", left: 72, top: 410, width: 936, display: "flex", flexDirection: "column", alignItems: "center", gap: 24 }}>
+          <VGTitle title={label} badge={badge} t={t} />
+          <div style={{ width: 936, height: 560, borderRadius: t.radiusCard, border: `${t.borderWidth}px solid ${t.borderStrong}`, boxShadow: t.cardShadow, position: "relative" }}>
+            <div style={{ position: "absolute", left: lx - 125, top: ly - 125, width: 250, height: 250, borderRadius: "50%", border: `6px solid ${t.accent}`, boxShadow: "0 20px 50px rgba(0,0,0,0.65)" }} />
+          </div>
+        </div>
+      </HollowCutoutStage>
+    );
+  }
   return (
     <VGStage theme={theme} transparentBg={transparentBg}>
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 24 }}>
@@ -44,15 +57,25 @@ export const VG05ImageCropZoomInSchema = z.object({
   targetScale: z.number().min(1.1).max(2.5).default(1.55),
   panX: z.number().default(-110),
   panY: z.number().default(45),
+  hollowMode: z.boolean().default(false),
 });
 export const VG05ImageCropZoomIn: React.FC<z.infer<typeof VG05ImageCropZoomInSchema>> = ({
-  theme, transparentBg, imageUrl, tag, targetScale, panX, panY,
+  theme, transparentBg, imageUrl, tag, targetScale, panX, panY, hollowMode,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
   const zP = spring({ frame: Math.max(0, frame - 18), fps, config: { damping: 15, stiffness: 90 } });
   const sc = interpolate(zP, [0, 1], [1, targetScale]);
+  if (hollowMode) {
+    return (
+      <HollowCutoutStage t={t} maskId="a105-hollow-mask" holes={[{ x: 72, y: 460, width: 936, height: 580 }]}>
+        <div style={{ position: "absolute", left: 72, top: 460, width: 936, height: 580, borderRadius: t.radiusCard, border: `${t.borderWidth}px solid ${t.borderStrong}`, boxShadow: t.cardShadow }}>
+          <div style={{ position: "absolute", top: 24, right: 24, padding: "10px 22px", borderRadius: t.radiusPill, backgroundColor: t.accent, color: vgFg(t), fontSize: 24, fontWeight: 900 }}>{tag}</div>
+        </div>
+      </HollowCutoutStage>
+    );
+  }
   return (
     <VGStage theme={theme} transparentBg={transparentBg}>
       <div style={{ ...vgBox(t), height: 580, position: "relative" }}>
@@ -71,14 +94,27 @@ export const VG13ImageStatBadgeSchema = z.object({
   imageUrl: z.string().default(""),
   statNum: z.string().default("+142%"),
   statSub: z.string().default("有效触达提升"),
+  hollowMode: z.boolean().default(false),
 });
 export const VG13ImageStatBadge: React.FC<z.infer<typeof VG13ImageStatBadgeSchema>> = ({
-  theme, transparentBg, imageUrl, statNum, statSub,
+  theme, transparentBg, imageUrl, statNum, statSub, hollowMode,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
   const p = spring({ frame: Math.max(0, frame - 14), fps, config: { damping: 11, stiffness: 150 } });
+  if (hollowMode) {
+    return (
+      <HollowCutoutStage t={t} maskId="a106-hollow-mask" holes={[{ x: 72, y: 460, width: 936, height: 580 }]}>
+        <div style={{ position: "absolute", left: 72, top: 460, width: 936, height: 580, borderRadius: t.radiusCard, border: `${t.borderWidth}px solid ${t.borderStrong}`, boxShadow: t.cardShadow }}>
+          <div style={{ position: "absolute", top: -28, right: -16, padding: "24px 36px", borderRadius: t.radiusCard, backgroundColor: t.accent, color: vgFg(t), boxShadow: "0 20px 50px rgba(0,0,0,0.5)", transform: `scale(${p}) rotate(3deg)` }}>
+            <div style={{ fontSize: 58, fontWeight: 900, fontFamily: FONT_MONO, lineHeight: 1 }}>{statNum}</div>
+            <div style={{ fontSize: 26, fontWeight: 800, marginTop: 6 }}>{statSub}</div>
+          </div>
+        </div>
+      </HollowCutoutStage>
+    );
+  }
   return (
     <VGStage theme={theme} transparentBg={transparentBg}>
       <div style={{ position: "relative", width: 936, height: 580 }}>

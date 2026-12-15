@@ -477,11 +477,6 @@
         "volume": 0.74
       },
       {
-        "frame": 28,
-        "sfx": "音效14_键盘打字Type.wav",
-        "volume": 0.72
-      },
-      {
         "frame": 60,
         "sfx": "音效08_印章重砸Stamp.wav",
         "volume": 0.88

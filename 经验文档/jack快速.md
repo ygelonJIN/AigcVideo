@@ -12,7 +12,7 @@
 4. **产品截图原则（取消 `focusBox`）**：原图完整保留不裁切不打码、不盖自动 `focusBox` 框选与压暗遮罩；统一套 `tpl_jack_fast.html` 干净浏览器外框，或直接注入 `A104 / A105 / A106` 等真图组件展示。
 
 ## 一键直出命令
-1. 将即梦视频按台词内容/音频核对顺序重命名为 `01_镜1.mp4` ～ `NN_镜N.mp4` 放入 `02_AI分镜视频/`（严禁只靠 `mtime` 排序）；
+1. 按 [即梦生视频规范.md](file:///Volumes/TUF%20ESD-T1A%20Media/aigc企业/经验文档/即梦生视频规范.md) 第 4 节听审台词归位并归一化为 `30fps CFR`，重命名为 `01_镜1.mp4` ～ `NN_镜N.mp4` 放入 `02_AI分镜视频/`；
 2. 编写 `04_HTML动效/video_config.json`（`"profile": "jack"`，按 [SKILL.md](file:///Volumes/TUF%20ESD-T1A%20Media/aigc企业/.agents/skills/remotion-casting/SKILL.md) 配好 `remotionLayers`；支持 `"endClip"` 跨镜或在分镜中途切入/切出，每卡留足 `0.8–1.0s` 阅读停顿）；
 3. 一键直出成片至 `06_成片/`：
    ```bash
