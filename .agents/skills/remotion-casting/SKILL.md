@@ -7,7 +7,7 @@ description: 为企业服务口播视频（精品流 jingpin / jack快速）从 
 
 把分镜脚本 / 口播文案自动编排为 `04_HTML动效/video_config.json` 中的 `remotionLayers`，由 `素材库/HTML动效模板/engine/build_video.py` 按工作流输出：
 - **`jack快速`（`profile: "jack"`）**：自动渲染透明 ProRes 4444 `.mov` 并挂载 `sfx_map.json` 音效，一键合成最终 `.mp4`。
-- **精品流（`profile: "jingpin"`）**：通过 `--export-jianying` 导出已内嵌 `sfx_map.json` 音效的独立 `.mov`（透明叠层或 `transparentBg: false` 全屏小头版）+ `--premultiply` 字幕 `.mov` 供剪映手动精剪，**严禁自动合片 `.mp4`**。
+- **精品流（`profile: "jingpin"`）**：通过 `--export-jianying` 默认直出剪映草稿工程（单卡独立带音效 `.mov` 自动摆轨 + 顶层包装轨；加 `--two-mov` 导出两段归档 `.mov`）供剪映手动精剪，**严禁自动合片 `.mp4`**。
 
 ## 选角硬规程（禁止只按关键词瞎抓）
 1. **先定意图再选卡**：先给每镜标注「叙事意图·情绪走向」（如：纯警示 / 问题→解决 / 算账震慑 / 二元对比 / 步骤推进 / 实图特写 / 收尾CTA），核对下表 **「不适用」** 列，严禁选入情绪走向相反的组件（如纯警示句禁用结尾带绿色打勾成功卡的 `A28`）。
