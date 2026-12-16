@@ -27,6 +27,26 @@
   }
   .line1 { font-size: var(--top-l1-size, 82px); color: var(--top-l1-color); }
   .line2 { font-size: var(--top-l2-size, 86px); color: var(--top-l2-color); }
+  /* V4 极简无框无描边刊头（y:120px 更高更大） */
+  .v4-wrap {
+    position: absolute; left: 56px; right: 56px; top: 120px;
+    display: none; flex-direction: column; align-items: center; text-align: center;
+    font-family: var(--sub-font, var(--top-font));
+  }
+  .v4-tag {
+    font-size: 25px; font-weight: 700; color: rgba(255, 253, 247, 0.92); letter-spacing: 0.28em;
+    margin-bottom: 12px;
+  }
+  .v4-title {
+    font-size: 78px; font-weight: 900; color: #FFFFFF; line-height: 1.1; letter-spacing: 0.02em;
+    text-shadow: 0 3px 0 rgba(10, 21, 44, 0.45);
+  }
+  .v4-title .hl { color: var(--h-yellow, #FFE169); }
+  .v4-sub {
+    margin-top: 12px; font-size: 34px; font-weight: 700; color: rgba(255, 253, 247, 0.96);
+    text-shadow: 0 2px 0 rgba(10, 21, 44, 0.40);
+  }
+  .v4-sub .warn { color: var(--h-coral, #FF6B35); font-weight: 800; }
 </style>
 </head>
 <body>
@@ -35,6 +55,11 @@
   <div class="title-wrap" id="wrap">
     <div class="line line1" id="l1"></div>
     <div class="line line2" id="l2"></div>
+  </div>
+  <div class="v4-wrap" id="v4Wrap">
+    <div class="v4-tag" id="v4Tag"></div>
+    <div class="v4-title" id="v4Title"></div>
+    <div class="v4-sub" id="v4Sub"></div>
   </div>
 </div>
 <script>
@@ -46,15 +71,31 @@
   const l1 = document.getElementById("l1");
   const l2 = document.getElementById("l2");
   const scrimTop = document.getElementById("scrimTop");
-  l1.textContent = raw.line1 || "";
-  l2.textContent = raw.line2 || "";
   if (raw.scrimTop === false) scrimTop.style.display = "none";
-  if (raw.theme) {
-    if (raw.theme.fontFamily) document.getElementById("wrap").style.fontFamily = raw.theme.fontFamily;
-    if (raw.theme.line1Color) l1.style.color = raw.theme.line1Color;
-    if (raw.theme.line2Color) l2.style.color = raw.theme.line2Color;
-    if (raw.theme.line1Size) l1.style.fontSize = raw.theme.line1Size + "px";
-    if (raw.theme.line2Size) l2.style.fontSize = raw.theme.line2Size + "px";
+
+  if (raw.style === "v4") {
+    document.getElementById("wrap").style.display = "none";
+    const v4 = document.getElementById("v4Wrap");
+    v4.style.display = "flex";
+    const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const renderRich = (txt, hl, cls) => {
+      let s = esc(txt);
+      if (hl) s = s.replace(esc(hl), `<span class="${cls}">${esc(hl)}</span>`);
+      return s;
+    };
+    document.getElementById("v4Tag").textContent = raw.tag || "";
+    document.getElementById("v4Title").innerHTML = renderRich(raw.title || raw.line1 || "", raw.titleHighlight || "", "hl");
+    document.getElementById("v4Sub").innerHTML = renderRich(raw.sub || raw.line2 || "", raw.subHighlight || "", "warn");
+  } else {
+    l1.textContent = raw.line1 || "";
+    l2.textContent = raw.line2 || "";
+    if (raw.theme) {
+      if (raw.theme.fontFamily) document.getElementById("wrap").style.fontFamily = raw.theme.fontFamily;
+      if (raw.theme.line1Color) l1.style.color = raw.theme.line1Color;
+      if (raw.theme.line2Color) l2.style.color = raw.theme.line2Color;
+      if (raw.theme.line1Size) l1.style.fontSize = raw.theme.line1Size + "px";
+      if (raw.theme.line2Size) l2.style.fontSize = raw.theme.line2Size + "px";
+    }
   }
   window.renderAt = function () {};
 })();

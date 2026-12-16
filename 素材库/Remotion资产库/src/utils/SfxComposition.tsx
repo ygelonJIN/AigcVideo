@@ -1,5 +1,6 @@
 import React, { useMemo } from "react";
 import { Audio, Composition, Sequence, getRemotionEnvironment, staticFile } from "remotion";
+import { CameraRig } from "./CameraRig";
 import sfxMapRaw from "./sfx_map.json";
 
 export interface SfxEvent {
@@ -60,7 +61,9 @@ export const SfxComposition: React.FC<SfxCompositionProps> = ({
       const env = getRemotionEnvironment();
       return (
         <>
-          <Comp {...props} />
+          <CameraRig camera={props?.camera}>
+            <Comp {...props} />
+          </CameraRig>
           {env.isStudio &&
             events
               .map((ev) => {

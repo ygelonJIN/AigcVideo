@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 """
-统一合片引擎（精品流 / jack快速 共用）—— 零剪映自动剪辑直出成片
+统一渲染与合片引擎（精品流 / jack快速 共用）
 
 用法：
-  python3 素材库/HTML动效模板/engine/build_video.py 产出/脚本XX_主题 [--resolve-only] [--skip-render] [--suffix _v2]
+  python3 素材库/HTML动效模板/engine/build_video.py 产出/脚本XX_主题 [--resolve-only] [--export-jianying] [--two-mov] [--skip-render] [--suffix _v2]
 
 配置：产出/脚本XX_主题/04_HTML动效/video_config.json
   所有时间默认写「镜头内相对时间」（"clip": 镜号从 1 开始, "at": 秒），引擎按实际裁切/倍速自动换算，
   改一镜的裁切或倍速，后面所有卡片/字幕/音效不用手动挪。
 
 两种预设（profile）：
-  jack     ：全自动；整片包装走 jack_fast/tpl_jack_fast.html（紫靛 Token），无片头片尾
-  jingpin  ：精品流；字幕走 tpl_subtitles.html（style_H Token）+ 开场封面 / 顶栏 / A3 片尾 + 每期现造组件 layers
-            审核点由工作流文档规定（--resolve-only 先出时间轴给你看，确认后再出片）
+  jack     ：全自动直出 .mp4；整片包装走 jack_fast/tpl_jack_fast.html（纯正白紫 Token），无片头片尾
+  jingpin  ：精品流；支持老陈精品（theme: jingpin）与 Jack 精品（theme: jack），字幕走 tpl_subtitles.html + Remotion 资产库 layers
+            严禁自动合片 .mp4，必须先 --resolve-only 预算时间轴，再走 --export-jianying 直出剪映草稿
 """
 
 import argparse
@@ -144,14 +144,24 @@ def render_remotion_layer(ly: dict, cache_dir: Path, bundle_dir: Path, skip_rend
 
 
 # ================================================================ 时间轴
-def plan_timeline(cfg, clips, profile):
-    """逐镜：自动裁头尾气口 → 倍速 → 得到每镜在整片中的起点。"""
+def plan_timeline(cfg, clips, profile, proj=None):
+    """逐镜：自动裁头尾气口 → 倍速 → 得到每镜在整片中的起点（支持 audioSlices 绝对锚点防累加漂移）。"""
     lead = float(cfg.get("intro", {}).get("lead", 0.0)) if cfg.get("intro") else 0.0
     auto_trim = cfg.get("autoTrim", PROFILES[profile]["auto_trim"])
-    plan, t = [], lead
+    slices_map = {}
+    if cfg.get("audioSlices") and proj is not None:
+        sp = resolve_file(cfg["audioSlices"], proj)
+        if sp.exists():
+            sl_data = json.loads(sp.read_text(encoding="utf-8"))
+            for s in sl_data.get("slices", []):
+                slices_map[int(s["shot"])] = s
+    ma_start = round(float(cfg.get("masterAudioStart", lead)) * 30.0) / 30.0
+    plan, t = [], round(lead * 30.0) / 30.0
     clip_cfgs = cfg.get("clips", [])
     for i, path in enumerate(clips):
         cc = clip_cfgs[i] if i < len(clip_cfgs) else {}
+        if (i + 1) in slices_map and i > 0:
+            t = round((ma_start + float(slices_map[i + 1]["startSec"])) * 30.0) / 30.0
         info = analyze_clip(path)
         if "trim" in cc:
             st, ed = map(float, cc["trim"])
@@ -168,10 +178,17 @@ def plan_timeline(cfg, clips, profile):
             "speech_end": min(ed, info["speech_end"]) - st,
             "pauses": [(a - st, b - st) for a, b in info["pauses"] if st < a and b < ed],
         }
-        out_dur = (ed - st) / spd
+        out_dur = round(((ed - st) / spd) * 30.0) / 30.0
+        if (i + 1) in slices_map and (i + 2) in slices_map:
+            next_start = round((ma_start + float(slices_map[i + 2]["startSec"])) * 30.0) / 30.0
+            exact_dur = max(0.05, round((next_start - t) * 30.0) / 30.0)
+            if out_dur >= exact_dur - 0.25:
+                out_dur = exact_dur
         plan.append({"index": i + 1, "path": path, "trim": (st, ed), "speed": spd,
                      "start": t, "dur": out_dur, "info": rel, "cfg": cc})
         t += out_dur
+    if slices_map and len(clips) in slices_map:
+        t = max(t, round(ma_start + float(slices_map[len(clips)]["endSec"]), 3))
     return plan, t
 
 
@@ -457,7 +474,7 @@ def main():
     if not clips:
         sys.exit("02_AI分镜视频/ 里还没有镜头。")
 
-    plan, body_end = plan_timeline(cfg, clips, profile)
+    plan, body_end = plan_timeline(cfg, clips, profile, proj=proj)
     outro = cfg.get("outro")
     tail = 0.0
     if outro:
@@ -481,6 +498,9 @@ def main():
         if key in cfg:
             resolved[key] = [to_abs(x, plan) for x in cfg[key]]
     LAYOUT_PRESETS = {
+        "full_stage":      {"scale": 1.0},
+        "split_left":      {"box": [32, 410, 500, 950],   "align": "left"},
+        "split_right":     {"box": [548, 410, 500, 950],  "align": "right"},
         "full_top":        {"box": [32, 420, 1016, 740],  "align": "center"},
         "corner_bl":       {"box": [32, 740, 540, 430],   "align": "left"},
         "corner_br":       {"box": [508, 740, 540, 430],  "align": "right"},
@@ -542,16 +562,16 @@ def main():
                 ty, th = int(ly["box"][1]), int(ly["box"][3])
                 if ty < 390:
                     print(f"⚠️  顶栏碰撞风险：{ly['compositionId']}（{ls:.2f}s）box y={ty}px < 390px！")
-                if peers == 1 and ty + th > 1170:
-                    print(f"ℹ️  单组件排版提示：{ly['compositionId']}（{ls:.2f}s）为单组件但底部 {ty+th}px > 1170px，建议留出字幕区。")
-            elif not ly.get("props", {}).get("hollowMode"):
+                if peers == 1 and ty + th > 1350:
+                    print(f"ℹ️  单组件排版提示：{ly['compositionId']}（{ls:.2f}s）为单组件但底部 {ty+th}px > 1350px，建议留出字幕区。")
+            elif (not ly.get("props", {}).get("hollowMode")) and ly.get("layout") != "full_stage":
                 sc = float(ly.get("scale", 1.0))
                 cy = int(ly["centerY"]) if "centerY" in ly else (int(ly.get("y", 0)) + int(round(H * sc / 2)))
                 est_top = cy - (H * sc / 2) + 250 * sc
                 if est_top < 390:
                     print(f"⚠️  顶栏碰撞风险：{ly['compositionId']}（{ls:.2f}s）估算顶部 y≈{int(est_top)}px < 390px，请调小 scale 或增大 centerY！")
                 if peers == 1 and cy > 960 and sc > 0.72:
-                    print(f"ℹ️  单组件排版提示：{ly['compositionId']}（{ls:.2f}s）为单组件但 centerY={cy} 偏下，单组件建议避开 390px 顶栏与 1170px 字幕区并给数字人留大空间（多组件同屏才建议下探覆盖）。")
+                    print(f"ℹ️  单组件排版提示：{ly['compositionId']}（{ls:.2f}s）为单组件但 centerY={cy} 偏下，单组件建议避开 390px 顶栏与 1350px 字幕区并给数字人留大空间（多组件同屏才建议下探覆盖）。")
 
     (fx_dir / "_resolved.json").write_text(json.dumps(resolved, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"时间轴：{len(plan)} 镜，正片 {body_end:.2f}s，总长 {total:.2f}s，字幕 {len(subtitles)} 条 → 04_HTML动效/_resolved.json")
@@ -590,46 +610,70 @@ def main():
                 v += 1
 
         wrap_mov = _next_free_mov(fx_dir / f"00_全片顶层包装_透明带音效{tag}.mov")
-        intro_f = resolve_file(cfg["intro"]["mov"], proj) if cfg.get("intro", {}).get("mov") else None
+        intro_f = resolve_file((cfg.get("intro") or {})["mov"], proj) if (cfg.get("intro") or {}).get("mov") else None
         top_f = resolve_file(cfg["topTitle"], proj) if cfg.get("topTitle") else None
         outro_f = resolve_file(outro["mov"], proj) if outro and outro.get("mov") else None
-        if intro_f and top_f and outro_f and intro_f.exists() and top_f.exists() and outro_f.exists():
-            outro_at = float(outro["_at"])
+        if top_f and top_f.exists() and (intro_f or outro_f or subtitles):
+            has_intro = bool(intro_f and intro_f.exists())
+            has_outro = bool(outro_f and outro_f.exists())
+            outro_at = float(outro["_at"]) if outro else total
             if not args.two_mov:
                 w_in = [
                     "-f", "lavfi", "-i", f"color=c=black@0.0:s={W}x{H}:r={fps}:d={total:.3f},format=rgba",
                     "-i", str(sub_mov),
-                    "-i", str(intro_f),
-                    "-i", str(outro_f),
                 ]
-                w_v = [
-                    "[1:v]null[w1]",
-                    f"[w1][2:v]overlay=0:0:format=rgb:enable='between(t,0.000,1.050)':eof_action=pass[w3]",
-                    f"[3:v]setpts=PTS+{outro_at:.3f}/TB[outv]",
-                    f"[w3][outv]overlay=0:0:format=rgb:enable='between(t,{outro_at:.3f},{total:.3f})':eof_action=pass,trim=0:{total:.3f},format=yuva444p10le[vout]",
-                ]
-                audio_base_idx = 4
+                cur_w = "1:v"
+                w_v = []
+                idx_v = 2
+                if has_intro:
+                    w_in += ["-i", str(intro_f)]
+                    w_v.append(f"[{cur_w}][{idx_v}:v]overlay=0:0:format=rgb:enable='between(t,0.000,1.050)':eof_action=pass[wi]")
+                    cur_w = "wi"
+                    idx_v += 1
+                if has_outro:
+                    w_in += ["-i", str(outro_f)]
+                    w_v.append(f"[{idx_v}:v]setpts=PTS+{outro_at:.3f}/TB[outv]")
+                    w_v.append(f"[{cur_w}][outv]overlay=0:0:format=rgb:enable='between(t,{outro_at:.3f},{total:.3f})':eof_action=pass[wo]")
+                    cur_w = "wo"
+                    idx_v += 1
+                w_v.append(f"[{cur_w}]trim=0:{total:.3f},format=yuva444p10le[vout]")
+                audio_base_idx = idx_v
             else:
                 w_in = [
                     "-f", "lavfi", "-i", f"color=c=black@0.0:s={W}x{H}:r={fps}:d={total:.3f},format=rgba",
                     "-i", str(sub_mov),
                     "-loop", "1", "-t", f"{outro_at:.3f}", "-i", str(top_f),
-                    "-i", str(intro_f),
-                    "-i", str(outro_f),
                 ]
-                w_v = [
-                    "[1:v]null[w1]",
-                    f"[w1][3:v]overlay=0:0:format=rgb:enable='between(t,0.000,1.050)':eof_action=pass[w2]",
-                    f"[2:v]format=rgba,fade=t=in:st=0.08:d=0.18:alpha=1[topv]",
-                    f"[w2][topv]overlay=0:0:format=rgb:enable='between(t,0.000,{outro_at:.3f})':eof_action=pass[w3]",
-                    f"[4:v]setpts=PTS+{outro_at:.3f}/TB[outv]",
-                    f"[w3][outv]overlay=0:0:format=rgb:enable='between(t,{outro_at:.3f},{total:.3f})':eof_action=pass,trim=0:{total:.3f},format=yuva444p10le[vout]",
-                ]
-                audio_base_idx = 5
+                cur_w = "1:v"
+                w_v = []
+                idx_v = 3
+                if has_intro:
+                    w_in += ["-i", str(intro_f)]
+                    w_v.append(f"[{cur_w}][{idx_v}:v]overlay=0:0:format=rgb:enable='between(t,0.000,1.050)':eof_action=pass[wi]")
+                    cur_w = "wi"
+                    idx_v += 1
+                w_v.append(f"[2:v]format=rgba,fade=t=in:st=0.08:d=0.18:alpha=1[topv]")
+                w_v.append(f"[{cur_w}][topv]overlay=0:0:format=rgb:enable='between(t,0.000,{outro_at:.3f})':eof_action=pass[wt]")
+                cur_w = "wt"
+                if has_outro:
+                    w_in += ["-i", str(outro_f)]
+                    w_v.append(f"[{idx_v}:v]setpts=PTS+{outro_at:.3f}/TB[outv]")
+                    w_v.append(f"[{cur_w}][outv]overlay=0:0:format=rgb:enable='between(t,{outro_at:.3f},{total:.3f})':eof_action=pass[wo]")
+                    cur_w = "wo"
+                    idx_v += 1
+                w_v.append(f"[{cur_w}]trim=0:{total:.3f},format=yuva444p10le[vout]")
+                audio_base_idx = idx_v
             w_a_in, w_a_parts, w_a_labels = [], [], []
-            intro_wav = resolve_file(cfg["intro"]["sfx"], proj) if cfg.get("intro", {}).get("sfx") else (SFX_DIR / "开场_先停一下_定稿带音效.wav")
-            outro_wav = resolve_file(outro["sfx"], proj) if (outro and outro.get("sfx")) else (SFX_DIR / "片尾_A3定稿音效.wav")
-            for idx_w, (wf, delay_s) in enumerate(((intro_wav, 0.0), (outro_wav, outro_at)), audio_base_idx):
+            sfx_pairs = []
+            if has_intro:
+                if not (cfg.get("intro") or {}).get("sfx"):
+                    print("⚠️  警告：配置了 intro 但未指定 intro.sfx，已回退至默认女声「先停一下」；男声/专属角色请在 video_config.json 配置 intro.sfx！")
+                intro_wav = resolve_file((cfg.get("intro") or {})["sfx"], proj) if (cfg.get("intro") or {}).get("sfx") else (SFX_DIR / "开场_先停一下_定稿带音效.wav")
+                sfx_pairs.append((intro_wav, 0.0))
+            if has_outro:
+                outro_wav = resolve_file(outro["sfx"], proj) if (outro and outro.get("sfx")) else (SFX_DIR / "片尾_A3定稿音效.wav")
+                sfx_pairs.append((outro_wav, outro_at))
+            for idx_w, (wf, delay_s) in enumerate(sfx_pairs, audio_base_idx):
                 if wf.exists():
                     w_a_in += ["-i", str(wf)]
                     ms = int(round(delay_s * 1000))
@@ -672,8 +716,10 @@ def main():
                     ly_render = dict(ly)
                     ly_render["props"] = dict(ly.get("props", {}))
                     sc = float(ly.get("scale", 1.0))
-                    has_box = "box" in ly
-                    need_fs_bg = (ly_render["props"].get("transparentBg") is False) and (has_box or abs(sc - 1.0) > 1e-3)
+                    is_hollow = ly_render["props"].get("hollowMode") is True
+                    has_box = ("box" in ly) and (not is_hollow)
+                    has_backdrop = bool(ly.get("backdrop")) and (not is_hollow)
+                    need_fs_bg = ((ly_render["props"].get("transparentBg") is False) and (has_box or abs(sc - 1.0) > 1e-3)) or has_backdrop
                     if need_fs_bg:
                         ly_render["props"]["transparentBg"] = True
                     raw_mov = render_remotion_layer(ly_render, cache_dir, bundle_dir, args.skip_render)
@@ -721,9 +767,34 @@ def main():
                             ox = int(ly.get("x", (W - sw) // 2))
                             oy = int(ly["centerY"] - sh // 2) if "centerY" in ly else int(ly.get("y", (H - sh) // 2))
                         th_name = ly_render["props"].get("theme", "jingpin")
-                        fs_hex = "0xFFFFFF" if th_name == "jack" else "0x0A152C"
-                        bg_src = f"color=c={fs_hex}@1.0:s={W}x{H}:r={fps}:d={slot_dur + 0.100:.3f},format=rgba" if need_fs_bg else f"color=c=black@0.0:s={W}x{H}:r={fps}:d={slot_dur + 0.100:.3f},format=rgba"
-                        c_in = ["-f", "lavfi", "-i", bg_src, "-i", str(raw_mov)]
+                        if need_fs_bg:
+                            bd_png = card_cache_dir / f"_backdrop_{th_name}_clean.png"
+                            if not bd_png.exists():
+                                from playwright.sync_api import sync_playwright
+                                is_j = (th_name == "jack")
+                                bg_css = (
+                                    "radial-gradient(circle at 82% 16%, rgba(91,61,245,0.11), transparent 46%),"
+                                    "radial-gradient(circle at 18% 82%, rgba(91,61,245,0.08), transparent 48%),"
+                                    "linear-gradient(165deg, #F7F8FC 0%, #FFFFFF 100%)"
+                                ) if is_j else (
+                                    "radial-gradient(circle at 80% 18%, rgba(59,130,246,0.22), transparent 48%),"
+                                    "radial-gradient(circle at 20% 80%, rgba(255,225,105,0.08), transparent 44%),"
+                                    "linear-gradient(160deg, #13254A 0%, #0A152C 100%)"
+                                )
+                                grid_c = "rgba(91,61,245,0.045)" if is_j else "rgba(255,255,255,0.035)"
+                                bd_html = f"""<!DOCTYPE html><html><body style="margin:0;width:1080px;height:1920px;overflow:hidden;position:relative;background:{bg_css};">
+                                <div style="position:absolute;inset:0;background-image:linear-gradient({grid_c} 1px,transparent 1px),linear-gradient(90deg,{grid_c} 1px,transparent 1px);background-size:48px 48px;"></div>
+                                </body></html>"""
+                                with sync_playwright() as _p:
+                                    _b = _p.chromium.launch(channel="chrome")
+                                    _pg = _b.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=1)
+                                    _pg.set_content(bd_html)
+                                    _pg.screenshot(path=str(bd_png))
+                                    _b.close()
+                            c_in = ["-loop", "1", "-t", f"{slot_dur + 0.100:.3f}", "-i", str(bd_png), "-i", str(raw_mov)]
+                        else:
+                            bg_src = f"color=c=black@0.0:s={W}x{H}:r={fps}:d={slot_dur + 0.100:.3f},format=rgba"
+                            c_in = ["-f", "lavfi", "-i", bg_src, "-i", str(raw_mov)]
                         out_d = slot_dur + 0.050
                         c_v = [f"[1:v]{pad_f}{crop_f}{scale_f}setpts=PTS-STARTPTS[ov]", f"[0:v][ov]overlay=x={ox}:y={oy}:format=rgb:eof_action=pass,trim=0:{out_d:.3f},format=yuva444p10le[vout]"]
                         c_sfx_parts, c_sfx_labels = [], []
@@ -926,6 +997,8 @@ def main():
                          "-c:v", "prores_ks", "-profile:v", "4444", "-qscale:v", "9", "-pix_fmt", "yuva444p10le", "-vendor", "apl0",
                          "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
                          "-an", "-t", "1.050", str(top_fade_mov)])
+            master_audio_p = resolve_file(cfg["masterAudio"], proj) if cfg.get("masterAudio") else None
+            master_audio_st = float(cfg.get("masterAudioStart", float(plan[0]["start"]) if plan else 0.0))
             export_jianying_draft(
                 proj.name,
                 plan,
@@ -940,6 +1013,8 @@ def main():
                 camera_zooms=cam_zooms,
                 bgm_volume=float(cfg.get("bgmVolume", 0.507)),
                 total_dur=total,
+                master_audio_path=master_audio_p if (master_audio_p and master_audio_p.exists()) else None,
+                master_audio_start=master_audio_st,
             )
         print(f"DONE (剪映散件导出完成) → {fx_dir}")
         return
@@ -996,7 +1071,7 @@ def main():
         mid_overlays.append((sub_mov, 0.0, False, {}))
         if cfg.get("topTitle"):
             mid_overlays.append((resolve_file(cfg["topTitle"], proj), 0.0, True, {}))
-        if cfg.get("intro", {}).get("mov"):
+        if (cfg.get("intro") or {}).get("mov"):
             mid_overlays.append((resolve_file(cfg["intro"]["mov"], proj), 0.0, False, {}))
         if outro and outro.get("mov"):
             mid_overlays.append((resolve_file(outro["mov"], proj), outro["_at"], False, {}))

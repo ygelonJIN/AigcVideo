@@ -20,8 +20,8 @@
   --base-card-top:       430px;       /* 组件/截图安全区：430–1080px */
   --base-card-max-h:     650px;
   --base-card-bottom-y:  1080px;      /* 硬锁底线，留 90px 呼吸空白给字幕 */
-  --base-sub-top:        1170px;      /* 动态花字字幕区：1170–1530px（顶对齐防挤跳） */
-  --base-sub-h:          360px;
+  --base-sub-top:        1310px;      /* 动态花字字幕区：1310–1530px（距1750红线留220px） */
+  --base-sub-h:          220px;
   --base-scrim-top-h:    700px;
   --base-scrim-bottom-h: 800px;
 
@@ -35,10 +35,10 @@
   --sub-font:           var(--base-font-display);
   --sub-weight:         900;
   --sub-stroke-w:       1.8px;
-  --sub-size-base:      56px;
-  --sub-size-kw:        88px;
-  --sub-size-kinetic:   102px;
-  --sub-size-clean:     44px;
+  --sub-size-base:      54px;
+  --sub-size-kw:        90px;
+  --sub-size-kinetic:   104px;
+  --sub-size-clean:     40px;
   --sub-safe-x:         var(--base-safe-x);
   --sub-zone-top:       var(--base-sub-top);
   --sub-zone-h:         var(--base-sub-h);

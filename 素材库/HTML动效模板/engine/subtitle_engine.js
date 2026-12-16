@@ -23,8 +23,8 @@
   /* ---------- 注入公共 CSS（只含几何，不含颜色） ---------- */
   const BASE_CSS = `
   .se-zone{position:absolute;left:var(--sub-safe-x,72px);right:var(--sub-safe-x,72px);
-    top:var(--sub-zone-top,1170px);height:var(--sub-zone-h,360px);display:flex;flex-direction:column;
-    justify-content:flex-start;padding-top:36px;pointer-events:none;z-index:var(--sub-z,70);}
+    top:var(--sub-zone-top,1310px);height:var(--sub-zone-h,220px);display:flex;flex-direction:column;
+    justify-content:flex-start;padding-top:10px;pointer-events:none;z-index:var(--sub-z,70);}
   .se-layer{width:100%;position:relative;display:flex;flex-direction:column;}
   .se-line{font-weight:var(--sub-weight,900);line-height:1.18;letter-spacing:0.02em;max-width:100%;
     word-break:keep-all;paint-order:stroke fill;will-change:transform,opacity,clip-path,filter;}
@@ -36,7 +36,7 @@
     background:var(--se-marker,#5B3DF5);z-index:-1;border-radius:var(--sub-marker-radius,99px);
     transform-origin:left center;transform:scaleX(var(--se-mp,1));}
   .se-tag-grid{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:18px 22px;padding:8px 10px;}
-  .se-tag{font-weight:900;font-size:62px;padding:12px 30px;letter-spacing:0.04em;will-change:transform,opacity;
+  .se-tag{font-weight:900;font-size:58px;padding:12px 30px;letter-spacing:0.04em;will-change:transform,opacity;
     border-radius:var(--sub-tag-radius,6px);}
   .se-scrim{position:absolute;left:0;right:0;bottom:0;height:var(--sub-scrim-h,800px);
     background:var(--sub-scrim,none);pointer-events:none;}
@@ -80,10 +80,10 @@
       tagShadow: g("--sub-tag-shadow", "0 10px 26px rgba(0,0,0,.45)"),
       boxBg: g("--sub-box-bg", ""),
       defaultKwAnim: g("--sub-default-kw-anim", ""),
-      sizeBase: num("--sub-size-base", 58),
-      sizeKw: num("--sub-size-kw", 94),
-      sizeKinetic: num("--sub-size-kinetic", 108),
-      sizeClean: num("--sub-size-clean", 44),
+      sizeBase: num("--sub-size-base", 54),
+      sizeKw: num("--sub-size-kw", 90),
+      sizeKinetic: num("--sub-size-kinetic", 104),
+      sizeClean: num("--sub-size-clean", 40),
     };
     tk.markerDanger = tk.markerDanger || tk.marker;
     // 旧版 tpl_subtitles JSON theme 字段兼容（脚本01–06 老配置仍可重渲）

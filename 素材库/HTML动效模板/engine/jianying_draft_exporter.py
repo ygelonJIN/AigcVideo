@@ -58,6 +58,8 @@ def export_jianying_draft(
     camera_zooms: Optional[List[Dict]] = None,
     bgm_volume: float = 0.507,
     total_dur: float = 0.0,
+    master_audio_path: Optional[Path] = None,
+    master_audio_start: float = 0.0,
 ) -> Path:
     """生成自包含剪映草稿（主视频轨 + B-roll轨 + 动效卡轨 + 小窗人物轨 + 顶层包装轨 + 原生PNG顶栏 + BGM）。"""
     _ensure_jy_skill()
@@ -96,6 +98,8 @@ def export_jianying_draft(
             track_name="MainVideo",
             source_start=f"{float(c['trim'][0]):.6f}s",
         )
+        if master_audio_path and master_audio_path.exists() and seg is not None and hasattr(seg, "volume"):
+            seg.volume = 0.0
         main_segs.append((st, st + dur, seg))
         cursor_s = st + dur + 0.000002
 
@@ -121,12 +125,12 @@ def export_jianying_draft(
         bf = Path(b["file"])
         if not bf.exists():
             continue
-        st = max(float(b["start"]), prev_broll_end)
-        ed = float(b["end"])
+        st = max(round(float(b["start"]) * 30.0) / 30.0, prev_broll_end)
+        ed = round(float(b["end"]) * 30.0) / 30.0
         if ed <= st + 0.05:
             continue
-        dur = ed - st
-        prev_broll_end = st + dur
+        dur = round((ed - st) * 30.0) / 30.0
+        prev_broll_end = st + dur + 0.000005
         staged_b = p._stage_local_asset(str(bf))
         seg = p._add_video_safe(
             staged_b,
@@ -146,9 +150,9 @@ def export_jianying_draft(
         mov_path = Path(item["mov"])
         if not mov_path.exists():
             continue
-        st = float(item["start"])
-        ed = float(item["end"])
-        dur = max(0.1, ed - st + 0.04)
+        st = round(float(item["start"]) * 30.0) / 30.0
+        ed = round(float(item["end"]) * 30.0) / 30.0
+        dur = max(0.1, round((ed - st) * 30.0) / 30.0)
         t_idx = None
         for idx, prev_end in enumerate(track_ends):
             if st >= prev_end + 0.02:
@@ -170,15 +174,15 @@ def export_jianying_draft(
     # 4. 小窗人物轨（自动切片主视频并缩放定位到右上角，静音防重音，剪映内可自由微调；同轨微秒级严丝合缝防重叠/断帧）
     prev_pip_end = 0.0
     for pip in pip_items or []:
-        st = float(pip["start"])
-        if st < prev_pip_end:
-            st = prev_pip_end
+        st = round(float(pip["start"]) * 30.0) / 30.0
+        if st < prev_pip_end + 0.000005:
+            st = prev_pip_end + 0.000005
         elif 0.0 < st - prev_pip_end <= 0.06:
-            st = prev_pip_end
-        ed = float(pip["end"])
+            st = prev_pip_end + 0.000005
+        ed = round(float(pip["end"]) * 30.0) / 30.0
         if ed <= st + 0.05:
             continue
-        dur = ed - st
+        dur = round((ed - st) * 30.0) / 30.0
         prev_pip_end = st + dur
         src_path, src_st = _find_source_for_abs(plan, st)
         if not src_path:
@@ -216,6 +220,14 @@ def export_jianying_draft(
             start_time="0.000s",
             duration=f"{top_title_dur:.6f}s",
             track_name="TopTitle",
+        )
+
+    if master_audio_path and master_audio_path.exists():
+        staged_ma = p._stage_local_asset(str(master_audio_path))
+        p.add_audio_safe(
+            staged_ma,
+            start_time=f"{float(master_audio_start):.6f}s",
+            track_name="MasterAudio",
         )
 
     # 7. 通用 BGM（自动循环铺满全片并加末尾 1.2s 淡出，再拷贝进草稿 materials/，防 BGM 半途停止及沙盒权限报错）

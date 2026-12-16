@@ -4,10 +4,12 @@
 | 维度 | 精品流（`profile: "jingpin"`） | `jack快速`（`profile: "jack"`） |
 | :--- | :--- | :--- |
 | **交付终点** | **进剪映手动精剪，严禁自动合片 `.mp4`**（跑 `--export-jianying` 直出剪映草稿；`--two-mov` 为两段 `.mov` 归档） | **零剪映全自动直出**（直接出 `06_成片/*.mp4`） |
-| **皮肤风格** | `style_H/tokens.css` + Remotion `jingpin`（深钴海蓝） | `jack_fast/tokens.css` + Remotion `jack`（纯正白紫） |
-| **固定包装** | `1.05s` 开场封面 + 常驻深蓝顶栏 + `2.50s` A3 片尾 | 无片头片尾，常驻白紫顶栏 |
-| **审核节点** | 1 个：导演执行单定稿（生完即梦后 `--export-jianying` 一次直出剪映草稿） | 0 个（生完即梦直接全自动合片） |
-| **人物小头** | `full_top` / `brollTracks` 时段自动切出 `PipSpeaker` 右上角小窗（剪映内可自由微调）；`corner_bl` / `corner_br` 走全屏露真人 | 不做全屏切小头 |
+| **皮肤风格** | **老陈精品（默认）**：`style_H/tokens.css` + Remotion `theme: "jingpin"`（深钴海蓝）<br>**Jack 精品**：`jack_fast/tokens.css` + Remotion `theme: "jack"`（纯正白紫） | `jack_fast/tokens.css` + Remotion `theme: "jack"`（纯正白紫） |
+| **固定包装** | **老陈精品**：`1.05s` 开场封面 + 常驻 V4 顶栏 + `2.50s` A3 片尾<br>**Jack 精品**：默认 `"intro": null, "outro": null`（第 `0.00s` 直接正片开口，常驻 V4 顶栏） | 无片头片尾，常驻 V4 白紫顶栏 |
+| **审核节点** | 1 个：导演执行单定稿（生完即梦后 `audio_first_sync.py align` + `--export-jianying` 直出草稿） | 0 个（生完即梦直接全自动合片） |
+| **人物小头** | `full_stage` / `split_*` / `brollTracks` 时段自动切出 `PipSpeaker` 左下/右下避让小窗；`corner_bl` / `corner_br` 走全屏露真人 | 不做全屏切小头 |
+
+> **三者对应关系**：`老陈精品` = `profile: "jingpin"` + `theme: "jingpin"`；`Jack 精品` = `profile: "jingpin"` + `theme: "jack"`；`jack快速` = `profile: "jack"` + `theme: "jack"`。
 
 ## 读取规则
 - 规划选题、核对服务能力或合规红线前，必读 `经验文档/业务与能力档案.md`。

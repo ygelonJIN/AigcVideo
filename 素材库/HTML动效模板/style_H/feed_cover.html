@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>老陈精品 · 抖音商业财经杂志封面（style_H）</title>
+<link rel="stylesheet" href="./tokens.css" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px; height: 1920px; overflow: hidden;
+    background: #0A152C; font-family: var(--sub-font, var(--h-font-display));
+    -webkit-font-smoothing: antialiased;
+  }
+  .stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  .bg-photo {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center 15%;
+    transform: scale(1.02); transform-origin: center 35%;
+  }
+  /* 顶部极柔深钴暗纱，压亮白墙并衬托双线金框 */
+  .top-vignette {
+    position: absolute; left: 0; right: 0; top: 0; height: 480px;
+    background: linear-gradient(180deg,
+      rgba(10, 21, 44, 0.60) 0%,
+      rgba(10, 21, 44, 0.22) 55%,
+      rgba(19, 37, 74, 0.00) 100%);
+  }
+  /* 经典财经周刊双线粗金框（外边距22/30px · 外6px粗线 · 14px内间距 · 内4px粗线） */
+  .frame-outer {
+    position: absolute; left: 22px; right: 22px; top: 30px; bottom: 30px;
+    border: 6px solid rgba(255, 225, 105, 0.94);
+    pointer-events: none; z-index: 20;
+    box-shadow: 0 0 24px rgba(10, 21, 44, 0.38);
+  }
+  .frame-inner {
+    position: absolute; left: 42px; right: 42px; top: 50px; bottom: 50px;
+    border: 4px solid rgba(255, 225, 105, 0.84);
+    pointer-events: none; z-index: 20;
+  }
+  /* 底部向上大面积深钴海蓝柔光渐变暗纱（覆盖至胸口上方，融进杂志底） */
+  .top-scrim {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 1280px;
+    background: linear-gradient(0deg,
+      rgba(10, 21, 44, 0.98) 0%,
+      rgba(10, 21, 44, 0.94) 36%,
+      rgba(19, 37, 74, 0.72) 64%,
+      rgba(19, 37, 74, 0.28) 84%,
+      rgba(19, 37, 74, 0.00) 100%);
+  }
+  .masthead {
+    position: absolute; left: 28px; right: 28px; bottom: 285px;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 20px;
+    font-size: 32px; font-weight: 800; letter-spacing: 0.24em;
+    color: var(--h-yellow); margin-bottom: 36px;
+    text-shadow: 0 2px 12px rgba(6, 12, 28, 0.6);
+  }
+  .eyebrow::before, .eyebrow::after {
+    content: ""; width: 52px; height: 2px; background: rgba(255, 225, 105, 0.8);
+  }
+  .l1 {
+    font-size: 118px; font-weight: 900; line-height: 1.08; letter-spacing: 0.02em;
+    color: #FFFFFF; text-shadow: 0 6px 22px rgba(6, 12, 28, 0.58);
+    white-space: nowrap;
+  }
+  .l1 .hl { color: var(--h-yellow); }
+  .l2 {
+    margin-top: 38px; font-size: 54px; font-weight: 700; line-height: 1.18; letter-spacing: 0.04em;
+    color: rgba(255, 253, 247, 0.94); text-shadow: 0 4px 16px rgba(6, 12, 28, 0.52);
+  }
+  .accent-bar {
+    margin-top: 40px; width: 120px; height: 6px; border-radius: 3px;
+    background: var(--h-coral); box-shadow: 0 4px 16px rgba(255, 107, 53, 0.5);
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <img class="bg-photo" id="bgPhoto" />
+  <div class="top-vignette"></div>
+  <div class="frame-outer"></div>
+  <div class="frame-inner"></div>
+  <div class="top-scrim"></div>
+  <div class="masthead">
+    <div class="eyebrow" id="eyebrow"></div>
+    <div class="l1" id="l1"></div>
+    <div class="l2" id="l2"></div>
+    <div class="accent-bar"></div>
+  </div>
+</div>
+<script>
+(function () {
+  const cfg = window.__COVER_CONFIG__ || {
+    image: "",
+    eyebrow: "商业合规 · 深度拆解",
+    line1: "390块缴职工社保",
+    hl1: "390块",
+    line2: "真合规，还是隐形大坑？"
+  };
+  if (cfg.image) document.getElementById("bgPhoto").src = cfg.image;
+  document.getElementById("eyebrow").textContent = cfg.eyebrow || "";
+  const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  let l1 = esc(cfg.line1 || "");
+  if (cfg.hl1) l1 = l1.replace(esc(cfg.hl1), `<span class="hl">${esc(cfg.hl1)}</span>`);
+  document.getElementById("l1").innerHTML = l1;
+  document.getElementById("l2").textContent = cfg.line2 || "";
+})();
+</script>
+</body>
+</html>

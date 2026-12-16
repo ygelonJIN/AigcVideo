@@ -1,0 +1,125 @@
+{
+  "totalDurationSec": 60.324,
+  "slices": [
+    {
+      "shot": 1,
+      "file": "05_音频与字幕/audio_slices/01_镜1.wav",
+      "startSec": 0.0,
+      "endSec": 3.493,
+      "durationSec": 3.493,
+      "text": "三百九十块缴职工社保？千万别图这便宜。"
+    },
+    {
+      "shot": 2,
+      "file": "05_音频与字幕/audio_slices/02_镜2.wav",
+      "startSec": 3.493,
+      "endSec": 7.19,
+      "durationSec": 3.697,
+      "text": "它卖的不是社保，是一条持证兼职的链路。"
+    },
+    {
+      "shot": 3,
+      "file": "05_音频与字幕/audio_slices/03_镜3.wav",
+      "startSec": 7.19,
+      "endSec": 10.868,
+      "durationSec": 3.679,
+      "text": "先花八百考个技工证，再挂到建筑公司名下。"
+    },
+    {
+      "shot": 4,
+      "file": "05_音频与字幕/audio_slices/04_镜4.wav",
+      "startSec": 10.868,
+      "endSec": 15.834,
+      "durationSec": 4.965,
+      "text": "号称有合同有备案能查到，其实是变相挂证。"
+    },
+    {
+      "shot": 5,
+      "file": "05_音频与字幕/audio_slices/05_镜5.wav",
+      "startSec": 15.834,
+      "endSec": 19.122,
+      "durationSec": 3.289,
+      "text": "建筑企业要的不是你干活，只是你的证书。"
+    },
+    {
+      "shot": 6,
+      "file": "05_音频与字幕/audio_slices/06_镜6.wav",
+      "startSec": 19.122,
+      "endSec": 22.869,
+      "durationSec": 3.747,
+      "text": "法律认定劳动关系，看的是实际干活。"
+    },
+    {
+      "shot": 7,
+      "file": "05_音频与字幕/audio_slices/07_镜7.wav",
+      "startSec": 22.869,
+      "endSec": 27.041,
+      "durationSec": 4.172,
+      "text": "没进过工地没领过工资，一查就是虚构。"
+    },
+    {
+      "shot": 8,
+      "file": "05_音频与字幕/audio_slices/08_镜8.wav",
+      "startSec": 27.041,
+      "endSec": 30.834,
+      "durationSec": 3.793,
+      "text": "一旦被认定虚构参保，后果对个人最要命。"
+    },
+    {
+      "shot": 9,
+      "file": "05_音频与字幕/audio_slices/09_镜9.wav",
+      "startSec": 30.834,
+      "endSec": 35.275,
+      "durationSec": 4.441,
+      "text": "第一，大数据一对不上，缴过的年限直接清零。"
+    },
+    {
+      "shot": 10,
+      "file": "05_音频与字幕/audio_slices/10_镜10.wav",
+      "startSec": 35.275,
+      "endSec": 39.215,
+      "durationSec": 3.94,
+      "text": "交了十几年快退休被查，钱退不回也退不了休。"
+    },
+    {
+      "shot": 11,
+      "file": "05_音频与字幕/audio_slices/11_镜11.wav",
+      "startSec": 39.215,
+      "endSec": 43.897,
+      "durationSec": 4.682,
+      "text": "第二，真出工伤一查没用工，认定直接撤销。"
+    },
+    {
+      "shot": 12,
+      "file": "05_音频与字幕/audio_slices/12_镜12.wav",
+      "startSec": 43.897,
+      "endSec": 48.19,
+      "durationSec": 4.293,
+      "text": "而且外地建筑公司的社保，落户买房全不认。"
+    },
+    {
+      "shot": 13,
+      "file": "05_音频与字幕/audio_slices/13_镜13.wav",
+      "startSec": 48.19,
+      "endSec": 52.492,
+      "durationSec": 4.302,
+      "text": "更坑的是这三百九不含医保，看病一分不报。"
+    },
+    {
+      "shot": 14,
+      "file": "05_音频与字幕/audio_slices/14_镜14.wav",
+      "startSec": 52.492,
+      "endSec": 56.393,
+      "durationSec": 3.901,
+      "text": "老板用这招省钱更危险，查到两头罚。"
+    },
+    {
+      "shot": 15,
+      "file": "05_音频与字幕/audio_slices/15_镜15.wav",
+      "startSec": 56.393,
+      "endSec": 60.324,
+      "durationSec": 3.931,
+      "text": "真想缴社保，要么真上班，要么灵活就业自己缴。"
+    }
+  ]
+}

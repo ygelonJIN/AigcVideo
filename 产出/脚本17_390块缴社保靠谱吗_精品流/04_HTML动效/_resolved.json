@@ -1,0 +1,720 @@
+{
+ "profile": "jingpin",
+ "duration": 63.65,
+ "fps": 30,
+ "timeline": [
+  {
+   "clip": 1,
+   "file": "01_镜1.mp4",
+   "start": 0.533,
+   "dur": 4.033,
+   "trim": [
+    0.0,
+    4.1
+   ],
+   "speed": 1.0
+  },
+  {
+   "clip": 2,
+   "file": "02_镜2.mp4",
+   "start": 4.567,
+   "dur": 3.7,
+   "trim": [
+    0.0,
+    3.8
+   ],
+   "speed": 1.0
+  },
+  {
+   "clip": 3,
+   "file": "03_镜3.mp4",
+   "start": 8.267,
+   "dur": 3.667,
+   "trim": [
+    0.0,
+    3.8
+   ],
+   "speed": 1.0
+  },
+  {
+   "clip": 4,
+   "file": "04_镜4.mp4",
+   "start": 11.933,
+   "dur": 4.967,
+   "trim": [
+    0.0,
+    5.067
+   ],
+   "speed": 1.0
+  },
+  {
+   "clip": 5,
+   "file": "05_镜5.mp4",
+   "start": 16.9,
+   "dur": 3.3,
+   "trim": [
+    0.0,
+    3.4
+   ],
+   "speed": 1.0
+  },
+  {
+   "clip": 6,
+   "file": "06_镜6.mp4",
+   "start": 20.2,
+   "dur": 3.733,
+   "trim": [
+    0.0,
+    3.867
+   ],
+   "speed": 1.0
+  },
+  {
+   "clip": 7,
+   "file": "07_镜7.mp4",
+   "start": 23.933,
+   "dur": 4.167,
+   "trim": [
+    0.0,
+    4.233
+   ],
+   "speed": 1.0
+  },
+  {
+   "clip": 8,
+   "file": "08_镜8.mp4",
+   "start": 28.1,
+   "dur": 3.8,
+   "trim": [
+    0.0,
+    3.9
+   ],
+   "speed": 1.0
+  },
+  {
+   "clip": 9,
+   "file": "09_镜9.mp4",
+   "start": 31.9,
+   "dur": 4.433,
+   "trim": [
+    0.0,
+    4.567
+   ],
+   "speed": 1.0
+  },
+  {
+   "clip": 10,
+   "file": "10_镜10.mp4",
+   "start": 36.333,
+   "dur": 3.933,
+   "trim": [
+    0.0,
+    4.067
+   ],
+   "speed": 1.0
+  },
+  {
+   "clip": 11,
+   "file": "11_镜11.mp4",
+   "start": 40.267,
+   "dur": 4.7,
+   "trim": [
+    0.0,
+    4.8
+   ],
+   "speed": 1.0
+  },
+  {
+   "clip": 12,
+   "file": "12_镜12.mp4",
+   "start": 44.967,
+   "dur": 4.3,
+   "trim": [
+    0.0,
+    4.4
+   ],
+   "speed": 1.0
+  },
+  {
+   "clip": 13,
+   "file": "13_镜13.mp4",
+   "start": 49.267,
+   "dur": 4.3,
+   "trim": [
+    0.0,
+    4.367
+   ],
+   "speed": 1.0
+  },
+  {
+   "clip": 14,
+   "file": "14_镜14.mp4",
+   "start": 53.567,
+   "dur": 3.9,
+   "trim": [
+    0.0,
+    3.967
+   ],
+   "speed": 1.0
+  },
+  {
+   "clip": 15,
+   "file": "15_镜15.mp4",
+   "start": 57.467,
+   "dur": 4.033,
+   "trim": [
+    0.0,
+    4.033
+   ],
+   "speed": 1.0
+  }
+ ],
+ "subtitles": [
+  {
+   "mode": "stack_clear",
+   "anim": "wipe",
+   "start": 1.008,
+   "end": 4.567,
+   "lines": [
+    {
+     "text": "三百九十块缴职工社保？",
+     "at": 1.008,
+     "highlight": "三百九十块",
+     "kwAnim": "kw_slam"
+    },
+    {
+     "text": "千万别图这便宜",
+     "at": 3.066,
+     "highlight": "别图这便宜",
+     "accent": "danger",
+     "kwAnim": "kw_slam"
+    }
+   ]
+  },
+  {
+   "mode": "staggered",
+   "anim": "blur_in",
+   "start": 4.567,
+   "end": 8.267,
+   "lines": [
+    {
+     "text": "它卖的不是社保",
+     "at": 4.567
+    },
+    {
+     "text": "是一条持证兼职的链路",
+     "at": 6.043,
+     "highlight": "持证兼职",
+     "kwAnim": "marker"
+    }
+   ]
+  },
+  {
+   "mode": "staggered",
+   "anim": "stamp_drop",
+   "start": 8.267,
+   "end": 11.933,
+   "lines": [
+    {
+     "text": "先花八百考个技工证",
+     "at": 8.267,
+     "highlight": "八百",
+     "kwAnim": "wave_underline_svg"
+    },
+    {
+     "text": "再挂到建筑公司名下",
+     "at": 10.181,
+     "highlight": "挂到建筑公司",
+     "kwAnim": "wave_underline_svg"
+    }
+   ]
+  },
+  {
+   "mode": "stack_clear",
+   "anim": "bounce_drop",
+   "start": 11.933,
+   "end": 16.9,
+   "lines": [
+    {
+     "text": "号称有合同有备案能查到",
+     "at": 11.933
+    },
+    {
+     "text": "其实是变相挂证",
+     "at": 14.604,
+     "highlight": "变相挂证",
+     "accent": "danger",
+     "kwAnim": "kw_slam"
+    }
+   ]
+  },
+  {
+   "mode": "staggered",
+   "anim": "slam",
+   "start": 16.9,
+   "end": 20.2,
+   "lines": [
+    {
+     "text": "建筑企业要的不是你干活",
+     "at": 16.9,
+     "highlight": "不是你干活",
+     "kwAnim": "marker"
+    },
+    {
+     "text": "只是你的证书",
+     "at": 18.938,
+     "highlight": "只是你的证书",
+     "kwAnim": "marker"
+    }
+   ]
+  },
+  {
+   "mode": "staggered",
+   "anim": "flip",
+   "start": 20.2,
+   "end": 23.933,
+   "lines": [
+    {
+     "text": "法律认定劳动关系",
+     "at": 20.2,
+     "highlight": "劳动关系",
+     "kwAnim": "wave_underline_svg"
+    },
+    {
+     "text": "看的是实际干活",
+     "at": 22.218,
+     "highlight": "实际干活",
+     "kwAnim": "wave_underline_svg"
+    }
+   ]
+  },
+  {
+   "mode": "stack_clear",
+   "anim": "rise",
+   "start": 23.933,
+   "end": 28.1,
+   "lines": [
+    {
+     "text": "没进过工地没领过工资",
+     "at": 23.933
+    },
+    {
+     "text": "一查就是虚构",
+     "at": 26.394,
+     "highlight": "一查就是虚构",
+     "kwAnim": "kw_slam"
+    }
+   ]
+  },
+  {
+   "mode": "staggered",
+   "anim": "tracking_snap",
+   "start": 28.1,
+   "end": 31.9,
+   "lines": [
+    {
+     "text": "一旦被认定虚构参保",
+     "at": 28.1,
+     "highlight": "虚构参保",
+     "accent": "danger",
+     "kwAnim": "marker"
+    },
+    {
+     "text": "后果对个人最要命",
+     "at": 30.031,
+     "highlight": "最要命",
+     "accent": "danger",
+     "kwAnim": "marker"
+    }
+   ]
+  },
+  {
+   "mode": "staggered",
+   "anim": "pop",
+   "start": 31.9,
+   "end": 36.333,
+   "lines": [
+    {
+     "text": "第一，大数据一对不上",
+     "at": 31.9,
+     "highlight": "大数据",
+     "kwAnim": "wave_underline_svg"
+    },
+    {
+     "text": "缴过的年限直接清零",
+     "at": 34.202,
+     "highlight": "直接清零",
+     "accent": "danger",
+     "kwAnim": "wave_underline_svg"
+    }
+   ]
+  },
+  {
+   "mode": "stack_clear",
+   "anim": "wipe",
+   "start": 36.333,
+   "end": 40.267,
+   "lines": [
+    {
+     "text": "交了十几年快退休被查",
+     "at": 36.333
+    },
+    {
+     "text": "钱退不回也退不了休",
+     "at": 38.345,
+     "highlight": "钱退不回",
+     "accent": "danger",
+     "kwAnim": "kw_slam"
+    }
+   ]
+  },
+  {
+   "mode": "staggered",
+   "anim": "blur_in",
+   "start": 40.267,
+   "end": 44.967,
+   "lines": [
+    {
+     "text": "第二，真出工伤一查没用工",
+     "at": 40.267,
+     "highlight": "工伤",
+     "kwAnim": "marker"
+    },
+    {
+     "text": "认定直接撤销",
+     "at": 43.169,
+     "highlight": "直接撤销",
+     "accent": "danger",
+     "kwAnim": "marker"
+    }
+   ]
+  },
+  {
+   "mode": "staggered",
+   "anim": "stamp_drop",
+   "start": 44.967,
+   "end": 49.267,
+   "lines": [
+    {
+     "text": "而且外地建筑公司的社保",
+     "at": 44.967
+    },
+    {
+     "text": "落户买房全不认",
+     "at": 47.485,
+     "highlight": "落户买房",
+     "kwAnim": "wave_underline_svg"
+    }
+   ]
+  },
+  {
+   "mode": "stack_clear",
+   "anim": "bounce_drop",
+   "start": 49.267,
+   "end": 53.567,
+   "lines": [
+    {
+     "text": "更坑的是这三百九不含医保",
+     "at": 49.267,
+     "highlight": "不含医保",
+     "accent": "danger",
+     "kwAnim": "kw_slam"
+    },
+    {
+     "text": "看病一分不报",
+     "at": 51.986,
+     "highlight": "一分不报",
+     "accent": "danger",
+     "kwAnim": "kw_slam"
+    }
+   ]
+  },
+  {
+   "mode": "staggered",
+   "anim": "slam",
+   "start": 53.567,
+   "end": 57.467,
+   "lines": [
+    {
+     "text": "老板用这招省钱更危险",
+     "at": 53.567
+    },
+    {
+     "text": "查到两头罚",
+     "at": 56.137,
+     "highlight": "两头罚",
+     "accent": "danger",
+     "kwAnim": "marker"
+    }
+   ]
+  },
+  {
+   "mode": "staggered",
+   "anim": "flip",
+   "start": 57.467,
+   "end": 59.518,
+   "lines": [
+    {
+     "text": "真想缴社保",
+     "at": 57.467
+    },
+    {
+     "text": "要么真上班",
+     "at": 58.766,
+     "highlight": "真上班",
+     "kwAnim": "wave_underline_svg"
+    }
+   ]
+  },
+  {
+   "mode": "flash_relay",
+   "anim": "blur_in",
+   "start": 59.518,
+   "end": 61.5,
+   "lines": [
+    {
+     "text": "要么灵活就业自己缴",
+     "at": 59.518,
+     "highlight": "灵活就业自己缴"
+    }
+   ]
+  }
+ ],
+ "remotionLayers": [
+  {
+   "start": 4.567,
+   "end": 8.267,
+   "layout": "full_stage",
+   "backdrop": true,
+   "compositionId": "A93-DUTimelineDelivery",
+   "props": {
+    "theme": "jingpin",
+    "transparentBg": false,
+    "camera": {
+     "motion": "slow_push"
+    },
+    "eyebrow": "持证兼职参保 · 四步套路",
+    "title": "卖的不是社保，是一条灰色链路",
+    "nodes": [
+     {
+      "day": "STEP 01",
+      "title": "花800考技工证",
+      "sub": "住建36工种任选"
+     },
+     {
+      "day": "STEP 02",
+      "title": "匹配外地建企",
+      "sub": "签非全日制合同"
+     },
+     {
+      "day": "STEP 03",
+      "title": "代缴养老失业工伤",
+      "sub": "不含医保"
+     },
+     {
+      "day": "STEP 04",
+      "title": "每月付390元",
+      "sub": "号称12333可查"
+     }
+    ],
+    "cueFrames": [
+     0,
+     24,
+     48,
+     72
+    ]
+   },
+   "scale": 1.0
+  },
+  {
+   "start": 8.267,
+   "end": 11.933,
+   "layout": "full_stage",
+   "compositionId": "A112-VGBrollRoundedCard",
+   "props": {
+    "theme": "jingpin",
+    "transparentBg": true,
+    "hollowMode": true,
+    "badge": "参保流程",
+    "caption": "第1步考技工证 → 挂靠建筑公司凑资质",
+    "height": 580
+   },
+   "scale": 1.0
+  },
+  {
+   "start": 11.933,
+   "end": 16.9,
+   "layout": "full_stage",
+   "backdrop": true,
+   "compositionId": "A46-AAChecklistComparePro",
+   "props": {
+    "theme": "jingpin",
+    "transparentBg": false,
+    "camera": {
+     "motion": "slow_push"
+    },
+    "title": "号称“三渠道可查”，到底合不合规？",
+    "rows": [
+     {
+      "dim": "住建技工证可查",
+      "solo": true,
+      "corp": true
+     },
+     {
+      "dim": "非全日制合同备案",
+      "solo": true,
+      "corp": true
+     },
+     {
+      "dim": "实际到岗干活考勤",
+      "solo": false,
+      "corp": true
+     },
+     {
+      "dim": "真实发放劳动报酬",
+      "solo": false,
+      "corp": true
+     }
+    ],
+    "cueFrames": [
+     0,
+     30,
+     62,
+     95
+    ]
+   },
+   "scale": 1.0
+  },
+  {
+   "start": 20.2,
+   "end": 23.933,
+   "layout": "full_stage",
+   "backdrop": true,
+   "compositionId": "A60-GSEditorialAuditStamp",
+   "props": {
+    "theme": "jingpin",
+    "transparentBg": false,
+    "camera": {
+     "motion": "slow_push"
+    },
+    "title": "法律认定劳动关系 · 三要素核查",
+    "items": [
+     "有没有实际提供劳动",
+     "有没有接受单位管理",
+     "有没有拿到劳动报酬"
+    ],
+    "stampWord": "虚构关系",
+    "cueFrames": [
+     0,
+     26,
+     52,
+     80
+    ]
+   },
+   "scale": 1.0
+  },
+  {
+   "start": 23.933,
+   "end": 28.1,
+   "layout": "full_stage",
+   "compositionId": "A111-VGBrollFullscreenDim",
+   "props": {
+    "theme": "jingpin",
+    "transparentBg": true,
+    "hollowMode": true,
+    "dimOpacity": 0.35,
+    "cornerTag": "没进工地 · 没领工资 = 一查就虚构"
+   },
+   "scale": 1.0
+  },
+  {
+   "start": 31.9,
+   "end": 40.267,
+   "layout": "full_stage",
+   "compositionId": "A112-VGBrollRoundedCard",
+   "props": {
+    "theme": "jingpin",
+    "transparentBg": true,
+    "hollowMode": true,
+    "badge": "风险 01 · 年限清零",
+    "caption": "大数据核查对不上 · 交15年快退休也可能退不了休",
+    "height": 580
+   },
+   "scale": 1.0
+  },
+  {
+   "start": 40.267,
+   "end": 44.967,
+   "layout": "full_stage",
+   "compositionId": "A112-VGBrollRoundedCard",
+   "props": {
+    "theme": "jingpin",
+    "transparentBg": true,
+    "hollowMode": true,
+    "badge": "风险 02 · 工伤撤销",
+    "caption": "真出事查不到实际用工 · 认定直接撤销 · 钱白缴伤自己扛",
+    "height": 580
+   },
+   "scale": 1.0
+  },
+  {
+   "start": 49.267,
+   "end": 53.567,
+   "layout": "full_stage",
+   "backdrop": true,
+   "compositionId": "A35-AAReceiptCostBreakdown",
+   "props": {
+    "theme": "jingpin",
+    "transparentBg": false,
+    "camera": {
+     "motion": "slow_push"
+    },
+    "storeName": "每月390元 · 实际买到了什么？",
+    "items": [
+     {
+      "label": "医疗保险（看病买药住院）",
+      "cost": "0元 · 不含"
+     },
+     {
+      "label": "失业保险（非本人意愿才领）",
+      "cost": "用不上"
+     },
+     {
+      "label": "工伤保险（无实际用工撤销）",
+      "cost": "等于没有"
+     },
+     {
+      "label": "15年累计成本（可能清零）",
+      "cost": "¥70,200+"
+     }
+    ],
+    "totalLabel": "实际只买了高风险",
+    "totalValue": "养老空账",
+    "cueFrames": [
+     0,
+     26,
+     52,
+     78,
+     102
+    ]
+   },
+   "scale": 1.0
+  },
+  {
+   "start": 53.567,
+   "end": 57.467,
+   "layout": "full_stage",
+   "compositionId": "A112-VGBrollRoundedCard",
+   "props": {
+    "theme": "jingpin",
+    "transparentBg": true,
+    "hollowMode": true,
+    "badge": "老板风险 · 假外包",
+    "caption": "社保在外地建企 · 员工在店里上班 · 查到两头罚+经济补偿",
+    "height": 580
+   },
+   "scale": 1.0
+  }
+ ],
+ "topTitle": "04_HTML动效/02_顶栏常驻标题_透明.png"
+}

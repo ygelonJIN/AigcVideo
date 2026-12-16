@@ -4,8 +4,8 @@ import { z } from "zod";
  * Remotion 资产库主题 Token —— 唯一颜色来源。
  *
  * 颜色一律从两套 HTML Design Token 1:1 映射，严禁在组件里写死任何色值：
- *   - jingpin（精品流）← 素材库/HTML动效模板/style_H/tokens.css   （深钴海蓝 + 奶油白 + 奶油黄 + 珊瑚橙，零绿零金）
- *   - jack   （jack快速）← 素材库/HTML动效模板/jack_fast/tokens.css （纯正白紫 + 朱红/翠绿语义色 ≤3%，零黄）
+ *   - jingpin（老陈精品）← 素材库/HTML动效模板/style_H/tokens.css   （深钴海蓝 + 奶油白 + 奶油黄 + 珊瑚橙，零绿零金）
+ *   - jack   （Jack 白紫，Jack精品 / jack快速共用）← 素材库/HTML动效模板/jack_fast/tokens.css （纯正白紫 + 朱红/翠绿语义色 ≤3%，零黄）
  * 字体栈 ← 素材库/HTML动效模板/engine/base_tokens.css
  *
  * 组件里需要颜色时只能用 t.xxx；黑白阴影 rgba(0,0,0,a) / rgba(255,255,255,a) 与 #FFFFFF 悬空字例外。
@@ -104,7 +104,7 @@ export interface ThemeTokens {
 export const THEMES: Record<ThemeId, ThemeTokens> = {
   jingpin: {
     id: "jingpin",
-    name: "精品流 style_H 深钴海蓝",
+    name: "老陈精品（深钴海蓝）",
     source: "素材库/HTML动效模板/style_H/tokens.css",
     bgCanvas: "#0A152C", // --h-navy-deep
     bgFull: "linear-gradient(160deg, #13254A 0%, #0A152C 100%)", // --h-bg
@@ -150,7 +150,7 @@ export const THEMES: Record<ThemeId, ThemeTokens> = {
   },
   jack: {
     id: "jack",
-    name: "jack快速 纯正白紫",
+    name: "Jack 白紫（Jack精品 / jack快速共用）",
     source: "素材库/HTML动效模板/jack_fast/tokens.css",
     bgCanvas: "#130B33", // --jf-purple-900
     bgFull: "linear-gradient(160deg, #130B33 0%, #0C0722 100%)",
