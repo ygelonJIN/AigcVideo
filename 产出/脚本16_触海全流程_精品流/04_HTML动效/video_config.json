@@ -1,0 +1,314 @@
+{
+  "profile": "jingpin",
+  "subtitleStyle": "jack",
+  "subZoneTop": 1270,
+  "fps": 30,
+  "autoTrim": true,
+  "topTitle": "04_HTML动效/02_顶栏常驻标题_透明.png",
+  "clips": [
+    {
+      "trim": [0.50, 4.50],
+      "text": "外贸获客，一个平台能跑完多少步？60秒，走一遍。",
+      "highlight": ["一个平台", "60秒"]
+    },
+    {
+      "text": "第一步找客户，8000万家企业、3亿联系人，按行业直接筛。",
+      "highlight": ["8000万家企业", "3亿联系人"]
+    },
+    {
+      "text": "6大引擎聚合搜，地图直接圈本地商户，名单一键导出。",
+      "highlight": ["6大引擎聚合", "地图圈客", "一键导出"]
+    },
+    {
+      "text": "第二步查真假，100亿条海关提单，买卖双方和重量全有。",
+      "highlight": ["100亿条海关提单", "买卖双方"]
+    },
+    {
+      "text": "看清各区域采购占比和节奏，海外决策人也能一键解锁。",
+      "highlight": ["采购占比", "一键解锁"]
+    },
+    {
+      "text": "第三步发出去，智能开发信9种语言，自动避开反垃圾词。",
+      "highlight": ["9种语言", "避开反垃圾词"]
+    },
+    {
+      "text": "邮箱先分级校验再群发，WhatsApp号码先查重再批量检测。",
+      "highlight": ["分级校验", "先查重再检测"]
+    },
+    {
+      "text": "第四步接得住，几分钟生成多语言独立站，还能改布局。",
+      "highlight": ["几分钟生成", "多语言独立站"]
+    },
+    {
+      "text": "切到前台，智能客服全天多语言应答，你睡了线索还在筛。",
+      "highlight": ["全天多语言应答", "线索还在筛"]
+    },
+    {
+      "text": "第五步还能管，市场调研智能体直接告诉你值不值得做。",
+      "highlight": ["市场调研智能体", "值不值得做"]
+    },
+    {
+      "text": "CRM线索系统一路跟到成交，全都在这一个平台里。",
+      "highlight": ["一路跟到成交", "一个平台"]
+    },
+    {
+      "text": "不用一上来就交年费，一顿饭的钱，就能上手跑一遍。",
+      "highlight": ["不用交年费", "一顿饭的钱"],
+      "danger": ["不用交年费"]
+    },
+    {
+      "text": "值不值你自己跑一遍，评论区扣触海，领取完整功能清单。",
+      "highlight": ["评论区扣触海", "功能清单"]
+    }
+  ],
+  "pipRanges": [
+    { "clip": 2, "start": 0.02, "end": 3.98, "scale": 0.30, "transformX": 0.62, "transformY": 0.36 },
+    { "clip": 3, "start": 0.02, "end": 3.98, "scale": 0.30, "transformX": 0.62, "transformY": 0.36 },
+    { "clip": 4, "start": 0.02, "end": 3.98, "scale": 0.30, "transformX": 0.62, "transformY": 0.36 },
+    { "clip": 5, "start": 0.02, "end": 2.40, "scale": 0.30, "transformX": 0.62, "transformY": 0.36 },
+    { "clip": 6, "start": 0.02, "end": 3.98, "scale": 0.30, "transformX": 0.62, "transformY": 0.36 },
+    { "clip": 7, "start": 0.02, "end": 3.98, "scale": 0.30, "transformX": 0.62, "transformY": 0.36 },
+    { "clip": 8, "start": 0.02, "end": 3.98, "scale": 0.30, "transformX": 0.62, "transformY": 0.36 },
+    { "clip": 9, "start": 0.02, "end": 2.50, "scale": 0.30, "transformX": 0.62, "transformY": 0.36 },
+    { "clip": 10, "start": 0.02, "end": 3.98, "scale": 0.30, "transformX": 0.62, "transformY": 0.36 },
+    { "clip": 11, "start": 0.02, "end": 3.98, "scale": 0.30, "transformX": 0.62, "transformY": 0.36 },
+    { "clip": 12, "start": 0.02, "end": 3.98, "scale": 0.30, "transformX": 0.62, "transformY": 0.36 }
+  ],
+  "remotionLayers": [
+    {
+      "clip": 2,
+      "start": 0.0,
+      "end": 2.0,
+      "layout": "full_top",
+      "compositionId": "A106-VGImageStatBadge",
+      "props": {
+        "theme": "jack",
+        "transparentBg": false,
+        "imageUrl": "03_外部B-roll素材/01_企业库/7066d8bfa4c02130996e78faaa4901b1_card.jpg",
+        "statNum": "8000万+",
+        "statSub": "全球企业 · 3亿+联系人",
+        "cueFrames": [8]
+      }
+    },
+    {
+      "clip": 2,
+      "start": 2.0,
+      "end": 3.98,
+      "layout": "full_top",
+      "compositionId": "A112-VGBrollRoundedCard",
+      "props": {
+        "theme": "jack",
+        "transparentBg": false,
+        "imageUrl": "03_外部B-roll素材/01_企业库/790086073ab8ebde0b5292d43c534aac_card.jpg",
+        "badge": "精准筛选",
+        "caption": "按行业、营收、关键词直接筛出目标客户",
+        "height": 580,
+        "cueFrames": [0]
+      }
+    },
+    {
+      "clip": 3,
+      "start": 0.0,
+      "end": 2.0,
+      "layout": "full_top",
+      "compositionId": "A112-VGBrollRoundedCard",
+      "props": {
+        "theme": "jack",
+        "transparentBg": false,
+        "imageUrl": "03_外部B-roll素材/01_企业库/47eabfdd51f67d6f192537e4a89256f7_card.jpg",
+        "badge": "AI 聚合搜",
+        "caption": "Google / Bing / Yandex 六大引擎同步聚合",
+        "height": 580,
+        "cueFrames": [0]
+      }
+    },
+    {
+      "clip": 3,
+      "start": 2.0,
+      "end": 3.98,
+      "layout": "full_top",
+      "compositionId": "A112-VGBrollRoundedCard",
+      "props": {
+        "theme": "jack",
+        "transparentBg": false,
+        "imageUrl": "03_外部B-roll素材/01_企业库/2a3f74f607073dccd9da67db17334336_card.jpg",
+        "badge": "地图圈客",
+        "caption": "按国家城市地图圈本地商户，名单一键导出",
+        "height": 580,
+        "cueFrames": [0]
+      }
+    },
+    {
+      "clip": 4,
+      "start": 0.0,
+      "end": 3.98,
+      "layout": "full_top",
+      "compositionId": "A106-VGImageStatBadge",
+      "props": {
+        "theme": "jack",
+        "transparentBg": false,
+        "imageUrl": "03_外部B-roll素材/02_海关提单/4801911699adf12bd000d2d96e75ce0f_card.jpg",
+        "statNum": "100亿+",
+        "statSub": "真实海关提单全字段",
+        "cueFrames": [10]
+      }
+    },
+    {
+      "clip": 5,
+      "start": 0.0,
+      "end": 2.4,
+      "layout": "full_top",
+      "compositionId": "A112-VGBrollRoundedCard",
+      "props": {
+        "theme": "jack",
+        "transparentBg": false,
+        "imageUrl": "03_外部B-roll素材/02_海关提单/eac783d08a6035303ffe16fad4c42b11_card.jpg",
+        "badge": "采购占比",
+        "caption": "各区域出口占比与采购节奏一目了然",
+        "height": 580,
+        "cueFrames": [0]
+      }
+    },
+    {
+      "clip": 6,
+      "start": 0.0,
+      "end": 3.98,
+      "layout": "full_top",
+      "compositionId": "A112-VGBrollRoundedCard",
+      "props": {
+        "theme": "jack",
+        "transparentBg": false,
+        "imageUrl": "03_外部B-roll素材/03_触达/2312508a23dfeab7bf33a084cde117e5_card.jpg",
+        "badge": "9 语种开发信",
+        "caption": "AI 自动撰写开发信，智能避开反垃圾拦截词",
+        "height": 580,
+        "cueFrames": [0]
+      }
+    },
+    {
+      "clip": 7,
+      "start": 0.0,
+      "end": 1.8,
+      "layout": "full_top",
+      "compositionId": "A112-VGBrollRoundedCard",
+      "props": {
+        "theme": "jack",
+        "transparentBg": false,
+        "imageUrl": "03_外部B-roll素材/03_触达/4b2c11f1c3c1441ac913dc206c197ea5_card.jpg",
+        "badge": "邮箱校验",
+        "caption": "群发前自动分级校验邮箱有效性",
+        "height": 580,
+        "cueFrames": [0]
+      }
+    },
+    {
+      "clip": 7,
+      "start": 1.8,
+      "end": 3.98,
+      "layout": "full_top",
+      "compositionId": "A112-VGBrollRoundedCard",
+      "props": {
+        "theme": "jack",
+        "transparentBg": false,
+        "imageUrl": "03_外部B-roll素材/03_触达/c076cb6dc1869c7e11df8cbef0b5bef6_card.jpg",
+        "badge": "WhatsApp 检测",
+        "caption": "海外号码批量查重并检测开通状态",
+        "height": 580,
+        "cueFrames": [0]
+      }
+    },
+    {
+      "clip": 8,
+      "start": 0.0,
+      "end": 3.98,
+      "layout": "full_top",
+      "compositionId": "A112-VGBrollRoundedCard",
+      "props": {
+        "theme": "jack",
+        "transparentBg": false,
+        "imageUrl": "03_外部B-roll素材/04_建站与客服/33003cff789287d0f10552128c927005_card.jpg",
+        "badge": "AI 独立站",
+        "caption": "几分钟生成多语言独立站，布局配色随时改",
+        "height": 580,
+        "cueFrames": [0]
+      }
+    },
+    {
+      "clip": 9,
+      "start": 0.0,
+      "end": 2.5,
+      "layout": "full_top",
+      "compositionId": "A112-VGBrollRoundedCard",
+      "props": {
+        "theme": "jack",
+        "transparentBg": false,
+        "imageUrl": "03_外部B-roll素材/04_建站与客服/14f8c201f891f897809198570cd8b655_card.jpg",
+        "badge": "24/7 AI 客服",
+        "caption": "前台全天多语言自动应答，夜间也能筛线索",
+        "height": 580,
+        "cueFrames": [0]
+      }
+    },
+    {
+      "clip": 10,
+      "start": 0.0,
+      "end": 3.98,
+      "layout": "full_top",
+      "compositionId": "A112-VGBrollRoundedCard",
+      "props": {
+        "theme": "jack",
+        "transparentBg": false,
+        "imageUrl": "03_外部B-roll素材/05_调研与CRM/50cbdb5fc6967ac19cb202ed180f8781_card.jpg",
+        "badge": "市场调研 Agent",
+        "caption": "直出目标市场需求、品类与开发建议报告",
+        "height": 580,
+        "cueFrames": [0]
+      }
+    },
+    {
+      "clip": 11,
+      "start": 0.0,
+      "end": 3.98,
+      "layout": "full_top",
+      "compositionId": "A112-VGBrollRoundedCard",
+      "props": {
+        "theme": "jack",
+        "transparentBg": false,
+        "imageUrl": "03_外部B-roll素材/05_调研与CRM/4d1eff841b9a6c148075f4d2a954a9e9_card.jpg",
+        "badge": "CRM 线索跟进",
+        "caption": "企业背调 + 决策人 + 线索全流程跟进到成交",
+        "height": 580,
+        "cueFrames": [0]
+      }
+    },
+    {
+      "clip": 12,
+      "start": 0.0,
+      "end": 3.98,
+      "layout": "full_top",
+      "compositionId": "A112-VGBrollRoundedCard",
+      "props": {
+        "theme": "jack",
+        "transparentBg": false,
+        "imageUrl": "03_外部B-roll素材/06_结尾注册/最后_card.jpg",
+        "badge": "免费试用",
+        "caption": "欢迎成为 ChuhaiData 的用户 · 一键开通",
+        "height": 580,
+        "cueFrames": [0]
+      }
+    },
+    {
+      "clip": 13,
+      "start": 0.0,
+      "end": 3.6,
+      "layout": "corner_br",
+      "compositionId": "A14-MagicPulsatingCTARing",
+      "props": {
+        "theme": "jack",
+        "transparentBg": true,
+        "ctaText": "评论区扣【触海】",
+        "sub": "免费领完整外贸获客功能清单"
+      }
+    }
+  ]
+}

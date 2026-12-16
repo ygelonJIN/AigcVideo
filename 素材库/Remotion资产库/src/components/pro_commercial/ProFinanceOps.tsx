@@ -31,6 +31,8 @@ export const ProTaxCostCalculatorSchema = z.object({
     ]),
   rightNet: z.number().default(822000),
   deltaText: z.string().default("合法多留利润 +¥195,000 / 年"),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export const ProTaxCostCalculator: React.FC<z.infer<typeof ProTaxCostCalculatorSchema>> = ({
@@ -46,7 +48,8 @@ export const ProTaxCostCalculator: React.FC<z.infer<typeof ProTaxCostCalculatorS
   rightLines,
   rightNet,
   deltaText,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
@@ -91,7 +94,7 @@ export const ProTaxCostCalculator: React.FC<z.infer<typeof ProTaxCostCalculatorS
             >
               <div style={{ fontSize: 21, fontWeight: 900, color: t.danger }}>{leftTitle}</div>
               {leftLines.map((l, idx) => {
-                const rp = spring({ frame: Math.max(0, frame - (10 + idx * 8)), fps, config: { damping: 16, stiffness: 150 } });
+                const rp = spring({ frame: Math.max(0, frame - (cueFrames?.[idx] ?? (10 + idx * 8))), fps, config: { damping: 16, stiffness: 150 } });
                 return (
                   <div
                     key={l.label}
@@ -133,7 +136,7 @@ export const ProTaxCostCalculator: React.FC<z.infer<typeof ProTaxCostCalculatorS
             >
               <div style={{ fontSize: 21, fontWeight: 900, color: t.accent }}>{rightTitle}</div>
               {rightLines.map((l, idx) => {
-                const rp = spring({ frame: Math.max(0, frame - (14 + idx * 8)), fps, config: { damping: 16, stiffness: 150 } });
+                const rp = spring({ frame: Math.max(0, frame - (cueFrames?.[idx] ?? (14 + idx * 8))), fps, config: { damping: 16, stiffness: 150 } });
                 return (
                   <div
                     key={l.label}
@@ -204,6 +207,7 @@ export const ProOfficialInvoiceCardSchema = z.object({
   taxAmount: z.string().default("¥7,245.28"),
   totalAmount: z.string().default("¥128,000.00"),
   stampText: z.string().default("发票专用章"),
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export const ProOfficialInvoiceCard: React.FC<z.infer<typeof ProOfficialInvoiceCardSchema>> = ({
@@ -222,14 +226,15 @@ export const ProOfficialInvoiceCard: React.FC<z.infer<typeof ProOfficialInvoiceC
   taxAmount,
   totalAmount,
   stampText,
+  cueFrames,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
 
   const cardIn = spring({ frame, fps, config: { damping: 16, stiffness: 130 } });
-  const focusPop = spring({ frame: Math.max(0, frame - 26), fps, config: { damping: 14, stiffness: 150 } });
-  const stampPop = spring({ frame: Math.max(0, frame - 48), fps, config: { damping: 12, stiffness: 180 } });
+  const focusPop = spring({ frame: Math.max(0, frame - (cueFrames?.[0] ?? 26)), fps, config: { damping: 14, stiffness: 150 } });
+  const stampPop = spring({ frame: Math.max(0, frame - (cueFrames?.[1] ?? 48)), fps, config: { damping: 12, stiffness: 180 } });
 
   return (
     <VGStage theme={theme} transparentBg={transparentBg}>
@@ -587,6 +592,8 @@ export const ProMilestoneGanttSchema = z.object({
       { name: "首单对公签约跑通", owner: "全包陪跑", startPct: 74, widthPct: 26, deliverable: "回款闭环验收" },
     ]),
   summary: z.string().default("4 周并行推进，无需老板东奔西跑，按里程碑验收交付"),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export const ProMilestoneGantt: React.FC<z.infer<typeof ProMilestoneGanttSchema>> = ({
@@ -597,7 +604,8 @@ export const ProMilestoneGantt: React.FC<z.infer<typeof ProMilestoneGanttSchema>
   weeks,
   tasks,
   summary,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const t = THEMES[theme];
 
@@ -634,7 +642,7 @@ export const ProMilestoneGantt: React.FC<z.infer<typeof ProMilestoneGanttSchema>
           {/* 甘特泳道主体 */}
           <div style={{ position: "relative", display: "flex", flexDirection: "column", gap: 12 }}>
             {tasks.map((tk, idx) => {
-              const barP = interpolate(frame, [10 + idx * 8, 36 + idx * 8], [0, 1], {
+              const barP = interpolate(frame, [(cueFrames?.[idx] ?? (10 + idx * 8)), (cueFrames?.[idx] ?? (10 + idx * 8)) + 26], [0, 1], {
                 extrapolateLeft: "clamp",
                 extrapolateRight: "clamp",
               });

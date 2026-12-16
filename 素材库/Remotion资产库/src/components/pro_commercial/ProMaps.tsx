@@ -197,6 +197,8 @@ export const ProChinaRouteMapSchema = z.object({
       { label: "跨区合规主体", value: "159 人" },
       { label: "社保个税直缴", value: "100%" },
     ]),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export const ProChinaRouteMap: React.FC<z.infer<typeof ProChinaRouteMapSchema>> = ({
@@ -208,7 +210,8 @@ export const ProChinaRouteMap: React.FC<z.infer<typeof ProChinaRouteMapSchema>> 
   hubTag,
   routes,
   summaryMetrics,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
@@ -267,7 +270,7 @@ export const ProChinaRouteMap: React.FC<z.infer<typeof ProChinaRouteMapSchema>> 
                 const mx = (hx + tx) / 2;
                 const my = Math.min(hy, ty) - 48 - (idx % 2) * 26;
                 const d = `M ${hx} ${hy} Q ${mx} ${my} ${tx} ${ty}`;
-                const startF = 12 + idx * 8;
+                const startF = cueFrames?.[idx] ?? (12 + idx * 8);
                 const prog = interpolate(frame, [startF, startF + 26], [0, 1], {
                   extrapolateLeft: "clamp",
                   extrapolateRight: "clamp",
@@ -362,7 +365,7 @@ export const ProChinaRouteMap: React.FC<z.infer<typeof ProChinaRouteMapSchema>> 
             }}
           >
             {summaryMetrics.map((m, i) => {
-              const mp = spring({ frame: Math.max(0, frame - (38 + i * 6)), fps, config: { damping: 16, stiffness: 140 } });
+              const mp = spring({ frame: Math.max(0, frame - (cueFrames?.[i] ?? (38 + i * 6))), fps, config: { damping: 16, stiffness: 140 } });
               return (
                 <div
                   key={m.label}
@@ -426,6 +429,8 @@ export const ProChinaRegionalHeatSchema = z.object({
       { city: "北京 / 天津", tag: "京津冀总部架构", value: "76 家", pct: 54 },
       { city: "成都 / 重庆", tag: "西南灵活用工池", value: "51 家", pct: 38 },
     ]),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export const ProChinaRegionalHeat: React.FC<z.infer<typeof ProChinaRegionalHeatSchema>> = ({
@@ -435,7 +440,8 @@ export const ProChinaRegionalHeat: React.FC<z.infer<typeof ProChinaRegionalHeatS
   badge,
   regions,
   topCities,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
@@ -459,7 +465,7 @@ export const ProChinaRegionalHeat: React.FC<z.infer<typeof ProChinaRegionalHeatS
                 const match = regions.find((r) => r.name === reg.name);
                 if (!match) return null;
                 const pop = spring({
-                  frame: Math.max(0, frame - (14 + idx * 5)),
+                  frame: Math.max(0, frame - (cueFrames?.[idx] ?? (14 + idx * 5))),
                   fps,
                   config: { damping: 14, stiffness: 150 },
                 });

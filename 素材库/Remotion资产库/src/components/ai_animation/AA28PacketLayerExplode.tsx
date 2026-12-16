@@ -17,6 +17,8 @@ export const AA28PacketLayerExplodeSchema = z.object({
       { code: "L2 · LEGAL", name: "财税与合同风控层", meta: "对公结算 + 知识产权" },
       { code: "L1 · BASE", name: "企业主体与资质底座", meta: "主体架构 + 长期信用" },
     ]),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export type AA28PacketLayerExplodeProps = z.infer<typeof AA28PacketLayerExplodeSchema>;
@@ -27,7 +29,8 @@ export const AA28PacketLayerExplode: React.FC<AA28PacketLayerExplodeProps> = ({
   kicker,
   title,
   layers,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
@@ -80,7 +83,7 @@ export const AA28PacketLayerExplode: React.FC<AA28PacketLayerExplodeProps> = ({
           const ySpread = interpolate(explodeSp, [0, 1], [offsetFromCenter * 36, offsetFromCenter * 235]);
           const isTop = idx === 0;
           const labelSp = spring({
-            frame: frame - (28 + idx * 10),
+            frame: frame - (cueFrames?.[idx] ?? (28 + idx * 10)),
             fps,
             config: { damping: 15, stiffness: 150 },
           });

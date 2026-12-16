@@ -7,76 +7,15 @@
   ],
   "approved": [
     {
-      "code": "A01",
-      "id": "A01-MagicIPhoneShowcase",
-      "sourceLib": "magicui-main",
-      "name": "真机 iPhone 3D 悬浮对话展示",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A03",
-      "id": "A03-MagicMarqueeWall",
-      "sourceLib": "magicui-main",
-      "name": "3D 倾斜双行案例/好评滚屏墙",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A04",
-      "id": "A04-MagicLensMagnifier",
-      "sourceLib": "magicui-main",
-      "name": "光学放大镜局部聚焦界面",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A06",
-      "id": "A06-MagicScrollVelocityBanner",
-      "sourceLib": "magicui-main",
-      "name": "三层高速错向飞驰标语带",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A07",
-      "id": "A07-MagicTweetCardProof",
-      "sourceLib": "magicui-main",
-      "name": "海外社媒/推特买家证言卡",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A11",
-      "id": "A11-MagicHeroVideoDialog",
-      "sourceLib": "magicui-main",
-      "name": "景深视频播放弹窗",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A13",
-      "id": "A13-MagicPointerClickGuide",
-      "sourceLib": "magicui-main",
-      "name": "仿真鼠标飞入点击引导",
-      "layerType": "pure_overlay",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
       "code": "A14",
       "id": "A14-MagicPulsatingCTARing",
       "sourceLib": "magicui-main",
       "name": "强脉冲波纹呼吸 CTA 按钮",
       "layerType": "pure_overlay",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "06-B-Broll-And-Single",
+      "supportsCueFrames": true
     },
     {
       "code": "A15",
@@ -85,7 +24,9 @@
       "name": "三态叠放数据卡组",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "03-Data-Charts-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A18",
@@ -94,7 +35,9 @@
       "name": "3D Coverflow 卡片剧场轮播",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "01-Explain-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A20",
@@ -103,7 +46,9 @@
       "name": "双模式胶囊切换+3D翻转重组",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "02-Compare-Cost-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A21",
@@ -112,7 +57,9 @@
       "name": "瑞士三层同心嵌套架构剖视",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "01-Explain-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A23",
@@ -121,7 +68,9 @@
       "name": "复古报纸头版旋转砸入+印章",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "06-B-Broll-And-Single",
+      "supportsCueFrames": true
     },
     {
       "code": "A24",
@@ -130,7 +79,9 @@
       "name": "审讯室软木板红线证据链",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "01-Explain-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A25",
@@ -139,7 +90,9 @@
       "name": "3D倾斜真机锁屏连环通知",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "04-Devices-UI-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A26",
@@ -148,7 +101,9 @@
       "name": "真机对话气泡+签单盖章微震",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "04-Devices-UI-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A27",
@@ -157,7 +112,9 @@
       "name": "真机3D横屏旋转实时仪表盘",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "03-Data-Charts-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A28",
@@ -166,7 +123,9 @@
       "name": "连环报错弹窗→一键清零修复",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "04-Devices-UI-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A29",
@@ -175,7 +134,9 @@
       "name": "3D等距四层服务封装爆裂展开",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "01-Explain-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A30",
@@ -184,7 +145,9 @@
       "name": "学霸横线笔记本+荧光笔/便利贴",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "01-Explain-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A33",
@@ -193,7 +156,9 @@
       "name": "扇形弹性弹开卡片组",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "01-Explain-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A35",
@@ -202,7 +167,9 @@
       "name": "热敏小票逐行打印隐形成本账单",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "02-Compare-Cost-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A37",
@@ -211,16 +178,9 @@
       "name": "90秒数据纪录片横条竞速",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A39",
-      "id": "A39-RBStaggeredMenu",
-      "sourceLib": "react-bits-main.zip",
-      "name": "斜切色块幕布全屏大纲",
-      "layerType": "wipe_transition",
-      "defaultTransparent": false,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "02-Compare-Cost-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A41",
@@ -229,16 +189,9 @@
       "name": "多屏幕斜切瀑布流数字化交付界面",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A42",
-      "id": "A42-RBFerrofluidCore",
-      "sourceLib": "react-bits-main.zip",
-      "name": "磁流体黑科技脉动核心",
-      "layerType": "pure_overlay",
-      "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "01-Explain-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A43",
@@ -247,7 +200,9 @@
       "name": "3层3D视差产品窗口错位浮起",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "04-Devices-UI-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A44",
@@ -256,16 +211,9 @@
       "name": "需求输入→生成定制交付蓝图",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A45",
-      "id": "A45-AAInvoicePaymentPaid",
-      "sourceLib": "AI_Animation-master",
-      "name": "高定对公电子发票已入公户",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "01-Explain-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A46",
@@ -274,25 +222,9 @@
       "name": "专业版资质对比矩阵",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A47",
-      "id": "A47-AASecurityShieldCheck",
-      "sourceLib": "AI_Animation-master",
-      "name": "四重企业合规安全盾",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A49",
-      "id": "A49-RBCallChip",
-      "sourceLib": "react-bits-main.zip",
-      "name": "大客户来电悬浮芯片",
-      "layerType": "pure_overlay",
-      "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "02-Compare-Cost-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A50",
@@ -301,16 +233,9 @@
       "name": "点阵晶格科技加载核心",
       "layerType": "pure_overlay",
       "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A51",
-      "id": "A51-AABankWireTransferCard",
-      "sourceLib": "AI_Animation-master",
-      "name": "对公银行大额转账回单+红章",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "06-B-Broll-And-Single",
+      "supportsCueFrames": true
     },
     {
       "code": "A52",
@@ -319,16 +244,9 @@
       "name": "等距3D悬浮能力叠层",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A53",
-      "id": "A53-AAPerspectiveCardFan",
-      "sourceLib": "AI_Animation-master",
-      "name": "3D透视扇形产品界面展开",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "03-Data-Charts-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A54",
@@ -337,25 +255,9 @@
       "name": "三核企业知识图谱聚类",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A56",
-      "id": "A56-AAEditorialPullQuoteGrid",
-      "sourceLib": "AI_Animation-master",
-      "name": "华尔街日报级非对称排版",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A57",
-      "id": "A57-AAPatentCertShowcase",
-      "sourceLib": "AI_Animation-master",
-      "name": "核心壁垒认证证书",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "03-Data-Charts-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A60",
@@ -364,7 +266,9 @@
       "name": "审计报告单+手绘勾画+红章重砸",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "01-Explain-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A61",
@@ -373,7 +277,9 @@
       "name": "折线绘制+取景框锁定峰值数据卡",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "03-Data-Charts-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A62",
@@ -382,16 +288,9 @@
       "name": "思维导图贝塞尔分枝生长",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A65",
-      "id": "A65-GSFloatSparklineRibbon",
-      "sourceLib": "GSAP-master+rough-notation",
-      "name": "纯透明悬浮折线峰值标注（无底板）",
-      "layerType": "pure_overlay",
-      "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "03-Data-Charts-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A69",
@@ -400,7 +299,9 @@
       "name": "荷官发牌三卡扇形甩出",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "01-Explain-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A70",
@@ -409,52 +310,9 @@
       "name": "手风琴三折弹性展开",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A72",
-      "id": "A72-GLComicPanelsGrid",
-      "sourceLib": "gl-transitions-master",
-      "name": "杂志分镜三格连续揭晓",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A74",
-      "id": "A74-GLDeviceMacBookPro",
-      "sourceLib": "devices.css-master",
-      "name": "MacBook Pro开盖演示台（支持imageUrl）",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A75",
-      "id": "A75-GLDeviceProDisplayXDR",
-      "sourceLib": "devices.css-master",
-      "name": "Pro Display XDR高定大屏看板（支持imageUrl）",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A76",
-      "id": "A76-GLDeviceIPhone14Pro",
-      "sourceLib": "devices.css-master",
-      "name": "iPhone 14 Pro灵动岛真机展示（支持imageUrl）",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A77",
-      "id": "A77-GLDeviceEcosystemTrio",
-      "sourceLib": "devices.css-master",
-      "name": "桌面+平板+手机三端全家桶同框",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "01-Explain-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A80",
@@ -463,7 +321,9 @@
       "name": "商业合规双螺旋上升链",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "01-Explain-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A81",
@@ -472,34 +332,9 @@
       "name": "丝绸流光里程碑飘带",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A84",
-      "id": "A84-GLPolaroidSnapshot",
-      "sourceLib": "gl-transitions-master",
-      "name": "拍立得白边相纸闪光定格",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A85",
-      "id": "A85-GLLaptopPhonePair",
-      "sourceLib": "devices.css-master",
-      "name": "笔电与手机跨端协同双机展示",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A86",
-      "id": "A86-GLNotificationStackPhone",
-      "sourceLib": "devices.css-master",
-      "name": "iPhone锁屏自动化通知消息堆叠",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "05-Transition-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A88",
@@ -508,7 +343,9 @@
       "name": "3D立体投影三大支柱柱状舞台",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "03-Data-Charts-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A90",
@@ -517,7 +354,9 @@
       "name": "主体股权与业务树状架构图",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "01-Explain-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A93",
@@ -526,16 +365,9 @@
       "name": "从个体手艺到公司运转中轴交错时间轴",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A94",
-      "id": "A94-DUBreadcrumbsPath",
-      "sourceLib": "daisyui-master.zip",
-      "name": "企业合规档案层级面包屑路径",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "01-Explain-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A95",
@@ -544,7 +376,9 @@
       "name": "全包服务中枢命令导航栏自动检索",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "01-Explain-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A98",
@@ -553,7 +387,9 @@
       "name": "首月核心实体交付物清单列表",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "03-Data-Charts-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A99",
@@ -562,16 +398,9 @@
       "name": "手艺人老板与全包顾问双边对话流",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A100",
-      "id": "A100-TMChatHeadsChain",
-      "sourceLib": "react-motion-master",
-      "name": "五步企业化节点弹性链式联动",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "04-Devices-UI-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A101",
@@ -580,16 +409,9 @@
       "name": "个人作坊与企业化全包弹性柱状对比",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A102",
-      "id": "A102-PXLottieGearInterlock",
-      "sourceLib": "lottie-web-master",
-      "name": "商业化/企业化/合规化三齿轮精密咬合引擎",
-      "layerType": "pure_overlay",
-      "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "02-Compare-Cost-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A103",
@@ -598,7 +420,9 @@
       "name": "前后两柱涨幅对比+贴纸+右侧要点列",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "02-Compare-Cost-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A104",
@@ -607,7 +431,9 @@
       "name": "真图圆形放大镜追踪（带自定义标题与放大倍率）",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "06-B-Broll-And-Single",
+      "supportsCueFrames": true
     },
     {
       "code": "A105",
@@ -616,7 +442,9 @@
       "name": "真图矩形局部拉近特写（带标签与焦点坐标）",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "06-B-Broll-And-Single",
+      "supportsCueFrames": true
     },
     {
       "code": "A106",
@@ -625,7 +453,9 @@
       "name": "真图配右上角弹跳数据角标",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "06-B-Broll-And-Single",
+      "supportsCueFrames": true
     },
     {
       "code": "A107",
@@ -634,7 +464,9 @@
       "name": "客户转化四层漏斗模型（全字段可配）",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "03-Data-Charts-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A108",
@@ -643,7 +475,9 @@
       "name": "季度人效分组对比柱图（双图例+数据数组可配）",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "02-Compare-Cost-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A109",
@@ -652,7 +486,9 @@
       "name": "正负收益双向蝴蝶对比柱图（全指标可配）",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "02-Compare-Cost-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A110",
@@ -661,7 +497,9 @@
       "name": "企业三层金字塔结构（合规底盘/SOP/品牌可配）",
       "layerType": "pure_overlay",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "01-Explain-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A111",
@@ -670,7 +508,9 @@
       "name": "全屏B-roll压暗容器（供上层透明图表覆盖）",
       "layerType": "broll_container",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "06-B-Broll-And-Single",
+      "supportsCueFrames": true
     },
     {
       "code": "A112",
@@ -679,43 +519,9 @@
       "name": "圆角悬浮B-roll媒体卡（支持videoUrl/imageUrl）",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A113",
-      "id": "A113-VGBrollSplitCompare",
-      "sourceLib": "broll-container",
-      "name": "双画面B-roll分屏对比（改造前vs改造后）",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A114",
-      "id": "A114-VGBrollMultiCutGrid",
-      "sourceLib": "broll-container",
-      "name": "多镜头B-roll节拍轮播切换框",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A115",
-      "id": "A115-VGBrollFilmstripScroll",
-      "sourceLib": "broll-container",
-      "name": "横向胶片式B-roll连续切片展示带",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A116",
-      "id": "A116-VGBrollFocusWindow",
-      "sourceLib": "broll-container",
-      "name": "带取景框与参数的实拍视频特写窗",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "06-B-Broll-And-Single",
+      "supportsCueFrames": true
     },
     {
       "code": "A117",
@@ -724,7 +530,9 @@
       "name": "单干vs系统双曲线+天花板警示卡",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "02-Compare-Cost-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A118",
@@ -733,7 +541,9 @@
       "name": "3D透视非线性飙升成本双曲线+放大卡",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "02-Compare-Cost-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A120",
@@ -742,16 +552,9 @@
       "name": "多主体横向条形排名赛跑对比",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A121",
-      "id": "A121-VGValueSplitBar100",
-      "sourceLib": "visual-charts",
-      "name": "百元/百分比价值拆解动态横条",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "02-Compare-Cost-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A122",
@@ -760,34 +563,9 @@
       "name": "发光面积渐变趋势折线+峰值脉冲锚点",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A124",
-      "id": "A124-VGPriceSlashTransform",
-      "sourceLib": "visual-metaphors",
-      "name": "旧数字划掉缩放变为新数字",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A126",
-      "id": "A126-VGEntityRelationWeb",
-      "sourceLib": "visual-metaphors",
-      "name": "中心主体向外辐射连线关系网图谱",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A128",
-      "id": "A128-VGPipelineStepBar",
-      "sourceLib": "visual-metaphors",
-      "name": "5节点全自动流水线进度条",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "03-Data-Charts-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A130",
@@ -796,7 +574,9 @@
       "name": "中国跨区业务流向飞线图（总部辐射多城）",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "03-Data-Charts-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A131",
@@ -805,7 +585,9 @@
       "name": "中国七大区热力地图+重点城市Top4排行榜",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "02-Compare-Cost-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A132",
@@ -814,7 +596,9 @@
       "name": "高质感环形占比图+右侧4项联动明细卡",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "03-Data-Charts-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A133",
@@ -823,7 +607,9 @@
       "name": "多期100%堆叠成本与净利结构柱图",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "02-Compare-Cost-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A134",
@@ -832,7 +618,9 @@
       "name": "Tremor质感2×2高密度KPI仪表盘（含折线与进度）",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "03-Data-Charts-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A135",
@@ -841,7 +629,9 @@
       "name": "高密度SaaS经营后台实时订单与回款监控板",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "03-Data-Charts-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A136",
@@ -850,7 +640,9 @@
       "name": "电子税务局个税与社保基数自动比对预警界面",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "02-Compare-Cost-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A137",
@@ -859,7 +651,9 @@
       "name": "企查查式双层股权穿透与风险隔离防火墙拓扑图",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "01-Explain-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A138",
@@ -868,16 +662,9 @@
       "name": "老板算账器单干高税vs企业合规实时差额对比",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
-    },
-    {
-      "code": "A139",
-      "id": "A139-ProOfficialInvoiceCard",
-      "sourceLib": "pro-commercial",
-      "name": "高仿真数电增值税专用发票亮证核验卡",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "02-Compare-Cost-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A140",
@@ -886,7 +673,9 @@
       "name": "真实微信工作群客户谈判多轮对话推进卡",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "04-Devices-UI-Cue",
+      "supportsCueFrames": true
     },
     {
       "code": "A141",
@@ -895,7 +684,64 @@
       "name": "30天企业化全包落地分阶段甘特排期图",
       "layerType": "floating_object",
       "defaultTransparent": true,
-      "supportsTransparent": true
+      "supportsTransparent": true,
+      "category": "01-Explain-Cue",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "A142",
+      "id": "A142-FTLineFocusArrow",
+      "sourceLib": "FredTalk",
+      "name": "深色窗口三行重点+左向大箭头逐行聚焦",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true,
+      "category": "01-Explain-Cue",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "A143",
+      "id": "A143-FTCountToBranches",
+      "sourceLib": "FredTalk",
+      "name": "顶部胶囊+大数字拉出三条SVG分支卡",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true,
+      "category": "01-Explain-Cue",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "A144",
+      "id": "A144-FTCamFocusFloatInput",
+      "sourceLib": "FredTalk",
+      "name": "3D镜头换焦+输入框Z轴浮起+三项荧光刷出",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true,
+      "category": "04-Devices-UI-Cue",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "A145",
+      "id": "A145-FTCamWorkToBrushGroup",
+      "sourceLib": "FredTalk",
+      "name": "3D镜头从案例媒体推向三项要点整组荧光刷出",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true,
+      "category": "01-Explain-Cue",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "A146",
+      "id": "A146-FTChapterToRecording",
+      "sourceLib": "FredTalk",
+      "name": "章节标题交接真实操作录屏",
+      "layerType": "floating_object",
+      "defaultTransparent": true,
+      "supportsTransparent": true,
+      "category": "01-Explain-Cue",
+      "supportsCueFrames": true
     }
   ],
   "pendingReview": []

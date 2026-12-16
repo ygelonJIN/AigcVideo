@@ -30,6 +30,8 @@ export const ProTaxSocialCompareUISchema = z.object({
       { item: "对公代扣代缴状态", taxVal: "已申报", socialVal: "已核定", diff: "口径正常", risk: false },
     ]),
   alertBanner: z.string().default("系统检出 3 项口径不一致，已自动推送金税四期核查提示"),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export const ProTaxSocialCompareUI: React.FC<z.infer<typeof ProTaxSocialCompareUISchema>> = ({
@@ -41,7 +43,8 @@ export const ProTaxSocialCompareUI: React.FC<z.infer<typeof ProTaxSocialCompareU
   companyCode,
   rows,
   alertBanner,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
@@ -108,7 +111,7 @@ export const ProTaxSocialCompareUI: React.FC<z.infer<typeof ProTaxSocialCompareU
             <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 12 }}>
               {rows.map((r, idx) => {
                 const enter = spring({
-                  frame: Math.max(0, frame - (10 + idx * 9)),
+                  frame: Math.max(0, frame - (cueFrames?.[idx] ?? (10 + idx * 9))),
                   fps,
                   config: { damping: 16, stiffness: 150 },
                 });
@@ -214,6 +217,8 @@ export const ProEquityPenetrationGraphSchema = z.object({
       { name: "知产与品牌公司", share: "控股 100%", tag: "商标专利安全锁定", highlight: false },
       { name: "供应链交付主体", share: "控股 80%", tag: "独立核算降税负", highlight: false },
     ]),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export const ProEquityPenetrationGraph: React.FC<z.infer<typeof ProEquityPenetrationGraphSchema>> = ({
@@ -226,16 +231,17 @@ export const ProEquityPenetrationGraph: React.FC<z.infer<typeof ProEquityPenetra
   midLeft,
   midRight,
   bottomNodes,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
 
-  const p1 = spring({ frame: Math.max(0, frame - 4), fps, config: { damping: 16, stiffness: 140 } });
-  const edge1 = interpolate(frame, [14, 34], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const p2 = spring({ frame: Math.max(0, frame - 24), fps, config: { damping: 16, stiffness: 140 } });
-  const edge2 = interpolate(frame, [34, 56], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const p3 = spring({ frame: Math.max(0, frame - 44), fps, config: { damping: 16, stiffness: 140 } });
+  const p1 = spring({ frame: Math.max(0, frame - (cueFrames?.[0] ?? 4)), fps, config: { damping: 16, stiffness: 140 } });
+  const edge1 = interpolate(frame, [(cueFrames?.[0] ?? 4) + 10, cueFrames?.[1] ?? 34], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const p2 = spring({ frame: Math.max(0, frame - (cueFrames?.[1] ?? 24)), fps, config: { damping: 16, stiffness: 140 } });
+  const edge2 = interpolate(frame, [(cueFrames?.[1] ?? 24) + 10, cueFrames?.[2] ?? 56], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const p3 = spring({ frame: Math.max(0, frame - (cueFrames?.[2] ?? 44)), fps, config: { damping: 16, stiffness: 140 } });
   const dashOffset = -(frame * 1.4);
 
   return (
@@ -431,6 +437,8 @@ export const ProWeChatDealThreadSchema = z.object({
         cardSub: "已核验 / 专票开具中",
       },
     ]),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export const ProWeChatDealThread: React.FC<z.infer<typeof ProWeChatDealThreadSchema>> = ({
@@ -440,7 +448,8 @@ export const ProWeChatDealThread: React.FC<z.infer<typeof ProWeChatDealThreadSch
   badge,
   chatHeader,
   messages,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
@@ -471,7 +480,7 @@ export const ProWeChatDealThread: React.FC<z.infer<typeof ProWeChatDealThreadSch
           <div style={{ padding: "22px 26px 26px", display: "flex", flexDirection: "column", gap: 16 }}>
             {messages.map((m, idx) => {
               const pop = spring({
-                frame: Math.max(0, frame - (8 + idx * 18)),
+                frame: Math.max(0, frame - (cueFrames?.[idx] ?? (8 + idx * 18))),
                 fps,
                 config: { damping: 15, stiffness: 145 },
               });

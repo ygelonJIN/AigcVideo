@@ -16,6 +16,8 @@ export const OV07GrowthBarsSchema = z.object({
   unit: z.string().default("分"),
   sticker: z.string().default("人效显著跃升"),
   points: z.array(z.string()).default(["出餐/交付标准化", "减少师傅个人绑定", "多岗位并行协同"]),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export const OV07GrowthBars: React.FC<z.infer<typeof OV07GrowthBarsSchema>> = ({
@@ -29,7 +31,8 @@ export const OV07GrowthBars: React.FC<z.infer<typeof OV07GrowthBarsSchema>> = ({
   unit,
   sticker,
   points,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
@@ -60,7 +63,7 @@ export const OV07GrowthBars: React.FC<z.infer<typeof OV07GrowthBarsSchema>> = ({
           <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 18, paddingBottom: 34 }}>
             <div style={{ fontSize: 22, fontFamily: FONT_MONO, fontWeight: 800, color: t.accent }}>KEY DRIVERS</div>
             {points.map((pt, i) => {
-              const pp = spring({ frame: Math.max(0, frame - 34 - i * 10), fps, config: { damping: 14 } });
+              const pp = spring({ frame: Math.max(0, frame - (cueFrames?.[i] ?? (34 + i * 10))), fps, config: { damping: 14 } });
               return (
                 <div key={i} style={{ padding: "18px 22px", borderRadius: t.radiusInner, backgroundColor: t.surfaceSub, fontSize: 25, fontWeight: 800, color: t.ink, opacity: pp, transform: `translateX(${interpolate(pp, [0, 1], [30, 0])}px)` }}>
                   0{i + 1}. {pt}

@@ -19,6 +19,8 @@ export const DU02TimelineDeliverySchema = z.object({
       { day: "DAY 40", title: "核心工艺SOP化", sub: "摆脱单人依赖可复制" },
       { day: "DAY 75", title: "首月闭环试运营", sub: "公户回款与财税归档" },
     ]),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export const DU02TimelineDelivery: React.FC<z.infer<typeof DU02TimelineDeliverySchema>> = ({
@@ -27,7 +29,8 @@ export const DU02TimelineDelivery: React.FC<z.infer<typeof DU02TimelineDeliveryS
   eyebrow,
   title,
   nodes,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
@@ -62,7 +65,7 @@ export const DU02TimelineDelivery: React.FC<z.infer<typeof DU02TimelineDeliveryS
         <div style={{ display: "flex", flexDirection: "column", gap: 26 }}>
           {nodes.map((n, i) => {
             const isLeft = i % 2 === 0;
-            const sp = spring({ frame: frame - (8 + i * 14), fps, config: { damping: 14, stiffness: 120 } });
+            const sp = spring({ frame: frame - (cueFrames?.[i] ?? (8 + i * 14)), fps, config: { damping: 14, stiffness: 120 } });
             const shift = interpolate(sp, [0, 1], [isLeft ? -60 : 60, 0]);
             return (
               <div
@@ -149,6 +152,8 @@ export const DU03BreadcrumbsPathSchema = z.object({
   title: z.string().default("企业合规档案层级定位"),
   crumbs: z.array(z.string()).default(["企业主体", "合规许可", "食品经营", "公私分离账套"]),
   statusNote: z.string().default("全部 12 项前置资质与财务规范已归档"),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export const DU03BreadcrumbsPath: React.FC<z.infer<typeof DU03BreadcrumbsPathSchema>> = ({
@@ -158,7 +163,8 @@ export const DU03BreadcrumbsPath: React.FC<z.infer<typeof DU03BreadcrumbsPathSch
   title,
   crumbs,
   statusNote,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
@@ -177,7 +183,7 @@ export const DU03BreadcrumbsPath: React.FC<z.infer<typeof DU03BreadcrumbsPathSch
           })}
         >
           {crumbs.map((c, i) => {
-            const sp = spring({ frame: frame - (6 + i * 10), fps, config: { damping: 13, stiffness: 130 } });
+            const sp = spring({ frame: frame - (cueFrames?.[i] ?? (6 + i * 10)), fps, config: { damping: 13, stiffness: 130 } });
             const isLast = i === crumbs.length - 1;
             return (
               <React.Fragment key={i}>
@@ -243,6 +249,8 @@ export const DU06NavbarCommandHeaderSchema = z.object({
       { title: "对公基本户开立与公私分离指引", dept: "财税部" },
       { title: "核心菜品成本卡与定价模型", dept: "商业部" },
     ]),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export const DU06NavbarCommandHeader: React.FC<z.infer<typeof DU06NavbarCommandHeaderSchema>> = ({
@@ -254,14 +262,15 @@ export const DU06NavbarCommandHeader: React.FC<z.infer<typeof DU06NavbarCommandH
   query,
   resultsLabel,
   results,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
   const typedLen = Math.floor(
-    interpolate(frame, [10, 44], [0, query.length], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })
+    interpolate(frame, [cueFrames?.[0] ?? 10, cueFrames?.[1] ?? 44], [0, query.length], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })
   );
-  const dropSp = spring({ frame: frame - 42, fps, config: { damping: 14, stiffness: 120 } });
+  const dropSp = spring({ frame: frame - (cueFrames?.[1] ?? 42), fps, config: { damping: 14, stiffness: 120 } });
 
   return (
     <DuStage theme={theme} transparentBg={transparentBg} eyebrow={eyebrow} title={title}>
@@ -374,6 +383,8 @@ export const DU20ListDeliverablesSchema = z.object({
       { idx: "03", title: "核心工艺标准化 SOP 手册", owner: "运营组", status: "已定稿" },
       { idx: "04", title: "公私分离账套与用工合同包", owner: "法财组", status: "已归档" },
     ]),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export const DU20ListDeliverables: React.FC<z.infer<typeof DU20ListDeliverablesSchema>> = ({
@@ -382,7 +393,8 @@ export const DU20ListDeliverables: React.FC<z.infer<typeof DU20ListDeliverablesS
   eyebrow,
   title,
   items,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
@@ -391,7 +403,7 @@ export const DU20ListDeliverables: React.FC<z.infer<typeof DU20ListDeliverablesS
     <DuStage theme={theme} transparentBg={transparentBg} eyebrow={eyebrow} title={title}>
       <div style={cardShell(t, { width: "100%", padding: "30px 30px", display: "flex", flexDirection: "column", gap: 16 })}>
         {items.map((it, i) => {
-          const sp = spring({ frame: frame - (6 + i * 11), fps, config: { damping: 14, stiffness: 125 } });
+          const sp = spring({ frame: frame - (cueFrames?.[i] ?? (6 + i * 11)), fps, config: { damping: 14, stiffness: 125 } });
           return (
             <div
               key={i}
@@ -437,6 +449,8 @@ export const DU31ChatConsultFlowSchema = z.object({
       { side: "left", role: "主厨张师傅", text: "不用我自己分别找代账、设计和法务对接吗？" },
       { side: "right", role: "全包交付顾问", text: "完全不用，一个团队闭环交付，直接跑通合规可复制的单店模型。" },
     ]),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export const DU31ChatConsultFlow: React.FC<z.infer<typeof DU31ChatConsultFlowSchema>> = ({
@@ -445,7 +459,8 @@ export const DU31ChatConsultFlow: React.FC<z.infer<typeof DU31ChatConsultFlowSch
   eyebrow,
   title,
   messages,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
@@ -454,7 +469,7 @@ export const DU31ChatConsultFlow: React.FC<z.infer<typeof DU31ChatConsultFlowSch
     <DuStage theme={theme} transparentBg={transparentBg} eyebrow={eyebrow} title={title}>
       <div style={cardShell(t, { width: "100%", padding: "36px 32px", display: "flex", flexDirection: "column", gap: 20 })}>
         {messages.map((m, i) => {
-          const sp = spring({ frame: frame - (6 + i * 18), fps, config: { damping: 14, stiffness: 125 } });
+          const sp = spring({ frame: frame - (cueFrames?.[i] ?? (6 + i * 18)), fps, config: { damping: 14, stiffness: 125 } });
           const isRight = m.side === "right";
           return (
             <div

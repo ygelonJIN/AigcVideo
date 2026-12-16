@@ -12,15 +12,18 @@ export const VGCeilingDualCurveSchema = z.object({
   soloLabel: z.string().default("个人单干"),
   sysLabel: z.string().default("标准系统"),
   alertText: z.string().default("单干越忙越撞墙"),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 export const VGCeilingDualCurve: React.FC<z.infer<typeof VGCeilingDualCurveSchema>> = ({
   theme, transparentBg, title, ceilingLabel, soloLabel, sysLabel, alertText,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
-  const prog = interpolate(frame, [8, 65], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const pop = spring({ frame: Math.max(0, frame - 42), fps, config: { damping: 12, stiffness: 150 } });
+  const prog = interpolate(frame, [cueFrames?.[0] ?? 8, (cueFrames?.[0] ?? 8) + 52], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const pop = spring({ frame: Math.max(0, frame - (cueFrames?.[1] ?? 42)), fps, config: { damping: 12, stiffness: 150 } });
   const soloLen = 920;
   const sysLen = 1050;
   return (
@@ -64,15 +67,18 @@ export const VGNonlinearCostCurve3DSchema = z.object({
   title: z.string().default("隐性试错成本指数级飙升"),
   calloutNum: z.string().default("3.8x"),
   calloutDesc: z.string().default("跨过临界点后的返工成本"),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 export const VGNonlinearCostCurve3D: React.FC<z.infer<typeof VGNonlinearCostCurve3DSchema>> = ({
   theme, transparentBg, title, calloutNum, calloutDesc,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
-  const prog = interpolate(frame, [6, 58], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const pop = spring({ frame: Math.max(0, frame - 38), fps, config: { damping: 13, stiffness: 140 } });
+  const prog = interpolate(frame, [cueFrames?.[0] ?? 6, (cueFrames?.[0] ?? 6) + 48], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const pop = spring({ frame: Math.max(0, frame - (cueFrames?.[1] ?? 38)), fps, config: { damping: 13, stiffness: 140 } });
   const len = 980;
   return (
     <VGStage theme={theme} transparentBg={transparentBg}>
@@ -147,10 +153,13 @@ export const VGRankRaceBarsSchema = z.object({
     { label: "半流程化", value: 68, display: "68%" },
     { label: "全包系统", value: 94, display: "94%" },
   ]),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 export const VGRankRaceBars: React.FC<z.infer<typeof VGRankRaceBarsSchema>> = ({
   theme, transparentBg, title, bars,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
@@ -161,7 +170,7 @@ export const VGRankRaceBars: React.FC<z.infer<typeof VGRankRaceBarsSchema>> = ({
         <VGTitle title={title} badge="RANKING" t={t} />
         <div style={{ ...vgBox(t), padding: 32, display: "flex", flexDirection: "column", gap: 22 }}>
           {bars.map((b, i) => {
-            const p = spring({ frame: Math.max(0, frame - i * 8), fps, config: { damping: 16, stiffness: 100 } });
+            const p = spring({ frame: Math.max(0, frame - (cueFrames?.[i] ?? (i * 8))), fps, config: { damping: 16, stiffness: 100 } });
             const w = interpolate(p, [0, 1], [0, (b.value / maxVal) * 100]);
             const isTop = i === bars.length - 1;
             return (
@@ -236,15 +245,18 @@ export const VGAreaTrendPulseSchema = z.object({
   ...vgBase,
   title: z.string().default("标准化交付后的月度增长"),
   peakLabel: z.string().default("峰值 +215%"),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 export const VGAreaTrendPulse: React.FC<z.infer<typeof VGAreaTrendPulseSchema>> = ({
   theme, transparentBg, title, peakLabel,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
-  const prog = interpolate(frame, [6, 56], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const pop = spring({ frame: Math.max(0, frame - 46), fps, config: { damping: 12, stiffness: 150 } });
+  const prog = interpolate(frame, [cueFrames?.[0] ?? 6, (cueFrames?.[0] ?? 6) + 46], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const pop = spring({ frame: Math.max(0, frame - (cueFrames?.[1] ?? 46)), fps, config: { damping: 12, stiffness: 150 } });
   const pulse = 1 + Math.sin(frame * 0.18) * 0.14;
   return (
     <VGStage theme={theme} transparentBg={transparentBg}>

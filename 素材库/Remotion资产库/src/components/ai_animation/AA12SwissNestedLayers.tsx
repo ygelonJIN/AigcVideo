@@ -22,6 +22,8 @@ export const AA12SwissNestedLayersSchema = z.object({
       { code: "L2 · MIDDLE", name: "组织与交付层", desc: "标准化 SOP · 可复制团队产能" },
       { code: "L3 · CORE", name: "合规与品牌内核", desc: "主体财税风控 · 长期复利资产" },
     ]),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export type AA12SwissNestedLayersProps = z.infer<typeof AA12SwissNestedLayersSchema>;
@@ -32,14 +34,15 @@ export const AA12SwissNestedLayers: React.FC<AA12SwissNestedLayersProps> = ({
   kicker,
   title,
   layers,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
 
-  const sp0 = spring({ frame: frame - 6, fps, config: { damping: 16, stiffness: 130 } });
-  const sp1 = spring({ frame: frame - 24, fps, config: { damping: 16, stiffness: 130 } });
-  const sp2 = spring({ frame: frame - 42, fps, config: { damping: 14, stiffness: 145 } });
+  const sp0 = spring({ frame: frame - (cueFrames?.[0] ?? 6), fps, config: { damping: 16, stiffness: 130 } });
+  const sp1 = spring({ frame: frame - (cueFrames?.[1] ?? 24), fps, config: { damping: 16, stiffness: 130 } });
+  const sp2 = spring({ frame: frame - (cueFrames?.[2] ?? 42), fps, config: { damping: 14, stiffness: 145 } });
 
   return (
     <StageShell theme={theme} transparentBg={transparentBg} grid radialGlow={false}>

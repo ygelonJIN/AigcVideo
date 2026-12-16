@@ -19,6 +19,8 @@ export const AA33ReceiptCostBreakdownSchema = z.object({
     ]),
   totalLabel: z.string().default("年均白白流失"),
   totalValue: z.string().default("¥459,000"),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export const AA33ReceiptCostBreakdown: React.FC<z.infer<typeof AA33ReceiptCostBreakdownSchema>> = ({
@@ -28,13 +30,15 @@ export const AA33ReceiptCostBreakdown: React.FC<z.infer<typeof AA33ReceiptCostBr
   items,
   totalLabel,
   totalValue,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
 
-  const printH = interpolate(frame, [6, 56], [120, 1080], clamp);
-  const totalSp = spring({ frame: frame - 60, fps, config: { damping: 12, stiffness: 200 } });
+  const printEnd = cueFrames?.[items.length] ?? cueFrames?.[1] ?? 56;
+  const printH = interpolate(frame, [cueFrames?.[0] ?? 6, printEnd], [120, 1080], clamp);
+  const totalSp = spring({ frame: frame - (cueFrames?.[items.length] ?? cueFrames?.[1] ?? 60), fps, config: { damping: 12, stiffness: 200 } });
 
   return (
     <StageShell theme={theme} transparentBg={transparentBg} grid>
@@ -147,6 +151,8 @@ export const AA52DocumentaryStatBarSchema = z.object({
       { label: "个人独立接散单", val: 30, display: "¥36万", winner: false },
       { label: "纯平台挂靠派单", val: 18, display: "¥21万", winner: false },
     ]),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export const AA52DocumentaryStatBar: React.FC<z.infer<typeof AA52DocumentaryStatBarSchema>> = ({
@@ -155,7 +161,8 @@ export const AA52DocumentaryStatBar: React.FC<z.infer<typeof AA52DocumentaryStat
   kicker,
   title,
   bars,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const t = THEMES[theme];
 
@@ -178,7 +185,8 @@ export const AA52DocumentaryStatBar: React.FC<z.infer<typeof AA52DocumentaryStat
           <div style={{ fontSize: 46, fontWeight: 900, color: t.ink, marginBottom: 46 }}>{title}</div>
           <div style={{ display: "flex", flexDirection: "column", gap: 32 }}>
             {bars.map((b, idx) => {
-              const pct = interpolate(frame, [10, 62], [0, b.val], clamp);
+              const barStart = cueFrames?.[idx] ?? 10;
+              const pct = interpolate(frame, [barStart, barStart + 42], [0, b.val], clamp);
               const eased = 1 - Math.pow(1 - pct / 100, 3);
               return (
                 <div key={idx}>
@@ -219,6 +227,8 @@ export const AA86MultiScreenFlowSchema = z.object({
       { tag: "SCREEN 02", title: "财税合规中台", stat: "对公开票 0 阻滞" },
       { tag: "SCREEN 03", title: "SOP 交付看板", stat: "团队并发 5×" },
     ]),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export const AA86MultiScreenFlow: React.FC<z.infer<typeof AA86MultiScreenFlowSchema>> = ({
@@ -226,7 +236,8 @@ export const AA86MultiScreenFlow: React.FC<z.infer<typeof AA86MultiScreenFlowSch
   transparentBg,
   title,
   screens,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
@@ -238,7 +249,7 @@ export const AA86MultiScreenFlow: React.FC<z.infer<typeof AA86MultiScreenFlowSch
       </div>
       <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", justifyContent: "center", gap: 32, padding: "120px 64px 0" }}>
         {screens.map((sc, idx) => {
-          const sp = spring({ frame: frame - (10 + idx * 14), fps, config: { damping: 14, stiffness: 140 } });
+          const sp = spring({ frame: frame - (cueFrames?.[idx] ?? (10 + idx * 14)), fps, config: { damping: 14, stiffness: 140 } });
           return (
             <div
               key={idx}

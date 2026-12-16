@@ -22,6 +22,8 @@ export const AA05Coverflow3DStageSchema = z.object({
       { step: "STAGE 02", title: "组织企业化", subtitle: "SOP 交付与团队标准化", highlight: "可复制产能" },
       { step: "STAGE 03", title: "财税合规化", subtitle: "主体搭建与风控护城河", highlight: "安心规模增长" },
     ]),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export type AA05Coverflow3DStageProps = z.infer<typeof AA05Coverflow3DStageSchema>;
@@ -31,14 +33,15 @@ export const AA05Coverflow3DStage: React.FC<AA05Coverflow3DStageProps> = ({
   transparentBg,
   eyebrow,
   cards,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
 
   // 0 -> 1 -> 2 丝滑切换焦点
-  const step1 = spring({ frame: frame - 32, fps, config: { damping: 16, stiffness: 110 } });
-  const step2 = spring({ frame: frame - 68, fps, config: { damping: 16, stiffness: 110 } });
+  const step1 = spring({ frame: frame - (cueFrames?.[1] ?? 32), fps, config: { damping: 16, stiffness: 110 } });
+  const step2 = spring({ frame: frame - (cueFrames?.[2] ?? 68), fps, config: { damping: 16, stiffness: 110 } });
   const activePos = step1 + step2; // 0 .. 2
   const activeIndex = Math.round(activePos);
 

@@ -11,6 +11,8 @@ export const AA22PhoneLandscapeDashSchema = z.object({
   bars: z.array(z.number()).default([38, 52, 61, 74, 88, 96]),
   metricBig: z.string().default("99.4%"),
   metricSub: z.string().default("全链路合规交付达标率"),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export type AA22PhoneLandscapeDashProps = z.infer<typeof AA22PhoneLandscapeDashSchema>;
@@ -22,7 +24,8 @@ export const AA22PhoneLandscapeDash: React.FC<AA22PhoneLandscapeDashProps> = ({
   bars,
   metricBig,
   metricSub,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
@@ -103,7 +106,7 @@ export const AA22PhoneLandscapeDash: React.FC<AA22PhoneLandscapeDashProps> = ({
               }}
             >
               {bars.map((val, idx) => {
-                const hPct = interpolate(frame, [24 + idx * 6, 48 + idx * 6], [0, val], clamp);
+                const hPct = interpolate(frame, [(cueFrames?.[idx] ?? (24 + idx * 6)), (cueFrames?.[idx] ?? (24 + idx * 6)) + 24], [0, val], clamp);
                 return (
                   <div
                     key={idx}

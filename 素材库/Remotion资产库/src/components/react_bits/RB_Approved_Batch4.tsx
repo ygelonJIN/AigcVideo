@@ -187,16 +187,18 @@ export const RB115LatticeLoaderSchema = z.object({
   ...Base,
   transparentBg: z.boolean().default(true),
   label: z.string().default("AI 全网匹配采购决策人中..."),
+  cueFrames: z.array(z.number()).optional(),
 });
 export const RB115LatticeLoader: React.FC<z.infer<typeof RB115LatticeLoaderSchema>> = ({
   theme,
   transparentBg,
   label,
+  cueFrames,
 }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
-  const pop = spring({ frame, fps, config: { damping: 14, stiffness: 140 } });
+  const pop = spring({ frame: Math.max(0, frame - (cueFrames?.[0] ?? 0)), fps, config: { damping: 14, stiffness: 140 } });
   const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",

@@ -24,12 +24,15 @@ export const RB53StaggeredMenuSchema = z.object({
   ...Base,
   transparentBg: z.boolean().default(false),
   items: z.array(z.string()).default(["01 / 打破信息差", "02 / 锁死决策人", "03 / 合规拿大单"]),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 export const RB53StaggeredMenu: React.FC<z.infer<typeof RB53StaggeredMenuSchema>> = ({
   theme,
   transparentBg,
   items,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
@@ -58,7 +61,7 @@ export const RB53StaggeredMenu: React.FC<z.infer<typeof RB53StaggeredMenuSchema>
       <AbsoluteFill style={{ justifyContent: "center", padding: "0 96px", gap: 44 }}>
         {items.map((it, i) => {
           const sp = spring({
-            frame: frame - (12 + i * 9),
+            frame: frame - (cueFrames?.[i] ?? (12 + i * 9)),
             fps,
             config: { damping: 14, stiffness: 140 },
           });

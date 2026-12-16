@@ -11,6 +11,8 @@ export const AA07ModeSwitchCardMorphSchema = z.object({
   modeBLabel: z.string().default("企业全包模式"),
   modeAItems: z.array(z.string()).default(["私账收款风险高", "大客户无法开发票", "停工就没有收入"]),
   modeBItems: z.array(z.string()).default(["正规对公财税合规", "品牌官网与资质齐全", "标准团队稳定交付"]),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export type AA07ModeSwitchCardMorphProps = z.infer<typeof AA07ModeSwitchCardMorphSchema>;
@@ -22,14 +24,15 @@ export const AA07ModeSwitchCardMorph: React.FC<AA07ModeSwitchCardMorphProps> = (
   modeBLabel,
   modeAItems,
   modeBItems,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
 
   // 第 45 帧触发模式切换
   const switchSp = spring({
-    frame: frame - 45,
+    frame: frame - (cueFrames?.[1] ?? cueFrames?.[0] ?? 45),
     fps,
     config: { damping: 14, stiffness: 120 },
   });

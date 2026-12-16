@@ -12,6 +12,8 @@ export const TM31ChatHeadsChainSchema = z.object({
   eyebrow: z.string().default("SPRING CHAIN"),
   title: z.string().default("五步企业化节点弹性联动"),
   nodes: z.array(z.string()).default(["手艺", "定价", "SOP", "证照", "公户"]),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 export const TM31ChatHeadsChain: React.FC<z.infer<typeof TM31ChatHeadsChainSchema>> = ({
   theme,
@@ -19,7 +21,8 @@ export const TM31ChatHeadsChain: React.FC<z.infer<typeof TM31ChatHeadsChainSchem
   eyebrow,
   title,
   nodes,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
@@ -36,8 +39,8 @@ export const TM31ChatHeadsChain: React.FC<z.infer<typeof TM31ChatHeadsChainSchem
         })}
       >
         {nodes.map((n, i) => {
-          const sp = spring({ frame: frame - i * 7, fps, config: { damping: 9, stiffness: 130 } });
-          const waveY = Math.sin((frame - i * 5) * 0.14) * 18;
+          const sp = spring({ frame: frame - (cueFrames?.[i] ?? (i * 7)), fps, config: { damping: 9, stiffness: 130 } });
+          const waveY = Math.sin((frame - (cueFrames?.[i] ?? (i * 5))) * 0.14) * 18;
           return (
             <div
               key={i}
@@ -74,18 +77,21 @@ export const TM57ElasticBarComparisonSchema = z.object({
   ...BaseJack,
   eyebrow: z.string().default("ELASTIC COMPARE"),
   title: z.string().default("标准化前后的可复制能力"),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 export const TM57ElasticBarComparison: React.FC<z.infer<typeof TM57ElasticBarComparisonSchema>> = ({
   theme,
   transparentBg,
   eyebrow,
   title,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
-  const sp1 = spring({ frame: frame - 8, fps, config: { damping: 10, stiffness: 110 } });
-  const sp2 = spring({ frame: frame - 20, fps, config: { damping: 10, stiffness: 110 } });
+  const sp1 = spring({ frame: frame - (cueFrames?.[0] ?? 8), fps, config: { damping: 10, stiffness: 110 } });
+  const sp2 = spring({ frame: frame - (cueFrames?.[1] ?? 20), fps, config: { damping: 10, stiffness: 110 } });
   return (
     <TmStage theme={theme} transparentBg={transparentBg} eyebrow={eyebrow} title={title}>
       <div

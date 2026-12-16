@@ -32,6 +32,8 @@ export const MagicIPhoneShowcaseSchema = z.object({
       { from: "me", text: "Sent! Sample box can ship tomorrow via DHL." },
     ]),
   caption: z.string().default("绕过前台 · 直接和采购本人聊"),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export type MagicIPhoneShowcaseProps = z.infer<typeof MagicIPhoneShowcaseSchema>;
@@ -43,7 +45,8 @@ export const MagicIPhoneShowcase: React.FC<MagicIPhoneShowcaseProps> = ({
   contactStatus,
   messages,
   caption,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
@@ -162,7 +165,7 @@ export const MagicIPhoneShowcase: React.FC<MagicIPhoneShowcaseProps> = ({
           >
             {messages.map((m, idx) => {
               const mp = spring({
-                frame: frame - (10 + idx * 18),
+                frame: frame - (cueFrames?.[idx] ?? (10 + idx * 18)),
                 fps,
                 config: { damping: 14, stiffness: 150 },
               });

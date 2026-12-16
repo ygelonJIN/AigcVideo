@@ -16,6 +16,8 @@ export const AA21PhoneChatStampDramaSchema = z.object({
       { fromSelf: false, text: "太稳了！今天下午发合同，明天安排首付款。" },
     ]),
   stampLabel: z.string().default("已签单成交"),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export type AA21PhoneChatStampDramaProps = z.infer<typeof AA21PhoneChatStampDramaSchema>;
@@ -26,7 +28,8 @@ export const AA21PhoneChatStampDrama: React.FC<AA21PhoneChatStampDramaProps> = (
   contactName,
   messages,
   stampLabel,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
@@ -84,7 +87,7 @@ export const AA21PhoneChatStampDrama: React.FC<AA21PhoneChatStampDramaProps> = (
           {/* 聊天气泡区 */}
           <div style={{ flex: 1, padding: "40px 32px", display: "flex", flexDirection: "column", gap: 28 }}>
             {messages.map((m, idx) => {
-              const start = 10 + idx * 20;
+              const start = cueFrames?.[idx] ?? (10 + idx * 20);
               const sp = spring({
                 frame: frame - start,
                 fps,

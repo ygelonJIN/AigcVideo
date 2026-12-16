@@ -35,13 +35,16 @@ export const GL03CardDealFanSchema = z.object({
     { code: "02", name: "企业架构", desc: "标准化交付SOP" },
     { code: "03", name: "合规兜底", desc: "财税主体与合同" },
   ]),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 export const GL03CardDealFan: React.FC<z.infer<typeof GL03CardDealFanSchema>> = ({
   theme,
   transparentBg,
   title,
   cards,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
@@ -52,7 +55,7 @@ export const GL03CardDealFan: React.FC<z.infer<typeof GL03CardDealFanSchema>> = 
       <div style={{ fontSize: 48, fontWeight: 900, color: "#F8FAFC", textShadow: "0 4px 18px rgba(0,0,0,0.85)", marginBottom: 42, textAlign: "center" }}>{title}</div>
       <div style={{ display: "flex", gap: 20, width: "100%", justifyContent: "center" }}>
         {cards.map((c, i) => {
-          const sp = spring({ frame: frame - (4 + i * 10), fps, config: { damping: 13, stiffness: 115 } });
+          const sp = spring({ frame: frame - (cueFrames?.[i] ?? (4 + i * 10)), fps, config: { damping: 13, stiffness: 115 } });
           const y = interpolate(sp, [0, 1], [520, 0]);
           const rot = interpolate(sp, [0, 1], [24 - i * 8, (i - 1) * 3]);
           return (
@@ -79,13 +82,16 @@ export const GL04AccordionFoldRevealSchema = z.object({
     { label: "交付人效", val: "+140%", sub: "SOP 标准化去人治" },
     { label: "综合税负", val: "降至 6%", sub: "合规专票对公结算" },
   ]),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 export const GL04AccordionFoldReveal: React.FC<z.infer<typeof GL04AccordionFoldRevealSchema>> = ({
   theme,
   transparentBg,
   title,
   panels,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
@@ -96,7 +102,7 @@ export const GL04AccordionFoldReveal: React.FC<z.infer<typeof GL04AccordionFoldR
       <div style={{ fontSize: 48, fontWeight: 900, color: "#F8FAFC", textShadow: "0 4px 18px rgba(0,0,0,0.85)", marginBottom: 38 }}>{title}</div>
       <div style={{ width: "100%", display: "flex", flexDirection: "column", gap: 18 }}>
         {panels.map((p, i) => {
-          const unfold = spring({ frame: frame - (4 + i * 10), fps, config: { damping: 14, stiffness: 110 } });
+          const unfold = spring({ frame: frame - (cueFrames?.[i] ?? (4 + i * 10)), fps, config: { damping: 14, stiffness: 110 } });
           const rx = interpolate(unfold, [0, 1], [-88, 0]);
           return (
             <div key={i} style={{ padding: "34px 38px", borderRadius: t.radiusCard, backgroundColor: t.surface, border: `${t.borderWidth}px solid ${t.borderStrong}`, boxShadow: t.cardShadow, display: "flex", justifyContent: "space-between", alignItems: "center", transformOrigin: "top center", transform: `rotateX(${rx}deg)`, opacity: unfold }}>
@@ -121,12 +127,15 @@ export const GL06ComicPanelsGridSchema = z.object({
     { tag: "破局", title: "打包成企业服务\n按年度/项目签" },
     { tag: "结果", title: "单客产值翻3倍\n合规拿大单" },
   ]),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 export const GL06ComicPanelsGrid: React.FC<z.infer<typeof GL06ComicPanelsGridSchema>> = ({
   theme,
   transparentBg,
   panels,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
@@ -136,7 +145,7 @@ export const GL06ComicPanelsGrid: React.FC<z.infer<typeof GL06ComicPanelsGridSch
     <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, padding: "0 48px", opacity: transparentBg ? exit : 1 }}>
       <div style={{ width: "100%", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 20 }}>
         {panels.map((p, i) => {
-          const sp = spring({ frame: frame - (4 + i * 11), fps, config: { damping: 14, stiffness: 130 } });
+          const sp = spring({ frame: frame - (cueFrames?.[i] ?? (4 + i * 11)), fps, config: { damping: 14, stiffness: 130 } });
           const isWide = i === 2;
           return (
             <div key={i} style={{ gridColumn: isWide ? "1 / span 2" : "auto", padding: "38px 34px", borderRadius: t.radiusCard, backgroundColor: isWide ? t.accent : t.surface, border: `${t.borderWidth * 1.5}px solid ${isWide ? t.accentSecondary : t.borderStrong}`, boxShadow: t.cardShadow, color: isWide ? "#FFFFFF" : t.ink, transform: `translateY(${interpolate(sp, [0, 1], [60, 0])}px) scale(${0.88 + sp * 0.12})`, opacity: sp }}>
@@ -453,13 +462,16 @@ export const GL26OglHelixChainSchema = z.object({
     { left: "私域精准获客", right: "对公收款专票" },
     { left: "大客户年度复购", right: "知识产权保护" },
   ]),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 export const GL26OglHelixChain: React.FC<z.infer<typeof GL26OglHelixChainSchema>> = ({
   theme,
   transparentBg,
   title,
   pairs,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
@@ -470,7 +482,7 @@ export const GL26OglHelixChain: React.FC<z.infer<typeof GL26OglHelixChainSchema>
       <div style={{ fontSize: 42, fontWeight: 900, color: "#F8FAFC", textShadow: "0 4px 18px rgba(0,0,0,0.85)", marginBottom: 42, textAlign: "center" }}>{title}</div>
       <div style={{ width: "100%", display: "flex", flexDirection: "column", gap: 30 }}>
         {pairs.map((pr, i) => {
-          const sp = spring({ frame: frame - (4 + i * 10), fps, config: { damping: 14, stiffness: 120 } });
+          const sp = spring({ frame: frame - (cueFrames?.[i] ?? (4 + i * 10)), fps, config: { damping: 14, stiffness: 120 } });
           const sway = Math.sin(frame * 0.08 + i * 1.4) * 18;
           return (
             <div key={i} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", opacity: sp, transform: `scale(${0.86 + sp * 0.14})` }}>
@@ -490,13 +502,16 @@ export const GL27OglFlowmapRibbonSchema = z.object({
   ...BaseEditorial,
   title: z.string().default("从个体手艺到品牌公司的 3 级跳"),
   nodes: z.array(z.string()).default(["第1月 · 定盘", "第2月 · 接大单", "第3月 · 团队化"]),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 export const GL27OglFlowmapRibbon: React.FC<z.infer<typeof GL27OglFlowmapRibbonSchema>> = ({
   theme,
   transparentBg,
   title,
   nodes,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
@@ -514,7 +529,7 @@ export const GL27OglFlowmapRibbon: React.FC<z.infer<typeof GL27OglFlowmapRibbonS
             { x: 430, y: 160, label: nodes[1] },
             { x: 810, y: 60, label: nodes[2] },
           ].map((pt, i) => {
-            const np = spring({ frame: frame - (10 + i * 12), fps, config: { damping: 14, stiffness: 130 } });
+            const np = spring({ frame: frame - (cueFrames?.[i] ?? (10 + i * 12)), fps, config: { damping: 14, stiffness: 130 } });
             return (
               <g key={i} opacity={np}>
                 <circle cx={pt.x} cy={pt.y} r="18" fill={t.success} stroke="#FFFFFF" strokeWidth="4" />

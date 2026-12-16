@@ -10,6 +10,7 @@ import { PixiLottieFolder } from "./folders/PixiLottieFolder";
 import { OverlayStudioFolder } from "./folders/OverlayStudioFolder";
 import { VisualChartsFolder } from "./folders/VisualChartsFolder";
 import { ProCommercialFolder } from "./folders/ProCommercialFolder";
+import { FredTalkProFolder } from "./folders/FredTalkProFolder";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -26,6 +27,7 @@ export const RemotionRoot: React.FC = () => {
       <OverlayStudioFolder />
       <VisualChartsFolder />
       <ProCommercialFolder />
+      <FredTalkProFolder />
     </>
   );
 };

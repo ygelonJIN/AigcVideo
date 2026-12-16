@@ -98,6 +98,8 @@ export const AA126IsometricStackCardsSchema = z.object({
   transparentBg: z.boolean().default(true),
   title: z.string().default("四层立体企业化架构"),
   layers: z.array(z.string()).default(["顶层：高溢价品牌获客", "中层：标准 SOP 团队交付", "风控：合同与财税合规", "底座：正规企业主体公户"]),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export const AA126IsometricStackCards: React.FC<z.infer<typeof AA126IsometricStackCardsSchema>> = ({
@@ -105,7 +107,8 @@ export const AA126IsometricStackCards: React.FC<z.infer<typeof AA126IsometricSta
   transparentBg,
   title,
   layers,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
@@ -117,7 +120,7 @@ export const AA126IsometricStackCards: React.FC<z.infer<typeof AA126IsometricSta
       </div>
       <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", perspective: 1400, paddingTop: 120 }}>
         {layers.map((lb, idx) => {
-          const sp = spring({ frame: frame - ((3 - idx) * 12 + 8), fps, config: { damping: 14, stiffness: 135 } });
+          const sp = spring({ frame: frame - (cueFrames?.[idx] ?? ((3 - idx) * 12 + 8)), fps, config: { damping: 14, stiffness: 135 } });
           const isTop = idx === 0;
           return (
             <div
@@ -218,6 +221,8 @@ export const AA135KnowledgeGraphClusterSchema = z.object({
   transparentBg: z.boolean().default(true),
   title: z.string().default("三大核心支柱联动图谱"),
   hubs: z.array(z.string()).default(["商业化", "企业化", "合规化"]),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export const AA135KnowledgeGraphCluster: React.FC<z.infer<typeof AA135KnowledgeGraphClusterSchema>> = ({
@@ -225,7 +230,8 @@ export const AA135KnowledgeGraphCluster: React.FC<z.infer<typeof AA135KnowledgeG
   transparentBg,
   title,
   hubs,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
@@ -244,7 +250,7 @@ export const AA135KnowledgeGraphCluster: React.FC<z.infer<typeof AA135KnowledgeG
         <polygon points="540,660 270,1120 810,1120" fill={t.accent} fillOpacity={0.1} stroke={t.accent} strokeWidth={5} strokeDasharray="12 10" strokeDashoffset={-frame * 2} />
       </svg>
       {hubs.slice(0, 3).map((lb, idx) => {
-        const sp = spring({ frame: frame - (8 + idx * 14), fps, config: { damping: 13, stiffness: 160 } });
+        const sp = spring({ frame: frame - (cueFrames?.[idx] ?? (8 + idx * 14)), fps, config: { damping: 13, stiffness: 160 } });
         return (
           <div
             key={idx}
@@ -359,6 +365,8 @@ export const AA164MindMapBranchGrowSchema = z.object({
   transparentBg: z.boolean().default(true),
   root: z.string().default("一站式全包"),
   branches: z.array(z.string()).default(["定位与高价产品包装", "正规主体与公户财税", "标准团队与 SOP 交付"]),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export const AA164MindMapBranchGrow: React.FC<z.infer<typeof AA164MindMapBranchGrowSchema>> = ({
@@ -366,7 +374,8 @@ export const AA164MindMapBranchGrow: React.FC<z.infer<typeof AA164MindMapBranchG
   transparentBg,
   root,
   branches,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
@@ -385,7 +394,7 @@ export const AA164MindMapBranchGrow: React.FC<z.infer<typeof AA164MindMapBranchG
       </div>
 
       {[680, 960, 1240].map((y, idx) => {
-        const sp = spring({ frame: frame - (24 + idx * 12), fps, config: { damping: 14, stiffness: 165 } });
+        const sp = spring({ frame: frame - (cueFrames?.[idx] ?? (24 + idx * 12)), fps, config: { damping: 14, stiffness: 165 } });
         return (
           <div key={idx} style={{ position: "absolute", left: 520, right: 60, top: y, transform: `translateY(-50%) scale(${sp})`, padding: "34px 32px", borderRadius: t.radiusCard, background: t.surface, border: `${t.borderWidth}px solid ${t.borderStrong}`, fontSize: 32, fontWeight: 900, color: t.ink, boxShadow: t.cardShadow }}>
             {branches[idx]}

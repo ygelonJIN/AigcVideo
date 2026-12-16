@@ -16,6 +16,8 @@ export const AA16EvidenceCorkboardSchema = z.object({
       { code: "CLUE C", title: "报价缺少背书", detail: "被迫陷入低价内卷" },
       { code: "TRUTH", title: "缺企业化底座", detail: "合规+SOP 一次性破局" },
     ]),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export type AA16EvidenceCorkboardProps = z.infer<typeof AA16EvidenceCorkboardSchema>;
@@ -25,7 +27,8 @@ export const AA16EvidenceCorkboard: React.FC<AA16EvidenceCorkboardProps> = ({
   transparentBg,
   caseTitle,
   clues,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
@@ -104,7 +107,7 @@ export const AA16EvidenceCorkboard: React.FC<AA16EvidenceCorkboardProps> = ({
         const pos = cardCoords[idx];
         const isTruth = idx === 3;
         const sp = spring({
-          frame: frame - (8 + idx * 18),
+          frame: frame - (cueFrames?.[idx] ?? (8 + idx * 18)),
           fps,
           config: { damping: 12, stiffness: 180 },
         });

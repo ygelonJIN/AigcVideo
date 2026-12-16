@@ -46,6 +46,8 @@ export const AA01StackedDataDeckSchema = z.object({
         barPct: 94,
       },
     ]),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export type AA01StackedDataDeckProps = z.infer<typeof AA01StackedDataDeckSchema>;
@@ -56,7 +58,8 @@ export const AA01StackedDataDeck: React.FC<AA01StackedDataDeckProps> = ({
   eyebrow,
   headline,
   cards,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
@@ -114,8 +117,8 @@ export const AA01StackedDataDeck: React.FC<AA01StackedDataDeckProps> = ({
         }}
       >
         {cards.map((card, i) => {
-          const enterStart = 10 + i * stepFrames;
-          const stackStart = enterStart + stepFrames;
+          const enterStart = cueFrames?.[i] ?? (10 + i * stepFrames);
+          const stackStart = cueFrames?.[i + 1] ?? (enterStart + stepFrames);
 
           const enterSp = spring({
             frame: frame - enterStart,

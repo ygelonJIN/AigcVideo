@@ -12,6 +12,7 @@ export const AA14NewspaperHeadlineSlamSchema = z.object({
   headline: z.string().default("90%手艺人卡死在\n个人接单天花板"),
   statValue: z.string().default("3.8×"),
   statCaption: z.string().default("企业化转型后平均客单提升"),
+  cueFrames: z.array(z.number()).optional(),
   stampText: z.string().default("深度实证"),
 });
 
@@ -26,6 +27,7 @@ export const AA14NewspaperHeadlineSlam: React.FC<AA14NewspaperHeadlineSlamProps>
   statValue,
   statCaption,
   stampText,
+  cueFrames,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -37,13 +39,13 @@ export const AA14NewspaperHeadlineSlam: React.FC<AA14NewspaperHeadlineSlamProps>
   const rot = interpolate(slamSp, [0, 1], [-28, -2.5]);
 
   // 印章重重盖下
-  const stampSp = spring({ frame: frame - 36, fps, config: { damping: 10, stiffness: 240 } });
+  const stampSp = spring({ frame: frame - (cueFrames?.[0] ?? 36), fps, config: { damping: 10, stiffness: 240 } });
   const stampScale = interpolate(stampSp, [0, 1], [2.8, 1]);
   const stampOpacity = interpolate(frame, [35, 39], [0, 1], clamp);
 
   // 盖章震动
   const shake =
-    frame >= 38 && frame <= 46 ? Math.sin((frame - 38) * 2.4) * (46 - frame) * 1.6 : 0;
+    frame >= 38 && frame <= 46 ? Math.sin((frame - (cueFrames?.[1] ?? 38)) * 2.4) * (46 - frame) * 1.6 : 0;
 
   return (
     <StageShell theme={theme} transparentBg={transparentBg}>

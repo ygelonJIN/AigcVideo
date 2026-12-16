@@ -3,7 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <title>tpl_subtitles - 精品流动态花字字幕（公共 SubtitleEngine + style_H Token）</title>
-<link rel="stylesheet" href="./style_H/tokens.css" />
+<script>
+  (function () {
+    var cfg = window.__TEMPLATE_CONFIG__ || {};
+    var href = cfg.tokenStyle === "jack" ? "./jack_fast/tokens.css" : "./style_H/tokens.css";
+    document.write('<link id="tokenLink" rel="stylesheet" href="' + href + '" />');
+  })();
+</script>
 <script src="./engine/subtitle_engine.js"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -73,6 +79,9 @@
 
   };
   const raw = window.__TEMPLATE_CONFIG__ || {};
+  if (raw.subZoneTop !== undefined && raw.subZoneTop !== null) {
+    document.documentElement.style.setProperty("--sub-zone-top", Number(raw.subZoneTop) + "px");
+  }
   const cues = raw.cues || DEMO.cues;
   const theme = raw.theme || {};
   const scrim = theme.scrimBottom !== undefined ? !!theme.scrimBottom : !raw.theme;

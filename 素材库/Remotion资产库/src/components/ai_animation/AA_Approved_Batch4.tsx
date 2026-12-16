@@ -16,6 +16,8 @@ export const AA91ParallaxWindowStackSchema = z.object({
       { app: "合规风控台", title: "对公合同与专票审核", metric: "100%", delta: "0 风险" },
       { app: "营收驾驶舱", title: "本月累计签约流水", metric: "¥128万", delta: "+210%" },
     ]),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export const AA91ParallaxWindowStack: React.FC<z.infer<typeof AA91ParallaxWindowStackSchema>> = ({
@@ -23,7 +25,8 @@ export const AA91ParallaxWindowStack: React.FC<z.infer<typeof AA91ParallaxWindow
   transparentBg,
   eyebrow,
   windows,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
@@ -35,7 +38,7 @@ export const AA91ParallaxWindowStack: React.FC<z.infer<typeof AA91ParallaxWindow
       </div>
       <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", perspective: 1400, padding: "80px 56px 0" }}>
         {windows.map((w, idx) => {
-          const sp = spring({ frame: frame - (8 + idx * 14), fps, config: { damping: 15, stiffness: 130 } });
+          const sp = spring({ frame: frame - (cueFrames?.[idx] ?? (8 + idx * 14)), fps, config: { damping: 15, stiffness: 130 } });
           const isFront = idx === windows.length - 1;
           const tx = (idx - 1) * 34;
           const ty = interpolate(sp, [0, 1], [140, 0]);
@@ -88,6 +91,8 @@ export const AA104PromptToOutputCardSchema = z.object({
   transparentBg: z.boolean().default(true),
   promptText: z.string().default("我想把个人手艺升级成正规高客单企业"),
   outputs: z.array(z.string()).default(["01 企业主体 + 对公财税全包", "02 高溢价产品矩阵与官网背书", "03 标准化 SOP 交付与合同风控"]),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export const AA104PromptToOutputCard: React.FC<z.infer<typeof AA104PromptToOutputCardSchema>> = ({
@@ -95,7 +100,8 @@ export const AA104PromptToOutputCard: React.FC<z.infer<typeof AA104PromptToOutpu
   transparentBg,
   promptText,
   outputs,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
@@ -116,7 +122,7 @@ export const AA104PromptToOutputCard: React.FC<z.infer<typeof AA104PromptToOutpu
           <div style={{ fontFamily: FONT_MONO, fontSize: 20, color: t.success, fontWeight: 900, marginBottom: 24 }}>OUTPUT // 定制交付蓝图</div>
           <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
             {outputs.map((out, idx) => {
-              const sp = spring({ frame: frame - (32 + idx * 12), fps, config: { damping: 14, stiffness: 160 } });
+              const sp = spring({ frame: frame - (cueFrames?.[idx] ?? (32 + idx * 12)), fps, config: { damping: 14, stiffness: 160 } });
               return (
                 <div key={idx} style={{ padding: "26px 28px", borderRadius: t.radiusInner, background: t.surfaceSub, fontSize: 30, fontWeight: 800, color: t.ink, opacity: sp, transform: `translateY(${interpolate(sp, [0, 1], [30, 0])}px)` }}>
                   {out}
@@ -228,6 +234,8 @@ export const AA115ChecklistCompareProSchema = z.object({
       { dim: "标准团队 SLA 兜底交付", solo: false, corp: true },
       { dim: "承接 20 万以上年度框架", solo: false, corp: true },
     ]),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export const AA115ChecklistComparePro: React.FC<z.infer<typeof AA115ChecklistCompareProSchema>> = ({
@@ -235,7 +243,8 @@ export const AA115ChecklistComparePro: React.FC<z.infer<typeof AA115ChecklistCom
   transparentBg,
   title,
   rows,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
@@ -252,7 +261,7 @@ export const AA115ChecklistComparePro: React.FC<z.infer<typeof AA115ChecklistCom
           </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             {rows.map((r, idx) => {
-              const sp = spring({ frame: frame - (10 + idx * 12), fps, config: { damping: 14, stiffness: 160 } });
+              const sp = spring({ frame: frame - (cueFrames?.[idx] ?? (10 + idx * 12)), fps, config: { damping: 14, stiffness: 160 } });
               return (
                 <div key={idx} style={{ display: "grid", gridTemplateColumns: "1fr 140px 160px", gap: 16, padding: "28px 0", borderBottom: `1px solid ${t.border}`, alignItems: "center", opacity: sp }}>
                   <span style={{ fontSize: 28, fontWeight: 800, color: t.ink }}>{r.dim}</span>
@@ -274,6 +283,8 @@ export const AA119SecurityShieldCheckSchema = z.object({
   transparentBg: z.boolean().default(true),
   title: z.string().default("四重企业合规安全盾"),
   checks: z.array(z.string()).default(["工商主体合法合规", "公私账彻底隔离", "专票税务全流程", "法务合同兜底"]),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export const AA119SecurityShieldCheck: React.FC<z.infer<typeof AA119SecurityShieldCheckSchema>> = ({
@@ -281,7 +292,8 @@ export const AA119SecurityShieldCheck: React.FC<z.infer<typeof AA119SecurityShie
   transparentBg,
   title,
   checks,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
@@ -297,7 +309,7 @@ export const AA119SecurityShieldCheck: React.FC<z.infer<typeof AA119SecurityShie
         <div style={{ fontSize: 50, fontWeight: 900, color: "#F8FAFC", textShadow: "0 4px 18px rgba(0, 0, 0, 0.85)", marginBottom: 38 }}>{title}</div>
         <div style={{ width: "100%", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 22 }}>
           {checks.map((ck, idx) => {
-            const sp = spring({ frame: frame - (16 + idx * 10), fps, config: { damping: 14, stiffness: 170 } });
+            const sp = spring({ frame: frame - (cueFrames?.[idx] ?? (16 + idx * 10)), fps, config: { damping: 14, stiffness: 170 } });
             return (
               <div key={idx} style={{ padding: "28px 26px", borderRadius: t.radiusCard, background: t.surface, border: `${t.borderWidth}px solid ${t.success}`, fontSize: 28, fontWeight: 900, color: t.ink, opacity: sp, transform: `translateY(${interpolate(sp, [0, 1], [30, 0])}px)` }}>
                 ✓ {ck}

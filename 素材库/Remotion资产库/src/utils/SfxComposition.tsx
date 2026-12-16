@@ -6,6 +6,8 @@ export interface SfxEvent {
   frame: number;
   sfx: string;
   volume?: number;
+  cueIndex?: number;
+  cueOffset?: number;
 }
 
 interface SfxEntry {
@@ -61,9 +63,18 @@ export const SfxComposition: React.FC<SfxCompositionProps> = ({
           <Comp {...props} />
           {env.isStudio &&
             events
-              .filter((ev) => ev.frame >= 0 && ev.frame < durationInFrames)
+              .map((ev) => {
+                const resolvedFrame =
+                  Array.isArray(props?.cueFrames) &&
+                  typeof ev.cueIndex === "number" &&
+                  props.cueFrames[ev.cueIndex] != null
+                    ? Number(props.cueFrames[ev.cueIndex]) + (ev.cueOffset ?? 0)
+                    : ev.frame;
+                return { ...ev, resolvedFrame };
+              })
+              .filter((ev) => ev.resolvedFrame >= 0 && ev.resolvedFrame < durationInFrames)
               .map((ev, idx) => (
-                <Sequence key={`${ev.frame}-${idx}`} from={ev.frame} layout="none">
+                <Sequence key={`${ev.resolvedFrame}-${idx}`} from={Math.round(ev.resolvedFrame)} layout="none">
                   <Audio
                     src={staticFile(`sfx/${ev.sfx}`)}
                     volume={ev.volume ?? 0.75}

@@ -44,10 +44,13 @@ export const VGEntityRelationWebSchema = z.object({
   ...vgBase,
   centerLabel: z.string().default("一站式全包"),
   nodes: z.array(z.string()).default(["商业定位", "企业架构", "财税合规", "增长交付"]),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 export const VGEntityRelationWeb: React.FC<z.infer<typeof VGEntityRelationWebSchema>> = ({
   theme, transparentBg, centerLabel, nodes,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
@@ -64,7 +67,7 @@ export const VGEntityRelationWeb: React.FC<z.infer<typeof VGEntityRelationWebSch
       <div style={{ ...vgBox(t), height: 480, position: "relative" }}>
         <svg width="936" height="480" style={{ position: "absolute", inset: 0 }}>
           {nodes.slice(0, 4).map((_, i) => {
-            const p = spring({ frame: Math.max(0, frame - i * 8), fps, config: { damping: 14, stiffness: 120 } });
+            const p = spring({ frame: Math.max(0, frame - (cueFrames?.[i] ?? (i * 8))), fps, config: { damping: 14, stiffness: 120 } });
             const pt = coords[i];
             return <line key={i} x1={cx} y1={cy} x2={interpolate(p, [0, 1], [cx, pt.x])} y2={interpolate(p, [0, 1], [cy, pt.y])} stroke={t.accent} strokeWidth="5" strokeDasharray="8 6" />;
           })}
@@ -73,7 +76,7 @@ export const VGEntityRelationWeb: React.FC<z.infer<typeof VGEntityRelationWebSch
           {centerLabel}
         </div>
         {nodes.slice(0, 4).map((nd, i) => {
-          const p = spring({ frame: Math.max(0, frame - 8 - i * 8), fps, config: { damping: 12, stiffness: 140 } });
+          const p = spring({ frame: Math.max(0, frame - (cueFrames?.[i] ?? (8 + i * 8))), fps, config: { damping: 12, stiffness: 140 } });
           const pt = coords[i];
           return (
             <div key={i} style={{ position: "absolute", left: pt.x - 100, top: pt.y - 36, width: 200, height: 72, borderRadius: t.radiusInner, backgroundColor: t.surfaceDark, border: `2px solid ${t.accent}`, color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 23, fontWeight: 800, transform: `scale(${p})` }}>

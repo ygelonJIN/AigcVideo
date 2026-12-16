@@ -68,6 +68,8 @@ export const GS17EditorialAuditStampSchema = z.object({
   title: z.string().default("企业合规体检报告"),
   items: z.array(z.string()).default(["主体股权架构清晰", "对公收款渠道正规", "标准交付合同齐备"]),
   stampWord: z.string().default("合规过审"),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 export const GS17EditorialAuditStamp: React.FC<z.infer<typeof GS17EditorialAuditStampSchema>> = ({
   theme,
@@ -75,7 +77,8 @@ export const GS17EditorialAuditStamp: React.FC<z.infer<typeof GS17EditorialAudit
   title,
   items,
   stampWord,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
@@ -88,7 +91,7 @@ export const GS17EditorialAuditStamp: React.FC<z.infer<typeof GS17EditorialAudit
         <div style={{ fontSize: 48, fontWeight: 900, marginBottom: 34, borderBottom: `3px solid ${t.paperInk}`, paddingBottom: 18 }}>{title}</div>
         <div style={{ display: "flex", flexDirection: "column", gap: 26 }}>
           {items.map((it, i) => {
-            const chk = spring({ frame: frame - (8 + i * 8), fps, config: { damping: 14, stiffness: 150 } });
+            const chk = spring({ frame: frame - (cueFrames?.[i] ?? (8 + i * 8)), fps, config: { damping: 14, stiffness: 150 } });
             return (
               <div key={i} style={{ display: "flex", alignItems: "center", gap: 20, fontSize: 36, fontWeight: 800 }}>
                 <span style={{ color: t.success, fontSize: 42, fontWeight: 900, transform: `scale(${chk})` }}>✓</span>
@@ -110,18 +113,21 @@ export const GS26MagnifyChartPeakSchema = z.object({
   ...BaseEditorial,
   title: z.string().default("月度复购现金流走势"),
   peakVal: z.string().default("¥82.4W 峰值"),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 export const GS26MagnifyChartPeak: React.FC<z.infer<typeof GS26MagnifyChartPeakSchema>> = ({
   theme,
   transparentBg,
   title,
   peakVal,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
-  const draw = spring({ frame: frame - 4, fps, config: { damping: 18, stiffness: 70 } });
-  const pop = spring({ frame: frame - 32, fps, config: { damping: 12, stiffness: 150 } });
+  const draw = spring({ frame: frame - (cueFrames?.[0] ?? 4), fps, config: { damping: 18, stiffness: 70 } });
+  const pop = spring({ frame: frame - (cueFrames?.[1] ?? 32), fps, config: { damping: 12, stiffness: 150 } });
   const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, padding: "0 56px", opacity: transparentBg ? exit : 1 }}>

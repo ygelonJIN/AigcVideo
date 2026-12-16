@@ -72,6 +72,8 @@ export const ProTremorKpiGridSchema = z.object({
         spark: [85, 74, 62, 48, 36, 20, 14],
       },
     ]),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export const ProTremorKpiGrid: React.FC<z.infer<typeof ProTremorKpiGridSchema>> = ({
@@ -81,7 +83,8 @@ export const ProTremorKpiGrid: React.FC<z.infer<typeof ProTremorKpiGridSchema>> 
   badge,
   period,
   cards,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
@@ -120,7 +123,7 @@ export const ProTremorKpiGrid: React.FC<z.infer<typeof ProTremorKpiGridSchema>> 
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
             {cards.slice(0, 4).map((c, idx) => {
               const enter = spring({
-                frame: Math.max(0, frame - (6 + idx * 7)),
+                frame: Math.max(0, frame - (cueFrames?.[idx] ?? (6 + idx * 7))),
                 fps,
                 config: { damping: 16, stiffness: 140 },
               });
@@ -445,6 +448,8 @@ export const ProOrderFunnelDashboardSchema = z.object({
       { client: "深圳极客制造工坊", plan: "合规架构与财税托管", amount: "+¥68,000", status: "已开具专票" },
       { client: "成都青禾美学机构", plan: "商业化增长陪跑季卡", amount: "+¥45,000", status: "交付启动中" },
     ]),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export const ProOrderFunnelDashboard: React.FC<z.infer<typeof ProOrderFunnelDashboardSchema>> = ({
@@ -456,7 +461,8 @@ export const ProOrderFunnelDashboard: React.FC<z.infer<typeof ProOrderFunnelDash
   kpis,
   bars,
   feed,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
@@ -495,7 +501,7 @@ export const ProOrderFunnelDashboard: React.FC<z.infer<typeof ProOrderFunnelDash
             <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 14 }}>
               {kpis.slice(0, 3).map((k, idx) => {
                 const kp = spring({
-                  frame: Math.max(0, frame - (4 + idx * 5)),
+                  frame: Math.max(0, frame - (cueFrames?.[idx] ?? (4 + idx * 5))),
                   fps,
                   config: { damping: 16, stiffness: 150 },
                 });
@@ -563,7 +569,7 @@ export const ProOrderFunnelDashboard: React.FC<z.infer<typeof ProOrderFunnelDash
               <div style={{ fontSize: 16, fontWeight: 900, color: t.inkSecondary }}>最新对公签约与回款动态</div>
               {feed.map((f, idx) => {
                 const fp = spring({
-                  frame: Math.max(0, frame - (32 + idx * 8)),
+                  frame: Math.max(0, frame - (cueFrames?.[idx] ?? (32 + idx * 8))),
                   fps,
                   config: { damping: 16, stiffness: 150 },
                 });

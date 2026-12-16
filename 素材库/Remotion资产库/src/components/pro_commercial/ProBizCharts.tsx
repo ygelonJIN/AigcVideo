@@ -29,6 +29,8 @@ export const ProDonutBreakdownSchema = z.object({
       { label: "用工与合规滞纳风险", pct: 12, amount: "5.1万", desc: "合同缺口与社保争议" },
     ]),
   footnote: z.string().default("一站式企业化托管后，以上四项隐性成本可压缩 65% 以上"),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export const ProDonutBreakdown: React.FC<z.infer<typeof ProDonutBreakdownSchema>> = ({
@@ -40,7 +42,8 @@ export const ProDonutBreakdown: React.FC<z.infer<typeof ProDonutBreakdownSchema>
   centerLabel,
   segments,
   footnote,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
@@ -122,7 +125,7 @@ export const ProDonutBreakdown: React.FC<z.infer<typeof ProDonutBreakdownSchema>
             <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 14 }}>
               {arcs.map((a, idx) => {
                 const rowP = spring({
-                  frame: Math.max(0, frame - (14 + idx * 8)),
+                  frame: Math.max(0, frame - (cueFrames?.[idx] ?? (14 + idx * 8))),
                   fps,
                   config: { damping: 16, stiffness: 140 },
                 });
@@ -587,6 +590,8 @@ export const ProStackedCostBarSchema = z.object({
       { name: "Q4 稳扩张", profit: 44, ops: 52, waste: 4, totalLabel: "净利率 44%" },
     ]),
   callout: z.string().default("隐性损耗 30% → 4%，净利率翻 2.4 倍"),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export const ProStackedCostBar: React.FC<z.infer<typeof ProStackedCostBarSchema>> = ({
@@ -597,7 +602,8 @@ export const ProStackedCostBar: React.FC<z.infer<typeof ProStackedCostBarSchema>
   seriesLabels,
   quarters,
   callout,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
@@ -634,7 +640,7 @@ export const ProStackedCostBar: React.FC<z.infer<typeof ProStackedCostBarSchema>
             }}
           >
             {quarters.map((q, idx) => {
-              const p = interpolate(frame, [8 + idx * 8, 36 + idx * 8], [0, 1], {
+              const p = interpolate(frame, [(cueFrames?.[idx] ?? (8 + idx * 8)), (cueFrames?.[idx] ?? (8 + idx * 8)) + 28], [0, 1], {
                 extrapolateLeft: "clamp",
                 extrapolateRight: "clamp",
               });

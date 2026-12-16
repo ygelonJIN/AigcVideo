@@ -326,23 +326,50 @@ def clip_video_chain(i, c, profile, fps, label_in, label_out, parts):
 
 # 卡片自动挂自研强效多卡点音效（优先查 sfx_map.json 中的 events 多帧序列，全部使用 engine/sfx/ 自研 .wav）
 _SFX_MAP_CACHE = None
-def _default_remotion_sfx_events(comp_id, fps=30):
+def _load_sfx_map():
     global _SFX_MAP_CACHE
     if _SFX_MAP_CACHE is None:
         mp = ENGINE / "sfx_map.json"
         _SFX_MAP_CACHE = json.loads(mp.read_text(encoding="utf-8")) if mp.exists() else {}
-    hit = _SFX_MAP_CACHE.get(comp_id)
-    if isinstance(hit, dict) and hit.get("events"):
-        return [
-            {
-                "at": float(ev.get("frame", 0)) / float(fps),
+    return _SFX_MAP_CACHE
+
+def _resolve_layer_sfx_events(sfx_map, ly, fps=30):
+    cid = str(ly.get("compositionId") or ly.get("id") or "")
+    hit = sfx_map.get(cid)
+    if not isinstance(hit, dict):
+        return []
+    cue_frames = (ly.get("props") or {}).get("cueFrames")
+    if hit.get("events"):
+        out = []
+        for ev in hit["events"]:
+            ci = ev.get("cueIndex")
+            if isinstance(cue_frames, list) and ci is not None and 0 <= int(ci) < len(cue_frames):
+                fr = float(cue_frames[int(ci)]) + float(ev.get("cueOffset", 0))
+            else:
+                fr = float(ev.get("frame", 0))
+            out.append({
+                "frame": fr,
+                "at": fr / float(fps),
+                "sfx": str(ev["sfx"]),
                 "file": str(ev["sfx"]),
-                "volume": float(ev.get("volume", 0.55)),
-            }
-            for ev in hit["events"]
-        ]
-    if isinstance(hit, dict) and hit.get("sfx"):
-        return [{"at": 0.0, "file": str(hit["sfx"]), "volume": 0.55}]
+                "volume": float(ev.get("volume", 0.7)),
+            })
+        return out
+    if hit.get("sfx"):
+        return [{
+            "frame": 0.0,
+            "at": 0.0,
+            "sfx": str(hit["sfx"]),
+            "file": str(hit["sfx"]),
+            "volume": 0.55,
+        }]
+    return []
+
+def _default_remotion_sfx_events(comp_id, fps=30, ly=None):
+    sfx_map = _load_sfx_map()
+    evs = _resolve_layer_sfx_events(sfx_map, ly if ly is not None else {"compositionId": comp_id}, fps=fps)
+    if evs:
+        return evs
     return [{"at": 0.0, "file": "音效04_数字与浮层弹出Pop.wav", "volume": 0.55}]
 
 
@@ -377,7 +404,7 @@ def build_bgm_sfx(cfg, plan, total, proj, out_wav):
             offset = float(ly.get("sfxOffset", 0.0))
             if sfx_val == "auto":
                 comp_id = str(ly.get("compositionId") or ly.get("id") or "")
-                for ev in _default_remotion_sfx_events(comp_id, fps=fps):
+                for ev in _default_remotion_sfx_events(comp_id, fps=fps, ly=ly):
                     at_sec = max(0.0, ly_start + offset + ev["at"])
                     if at_sec < ly_end - 0.05:
                         vol = float(ly.get("sfxVolume", ev["volume"]))
@@ -540,8 +567,12 @@ def main():
         tag = args.suffix or ""
         sub_mov = fx_dir / f"03_动态花字字幕_透明{tag}.mov"
         sub_cfg = fx_dir / "_subtitles_config.json"
-        sub_cfg.write_text(json.dumps({"cues": subtitles, "lightRanges": cfg.get("lightRanges", [])},
-                                      ensure_ascii=False), encoding="utf-8")
+        sub_cfg.write_text(json.dumps({
+            "cues": subtitles,
+            "lightRanges": cfg.get("lightRanges", []),
+            "tokenStyle": cfg.get("subtitleStyle", ""),
+            "subZoneTop": cfg.get("subZoneTop"),
+        }, ensure_ascii=False), encoding="utf-8")
         if not (args.skip_render and sub_mov.exists()):
             run([sys.executable, str(RENDER), str(PROFILES["jingpin"]["subtitle_tpl"]), str(sub_mov),
                  "--config", str(sub_cfg), "--duration", f"{total:.3f}", "--fps", str(fps),
@@ -619,6 +650,11 @@ def main():
             for tmp_p in (sub_mov, sub_cfg):
                 if tmp_p and tmp_p.exists():
                     tmp_p.unlink(missing_ok=True)
+        elif sub_mov.exists():
+            shutil.move(str(sub_mov), str(wrap_mov))
+            if sub_cfg.exists():
+                sub_cfg.unlink(missing_ok=True)
+            print(f"导出整片顶层包装（无片头片尾）：{wrap_mov.name}（总长 {total:.2f}s）")
         mp = ENGINE / "sfx_map.json"
         sfx_map = json.loads(mp.read_text(encoding="utf-8")) if mp.exists() else {}
         draft_cards = []
@@ -645,7 +681,7 @@ def main():
                     st = float(ly.get("start", ly.get("at", 0.0)))
                     ed = float(ly.get("end", st + 3.5))
                     slot_dur = max(0.1, round(ed - st, 3))
-                    events = sfx_map.get(cid, {}).get("events", [])
+                    events = _resolve_layer_sfx_events(sfx_map, ly, fps=fps)
                     sig_obj = {
                         "raw": raw_mov.name, "slot_dur": slot_dur, "box": ly.get("box"),
                         "sc": sc, "x": ly.get("x"), "y": ly.get("y"), "cy": ly.get("centerY"),
@@ -735,7 +771,7 @@ def main():
                         req_dur = round(float(ly.get("end", 0)) - float(ly.get("start", 0)), 3) if ("start" in ly and "end" in ly) else 0.0
                         target_dur = max(raw_dur, req_dur)
                         need_pad_v = target_dur > raw_dur + 0.05
-                        events = sfx_map.get(cid, {}).get("events", [])
+                        events = _resolve_layer_sfx_events(sfx_map, ly, fps=fps)
                         in_args, fparts, labels = ["-i", str(raw_mov)], [], []
                         if need_pad_v:
                             fparts.append(f"[0:v]tpad=stop_mode=clone:stop_duration={target_dur - raw_dur:.3f},trim=0:{target_dur:.3f},format=yuva444p10le[vout]")
@@ -829,7 +865,7 @@ def main():
                             vparts.append(f"[{cur}][ov{i_ly}]overlay=x={ox}:y={oy}:format=rgb:enable='between(t,{at_s:.3f},{end_s:.3f})':eof_action=pass[b{i_ly}]")
                             cur = f"b{i_ly}"
                             v_idx += 1
-                            for ev in sfx_map.get(ly["compositionId"], {}).get("events", []):
+                            for ev in _resolve_layer_sfx_events(sfx_map, ly, fps=fps):
                                 wav = SFX_DIR / ev["sfx"]
                                 if not wav.exists():
                                     continue
@@ -946,8 +982,12 @@ def main():
     else:
         sub_mov = fx_dir / f"03_动态花字字幕_透明{tag}.mov"
         sub_cfg = fx_dir / "_subtitles_config.json"
-        sub_cfg.write_text(json.dumps({"cues": subtitles, "lightRanges": cfg.get("lightRanges", [])},
-                                      ensure_ascii=False), encoding="utf-8")
+        sub_cfg.write_text(json.dumps({
+            "cues": subtitles,
+            "lightRanges": cfg.get("lightRanges", []),
+            "tokenStyle": cfg.get("subtitleStyle", ""),
+            "subZoneTop": cfg.get("subZoneTop"),
+        }, ensure_ascii=False), encoding="utf-8")
         if not (args.skip_render and sub_mov.exists()):
             run([sys.executable, str(RENDER), str(PROFILES["jingpin"]["subtitle_tpl"]), str(sub_mov),
                  "--config", str(sub_cfg), "--duration", f"{total:.3f}", "--fps", str(fps), "--transparent"], quiet=False)

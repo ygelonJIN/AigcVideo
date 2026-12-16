@@ -16,6 +16,8 @@ export const AA19PhoneLockNotificationsSchema = z.object({
       { app: "企微线索", title: "新意向大客户", body: "某制造集团咨询年度合规全包服务", time: "2分钟前" },
       { app: "交付中心", title: "品牌主体已获批", body: "营业执照与商标受理回执已归档", time: "5分钟前" },
     ]),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export type AA19PhoneLockNotificationsProps = z.infer<typeof AA19PhoneLockNotificationsSchema>;
@@ -26,7 +28,8 @@ export const AA19PhoneLockNotifications: React.FC<AA19PhoneLockNotificationsProp
   timeText,
   dateText,
   notifications,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
@@ -106,7 +109,7 @@ export const AA19PhoneLockNotifications: React.FC<AA19PhoneLockNotificationsProp
           <div style={{ position: "relative", display: "flex", flexDirection: "column", gap: 22 }}>
             {notifications.map((n, idx) => {
               const sp = spring({
-                frame: frame - (16 + idx * 20),
+                frame: frame - (cueFrames?.[idx] ?? (16 + idx * 20)),
                 fps,
                 config: { damping: 13, stiffness: 165 },
               });

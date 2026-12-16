@@ -16,6 +16,8 @@ export const AA24SystemAlertCascadeSchema = z.object({
     ]),
   resolvedTitle: z.string().default("合规全包体系已接管"),
   resolvedDesc: z.string().default("3 项系统级瓶颈全部清零修复"),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export type AA24SystemAlertCascadeProps = z.infer<typeof AA24SystemAlertCascadeSchema>;
@@ -26,7 +28,8 @@ export const AA24SystemAlertCascade: React.FC<AA24SystemAlertCascadeProps> = ({
   alerts,
   resolvedTitle,
   resolvedDesc,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
@@ -41,7 +44,7 @@ export const AA24SystemAlertCascade: React.FC<AA24SystemAlertCascadeProps> = ({
       <div style={{ position: "absolute", inset: 0, opacity: alertsFade }}>
         {alerts.map((al, idx) => {
           const sp = spring({
-            frame: frame - (8 + idx * 14),
+            frame: frame - (cueFrames?.[idx] ?? (8 + idx * 14)),
             fps,
             config: { damping: 12, stiffness: 200 },
           });

@@ -29,10 +29,11 @@ export const VGBrollFullscreenDimSchema = z.object({
   dimOpacity: z.number().min(0).max(0.9).default(0.45),
   zoomEnd: z.number().min(1).max(1.25).default(1.06),
   cornerTag: z.string().default(""),
+  cueFrames: z.array(z.number()).optional(),
   hollowMode: z.boolean().default(false),
 });
 export const VGBrollFullscreenDim: React.FC<z.infer<typeof VGBrollFullscreenDimSchema>> = ({
-  theme, transparentBg, videoUrl, imageUrl, dimOpacity, zoomEnd, cornerTag, hollowMode,
+  theme, transparentBg, videoUrl, imageUrl, dimOpacity, zoomEnd, cornerTag, cueFrames, hollowMode,
 }) => {
   const frame = useCurrentFrame();
   const t = THEMES[theme];
@@ -63,15 +64,16 @@ export const VGBrollRoundedCardSchema = z.object({
   badge: z.string().default("现场实拍"),
   caption: z.string().default("一线运营真实流程切片"),
   height: z.number().min(360).max(740).default(580),
+  cueFrames: z.array(z.number()).optional(),
   hollowMode: z.boolean().default(false),
 });
 export const VGBrollRoundedCard: React.FC<z.infer<typeof VGBrollRoundedCardSchema>> = ({
-  theme, transparentBg, videoUrl, imageUrl, badge, caption, height, hollowMode,
+  theme, transparentBg, videoUrl, imageUrl, badge, caption, height, cueFrames, hollowMode,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
-  const p = spring({ frame, fps, config: { damping: 14, stiffness: 120 } });
+  const p = spring({ frame: Math.max(0, frame - (cueFrames?.[0] ?? 0)), fps, config: { damping: 14, stiffness: 120 } });
 
   if (hollowMode) {
     const winW = 936;

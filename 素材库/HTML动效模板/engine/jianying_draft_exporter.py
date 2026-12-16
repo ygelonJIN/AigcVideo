@@ -116,13 +116,17 @@ def export_jianying_draft(
             last_t_us = t1_us
 
     # 2. B-roll 真实图片/视频轨（带缩放与位置参数，剪映内可直接「替换素材」继承参数）
+    prev_broll_end = 0.0
     for b in broll_items or []:
         bf = Path(b["file"])
         if not bf.exists():
             continue
-        st = float(b["start"])
+        st = max(float(b["start"]), prev_broll_end)
         ed = float(b["end"])
-        dur = max(0.1, ed - st)
+        if ed <= st + 0.05:
+            continue
+        dur = ed - st
+        prev_broll_end = st + dur
         staged_b = p._stage_local_asset(str(bf))
         seg = p._add_video_safe(
             staged_b,
@@ -163,11 +167,19 @@ def export_jianying_draft(
             track_name=track_name,
         )
 
-    # 4. 小窗人物轨（自动切片主视频并缩放定位到右上角，静音防重音，剪映内可自由微调）
+    # 4. 小窗人物轨（自动切片主视频并缩放定位到右上角，静音防重音，剪映内可自由微调；同轨微秒级严丝合缝防重叠/断帧）
+    prev_pip_end = 0.0
     for pip in pip_items or []:
         st = float(pip["start"])
+        if st < prev_pip_end:
+            st = prev_pip_end
+        elif 0.0 < st - prev_pip_end <= 0.06:
+            st = prev_pip_end
         ed = float(pip["end"])
-        dur = max(0.1, ed - st)
+        if ed <= st + 0.05:
+            continue
+        dur = ed - st
+        prev_pip_end = st + dur
         src_path, src_st = _find_source_for_abs(plan, st)
         if not src_path:
             continue

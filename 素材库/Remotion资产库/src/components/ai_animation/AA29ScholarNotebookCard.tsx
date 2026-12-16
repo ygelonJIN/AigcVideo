@@ -17,6 +17,8 @@ export const AA29ScholarNotebookCardSchema = z.object({
       "3. 先搭合规与交付底座，再放大流量才能接得住",
     ]),
   stickyNote: z.string().default("重点复盘：\n企业化不是多花钱，\n是打开大客户大门的钥匙！"),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export type AA29ScholarNotebookCardProps = z.infer<typeof AA29ScholarNotebookCardSchema>;
@@ -28,7 +30,8 @@ export const AA29ScholarNotebookCard: React.FC<AA29ScholarNotebookCardProps> = (
   title,
   notes,
   stickyNote,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
@@ -143,7 +146,7 @@ export const AA29ScholarNotebookCard: React.FC<AA29ScholarNotebookCardProps> = (
           <div style={{ display: "flex", flexDirection: "column", gap: 38 }}>
             {notes.map((line, idx) => {
               const sp = spring({
-                frame: frame - (18 + idx * 14),
+                frame: frame - (cueFrames?.[idx] ?? (18 + idx * 14)),
                 fps,
                 config: { damping: 14, stiffness: 150 },
               });

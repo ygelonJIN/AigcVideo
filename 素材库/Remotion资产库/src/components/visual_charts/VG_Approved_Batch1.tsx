@@ -11,15 +11,22 @@ export const VG04ImageLoupeZoomSchema = z.object({
   label: z.string().default("关键数据局部放大"),
   badge: z.string().default("LOUPE ZOOM"),
   zoomScale: z.number().min(1.2).max(3).default(1.75),
+  startX: z.number().default(220),
+  startY: z.number().default(290),
+  endX: z.number().default(690),
+  endY: z.number().default(290),
+  cueFrames: z.array(z.number()).optional(),
   hollowMode: z.boolean().default(false),
 });
 export const VG04ImageLoupeZoom: React.FC<z.infer<typeof VG04ImageLoupeZoomSchema>> = ({
-  theme, transparentBg, imageUrl, label, badge, zoomScale, hollowMode,
+  theme, transparentBg, imageUrl, label, badge, zoomScale, startX, startY, endX, endY, cueFrames, hollowMode,
 }) => {
   const frame = useCurrentFrame();
   const t = THEMES[theme];
-  const lx = interpolate(frame, [0, 75], [220, 690], { extrapolateRight: "clamp" });
-  const ly = 290 + Math.sin(frame * 0.09) * 70;
+  const moveStart = cueFrames?.[0] ?? 0;
+  const moveEnd = cueFrames?.[1] ?? 75;
+  const lx = interpolate(frame, [moveStart, moveEnd], [startX, endX], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const ly = interpolate(frame, [moveStart, moveEnd], [startY, endY], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) + Math.sin(frame * 0.09) * 28;
   if (hollowMode) {
     return (
       <HollowCutoutStage t={t} maskId="a104-hollow-mask" holes={[{ x: 72, y: 515, width: 936, height: 560 }]}>
@@ -57,15 +64,16 @@ export const VG05ImageCropZoomInSchema = z.object({
   targetScale: z.number().min(1.1).max(2.5).default(1.55),
   panX: z.number().default(-110),
   panY: z.number().default(45),
+  cueFrames: z.array(z.number()).optional(),
   hollowMode: z.boolean().default(false),
 });
 export const VG05ImageCropZoomIn: React.FC<z.infer<typeof VG05ImageCropZoomInSchema>> = ({
-  theme, transparentBg, imageUrl, tag, targetScale, panX, panY, hollowMode,
+  theme, transparentBg, imageUrl, tag, targetScale, panX, panY, cueFrames, hollowMode,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
-  const zP = spring({ frame: Math.max(0, frame - 18), fps, config: { damping: 15, stiffness: 90 } });
+  const zP = spring({ frame: Math.max(0, frame - (cueFrames?.[0] ?? 18)), fps, config: { damping: 15, stiffness: 90 } });
   const sc = interpolate(zP, [0, 1], [1, targetScale]);
   if (hollowMode) {
     return (
@@ -94,15 +102,16 @@ export const VG13ImageStatBadgeSchema = z.object({
   imageUrl: z.string().default(""),
   statNum: z.string().default("+142%"),
   statSub: z.string().default("有效触达提升"),
+  cueFrames: z.array(z.number()).optional(),
   hollowMode: z.boolean().default(false),
 });
 export const VG13ImageStatBadge: React.FC<z.infer<typeof VG13ImageStatBadgeSchema>> = ({
-  theme, transparentBg, imageUrl, statNum, statSub, hollowMode,
+  theme, transparentBg, imageUrl, statNum, statSub, cueFrames, hollowMode,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
-  const p = spring({ frame: Math.max(0, frame - 14), fps, config: { damping: 11, stiffness: 150 } });
+  const p = spring({ frame: Math.max(0, frame - (cueFrames?.[0] ?? 14)), fps, config: { damping: 11, stiffness: 150 } });
   if (hollowMode) {
     return (
       <HollowCutoutStage t={t} maskId="a106-hollow-mask" holes={[{ x: 72, y: 460, width: 936, height: 580 }]}>
@@ -142,10 +151,13 @@ export const VG22NivoFunnelConvertSchema = z.object({
     { label: "首次成交 860", widthRatio: 0.58 },
     { label: "复购会员 420", widthRatio: 0.41 },
   ]),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 export const VG22NivoFunnelConvert: React.FC<z.infer<typeof VG22NivoFunnelConvertSchema>> = ({
   theme, transparentBg, title, badge, stages,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
@@ -156,7 +168,7 @@ export const VG22NivoFunnelConvert: React.FC<z.infer<typeof VG22NivoFunnelConver
         <VGTitle title={title} badge={badge} t={t} />
         <div style={{ ...vgBox(t), padding: "36px 32px", display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}>
           {stages.map((s, i) => {
-            const p = spring({ frame: Math.max(0, frame - i * 10), fps, config: { damping: 14 } });
+            const p = spring({ frame: Math.max(0, frame - (cueFrames?.[i] ?? (i * 10))), fps, config: { damping: 14 } });
             const w = Math.round(780 * s.widthRatio);
             return (
               <div key={i} style={{ width: w * p, height: 86, borderRadius: t.radiusInner, backgroundColor: palette[i % palette.length], display: "flex", alignItems: "center", justifyContent: "center", color: "#FFFFFF", fontSize: 30, fontWeight: 900, opacity: p, whiteSpace: "nowrap", overflow: "hidden" }}>
@@ -187,10 +199,13 @@ export const VG31NivoGroupedBarSchema = z.object({
     { label: "Q3", a: 45, b: 86 },
     { label: "Q4", a: 48, b: 94 },
   ]),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 export const VG31NivoGroupedBar: React.FC<z.infer<typeof VG31NivoGroupedBarSchema>> = ({
   theme, transparentBg, title, badge, legendA, legendB, data,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
@@ -213,7 +228,7 @@ export const VG31NivoGroupedBar: React.FC<z.infer<typeof VG31NivoGroupedBarSchem
           </div>
           <div style={{ display: "flex", justifyContent: "space-around", alignItems: "flex-end", flex: 1 }}>
             {data.map((d, i) => {
-              const p = spring({ frame: Math.max(0, frame - i * 8), fps, config: { damping: 14 } });
+              const p = spring({ frame: Math.max(0, frame - (cueFrames?.[i] ?? (i * 8))), fps, config: { damping: 14 } });
               const hA = Math.round((d.a / maxVal) * maxBarH * p);
               const hB = Math.round((d.b / maxVal) * maxBarH * p);
               return (
@@ -256,10 +271,13 @@ export const VG33NivoDivergingBarSchema = z.object({
     { label: "毛利", neg: 26, pos: 72 },
     { label: "合规", neg: 58, pos: 92 },
   ]),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 export const VG33NivoDivergingBar: React.FC<z.infer<typeof VG33NivoDivergingBarSchema>> = ({
   theme, transparentBg, title, badge, negLabel, posLabel, rows,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
@@ -274,7 +292,7 @@ export const VG33NivoDivergingBar: React.FC<z.infer<typeof VG33NivoDivergingBarS
             <span style={{ color: t.success }}>{posLabel}</span>
           </div>
           {rows.map((r, i) => {
-            const p = spring({ frame: Math.max(0, frame - i * 8), fps, config: { damping: 14 } });
+            const p = spring({ frame: Math.max(0, frame - (cueFrames?.[i] ?? (i * 8))), fps, config: { damping: 14 } });
             const negPct = (r.neg / maxSide) * 88 * p;
             const posPct = (r.pos / maxSide) * 88 * p;
             return (
@@ -303,16 +321,19 @@ export const VG74PyramidLayersSchema = z.object({
   baseLayer: z.string().default("合规底盘"),
   midLayer: z.string().default("企业 SOP"),
   topLayer: z.string().default("品牌"),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 export const VG74PyramidLayers: React.FC<z.infer<typeof VG74PyramidLayersSchema>> = ({
   theme, transparentBg, baseLayer, midLayer, topLayer,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
-  const p1 = spring({ frame, fps });
-  const p2 = spring({ frame: Math.max(0, frame - 12), fps });
-  const p3 = spring({ frame: Math.max(0, frame - 24), fps });
+  const p1 = spring({ frame: Math.max(0, frame - (cueFrames?.[0] ?? 0)), fps });
+  const p2 = spring({ frame: Math.max(0, frame - (cueFrames?.[1] ?? 12)), fps });
+  const p3 = spring({ frame: Math.max(0, frame - (cueFrames?.[2] ?? 24)), fps });
   return (
     <VGStage theme={theme} transparentBg={transparentBg}>
       <svg width="700" height="530" viewBox="80 35 660 500" style={{ overflow: "visible" }}>

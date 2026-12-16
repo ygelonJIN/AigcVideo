@@ -228,6 +228,8 @@ export const GL60NotificationStackPhoneSchema = z.object({
   notif3: z.string().default("今日自动结算款项已到账"),
   theme: ThemeIdSchema.default("jingpin"),
   transparentBg: z.boolean().default(true),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export const GL60NotificationStackPhone: React.FC<z.infer<typeof GL60NotificationStackPhoneSchema>> = ({
@@ -237,7 +239,8 @@ export const GL60NotificationStackPhone: React.FC<z.infer<typeof GL60Notificatio
   notif3,
   theme,
   transparentBg,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
@@ -288,7 +291,7 @@ export const GL60NotificationStackPhone: React.FC<z.infer<typeof GL60Notificatio
           </div>
           {msgs.map((msg, i) => {
             const np = spring({
-              frame: Math.max(0, frame - 14 - i * 12),
+              frame: Math.max(0, frame - (cueFrames?.[i] ?? (14 + i * 12))),
               fps,
               config: { damping: 14, stiffness: 115 },
             });
@@ -329,6 +332,8 @@ export const GL75OglShadowPillarStageSchema = z.object({
     ]),
   theme: ThemeIdSchema.default("jingpin"),
   transparentBg: z.boolean().default(true),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export const GL75OglShadowPillarStage: React.FC<z.infer<typeof GL75OglShadowPillarStageSchema>> = ({
@@ -336,7 +341,8 @@ export const GL75OglShadowPillarStage: React.FC<z.infer<typeof GL75OglShadowPill
   pillars,
   theme,
   transparentBg,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
@@ -372,7 +378,7 @@ export const GL75OglShadowPillarStage: React.FC<z.infer<typeof GL75OglShadowPill
         }}
       >
         {pillars.slice(0, 3).map((pl, idx) => {
-          const p = spring({ frame: Math.max(0, frame - idx * 8), fps, config: { damping: 13, stiffness: 100 } });
+          const p = spring({ frame: Math.max(0, frame - (cueFrames?.[idx] ?? (idx * 8))), fps, config: { damping: 13, stiffness: 100 } });
           const h = interpolate(p, [0, 1], [30, pl.val * 3.1]);
           return (
             <div key={idx} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16 }}>
@@ -477,6 +483,8 @@ export const GL83OglSceneGraphTreeSchema = z.object({
   children: z.array(z.string()).default(["商业IP运营", "财税合规池", "SaaS交付中心"]),
   theme: ThemeIdSchema.default("jingpin"),
   transparentBg: z.boolean().default(true),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 
 export const GL83OglSceneGraphTree: React.FC<z.infer<typeof GL83OglSceneGraphTreeSchema>> = ({
@@ -485,7 +493,8 @@ export const GL83OglSceneGraphTree: React.FC<z.infer<typeof GL83OglSceneGraphTre
   children,
   theme,
   transparentBg,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
@@ -533,7 +542,7 @@ export const GL83OglSceneGraphTree: React.FC<z.infer<typeof GL83OglSceneGraphTre
         <div style={{ display: "flex", justifyContent: "space-between", width: "100%", marginTop: 28 }}>
           {children.slice(0, 3).map((ch, idx) => {
             const cp = spring({
-              frame: Math.max(0, frame - 10 - idx * 8),
+              frame: Math.max(0, frame - (cueFrames?.[idx] ?? (10 + idx * 8))),
               fps,
               config: { damping: 14, stiffness: 110 },
             });

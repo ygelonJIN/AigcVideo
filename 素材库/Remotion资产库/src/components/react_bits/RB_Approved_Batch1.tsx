@@ -132,13 +132,16 @@ export const RB12BounceCardsSchema = z.object({
       { tag: "企业化", title: "标准交付SOP" },
       { tag: "合规化", title: "财税法兜底" },
     ]),
+
+  cueFrames: z.array(z.number()).optional(),
 });
 export const RB12BounceCards: React.FC<z.infer<typeof RB12BounceCardsSchema>> = ({
   theme,
   transparentBg,
   heading,
   cards,
-}) => {
+
+  cueFrames,}) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
@@ -170,8 +173,8 @@ export const RB12BounceCards: React.FC<z.infer<typeof RB12BounceCardsSchema>> = 
         }}
       >
         {cards.map((c, i) => {
-          const sp = spring({ frame: frame - i * 8, fps, config: { damping: 11, stiffness: 140 } });
-          const pos = i - 1;
+          const sp = spring({ frame: frame - (cueFrames?.[i] ?? (i * 8)), fps, config: { damping: 11, stiffness: 140 } });
+          const pos = i - (cards.length - 1) / 2;
           return (
             <div
               key={i}
