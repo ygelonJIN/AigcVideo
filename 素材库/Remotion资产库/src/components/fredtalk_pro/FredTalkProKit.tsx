@@ -20,7 +20,7 @@ import {
 } from "../../themes/tokens";
 
 export const FTProBaseSchema = {
-  theme: ThemeIdSchema.default("jingpin"),
+  theme: ThemeIdSchema.default("laochen"),
   transparentBg: z.boolean().default(true),
   cueFrames: z.array(z.number()).optional(),
 };

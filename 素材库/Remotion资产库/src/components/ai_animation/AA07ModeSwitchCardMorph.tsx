@@ -5,7 +5,7 @@ import { FONT_MONO, THEMES, ThemeIdSchema } from "../../themes/tokens";
 import { StageShell } from "./_shared";
 
 export const AA07ModeSwitchCardMorphSchema = z.object({
-  theme: ThemeIdSchema.default("jingpin"),
+  theme: ThemeIdSchema.default("laochen"),
   transparentBg: z.boolean().default(true),
   modeALabel: z.string().default("个人散单模式"),
   modeBLabel: z.string().default("企业全包模式"),

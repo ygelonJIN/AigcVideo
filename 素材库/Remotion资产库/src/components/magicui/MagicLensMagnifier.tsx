@@ -15,7 +15,7 @@ import {
 } from "../../themes/tokens";
 
 export const MagicLensMagnifierSchema = z.object({
-  theme: ThemeIdSchema.default("jingpin"),
+  theme: ThemeIdSchema.default("laochen"),
   transparentBg: z.boolean().default(true),
   url: z.string().default("app.tradesail.io/customs-audit"),
   heading: z.string().default("光学放大镜 · 锁定关键提单数据"),

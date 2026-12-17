@@ -12,7 +12,7 @@ import {
 } from "../../themes/tokens";
 
 export const pxBaseProps = {
-  theme: ThemeIdSchema.default("jingpin"),
+  theme: ThemeIdSchema.default("laochen"),
   transparentBg: z.boolean().default(true),
 };
 

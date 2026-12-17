@@ -75,7 +75,7 @@ export const SfxComposition: React.FC<SfxCompositionProps> = ({
                     : ev.frame;
                 return { ...ev, resolvedFrame };
               })
-              .filter((ev) => ev.resolvedFrame >= 0 && ev.resolvedFrame < durationInFrames)
+              .filter((ev) => ev.resolvedFrame >= 0)
               .map((ev, idx) => (
                 <Sequence key={`${ev.resolvedFrame}-${idx}`} from={Math.round(ev.resolvedFrame)} layout="none">
                   <Audio
@@ -95,6 +95,13 @@ export const SfxComposition: React.FC<SfxCompositionProps> = ({
       id={id}
       component={Wrapped}
       durationInFrames={durationInFrames}
+      calculateMetadata={({ props }: { props: Record<string, any> }) => {
+        const cues = Array.isArray(props?.cueFrames) ? props.cueFrames : [];
+        const maxCue = cues.length > 0 ? Math.max(...cues.map((n: any) => Number(n) || 0)) : 0;
+        const reqDur = Number(props?.durationInFrames) || 0;
+        const finalDur = Math.max(durationInFrames, reqDur, maxCue > 0 ? maxCue + 45 : 0);
+        return { durationInFrames: finalDur };
+      }}
       {...(rest as any)}
     />
   );

@@ -1,0 +1,991 @@
+{
+  "profile": "jingpin",
+  "theme": "laochen",
+  "pace": "slow",
+  "fps": 30,
+  "autoTrim": false,
+  "backdropText": "COMPLIANCE · 社保合规",
+  "topTitle": "04_HTML动效/02_顶栏常驻标题_透明.png",
+  "progressChapters": [
+    {
+      "label": "套路",
+      "start": 0.0,
+      "end": 28.4
+    },
+    {
+      "label": "漏洞",
+      "start": 28.4,
+      "end": 59.59
+    },
+    {
+      "label": "后果",
+      "start": 59.59,
+      "end": 85.96
+    },
+    {
+      "label": "老板",
+      "start": 85.96,
+      "end": 105.99
+    },
+    {
+      "label": "建议",
+      "start": 105.99,
+      "end": 117.07
+    }
+  ],
+  "intro": {
+    "mov": "04_HTML动效/01_开场封面_透明.mov",
+    "dur": 1.05,
+    "lead": 1.05,
+    "sfx": "05_音频与字幕/开场_先停一下_老陈.wav"
+  },
+  "outro": {
+    "mov": "04_HTML动效/04_片尾A3_透明.mov",
+    "dur": 2.5,
+    "overlap": 0.35
+  },
+  "bgm": {
+    "file": "05_音频与字幕/BGM_通用底乐.wav",
+    "volume": 0.12
+  },
+  "clips": [
+    {
+      "file": "02_AI分镜视频/HeyGen_脚本18_30fps.mp4",
+      "trim": [
+        0.0,
+        117.07
+      ],
+      "speed": 1.0,
+      "subtitles": [
+        {
+          "mode": "staggered",
+          "anim": "wipe",
+          "start": 0.26,
+          "end": 4.7,
+          "lines": [
+            {
+              "text": "一个月三百九缴职工社保",
+              "at": 0.26,
+              "highlight": "三百九"
+            },
+            {
+              "text": "真靠谱吗？",
+              "at": 3.16,
+              "highlight": "真靠谱吗"
+            }
+          ]
+        },
+        {
+          "mode": "type_reveal",
+          "anim": "rise",
+          "start": 4.75,
+          "end": 8.98,
+          "lines": [
+            {
+              "text": "最近我收到一份产品",
+              "at": 4.75
+            },
+            {
+              "text": "叫“持证兼职参保”",
+              "at": 6.86,
+              "highlight": "持证兼职参保"
+            }
+          ]
+        },
+        {
+          "mode": "staggered",
+          "anim": "wipe",
+          "start": 9.02,
+          "end": 12.25,
+          "lines": [
+            {
+              "text": "它卖的不是社保",
+              "at": 9.02
+            },
+            {
+              "text": "而是一条套利链路",
+              "at": 10.39,
+              "danger": "套利链路",
+              "kwAnim": "kw_slam"
+            }
+          ]
+        },
+        {
+          "mode": "word_cascade",
+          "anim": "rise",
+          "start": 12.3,
+          "end": 16.22,
+          "lines": [
+            {
+              "text": "先花八百考个证",
+              "at": 12.3,
+              "highlight": "八百"
+            },
+            {
+              "text": "再把你挂进建筑公司",
+              "at": 14.17,
+              "highlight": "建筑公司"
+            }
+          ]
+        },
+        {
+          "mode": "staggered",
+          "anim": "wipe",
+          "start": 16.27,
+          "end": 19.89,
+          "lines": [
+            {
+              "text": "签一份非全日制合同",
+              "at": 16.27
+            },
+            {
+              "text": "每月只收三百九",
+              "at": 18.15,
+              "highlight": "三百九"
+            }
+          ]
+        },
+        {
+          "mode": "staggered",
+          "anim": "rise",
+          "start": 19.94,
+          "end": 24.63,
+          "lines": [
+            {
+              "text": "对方说有合同有备案",
+              "at": 19.94
+            },
+            {
+              "text": "12333也能查",
+              "at": 22.5,
+              "highlight": "12333"
+            }
+          ]
+        },
+        {
+          "mode": "staggered",
+          "anim": "wipe",
+          "start": 24.68,
+          "end": 28.35,
+          "lines": [
+            {
+              "text": "听着很顺对不对？",
+              "at": 24.68
+            },
+            {
+              "text": "但坑就埋在顺的地方！",
+              "at": 26.26,
+              "danger": "坑就埋在顺的地方",
+              "kwAnim": "kw_slam"
+            }
+          ]
+        },
+        {
+          "mode": "type_reveal",
+          "anim": "wipe",
+          "start": 28.4,
+          "end": 33.09,
+          "lines": [
+            {
+              "text": "非全日制用工",
+              "at": 28.4
+            },
+            {
+              "text": "法律只强制缴工伤险",
+              "at": 30.07,
+              "highlight": "工伤险"
+            }
+          ]
+        },
+        {
+          "mode": "flash_relay",
+          "anim": "flip",
+          "start": 33.14,
+          "end": 36.77,
+          "lines": [
+            {
+              "text": "企业凭什么自愿给你缴养老和失业险？",
+              "at": 33.14,
+              "highlight": "凭什么自愿"
+            }
+          ]
+        },
+        {
+          "mode": "type_reveal",
+          "anim": "rise",
+          "start": 36.82,
+          "end": 40.97,
+          "lines": [
+            {
+              "text": "因为它要的不是你干活",
+              "at": 36.82
+            },
+            {
+              "text": "而是你的证书",
+              "at": 38.99,
+              "danger": "你的证书",
+              "kwAnim": "kw_slam"
+            }
+          ]
+        },
+        {
+          "mode": "staggered",
+          "anim": "wipe",
+          "start": 41.02,
+          "end": 45.8,
+          "lines": [
+            {
+              "text": "建筑企业要凑资质",
+              "at": 41.02
+            },
+            {
+              "text": "以前叫挂证，现在换名",
+              "at": 43.29,
+              "danger": "挂证"
+            }
+          ]
+        },
+        {
+          "mode": "stack_clear",
+          "anim": "wipe",
+          "start": 45.85,
+          "end": 50.8,
+          "lines": [
+            {
+              "text": "最关键的是",
+              "at": 45.85
+            },
+            {
+              "text": "劳动关系认干活不认材料",
+              "at": 47.53,
+              "highlight": "认干活不认材料",
+              "kwAnim": "kw_slam"
+            }
+          ]
+        },
+        {
+          "mode": "staggered",
+          "anim": "wipe",
+          "start": 50.84,
+          "end": 55.32,
+          "lines": [
+            {
+              "text": "没考勤没打卡没工资",
+              "at": 50.84
+            },
+            {
+              "text": "一查就是虚构参保",
+              "at": 52.8,
+              "danger": "虚构参保",
+              "kwAnim": "kw_slam"
+            }
+          ]
+        },
+        {
+          "mode": "word_cascade",
+          "anim": "wipe",
+          "start": 55.37,
+          "end": 59.55,
+          "lines": [
+            {
+              "text": "一旦大数据比对查实",
+              "at": 55.37,
+              "highlight": "大数据比对"
+            },
+            {
+              "text": "后果非常致命！",
+              "at": 57.53,
+              "danger": "非常致命",
+              "kwAnim": "kw_slam"
+            }
+          ]
+        },
+        {
+          "mode": "staggered",
+          "anim": "rise",
+          "start": 59.6,
+          "end": 63.7,
+          "lines": [
+            {
+              "text": "第一，缴过的社保年限",
+              "at": 59.6
+            },
+            {
+              "text": "直接给你清零！",
+              "at": 61.6,
+              "danger": "直接给你清零",
+              "kwAnim": "kw_slam"
+            }
+          ]
+        },
+        {
+          "mode": "staggered",
+          "anim": "wipe",
+          "start": 63.75,
+          "end": 68.76,
+          "lines": [
+            {
+              "text": "统筹部分退不回来",
+              "at": 63.75,
+              "danger": "退不回来"
+            },
+            {
+              "text": "快退休才查出最惨",
+              "at": 65.97,
+              "danger": "最惨",
+              "kwAnim": "kw_slam"
+            }
+          ]
+        },
+        {
+          "mode": "type_reveal",
+          "anim": "rise",
+          "start": 68.81,
+          "end": 72.66,
+          "lines": [
+            {
+              "text": "第二，工伤和医疗",
+              "at": 68.81
+            },
+            {
+              "text": "这两条线等于没有",
+              "at": 70.5,
+              "danger": "等于没有"
+            }
+          ]
+        },
+        {
+          "mode": "staggered",
+          "anim": "wipe",
+          "start": 72.71,
+          "end": 77.17,
+          "lines": [
+            {
+              "text": "它不含医保",
+              "at": 72.71,
+              "danger": "不含医保"
+            },
+            {
+              "text": "真出工伤查无用工也撤销",
+              "at": 74.02,
+              "danger": "撤销"
+            }
+          ]
+        },
+        {
+          "mode": "word_cascade",
+          "anim": "rise",
+          "start": 77.22,
+          "end": 82.0,
+          "lines": [
+            {
+              "text": "第三，落户买房摇号",
+              "at": 77.22,
+              "highlight": "落户买房摇号"
+            },
+            {
+              "text": "全看本地连续社保",
+              "at": 79.4
+            }
+          ]
+        },
+        {
+          "mode": "stack_clear",
+          "anim": "wipe",
+          "start": 82.05,
+          "end": 85.91,
+          "lines": [
+            {
+              "text": "挂在外地建筑公司名下",
+              "at": 82.05
+            },
+            {
+              "text": "根本不认账！",
+              "at": 83.8,
+              "danger": "根本不认账",
+              "kwAnim": "kw_slam"
+            }
+          ]
+        },
+        {
+          "mode": "staggered",
+          "anim": "rise",
+          "start": 85.96,
+          "end": 90.08,
+          "lines": [
+            {
+              "text": "如果老板图省钱给员工用",
+              "at": 85.96
+            },
+            {
+              "text": "风险更大！",
+              "at": 88.65,
+              "danger": "风险更大",
+              "kwAnim": "kw_slam"
+            }
+          ]
+        },
+        {
+          "mode": "word_cascade",
+          "anim": "wipe",
+          "start": 90.13,
+          "end": 94.25,
+          "lines": [
+            {
+              "text": "员工在你店里干活",
+              "at": 90.13
+            },
+            {
+              "text": "社保却挂在别人名下",
+              "at": 91.89,
+              "danger": "挂在别人名下"
+            }
+          ]
+        },
+        {
+          "mode": "stack_clear",
+          "anim": "rise",
+          "start": 94.3,
+          "end": 99.13,
+          "lines": [
+            {
+              "text": "这叫假外包",
+              "at": 94.3,
+              "danger": "假外包",
+              "kwAnim": "kw_slam"
+            },
+            {
+              "text": "被查后公司照样赔经济补偿",
+              "at": 95.75,
+              "danger": "赔经济补偿"
+            }
+          ]
+        },
+        {
+          "mode": "flash_relay",
+          "anim": "flip",
+          "start": 99.18,
+          "end": 103.17,
+          "lines": [
+            {
+              "text": "这个产品聪明在每一句都是真的",
+              "at": 99.18,
+              "highlight": "每一句都是真的"
+            }
+          ]
+        },
+        {
+          "mode": "staggered",
+          "anim": "rise",
+          "start": 103.22,
+          "end": 105.94,
+          "lines": [
+            {
+              "text": "但它没告诉你",
+              "at": 103.22
+            },
+            {
+              "text": "材料齐了活没干就是虚构！",
+              "at": 103.95,
+              "danger": "就是虚构",
+              "kwAnim": "kw_slam"
+            }
+          ]
+        },
+        {
+          "mode": "staggered",
+          "anim": "rise",
+          "start": 105.99,
+          "end": 109.44,
+          "lines": [
+            {
+              "text": "真要缴社保",
+              "at": 105.99
+            },
+            {
+              "text": "要么找份真工作上五险",
+              "at": 107.09,
+              "highlight": "真工作上五险"
+            }
+          ]
+        },
+        {
+          "mode": "type_reveal",
+          "anim": "wipe",
+          "start": 109.49,
+          "end": 113.25,
+          "lines": [
+            {
+              "text": "要么去社保局办灵活就业",
+              "at": 109.49,
+              "highlight": "灵活就业"
+            },
+            {
+              "text": "贵点但踏实",
+              "at": 111.69,
+              "highlight": "贵点但踏实"
+            }
+          ]
+        },
+        {
+          "mode": "staggered",
+          "anim": "wipe",
+          "start": 113.3,
+          "end": 116.7,
+          "lines": [
+            {
+              "text": "我是共享CFO老陈",
+              "at": 113.3,
+              "highlight": "共享CFO老陈"
+            },
+            {
+              "text": "只帮你算真实风险账",
+              "at": 114.6,
+              "highlight": "真实风险账"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "brollTracks": [
+    {
+      "clip": 1,
+      "start": 4.75,
+      "end": 9.02,
+      "file": "03_外部B-roll素材/B1_产品宣传页.png",
+      "scale": 0.87,
+      "transformX": 0.0,
+      "transformY": 0.11
+    },
+    {
+      "clip": 1,
+      "start": 19.94,
+      "end": 24.68,
+      "file": "03_外部B-roll素材/B3_12333查询.png",
+      "scale": 0.87,
+      "transformX": 0.0,
+      "transformY": 0.11
+    },
+    {
+      "clip": 1,
+      "start": 36.82,
+      "end": 41.01,
+      "file": "03_外部B-roll素材/B4_合同资质.png",
+      "scale": 1.0,
+      "transformX": 0.0,
+      "transformY": 0.0
+    },
+    {
+      "clip": 1,
+      "start": 59.59,
+      "end": 68.81,
+      "file": "03_外部B-roll素材/B5_退休核算.png",
+      "scale": 1.0,
+      "transformX": 0.0,
+      "transformY": 0.0
+    },
+    {
+      "clip": 1,
+      "start": 77.22,
+      "end": 85.96,
+      "file": "03_外部B-roll素材/B6_落户买房.png",
+      "scale": 0.87,
+      "transformX": 0.0,
+      "transformY": 0.11
+    },
+    {
+      "clip": 1,
+      "start": 90.13,
+      "end": 99.18,
+      "file": "03_外部B-roll素材/B7_门店用工.png",
+      "scale": 0.87,
+      "transformX": 0.0,
+      "transformY": 0.11
+    }
+  ],
+  "pipRanges": [
+    {
+      "clip": 1,
+      "start": 4.75,
+      "end": 9.02,
+      "scale": 0.3,
+      "transformX": -0.62,
+      "transformY": -0.24
+    },
+    {
+      "clip": 1,
+      "start": 19.94,
+      "end": 24.68,
+      "scale": 0.3,
+      "transformX": -0.62,
+      "transformY": -0.24
+    },
+    {
+      "clip": 1,
+      "start": 28.4,
+      "end": 36.82,
+      "scale": 0.3,
+      "transformX": 0.62,
+      "transformY": -0.24
+    },
+    {
+      "clip": 1,
+      "start": 36.82,
+      "end": 41.01,
+      "scale": 0.3,
+      "transformX": -0.62,
+      "transformY": -0.24
+    },
+    {
+      "clip": 1,
+      "start": 45.85,
+      "end": 55.37,
+      "scale": 0.3,
+      "transformX": 0.62,
+      "transformY": -0.24
+    },
+    {
+      "clip": 1,
+      "start": 59.59,
+      "end": 68.81,
+      "scale": 0.3,
+      "transformX": -0.62,
+      "transformY": -0.24
+    },
+    {
+      "clip": 1,
+      "start": 68.81,
+      "end": 77.22,
+      "scale": 0.3,
+      "transformX": 0.62,
+      "transformY": -0.24
+    },
+    {
+      "clip": 1,
+      "start": 77.22,
+      "end": 85.96,
+      "scale": 0.3,
+      "transformX": -0.62,
+      "transformY": -0.24
+    },
+    {
+      "clip": 1,
+      "start": 90.13,
+      "end": 99.18,
+      "scale": 0.3,
+      "transformX": 0.62,
+      "transformY": -0.24
+    }
+  ],
+  "cameraZooms": [
+    {
+      "clip": 1,
+      "start": 0.0,
+      "end": 4.75,
+      "scaleStart": 1.0,
+      "scaleEnd": 1.12
+    },
+    {
+      "clip": 1,
+      "start": 24.68,
+      "end": 28.4,
+      "scaleStart": 1.0,
+      "scaleEnd": 1.1
+    },
+    {
+      "clip": 1,
+      "start": 41.01,
+      "end": 45.85,
+      "scaleStart": 1.04,
+      "scaleEnd": 1.14
+    },
+    {
+      "clip": 1,
+      "start": 55.37,
+      "end": 59.59,
+      "scaleStart": 1.0,
+      "scaleEnd": 1.14
+    },
+    {
+      "clip": 1,
+      "start": 85.96,
+      "end": 90.13,
+      "scaleStart": 1.0,
+      "scaleEnd": 1.12
+    },
+    {
+      "clip": 1,
+      "start": 99.18,
+      "end": 117.07,
+      "scaleStart": 1.0,
+      "scaleEnd": 1.1
+    }
+  ],
+  "remotionLayers": [
+    {
+      "clip": 1,
+      "start": 4.75,
+      "end": 9.02,
+      "layout": "full_stage",
+      "compositionId": "A147-VGBrollCenteredStage",
+      "props": {
+        "theme": "laochen",
+        "transparentBg": true,
+        "hollowMode": true,
+        "badge": "产品宣传页",
+        "caption": "号称“持证兼职合规参保” · 每月390元",
+        "height": 540
+      }
+    },
+    {
+      "clip": 1,
+      "start": 4.75,
+      "end": 9.02,
+      "layout": "full_stage",
+      "compositionId": "A148-VGTopEyebrowHeadline",
+      "props": {
+        "theme": "laochen",
+        "transparentBg": true,
+        "eyebrow": "市场套路拆解",
+        "title": "390元就能缴职工社保？先看包装",
+        "align": "left",
+        "tone": "highlight"
+      }
+    },
+    {
+      "clip": 1,
+      "start": 19.94,
+      "end": 24.68,
+      "layout": "full_stage",
+      "compositionId": "A147-VGBrollCenteredStage",
+      "props": {
+        "theme": "laochen",
+        "transparentBg": true,
+        "hollowMode": true,
+        "badge": "三渠核验",
+        "caption": "有合同有备案 · 12333能查到",
+        "height": 540
+      }
+    },
+    {
+      "clip": 1,
+      "start": 19.94,
+      "end": 24.68,
+      "layout": "full_stage",
+      "compositionId": "A153-VGBottomCalloutBar",
+      "props": {
+        "theme": "laochen",
+        "transparentBg": true,
+        "badge": "核心误区",
+        "text": "系统能查到缴费记录，不代表劳动关系合法",
+        "align": "left",
+        "tone": "danger"
+      }
+    },
+    {
+      "clip": 1,
+      "start": 28.4,
+      "end": 36.82,
+      "layout": "full_stage",
+      "backdrop": true,
+      "compositionId": "A46-AAChecklistComparePro",
+      "props": {
+        "theme": "laochen",
+        "transparentBg": false,
+        "camera": {
+          "motion": "slow_push"
+        },
+        "title": "非全日制用工 · 为什么给你缴养老？",
+        "rows": [
+          {
+            "dim": "工伤险（国家强制）",
+            "solo": true,
+            "corp": true
+          },
+          {
+            "dim": "养老 / 失业险（企业自愿）",
+            "solo": false,
+            "corp": true
+          },
+          {
+            "dim": "实际到岗干活",
+            "solo": false,
+            "corp": true
+          },
+          {
+            "dim": "真实目的：凑建筑资质",
+            "solo": true,
+            "corp": false
+          }
+        ],
+        "cueFrames": [
+          50,
+          142,
+          192,
+          228
+        ]
+      }
+    },
+    {
+      "clip": 1,
+      "start": 36.82,
+      "end": 41.01,
+      "layout": "full_stage",
+      "compositionId": "A112-VGBrollRoundedCard",
+      "props": {
+        "theme": "laochen",
+        "transparentBg": true,
+        "hollowMode": true,
+        "badge": "建筑资质凑证",
+        "caption": "要的不是你干活 · 要的是你的证书数量",
+        "height": 580
+      }
+    },
+    {
+      "clip": 1,
+      "start": 45.85,
+      "end": 55.37,
+      "layout": "full_stage",
+      "backdrop": true,
+      "compositionId": "A60-GSEditorialAuditStamp",
+      "props": {
+        "theme": "laochen",
+        "transparentBg": false,
+        "camera": {
+          "motion": "slow_push"
+        },
+        "title": "劳动关系认干活 · 不认材料",
+        "items": [
+          "有没有实际提供劳动",
+          "有没有接受单位管理",
+          "有没有拿到劳动报酬"
+        ],
+        "stampWord": "虚构参保",
+        "cueFrames": [
+          50,
+          150,
+          185,
+          209
+        ]
+      }
+    },
+    {
+      "clip": 1,
+      "start": 59.59,
+      "end": 68.81,
+      "layout": "full_stage",
+      "compositionId": "A111-VGBrollFullscreenDim",
+      "props": {
+        "theme": "laochen",
+        "transparentBg": true,
+        "hollowMode": true,
+        "dimOpacity": 0.35,
+        "cornerTag": "风险 01 · 年限清零 · 统筹不退"
+      }
+    },
+    {
+      "clip": 1,
+      "start": 68.81,
+      "end": 77.22,
+      "layout": "full_stage",
+      "backdrop": true,
+      "compositionId": "A35-AAReceiptCostBreakdown",
+      "props": {
+        "theme": "laochen",
+        "transparentBg": false,
+        "camera": {
+          "motion": "slow_push"
+        },
+        "storeName": "每月390元 · 实际买到了什么？",
+        "items": [
+          {
+            "label": "医疗保险（看病买药住院）",
+            "cost": "不含 · 0元"
+          },
+          {
+            "label": "工伤保险（无实际用工）",
+            "cost": "认定撤销"
+          },
+          {
+            "label": "失业保险（非本人意愿）",
+            "cost": "用不上"
+          },
+          {
+            "label": "15年累计支出（可能清零）",
+            "cost": "¥70,200+"
+          }
+        ],
+        "totalLabel": "两条线等于没有",
+        "totalValue": "风险自扛",
+        "cueFrames": [
+          0,
+          117,
+          156,
+          185,
+          205
+        ]
+      }
+    },
+    {
+      "clip": 1,
+      "start": 77.22,
+      "end": 85.96,
+      "layout": "full_stage",
+      "compositionId": "A147-VGBrollCenteredStage",
+      "props": {
+        "theme": "laochen",
+        "transparentBg": true,
+        "hollowMode": true,
+        "badge": "资格影响",
+        "caption": "落户 · 买房 · 摇号全看本地连续社保",
+        "height": 540
+      }
+    },
+    {
+      "clip": 1,
+      "start": 77.22,
+      "end": 85.96,
+      "layout": "full_stage",
+      "compositionId": "A148-VGTopEyebrowHeadline",
+      "props": {
+        "theme": "laochen",
+        "transparentBg": true,
+        "eyebrow": "风险 03 · 资格拦截",
+        "title": "挂在外地建筑公司名下，本地根本不认账",
+        "align": "right",
+        "tone": "danger"
+      }
+    },
+    {
+      "clip": 1,
+      "start": 90.13,
+      "end": 99.18,
+      "layout": "full_stage",
+      "compositionId": "A147-VGBrollCenteredStage",
+      "props": {
+        "theme": "laochen",
+        "transparentBg": true,
+        "hollowMode": true,
+        "badge": "老板风险 · 假外包",
+        "caption": "员工在店里干活 · 社保挂在别人名下",
+        "height": 540
+      }
+    },
+    {
+      "clip": 1,
+      "start": 90.13,
+      "end": 99.18,
+      "layout": "full_stage",
+      "compositionId": "A153-VGBottomCalloutBar",
+      "props": {
+        "theme": "laochen",
+        "transparentBg": true,
+        "badge": "连带赔偿",
+        "text": "被查后公司照样赔经济补偿，切勿图省钱",
+        "align": "right",
+        "tone": "danger"
+      }
+    }
+  ]
+}

@@ -5,7 +5,7 @@ import { FONT_MONO, THEMES, ThemeIdSchema } from "../../themes/tokens";
 import { StageShell } from "./_shared";
 
 export const AA12SwissNestedLayersSchema = z.object({
-  theme: ThemeIdSchema.default("jingpin"),
+  theme: ThemeIdSchema.default("laochen"),
   transparentBg: z.boolean().default(true),
   kicker: z.string().default("FIG. 05 / NESTED ARCHITECTURE"),
   title: z.string().default("三层企业护城河剖视图"),

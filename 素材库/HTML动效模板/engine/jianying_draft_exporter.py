@@ -56,7 +56,7 @@ def export_jianying_draft(
     broll_items: Optional[List[Dict]] = None,
     pip_items: Optional[List[Dict]] = None,
     camera_zooms: Optional[List[Dict]] = None,
-    bgm_volume: float = 0.507,
+    bgm_volume: float = 0.125,
     total_dur: float = 0.0,
     master_audio_path: Optional[Path] = None,
     master_audio_start: float = 0.0,

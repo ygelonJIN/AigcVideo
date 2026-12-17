@@ -4,15 +4,15 @@ import { z } from "zod";
  * Remotion 资产库主题 Token —— 唯一颜色来源。
  *
  * 颜色一律从两套 HTML Design Token 1:1 映射，严禁在组件里写死任何色值：
- *   - jingpin（老陈精品）← 素材库/HTML动效模板/style_H/tokens.css   （深钴海蓝 + 奶油白 + 奶油黄 + 珊瑚橙，零绿零金）
- *   - jack   （Jack 白紫，Jack精品 / jack快速共用）← 素材库/HTML动效模板/jack_fast/tokens.css （纯正白紫 + 朱红/翠绿语义色 ≤3%，零黄）
+ *   - laochen（老陈深钴蓝）← 素材库/HTML动效模板/style_H/tokens.css   （深钴海蓝 + 奶油白 + 奶油黄 + 珊瑚橙，零绿零金）
+ *   - jack   （Jack 白紫，剪映流 / 本地流共用）← 素材库/HTML动效模板/fast_jack/tokens.css （纯正白紫 + 朱红/翠绿语义色 ≤3%，零黄）
  * 字体栈 ← 素材库/HTML动效模板/engine/base_tokens.css
  *
  * 组件里需要颜色时只能用 t.xxx；黑白阴影 rgba(0,0,0,a) / rgba(255,255,255,a) 与 #FFFFFF 悬空字例外。
  * `npm run lint:colors` 会拦截任何写死色值。
  */
 
-export const ThemeIdSchema = z.enum(["jingpin", "jack"]);
+export const ThemeIdSchema = z.enum(["laochen", "jack"]);
 export type ThemeId = z.infer<typeof ThemeIdSchema>;
 
 export interface ThemeTokens {
@@ -102,56 +102,56 @@ export interface ThemeTokens {
 }
 
 export const THEMES: Record<ThemeId, ThemeTokens> = {
-  jingpin: {
-    id: "jingpin",
-    name: "老陈精品（深钴海蓝）",
+  laochen: {
+    id: "laochen",
+    name: "老陈深钴蓝",
     source: "素材库/HTML动效模板/style_H/tokens.css",
     bgCanvas: "#0A152C", // --h-navy-deep
     bgFull: "linear-gradient(160deg, #13254A 0%, #0A152C 100%)", // --h-bg
-    surface: "#FFFDF7", // --h-cream
-    surfaceSub: "#E9EEF6", // --h-fact
-    surfaceDark: "#13254A", // --h-navy
-    border: "rgba(14, 27, 54, 0.14)",
-    borderStrong: "rgba(14, 27, 54, 0.32)",
-    ink: "#0E1B36", // --h-navy-ink
-    inkSecondary: "#4A5E82", // --h-ink-secondary
-    inkMuted: "#516487", // --h-muted
+    surface: "#12244A", // 深钴夜蓝主卡（高不透明度暗卡，告别大白块贴片感）
+    surfaceSub: "#1A3264", // 卡片内子块
+    surfaceDark: "#0B1733", // 深色结论条/设备暗面
+    border: "rgba(255, 255, 255, 0.14)",
+    borderStrong: "rgba(255, 225, 105, 0.38)",
+    ink: "#FFFDF7", // 奶油白主正文
+    inkSecondary: "rgba(255, 253, 247, 0.80)",
+    inkMuted: "rgba(255, 253, 247, 0.56)",
     onAccent: "#FFFFFF",
     onHighlight: "#0E1B36",
     onVideo: "#FFFFFF", // --h-on-video
-    accent: "#13254A", // --h-navy
-    accentSecondary: "#4A5E82", // --h-ink-secondary
-    accentSoft: "#E9EEF6", // --h-fact
+    accent: "#2D5BFF", // 高亮钴蓝主色
+    accentSecondary: "#60A5FA", // 浅钴蓝辅色
+    accentSoft: "rgba(45, 91, 255, 0.18)",
     highlight: "#FFE169", // --h-yellow
-    accentGlow: "rgba(255, 225, 105, 0.35)",
+    accentGlow: "rgba(45, 91, 255, 0.36)",
     danger: "#FF6B35", // --h-coral
-    dangerSoft: "rgba(255, 107, 53, 0.12)",
-    success: "#13254A", // 精品流无绿色：正向结论 = 深钴海蓝块
-    successSoft: "#E9EEF6",
-    chart: ["#13254A", "#4A5E82", "#FF6B35", "#516487"],
-    paper: "#FFFDF7", // --h-cream
+    dangerSoft: "rgba(255, 107, 53, 0.18)",
+    success: "#2D5BFF", // 精品流无绿色：正向结论 = 高亮钴蓝
+    successSoft: "rgba(45, 91, 255, 0.18)",
+    chart: ["#2D5BFF", "#60A5FA", "#FF6B35", "#FFE169"],
+    paper: "#FFFDF7", // --h-cream（纸张道具仍保持奶油纸）
     paperInk: "#0E1B36",
     stamp: "#FF6B35", // --h-coral
     deviceBody: "#0A152C",
-    deviceBezel: "#13254A",
+    deviceBezel: "#1A3264",
     deviceScreen: "#0E1B36",
-    windowDots: ["#FF6B35", "#FFE169", "#4A5E82"],
+    windowDots: ["#FF6B35", "#FFE169", "#60A5FA"],
     dimBackdrop: "rgba(9, 19, 42, 0.78)",
-    gridColor: "rgba(14, 27, 54, 0.06)",
-    isDark: false,
+    gridColor: "rgba(255, 255, 255, 0.05)",
+    isDark: true,
     radiusCard: 16, // --h-radius-panel
     radiusInner: 10, // --h-radius-inner
     radiusPill: 4, // --h-radius-tag（精品流方标，不用胶囊）
     radiusTag: 4,
     borderWidth: 1,
-    cardShadow: "0 28px 60px rgba(0, 0, 0, 0.38)", // --h-shadow-card
-    showGlow: false,
-    showGrid: false,
+    cardShadow: "0 24px 64px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.14)", // --h-shadow-card
+    showGlow: true,
+    showGrid: true,
   },
   jack: {
     id: "jack",
-    name: "Jack 白紫（Jack精品 / jack快速共用）",
-    source: "素材库/HTML动效模板/jack_fast/tokens.css",
+    name: "Jack 白紫",
+    source: "素材库/HTML动效模板/fast_jack/tokens.css",
     bgCanvas: "#130B33", // --jf-purple-900
     bgFull: "linear-gradient(160deg, #130B33 0%, #0C0722 100%)",
     surface: "#FFFFFF", // --jf-surface

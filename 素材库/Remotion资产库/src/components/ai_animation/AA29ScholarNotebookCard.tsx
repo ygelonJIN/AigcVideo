@@ -5,7 +5,7 @@ import { FONT_MONO, THEMES, ThemeIdSchema } from "../../themes/tokens";
 import { StageShell, clamp } from "./_shared";
 
 export const AA29ScholarNotebookCardSchema = z.object({
-  theme: ThemeIdSchema.default("jingpin"),
+  theme: ThemeIdSchema.default("laochen"),
   transparentBg: z.boolean().default(true),
   chapterTag: z.string().default("NOTE #07 · 核心拆解笔记"),
   title: z.string().default("手艺人破局的 3 条铁律"),

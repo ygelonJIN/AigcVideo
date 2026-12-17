@@ -19,7 +19,7 @@ export const GL114LiquidFillLevelSchema = z.object({
   title: z.string().default("交付蓄水池充盈度"),
   percent: z.number().default(92),
   caption: z.string().default("全年续约现金流已锁定"),
-  theme: ThemeIdSchema.default("jingpin"),
+  theme: ThemeIdSchema.default("laochen"),
   transparentBg: z.boolean().default(true),
 });
 

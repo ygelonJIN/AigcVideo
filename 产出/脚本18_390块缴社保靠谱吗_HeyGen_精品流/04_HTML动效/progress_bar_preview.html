@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>样式 C 进度条 · 顶栏一体布局预览（9:16）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0b0e14;
+    color: #e5e7eb;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Lantinghei SC", sans-serif;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+  .controls {
+    width: 100%;
+    max-width: 900px;
+    background: #141923;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 16px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    justify-content: space-between;
+  }
+  .ctrl-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  button {
+    background: #1f2937; color: #f3f4f6;
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 7px 14px; border-radius: 8px; cursor: pointer;
+    font-size: 13px; font-weight: 600;
+  }
+  button.active { background: #2563eb; border-color: #60a5fa; color: #fff; }
+  button.active-jack { background: #5B3DF5; border-color: #A78BFA; color: #fff; }
+  .scrubber { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 260px; }
+  input[type="range"] { flex: 1; accent-color: #FFE169; cursor: pointer; }
+  .time-label { font-variant-numeric: tabular-nums; font-size: 13px; color: #9ca3af; min-width: 110px; }
+
+  .stage-grid { display: flex; flex-wrap: wrap; gap: 36px; justify-content: center; }
+  .card-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .card-title { font-size: 15px; font-weight: 700; color: #fff; }
+  .card-desc { font-size: 12px; color: #9ca3af; text-align: center; }
+
+  .phone-frame {
+    width: 360px; height: 640px;
+    border-radius: 22px; overflow: hidden; position: relative;
+    border: 2px solid rgba(255,255,255,0.16);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+  }
+  .canvas-1080 {
+    width: 1080px; height: 1920px;
+    transform: scale(0.3333333);
+    transform-origin: top left;
+    position: relative; overflow: hidden;
+  }
+  .theme-laochen .canvas-1080 {
+    background: radial-gradient(circle at 50% 42%, #1d3566 0%, #0d1b38 65%, #081124 100%);
+  }
+  .theme-jack .canvas-1080 {
+    background: radial-gradient(circle at 50% 42%, #ece9ff 0%, #f7f8fc 70%, #ffffff 100%);
+  }
+
+  /* 平台顶部避让提示线 */
+  .top-safe-hint {
+    position: absolute; top: 0; left: 0; right: 0; height: 92px;
+    border-bottom: 2px dashed rgba(255,255,255,0.16);
+    display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px;
+    font-size: 22px; color: rgba(255,255,255,0.35);
+  }
+  .theme-jack .top-safe-hint { border-color: rgba(91,61,245,0.18); color: rgba(91,61,245,0.4); }
+
+  /* V4 顶栏上推至 y=96px */
+  .v4-wrap {
+    position: absolute; left: 56px; right: 56px; top: 96px;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+  }
+  .v4-tag {
+    font-size: 24px; font-weight: 700; color: rgba(255, 253, 247, 0.9);
+    letter-spacing: 0.28em; margin-bottom: 8px;
+  }
+  .theme-jack .v4-tag { color: rgba(20, 22, 27, 0.65); }
+  .v4-title {
+    font-size: 74px; font-weight: 900; color: #FFFFFF; line-height: 1.08;
+    text-shadow: 0 3px 0 rgba(10, 21, 44, 0.45);
+  }
+  .theme-jack .v4-title { color: #14161B; text-shadow: none; }
+  .v4-title .hl { color: #FFE169; }
+  .theme-jack .v4-title .hl { color: #5B3DF5; }
+  .v4-sub {
+    margin-top: 8px; font-size: 32px; font-weight: 700; color: rgba(255, 253, 247, 0.94);
+  }
+  .theme-jack .v4-sub { color: rgba(20, 22, 27, 0.78); }
+
+  /* 样式 C 进度条紧贴顶栏下方：y=282px ~ 332px（仍在 340px 顶栏空间内） */
+  .pb-c-zone {
+    position: absolute;
+    top: 282px;
+    left: 56px;
+    right: 56px;
+  }
+  .pb-c { display: flex; gap: 10px; align-items: flex-start; }
+  .pb-c-seg { display: flex; flex-direction: column; gap: 8px; }
+  .pb-c-bar {
+    height: 8px; border-radius: 99px;
+    background: rgba(255,253,247,0.18);
+    overflow: hidden;
+  }
+  .theme-jack .pb-c-bar { background: rgba(91,61,245,0.16); }
+  .pb-c-fill { height: 100%; width: 0%; background: #FFE169; border-radius: 99px; }
+  .theme-jack .pb-c-fill { background: #5B3DF5; }
+  .pb-c-seg.done .pb-c-fill { width: 100%; opacity: 0.65; }
+  .pb-c-label {
+    font-size: 22px; font-weight: 600;
+    color: rgba(255,253,247,0.45);
+    text-align: center; white-space: nowrap;
+  }
+  .theme-jack .pb-c-label { color: rgba(20,22,27,0.42); }
+  .pb-c-seg.active .pb-c-label { color: #FFE169; font-weight: 800; }
+  .theme-jack .pb-c-seg.active .pb-c-label { color: #5B3DF5; font-weight: 800; }
+  .pb-c-seg.done .pb-c-label { color: rgba(255,253,247,0.78); }
+  .theme-jack .pb-c-seg.done .pb-c-label { color: rgba(20,22,27,0.72); }
+
+  /* 舞台区：保持 y=410px 起，零侵占 */
+  .mock-stage {
+    position: absolute;
+    top: 410px; left: 32px; right: 32px; height: 890px;
+    background: rgba(0,0,0,0.28);
+    border: 2px dashed rgba(255,255,255,0.18);
+    border-radius: 24px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+    color: rgba(255,255,255,0.42); font-size: 32px; font-weight: 600;
+  }
+  .theme-jack .mock-stage {
+    background: rgba(91,61,245,0.06);
+    border-color: rgba(91,61,245,0.22);
+    color: rgba(91,61,245,0.5);
+  }
+  .mock-sub {
+    position: absolute;
+    top: 1310px; left: 72px; right: 72px; height: 220px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  }
+  .sub-line { font-size: 54px; font-weight: 800; color: #FFFDF7; text-shadow: 0 4px 12px rgba(0,0,0,0.85); }
+  .theme-jack .sub-line { color: #14161B; text-shadow: none; }
+  .sub-hl { color: #FFE169; font-size: 62px; }
+  .theme-jack .sub-hl { color: #5B3DF5; }
+
+  .douyin-redline {
+    position: absolute; top: 1750px; left: 0; right: 0; height: 170px;
+    background: rgba(239,68,68,0.12); border-top: 3px dashed #ef4444;
+    display: flex; align-items: flex-start; justify-content: center; padding-top: 14px;
+    color: #fca5a5; font-size: 24px; font-weight: 700;
+  }
+  .theme-jack .douyin-redline { color: #dc2626; }
+</style>
+</head>
+<body>
+<div class="controls">
+  <div class="ctrl-group">
+    <button id="btnPlay" onclick="togglePlay()">⏸ 暂停</button>
+    <button onclick="jumpTo(0)">套路拆解</button>
+    <button onclick="jumpTo(30)">法律漏洞</button>
+    <button onclick="jumpTo(65)">三大后果</button>
+    <button onclick="jumpTo(90)">老板风险</button>
+    <button onclick="jumpTo(108)">合规建议</button>
+  </div>
+  <div class="scrubber">
+    <input id="timeSlider" type="range" min="0" max="117.07" step="0.1" value="14" oninput="onSlide(this.value)" />
+    <span class="time-label" id="timeLabel">14.0s / 117.1s</span>
+  </div>
+</div>
+
+<div class="stage-grid">
+  <!-- 老陈 -->
+  <div class="card-wrap">
+    <div class="card-title">老陈皮肤（深钴海蓝）</div>
+    <div class="card-desc">顶栏 y=96px，样式 C 位于 y=282–328px，舞台区保持 y=410px</div>
+    <div class="phone-frame theme-laochen">
+      <div class="canvas-1080">
+        <div class="top-safe-hint">顶部状态栏避让（0–92px）</div>
+        <div class="v4-wrap">
+          <div class="v4-tag">商业合规 · 深度拆解</div>
+          <div class="v4-title"><span class="hl">390块</span>缴职工社保</div>
+          <div class="v4-sub">拆解“持证兼职”背后的4个致命坑</div>
+        </div>
+        <div class="pb-c-zone"><div class="pb-c" data-pbc></div></div>
+        <div class="mock-stage">
+          <div>舞台 / B-roll / 卡片区</div>
+          <div style="font-size:26px;opacity:0.75;">y = 410–1300px（零侵占）</div>
+        </div>
+        <div class="mock-sub">
+          <div class="sub-line">先花 <span class="sub-hl">八百</span> 考个证</div>
+          <div class="sub-line">再把你挂进建筑公司</div>
+        </div>
+        <div class="douyin-redline">抖音底部文案红线（1750px 以下）</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Jack -->
+  <div class="card-wrap">
+    <div class="card-title">Jack 皮肤（纯正白紫）</div>
+    <div class="card-desc">同套位置体系，紫轨高亮 + 深墨底字</div>
+    <div class="phone-frame theme-jack">
+      <div class="canvas-1080">
+        <div class="top-safe-hint">顶部状态栏避让（0–92px）</div>
+        <div class="v4-wrap">
+          <div class="v4-tag">AI WORKFLOW · 实战拆解</div>
+          <div class="v4-title"><span class="hl">3步</span>搭出自动化外贸员工</div>
+          <div class="v4-sub">不用写代码，直接跑通获客闭环</div>
+        </div>
+        <div class="pb-c-zone"><div class="pb-c" data-pbc></div></div>
+        <div class="mock-stage">
+          <div>舞台 / B-roll / 卡片区</div>
+          <div style="font-size:26px;opacity:0.75;">y = 410–1300px（零侵占）</div>
+        </div>
+        <div class="mock-sub">
+          <div class="sub-line">先花 <span class="sub-hl">三分钟</span> 配好触发器</div>
+          <div class="sub-line">自动抓取海外采购商</div>
+        </div>
+        <div class="douyin-redline">抖音底部文案红线（1750px 以下）</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const TOTAL = 117.07;
+const CHAPTERS = [
+  { label: "套路拆解", start: 0.0, end: 28.40 },
+  { label: "法律漏洞", start: 28.40, end: 59.59 },
+  { label: "三大后果", start: 59.59, end: 85.96 },
+  { label: "老板风险", start: 85.96, end: 105.99 },
+  { label: "合规建议", start: 105.99, end: 117.07 }
+];
+let t = 14.0, playing = true;
+
+document.querySelectorAll("[data-pbc]").forEach(container => {
+  CHAPTERS.forEach(ch => {
+    const seg = document.createElement("div");
+    seg.className = "pb-c-seg";
+    seg.style.flex = String(ch.end - ch.start);
+    seg.innerHTML = `<div class="pb-c-bar"><div class="pb-c-fill"></div></div><div class="pb-c-label">${ch.label}</div>`;
+    container.appendChild(seg);
+  });
+});
+
+function render(cur) {
+  document.getElementById("timeSlider").value = cur;
+  document.getElementById("timeLabel").textContent = `${cur.toFixed(1)}s / ${TOTAL.toFixed(1)}s`;
+  document.querySelectorAll("[data-pbc]").forEach(container => {
+    const segs = container.querySelectorAll(".pb-c-seg");
+    CHAPTERS.forEach((ch, i) => {
+      const done = cur >= ch.end;
+      const active = cur >= ch.start && cur < ch.end;
+      const pct = done ? 100 : active ? ((cur - ch.start) / (ch.end - ch.start)) * 100 : 0;
+      segs[i].classList.toggle("done", done);
+      segs[i].classList.toggle("active", active);
+      segs[i].querySelector(".pb-c-fill").style.width = `${pct}%`;
+    });
+  });
+}
+
+function togglePlay() {
+  playing = !playing;
+  document.getElementById("btnPlay").textContent = playing ? "⏸ 暂停" : "▶ 播放";
+}
+function jumpTo(sec) { t = sec; render(t); }
+function onSlide(v) { t = parseFloat(v); render(t); }
+render(t);
+setInterval(() => {
+  if (playing) { t += 0.1; if (t > TOTAL) t = 0; render(t); }
+}, 50);
+</script>
+</body>
+</html>

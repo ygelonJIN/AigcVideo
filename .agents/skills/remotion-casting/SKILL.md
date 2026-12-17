@@ -1,13 +1,13 @@
 ---
 name: remotion-casting
-description: 为企业服务口播视频（精品流 jingpin / jack快速）采用 FredTalk 门禁机制从 Remotion 资产库语义检索选配动效组件，并生成带 cueFrames 口播节点的 video_config.json 编排。触发词：选组件、配动效、加动效、remotionLayers、给分镜配卡。
+description: 为企业服务口播视频（剪映流 jingpin / 本地流 fast）采用 FredTalk 门禁机制从 Remotion 资产库语义检索选配动效组件，并生成带 cueFrames 口播节点的 video_config.json 编排。触发词：选组件、配动效、加动效、remotionLayers、给分镜配卡。
 ---
 
 # Remotion 资产库选角与动效编排（FredTalk 门禁架构）
 
 将口播逐字稿/音频时间轴编排为 `04_HTML动效/video_config.json` 中的 `remotionLayers`，由 `素材库/HTML动效模板/engine/build_video.py` 输出：
-- **`jack快速`（`profile: "jack"`）**：自动渲染透明 ProRes 4444 `.mov` 并挂载 `sfx_map.json` 音效，一键合成最终 `.mp4`。
-- **精品流（`profile: "jingpin"`）**：通过 `--export-jianying` 直出剪映草稿工程（单卡独立带音效 `.mov` + B-roll 轨 + 小窗轨 + 顶层包装轨），**严禁自动合片 `.mp4`**。
+- **`本地流（profile: "fast"）`**：仅支持 `theme: "jack"`，强制无片头片尾，自动渲染透明 ProRes 4444 `.mov` 并挂载 `sfx_map.json` 音效，一键合成最终 `.mp4`。
+- **`剪映流（profile: "jingpin"）`**：支持 `theme: "laochen"` 与 `theme: "jack"`，通过 `--export-jianying` 直出剪映草稿工程（单卡独立带音效 `.mov` + B-roll 轨 + 小窗轨 + 顶层包装轨），**严禁自动合片 `.mp4`**。
 
 ---
 
@@ -25,7 +25,7 @@ description: 为企业服务口播视频（精品流 jingpin / jack快速）采�
      --exclude "<本片已用过的编号如 A35,A46>" \
      --limit 5
    ```
-   - 分类清单：`01-Explain-Cue`（讲解拆解）、`02-Compare-Cost-Cue`（对比算账）、`03-Data-Charts-Cue`（数据图表）、`04-Devices-UI-Cue`（设备界面）、`05-Transition-Cue`（转场流程）、`06-Fixed-NoCue`（单对象/B-roll容器/固定件，需放图或单卡时去掉 `--cue-only`）。
+   - 分类清单：`01-Explain-Cue`（讲解拆解）、`02-Compare-Cost-Cue`（对比算账）、`03-Data-Charts-Cue`（数据图表）、`04-Devices-UI-Cue`（设备界面）、`05-Transition-Cue`（转场流程）、`06-Fixed-NoCue`（单对象/B-roll容器/固定件，需放图或单卡时去掉 `--cue-only`）、`07-Stage-TopBottom-Cue`（居中组件上下透明挂件：`A148`/`A152` 放上方、`A153`/`A154` 放下方，可同屏叠在居中卡上）。
 3. **强制前 3 名 PK（写清用与不用的理由）**
    - 对脚本返回的 **前 3 名候选组件**，必须逐个核对 `intent` 与 `avoid`（禁用红线），写明“为什么用 / 为什么不用”。
    - 严禁选入情绪走向相反的组件（如纯警示句禁用结尾绿色打勾的 `A28`）；同一条视频里同一讲解类组件默认只用一次。
@@ -44,7 +44,8 @@ description: 为企业服务口播视频（精品流 jingpin / jack快速）采�
      - **已先给真实图片/视频**：AI 读素材后可填 `imageUrl`/`videoUrl`；**16:9 后台界面/表格等高信息密度全貌截图默认选 `A112`（完整圆角容器）或 `A106`（完整图+右上角角标），严禁盲目放大裁掉侧边栏或用圆镜遮挡关键内容**。仅当需要聚焦局部细节且读图核实过坐标时，才启用 `A104` / `A105`：
        - **先停稳再放大（`cueFrames` 必设）**：`A105` 必须设 `"cueFrames": [30]`～`[45]`（先让全貌停稳 `1.0–1.5s` 再平滑拉近，严禁第 0 秒直接放大）；`A104` 设 `"cueFrames": [24, 75]`（先停 `0.8s` 再扫过目标）。
        - **坐标严禁估算（按公式精确换算）**：读图测出目标中心在原图中的归一化比例 `(rx, ry)`（`0.0–1.0`）：`A104`（框 `936×560`）填 `startX/endX = round(rx * 936)`、`startY/endY = round(ry * 560)`；`A105`（中心缩放 `936×580`）填 `panX = round((0.5 - rx) * 936)`、`panY = round((0.5 - ry) * 580)`。
-     - **先走纯绿占位进剪映再换（图片未到位）**：严禁盲选 `A104` / `A105`，改选 **`A106`、`A111`、`A112`** 等不依赖图内坐标的 `hollowMode: true` 镂空容器（进剪映后替换图片或视频均可）。
+     - **先走纯绿占位进剪映再换（图片未到位）**：严禁盲选 `A104` / `A105`，改选 **`A106`、`A111`、`A112`、`A147-VGBrollCenteredStage`**（居中卡，配 `brollTracks` `scale: 0.87, transformY: 0.11`，可按需同屏叠加 `07-Stage-TopBottom-Cue` 的 `A148`/`A152` 上挂件和 `A153`/`A154` 下挂件，小窗时段 `align` 避让小窗一侧）。
+     - **转折重锤与《华纳》风表达**：重点转折/金句可穿插 **`A149-VGImpactHeadline`**（1.5–2.5s 全屏大字冲击，可透明叠压暗实拍）、金额/体量悬殊对比优先 **`A150-VGBubbleCompare`**、法规/条款原文拆解优先 **`A151-VGDocHighlightZoom`**。
    - **防命令行参数超限（`Argument list too long`）**：放进 `remotionLayers` 的高分辨率 PNG 原图须先转成 `1280px` 宽 `q=90` 的 `_card.jpg` 副本再填入 `imageUrl`。
    - **带小窗时段严禁裸图叠全屏真人 + 穿插真人呼吸位**：切出 `PipSpeaker` 小窗的时段，截图必须装进 `transparentBg: false` 全屏实底组件（不可用裸 `brollTracks` 挡住底层半截真人）；长串组件演示时，每 `3–4` 镜必须穿插一次 `1.5s+` 无图片的真人全屏画面。
 3. **整期质感底线（借鉴 FredTalk 实战复盘）**：

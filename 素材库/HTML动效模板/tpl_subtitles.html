@@ -2,11 +2,11 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<title>tpl_subtitles - 精品流动态花字字幕（公共 SubtitleEngine + style_H Token）</title>
+<title>tpl_subtitles - 剪映流动态花字字幕（公共 SubtitleEngine + style_H Token）</title>
 <script>
   (function () {
     var cfg = window.__TEMPLATE_CONFIG__ || {};
-    var href = cfg.tokenStyle === "jack" ? "./jack_fast/tokens.css" : "./style_H/tokens.css";
+    var href = cfg.tokenStyle === "jack" ? "./fast_jack/tokens.css" : "./style_H/tokens.css";
     document.write('<link id="tokenLink" rel="stylesheet" href="' + href + '" />');
   })();
 </script>
@@ -84,7 +84,7 @@
   }
   const cues = raw.cues || DEMO.cues;
   const theme = raw.theme || {};
-  const scrim = theme.scrimBottom !== undefined ? !!theme.scrimBottom : !raw.theme;
+  const scrim = theme.scrimBottom !== undefined ? !!theme.scrimBottom : false;
   window.renderAt = SubtitleEngine.mount(document.getElementById("stage"), cues, {
     lightRanges: raw.lightRanges || [], themeOverride: theme, scrim
   });

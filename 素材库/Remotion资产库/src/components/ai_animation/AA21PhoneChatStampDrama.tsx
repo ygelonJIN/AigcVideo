@@ -5,7 +5,7 @@ import { FONT_MONO, THEMES, ThemeIdSchema } from "../../themes/tokens";
 import { StageShell, clamp } from "./_shared";
 
 export const AA21PhoneChatStampDramaSchema = z.object({
-  theme: ThemeIdSchema.default("jingpin"),
+  theme: ThemeIdSchema.default("laochen"),
   transparentBg: z.boolean().default(true),
   contactName: z.string().default("大客户采购总监"),
   messages: z

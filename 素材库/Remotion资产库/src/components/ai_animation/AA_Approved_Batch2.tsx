@@ -6,7 +6,7 @@ import { StageShell, clamp } from "./_shared";
 
 /* ==================== A35 (原 AA33): 热敏小票逐行打印账单 ==================== */
 export const AA33ReceiptCostBreakdownSchema = z.object({
-  theme: ThemeIdSchema.default("jingpin"),
+  theme: ThemeIdSchema.default("laochen"),
   transparentBg: z.boolean().default(true),
   storeName: z.string().default("手艺人隐形成本清单"),
   items: z
@@ -139,7 +139,7 @@ export const AA33ReceiptCostBreakdown: React.FC<z.infer<typeof AA33ReceiptCostBr
 
 /* ==================== A36 (原 AA48): 知识星云图谱多级辐射 ==================== */
 export const AA52DocumentaryStatBarSchema = z.object({
-  theme: ThemeIdSchema.default("jingpin"),
+  theme: ThemeIdSchema.default("laochen"),
   transparentBg: z.boolean().default(true),
   kicker: z.string().default("DOCUMENTARY DATA RACE"),
   title: z.string().default("不同经营形态年均净利对比"),
@@ -217,7 +217,7 @@ export const AA52DocumentaryStatBar: React.FC<z.infer<typeof AA52DocumentaryStat
 
 /* ==================== A41 (原 AA86): 多屏幕斜切瀑布流演示 ==================== */
 export const AA86MultiScreenFlowSchema = z.object({
-  theme: ThemeIdSchema.default("jingpin"),
+  theme: ThemeIdSchema.default("laochen"),
   transparentBg: z.boolean().default(true),
   title: z.string().default("全套企业数字化交付界面"),
   screens: z

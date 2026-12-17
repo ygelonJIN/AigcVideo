@@ -534,7 +534,8 @@
         "frame": 60,
         "sfx": "音效08_印章重砸Stamp.wav",
         "volume": 0.88,
-        "cueIndex": 2
+        "cueIndex": 2,
+        "cueLast": true
       }
     ]
   },
@@ -862,21 +863,28 @@
     "events": [
       {
         "frame": 0,
-        "sfx": "音效02_切卡转场Whoosh.wav",
+        "sfx": "音效19_鼠标点击Click.wav",
         "volume": 0.72,
         "cueIndex": 0
       },
       {
         "frame": 16,
+        "sfx": "音效19_鼠标点击Click.wav",
+        "volume": 0.72,
+        "cueIndex": 1
+      },
+      {
+        "frame": 28,
         "sfx": "音效05_干货高亮Ding.wav",
         "volume": 0.76,
-        "cueIndex": 1
+        "cueIndex": 2
       },
       {
         "frame": 36,
         "sfx": "音效08_印章重砸Stamp.wav",
         "volume": 0.92,
-        "cueIndex": 2
+        "cueIndex": 3,
+        "cueLast": true
       }
     ]
   },

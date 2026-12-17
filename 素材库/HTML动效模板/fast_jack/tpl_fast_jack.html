@@ -24,24 +24,37 @@
     opacity: 0; pointer-events: none; z-index: 90;
   }
 
-  /* 全局常驻 V4 极简刊头顶栏（白紫皮肤：纯白主标 + 电光紫 #7C5CFF 点睛，无框无描边，y:120px） */
+  /* 全局常驻 V4 加粗立体刊头顶栏（白紫皮肤：纯白主标 + 电光紫 #7C5CFF 点睛，y:76px） */
   #top-title-layer {
-    position: absolute; top: 120px; left: 56px; right: 56px;
+    position: absolute; top: 76px; left: 40px; right: 40px;
     z-index: 50; pointer-events: none;
     display: flex; flex-direction: column; justify-content: center; align-items: center;
     text-align: center; font-family: var(--sub-font, var(--top-font));
   }
   .tt-tag {
-    font-size: 25px; font-weight: 700; color: rgba(255, 255, 255, 0.90); letter-spacing: 0.28em;
-    margin-bottom: 12px;
+    font-size: 30px; font-weight: 900; color: rgba(255, 255, 255, 0.96); letter-spacing: 0.24em;
+    margin-bottom: 8px;
+    paint-order: stroke fill;
+    -webkit-text-stroke: 2.5px rgba(20, 22, 27, 0.78);
+    text-shadow: 0 3px 10px rgba(0, 0, 0, 0.75);
   }
   .tt-line {
-    font-weight: 900; letter-spacing: 0.02em; line-height: 1.12; white-space: nowrap;
+    font-weight: 900; letter-spacing: 0.02em; line-height: 1.06; white-space: nowrap;
   }
-  .tt-l1 { font-size: 78px; color: #FFFFFF; text-shadow: 0 3px 0 rgba(20, 22, 27, 0.42); }
+  .tt-l1 {
+    font-size: 92px; font-weight: 900; color: #FFFFFF;
+    paint-order: stroke fill;
+    -webkit-text-stroke: 3.5px rgba(20, 22, 27, 0.90);
+    text-shadow: 0 5px 0 rgba(20, 22, 27, 0.86), 0 12px 28px rgba(0, 0, 0, 0.68), 1px 0 0 rgba(255, 255, 255, 0.16);
+  }
   .tt-l1 .hl { color: #7C5CFF; }
-  .tt-l2 { margin-top: 12px; font-size: 34px; font-weight: 700; color: rgba(255, 255, 255, 0.96); text-shadow: 0 2px 0 rgba(20, 22, 27, 0.36); }
-  .tt-l2 .warn { color: #A78BFA; font-weight: 800; }
+  .tt-l2 {
+    margin-top: 10px; font-size: 40px; font-weight: 900; color: #FFFDF7;
+    paint-order: stroke fill;
+    -webkit-text-stroke: 3.5px rgba(20, 22, 27, 0.82);
+    text-shadow: 0 4px 14px rgba(0, 0, 0, 0.75);
+  }
+  .tt-l2 .warn { color: #A78BFA; font-weight: 900; }
 
   /* 组件安全区硬锁：y = 430–1080px（绝对不侵入 1170px 字幕区！） */
   #card-layer {
@@ -206,8 +219,6 @@
 </head>
 <body>
 <div id="stage">
-  <div class="jf-scrim-top"></div>
-  <div class="jf-scrim-bottom"></div>
   <div id="dim-backdrop"></div>
   <div id="top-title-layer"></div>
   <div id="card-layer"></div>

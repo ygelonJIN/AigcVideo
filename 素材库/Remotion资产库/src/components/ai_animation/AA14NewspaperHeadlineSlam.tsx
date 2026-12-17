@@ -5,7 +5,7 @@ import { FONT_MONO, THEMES, ThemeIdSchema } from "../../themes/tokens";
 import { StageShell, clamp } from "./_shared";
 
 export const AA14NewspaperHeadlineSlamSchema = z.object({
-  theme: ThemeIdSchema.default("jingpin"),
+  theme: ThemeIdSchema.default("laochen"),
   transparentBg: z.boolean().default(true),
   masthead: z.string().default("THE ENTERPRISE DAILY"),
   issue: z.string().default("NO. 2026 · SPECIAL REPORT"),

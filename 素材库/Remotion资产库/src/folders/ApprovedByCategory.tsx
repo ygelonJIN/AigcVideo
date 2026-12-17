@@ -28,6 +28,16 @@ import { OV07GrowthBars, OV07GrowthBarsSchema } from "../components/overlay_stud
 import { PX44LottieGearInterlock, PX44LottieGearInterlockSchema } from "../components/pixi_lottie/PX_Approved_Batch1";
 import { ProDonutBreakdown, ProDonutBreakdownSchema, ProStackedCostBar, ProStackedCostBarSchema } from "../components/pro_commercial/ProBizCharts";
 import { ProTremorKpiGrid, ProTremorKpiGridSchema, ProOrderFunnelDashboard, ProOrderFunnelDashboardSchema } from "../components/pro_commercial/ProDashboards";
+import {
+  VGBrollCenteredStage, VGBrollCenteredStageSchema,
+  VGTopEyebrowHeadline, VGTopEyebrowHeadlineSchema,
+  VGTopQuestionBanner, VGTopQuestionBannerSchema,
+  VGBottomCalloutBar, VGBottomCalloutBarSchema,
+  VGBottomMetricPill, VGBottomMetricPillSchema,
+  VGImpactHeadline, VGImpactHeadlineSchema,
+  VGBubbleCompare, VGBubbleCompareSchema,
+  VGDocHighlightZoom, VGDocHighlightZoomSchema,
+} from "../components/visual_charts/VG_Pro_Upgrade_Batch";
 import { ProOfficialInvoiceCard, ProOfficialInvoiceCardSchema, ProTaxCostCalculator, ProTaxCostCalculatorSchema, ProMilestoneGantt, ProMilestoneGanttSchema } from "../components/pro_commercial/ProFinanceOps";
 import { ProChinaRouteMap, ProChinaRouteMapSchema, ProChinaRegionalHeat, ProChinaRegionalHeatSchema } from "../components/pro_commercial/ProMaps";
 import { ProTaxSocialCompareUI, ProTaxSocialCompareUISchema, ProWeChatDealThread, ProWeChatDealThreadSchema, ProEquityPenetrationGraph, ProEquityPenetrationGraphSchema } from "../components/pro_commercial/ProSystemUI";
@@ -119,6 +129,7 @@ export const ApprovedByCategory: React.FC = () => (
       <SfxComposition id="A52-AAIsometricStackCards" component={AA126IsometricStackCards} schema={AA126IsometricStackCardsSchema} defaultProps={AA126IsometricStackCardsSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
       <SfxComposition id="A61-GSMagnifyChartPeak" component={GS26MagnifyChartPeak} schema={GS26MagnifyChartPeakSchema} defaultProps={GS26MagnifyChartPeakSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
       <SfxComposition id="A122-VGAreaTrendPulse" component={VGAreaTrendPulse} schema={VGAreaTrendPulseSchema} defaultProps={VGAreaTrendPulseSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A150-VGBubbleCompare" component={VGBubbleCompare} schema={VGBubbleCompareSchema} defaultProps={VGBubbleCompareSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
     </Folder>
     <Folder name="04-Devices-UI-Cue">
       <SfxComposition id="A25-AAPhoneLockNotifications" component={AA19PhoneLockNotifications} schema={AA19PhoneLockNotificationsSchema} defaultProps={AA19PhoneLockNotificationsSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
@@ -139,8 +150,17 @@ export const ApprovedByCategory: React.FC = () => (
       <SfxComposition id="A111-VGBrollFullscreenDim" component={VGBrollFullscreenDim} schema={VGBrollFullscreenDimSchema} defaultProps={VGBrollFullscreenDimSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
       <SfxComposition id="A106-VGImageStatBadge" component={VG13ImageStatBadge} schema={VG13ImageStatBadgeSchema} defaultProps={VG13ImageStatBadgeSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
       <SfxComposition id="A112-VGBrollRoundedCard" component={VGBrollRoundedCard} schema={VGBrollRoundedCardSchema} defaultProps={VGBrollRoundedCardSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A147-VGBrollCenteredStage" component={VGBrollCenteredStage} schema={VGBrollCenteredStageSchema} defaultProps={VGBrollCenteredStageSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A149-VGImpactHeadline" component={VGImpactHeadline} schema={VGImpactHeadlineSchema} defaultProps={VGImpactHeadlineSchema.parse({})} durationInFrames={75} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A151-VGDocHighlightZoom" component={VGDocHighlightZoom} schema={VGDocHighlightZoomSchema} defaultProps={VGDocHighlightZoomSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
       <SfxComposition id="A14-MagicPulsatingCTARing" component={MagicPulsatingCTARing} schema={MagicPulsatingCTARingSchema} defaultProps={MagicPulsatingCTARingSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
       <SfxComposition id="A50-RBLatticeLoader" component={RB115LatticeLoader} schema={RB115LatticeLoaderSchema} defaultProps={RB115LatticeLoaderSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
+    </Folder>
+    <Folder name="07-Stage-TopBottom-Cue">
+      <SfxComposition id="A148-VGTopEyebrowHeadline" component={VGTopEyebrowHeadline} schema={VGTopEyebrowHeadlineSchema} defaultProps={VGTopEyebrowHeadlineSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A152-VGTopQuestionBanner" component={VGTopQuestionBanner} schema={VGTopQuestionBannerSchema} defaultProps={VGTopQuestionBannerSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A153-VGBottomCalloutBar" component={VGBottomCalloutBar} schema={VGBottomCalloutBarSchema} defaultProps={VGBottomCalloutBarSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A154-VGBottomMetricPill" component={VGBottomMetricPill} schema={VGBottomMetricPillSchema} defaultProps={VGBottomMetricPillSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
     </Folder>
   </>
 );

@@ -5,7 +5,7 @@ import { FONT_MONO, THEMES, ThemeIdSchema } from "../../themes/tokens";
 import { StageShell } from "./_shared";
 
 export const AA28PacketLayerExplodeSchema = z.object({
-  theme: ThemeIdSchema.default("jingpin"),
+  theme: ThemeIdSchema.default("laochen"),
   transparentBg: z.boolean().default(true),
   kicker: z.string().default("3D LAYER EXPLODE · PROTOCOL STACK"),
   title: z.string().default("全包企业化四层封装拆解"),

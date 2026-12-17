@@ -15,7 +15,7 @@ import {
 } from "../../themes/tokens";
 
 export const MagicIPhoneShowcaseSchema = z.object({
-  theme: ThemeIdSchema.default("jingpin"),
+  theme: ThemeIdSchema.default("laochen"),
   transparentBg: z.boolean().default(true),
   contactName: z.string().default("Ahmed · Dubai Procurement"),
   contactStatus: z.string().default("WhatsApp 已验通 · 在线"),

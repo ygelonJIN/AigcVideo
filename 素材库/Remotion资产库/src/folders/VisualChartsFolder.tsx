@@ -27,6 +27,16 @@ import {
   VGMetricDeltaPair, VGMetricDeltaPairSchema,
 } from "../components/visual_charts/VG_Charts_Batch2";
 import {
+  VGBrollCenteredStage, VGBrollCenteredStageSchema,
+  VGTopEyebrowHeadline, VGTopEyebrowHeadlineSchema,
+  VGTopQuestionBanner, VGTopQuestionBannerSchema,
+  VGBottomCalloutBar, VGBottomCalloutBarSchema,
+  VGBottomMetricPill, VGBottomMetricPillSchema,
+  VGImpactHeadline, VGImpactHeadlineSchema,
+  VGBubbleCompare, VGBubbleCompareSchema,
+  VGDocHighlightZoom, VGDocHighlightZoomSchema,
+} from "../components/visual_charts/VG_Pro_Upgrade_Batch";
+import {
   VGPriceSlashTransform, VGPriceSlashTransformSchema,
   VGEntityRelationWeb, VGEntityRelationWebSchema,
   VGPipelineStepBar, VGPipelineStepBarSchema,
@@ -59,6 +69,14 @@ export const VisualChartsApprovedItems: React.FC = () => (
     <SfxComposition id="A126-VGEntityRelationWeb" component={VGEntityRelationWeb} schema={VGEntityRelationWebSchema} defaultProps={VGEntityRelationWebSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
     <SfxComposition id="A128-VGPipelineStepBar" component={VGPipelineStepBar} schema={VGPipelineStepBarSchema} defaultProps={VGPipelineStepBarSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
     <SfxComposition id="A129-VGIconMatrixCheck" component={VGIconMatrixCheck} schema={VGIconMatrixCheckSchema} defaultProps={VGIconMatrixCheckSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
+    <SfxComposition id="A147-VGBrollCenteredStage" component={VGBrollCenteredStage} schema={VGBrollCenteredStageSchema} defaultProps={VGBrollCenteredStageSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
+    <SfxComposition id="A148-VGTopEyebrowHeadline" component={VGTopEyebrowHeadline} schema={VGTopEyebrowHeadlineSchema} defaultProps={VGTopEyebrowHeadlineSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
+    <SfxComposition id="A149-VGImpactHeadline" component={VGImpactHeadline} schema={VGImpactHeadlineSchema} defaultProps={VGImpactHeadlineSchema.parse({})} durationInFrames={75} fps={30} width={1080} height={1920} />
+    <SfxComposition id="A150-VGBubbleCompare" component={VGBubbleCompare} schema={VGBubbleCompareSchema} defaultProps={VGBubbleCompareSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
+    <SfxComposition id="A151-VGDocHighlightZoom" component={VGDocHighlightZoom} schema={VGDocHighlightZoomSchema} defaultProps={VGDocHighlightZoomSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
+    <SfxComposition id="A152-VGTopQuestionBanner" component={VGTopQuestionBanner} schema={VGTopQuestionBannerSchema} defaultProps={VGTopQuestionBannerSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
+    <SfxComposition id="A153-VGBottomCalloutBar" component={VGBottomCalloutBar} schema={VGBottomCalloutBarSchema} defaultProps={VGBottomCalloutBarSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
+    <SfxComposition id="A154-VGBottomMetricPill" component={VGBottomMetricPill} schema={VGBottomMetricPillSchema} defaultProps={VGBottomMetricPillSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
   </>
 );
 

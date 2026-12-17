@@ -4,7 +4,7 @@ import { z } from "zod";
 import { FONT_DISPLAY, FONT_MONO, THEMES, ThemeId, ThemeIdSchema, ThemeTokens } from "../../themes/tokens";
 
 export const vgBase = {
-  theme: ThemeIdSchema.default("jingpin"),
+  theme: ThemeIdSchema.default("laochen"),
   transparentBg: z.boolean().default(true),
 };
 
@@ -138,22 +138,50 @@ export const HollowCutoutStage: React.FC<{
   maskId: string;
   holes: HollowHole[];
   children?: React.ReactNode;
-}> = ({ t, maskId, holes, children }) => (
-  <AbsoluteFill style={{ backgroundColor: "transparent", fontFamily: FONT_DISPLAY, overflow: "hidden" }}>
-    <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
-      <defs>
-        <mask id={maskId}>
-          <rect width="1080" height="1920" fill="#FFFFFF" />
-          {holes.map((h, i) => (
-            <rect key={i} x={h.x} y={h.y} width={h.width} height={h.height} rx={h.radius ?? t.radiusCard} fill="#000000" />
-          ))}
-        </mask>
-      </defs>
-      <rect width="1080" height="1920" fill={t.bgCanvas} mask={`url(#${maskId})`} />
-    </svg>
-    {children}
-  </AbsoluteFill>
-);
+}> = ({ t, maskId, holes, children }) => {
+  const isJack = t.id === "jack";
+  const gridMinor = isJack ? t.gridColor : "rgba(255,255,255,0.085)";
+  return (
+    <AbsoluteFill style={{ backgroundColor: "transparent", fontFamily: FONT_DISPLAY, overflow: "hidden" }}>
+      <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>
+        <defs>
+          <mask id={maskId}>
+            <rect width="1080" height="1920" fill="#FFFFFF" />
+            {holes.map((h, i) => (
+              <rect key={i} x={h.x} y={h.y} width={h.width} height={h.height} rx={h.radius ?? t.radiusCard} fill="#000000" />
+            ))}
+          </mask>
+          <linearGradient id={`${maskId}-bg`} x1="0%" y1="0%" x2="35%" y2="100%">
+            <stop offset="0%" stopColor={isJack ? t.bgCanvas : t.surface} />
+            <stop offset="100%" stopColor={t.bgCanvas} />
+          </linearGradient>
+          <radialGradient id={`${maskId}-glow-tr`} cx="80%" cy="16%" r="48%">
+            <stop offset="0%" stopColor={t.accentGlow} stopOpacity="0.65" />
+            <stop offset="100%" stopColor="transparent" />
+          </radialGradient>
+          <radialGradient id={`${maskId}-glow-bl`} cx="18%" cy="84%" r="48%">
+            <stop offset="0%" stopColor={t.accentGlow} stopOpacity="0.50" />
+            <stop offset="100%" stopColor="transparent" />
+          </radialGradient>
+          <pattern id={`${maskId}-grid-56`} width="56" height="56" patternUnits="userSpaceOnUse">
+            <path d="M 56 0 L 0 0 0 56" fill="none" stroke={gridMinor} strokeWidth="1.5" />
+          </pattern>
+          <pattern id={`${maskId}-grid-224`} width="224" height="224" patternUnits="userSpaceOnUse">
+            <path d="M 224 0 L 0 0 0 224" fill="none" stroke={t.accentSoft} strokeOpacity="0.22" strokeWidth="2" />
+          </pattern>
+        </defs>
+        <g mask={`url(#${maskId})`}>
+          <rect width="1080" height="1920" fill={`url(#${maskId}-bg)`} />
+          <rect width="1080" height="1920" fill={`url(#${maskId}-glow-tr)`} />
+          <rect width="1080" height="1920" fill={`url(#${maskId}-glow-bl)`} />
+          <rect width="1080" height="1920" fill={`url(#${maskId}-grid-56)`} />
+          <rect width="1080" height="1920" fill={`url(#${maskId}-grid-224)`} />
+        </g>
+      </svg>
+      {children}
+    </AbsoluteFill>
+  );
+};
 
 export { FONT_DISPLAY, FONT_MONO, THEMES };
 export type { ThemeTokens, ThemeId };

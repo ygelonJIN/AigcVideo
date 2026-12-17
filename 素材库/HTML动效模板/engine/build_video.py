@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-统一渲染与合片引擎（精品流 / jack快速 共用）
+统一渲染与合片引擎（剪映流 jingpin / 本地流 fast 共用）
 
 用法：
   python3 素材库/HTML动效模板/engine/build_video.py 产出/脚本XX_主题 [--resolve-only] [--export-jianying] [--two-mov] [--skip-render] [--suffix _v2]
@@ -9,9 +9,9 @@
   所有时间默认写「镜头内相对时间」（"clip": 镜号从 1 开始, "at": 秒），引擎按实际裁切/倍速自动换算，
   改一镜的裁切或倍速，后面所有卡片/字幕/音效不用手动挪。
 
-两种预设（profile）：
-  jack     ：全自动直出 .mp4；整片包装走 jack_fast/tpl_jack_fast.html（纯正白紫 Token），无片头片尾
-  jingpin  ：精品流；支持老陈精品（theme: jingpin）与 Jack 精品（theme: jack），字幕走 tpl_subtitles.html + Remotion 资产库 layers
+两种交付流（profile，必须显式指定，无默认值）：
+  fast     ：本地流，全自动直出 .mp4；仅支持 theme: jack，整片包装走 fast_jack/tpl_fast_jack.html（纯正白紫 Token），严禁片头片尾
+  jingpin  ：剪映流；支持 theme: laochen（深钴海蓝）与 theme: jack（纯正白紫），字幕走 tpl_subtitles.html + Remotion 资产库 layers
             严禁自动合片 .mp4，必须先 --resolve-only 预算时间轴，再走 --export-jianying 直出剪映草稿
 """
 
@@ -31,10 +31,11 @@ from auto_timing import analyze_clip, build_clip_cues, ffprobe_duration  # noqa:
 
 RENDER = TPL_ROOT / "render_html_video.py"
 SFX_DIR = ENGINE / "sfx"
+VOICE_CHAIN_AF = "highpass=f=85,acompressor=threshold=-18dB:ratio=2.5:attack=8:release=100,loudnorm=I=-12.2:TP=-1.5:LRA=4"
 
 PROFILES = {
-    "jack": {
-        "overlay_tpl": TPL_ROOT / "jack_fast" / "tpl_jack_fast.html",
+    "fast": {
+        "overlay_tpl": TPL_ROOT / "fast_jack" / "tpl_fast_jack.html",
         "auto_trim": True,
         "pip_bg": "0x141326",
     },
@@ -115,11 +116,8 @@ def probe_alpha_bbox(mov_path: Path, sample_t: float) -> tuple[int, int, int, in
 def render_remotion_layer(ly: dict, cache_dir: Path, bundle_dir: Path, skip_render: bool) -> Path:
     cid = ly["compositionId"]
     props = dict(ly.get("props", {}))
-    # 兼容旧主题名，统一归一化到 tokens.ts 的 jingpin / jack
-    if props.get("theme") == "editorial_gold":
-        props["theme"] = "jingpin"
-    elif props.get("theme") == "jack_purple":
-        props["theme"] = "jack"
+    if "theme" in props and props["theme"] not in ("laochen", "jack"):
+        raise ValueError(f"{cid} 的 props.theme 非法：{props['theme']!r}（仅支持 'laochen' 或 'jack'）")
     custom_keys = [k for k in props.keys() if k not in ("theme", "transparentBg")]
     if not custom_keys:
         print(f"⚠️  警告：{cid}（镜 {ly.get('clip', '?')}）未传任何自定义文案/数据字段，将渲染默认占位文案！")
@@ -360,7 +358,9 @@ def _resolve_layer_sfx_events(sfx_map, ly, fps=30):
         out = []
         for ev in hit["events"]:
             ci = ev.get("cueIndex")
-            if isinstance(cue_frames, list) and ci is not None and 0 <= int(ci) < len(cue_frames):
+            if ev.get("cueLast") and isinstance(cue_frames, list) and len(cue_frames) > 0:
+                fr = float(cue_frames[-1]) + float(ev.get("cueOffset", 0))
+            elif isinstance(cue_frames, list) and ci is not None and 0 <= int(ci) < len(cue_frames):
                 fr = float(cue_frames[int(ci)]) + float(ev.get("cueOffset", 0))
             else:
                 fr = float(ev.get("frame", 0))
@@ -390,13 +390,49 @@ def _default_remotion_sfx_events(comp_id, fps=30, ly=None):
     return [{"at": 0.0, "file": "音效04_数字与浮层弹出Pop.wav", "volume": 0.55}]
 
 
+def build_master_voice_from_clips(plan: list, out_wav: Path) -> Path:
+    """从各镜裁切后的原声拼接整轨人声，加 6ms 防爆音淡入淡出并统一跑老陈同款人声精修链。"""
+    inputs, parts, labels = [], [], []
+    for i, c in enumerate(plan):
+        inputs += ["-i", str(c["path"])]
+        st, ed = c["trim"]
+        dur = max(0.02, (ed - st) / c["speed"])
+        fd = min(0.006, dur / 4.0)
+        atempo = f"atempo={c['speed']:.4f}," if abs(c["speed"] - 1) > 1e-4 else ""
+        parts.append(
+            f"[{i}:a]atrim=start={st:.4f}:end={ed:.4f},asetpts=PTS-STARTPTS,{atempo}"
+            f"afade=t=in:st=0:d={fd:.4f},afade=t=out:st={max(0.0, dur - fd):.4f}:d={fd:.4f},"
+            f"aresample=48000,aformat=channel_layouts=stereo[a{i}]"
+        )
+        labels.append(f"[a{i}]")
+    parts.append(f"{''.join(labels)}concat=n={len(plan)}:v=0:a=1,{VOICE_CHAIN_AF}[aout]")
+    out_wav.parent.mkdir(parents=True, exist_ok=True)
+    run(["ffmpeg", "-y", *inputs, "-filter_complex", ";".join(parts), "-map", "[aout]",
+         "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", str(out_wav)])
+    return out_wav
+
+
 # ================================================================ 音频（BGM + 音效）
+def _resolve_bgm_cfg(cfg, proj):
+    bgm_raw = cfg.get("bgm")
+    bgm_file = None
+    vol = cfg.get("bgmVolume")
+    if isinstance(bgm_raw, dict):
+        if bgm_raw.get("file"):
+            bgm_file = resolve_file(bgm_raw["file"], proj)
+        if vol is None and bgm_raw.get("volume") is not None:
+            vol = bgm_raw.get("volume")
+    elif bgm_raw:
+        bgm_file = resolve_file(bgm_raw, proj)
+    return bgm_file, float(0.125 if vol is None else vol)
+
+
 def build_bgm_sfx(cfg, plan, total, proj, out_wav):
     inputs, parts, labels = [], [], []
     idx = 0
-    if cfg.get("bgm"):
-        inputs += ["-stream_loop", "-1", "-i", str(resolve_file(cfg["bgm"], proj))]
-        vol = float(cfg.get("bgmVolume", 0.125))
+    bgm_file, vol = _resolve_bgm_cfg(cfg, proj)
+    if bgm_file:
+        inputs += ["-stream_loop", "-1", "-i", str(bgm_file)]
         mutes = [to_abs(m, plan) for m in cfg.get("bgmMuteRanges", [])]
         if mutes:
             conds = "+".join(f"between(t,{m['start']},{m['end']})" for m in mutes)
@@ -468,7 +504,14 @@ def main():
     proj = args.project_dir.resolve()
     fx_dir = proj / "04_HTML动效"
     cfg = json.loads((fx_dir / args.config).read_text(encoding="utf-8"))
-    profile = cfg.get("profile", "jack")
+    profile = cfg.get("profile")
+    if profile not in PROFILES:
+        sys.exit(f"配置错误：video_config.json 必须显式指定 profile（'jingpin' 剪映流 或 'fast' 本地流），当前为：{profile!r}")
+    if profile == "fast":
+        if cfg.get("intro") or cfg.get("outro"):
+            sys.exit("配置错误：本地流（profile: 'fast'）严禁配置 intro 或 outro，必须无片头片尾。")
+        if cfg.get("theme") and cfg.get("theme") != "jack":
+            sys.exit(f"配置错误：本地流（profile: 'fast'）仅支持 theme: 'jack'，当前为：{cfg.get('theme')!r}")
     fps = int(cfg.get("fps", 30))
     clips = list_clips(proj)
     if not clips:
@@ -487,6 +530,17 @@ def main():
         cfg["intro"]["_at"] = 0.0
 
     subtitles = build_subtitles(cfg, plan)
+    if len(subtitles) >= 6:
+        from collections import Counter
+        modes = [s.get("mode", "flash_relay") for s in subtitles]
+        top_m, top_cnt = Counter(modes).most_common(1)[0]
+        if top_cnt / len(modes) > 0.60:
+            print(f"⚠️  字幕样式单一警告：{top_m} 占 {top_cnt}/{len(modes)} 条（>60%），建议与 staggered（左一句右一句）/ flash_relay / kinetic_pop 等混排！")
+        run_len = 1
+        for idx_m in range(1, len(modes)):
+            run_len = run_len + 1 if modes[idx_m] == modes[idx_m - 1] else 1
+            if run_len == 4:
+                print(f"⚠️  字幕连续重复警告：第 {idx_m - 2}–{idx_m + 1} 条连续使用 {modes[idx_m]}，建议不超过 3 条连续同模式！")
     resolved = {
         "profile": profile, "duration": total, "fps": fps,
         "timeline": [{"clip": c["index"], "file": c["path"].name, "start": round(c["start"], 3),
@@ -585,15 +639,23 @@ def main():
     if args.export_jianying:
         import shutil
         tag = args.suffix or ""
-        sub_mov = fx_dir / f"03_动态花字字幕_透明{tag}.mov"
-        sub_cfg = fx_dir / "_subtitles_config.json"
-        sub_cfg.write_text(json.dumps({
+        card_cache_dir = fx_dir / "_draft_card_cache"
+        card_cache_dir.mkdir(parents=True, exist_ok=True)
+        sub_payload = {
             "cues": subtitles,
             "lightRanges": cfg.get("lightRanges", []),
             "tokenStyle": cfg.get("subtitleStyle", ""),
             "subZoneTop": cfg.get("subZoneTop"),
-        }, ensure_ascii=False), encoding="utf-8")
-        if not (args.skip_render and sub_mov.exists()):
+        }
+        sub_tpl_files = [PROFILES["jingpin"]["subtitle_tpl"], Path(__file__).resolve().parent / "subtitle_engine.js", Path(__file__).resolve().parent / "base_tokens.css"]
+        sub_mtime = max((int(p.stat().st_mtime) for p in sub_tpl_files if p.exists()), default=0)
+        sub_sig = hashlib.md5((json.dumps(sub_payload, sort_keys=True, ensure_ascii=False) + f"_{total:.3f}_{fps}_{sub_mtime}").encode()).hexdigest()[:10]
+        sub_mov = card_cache_dir / f"_sub_{sub_sig}.mov"
+        sub_cfg = fx_dir / "_subtitles_config.json"
+        sub_cfg.write_text(json.dumps(sub_payload, ensure_ascii=False), encoding="utf-8")
+        if sub_mov.exists():
+            print(f"复用字幕缓存：{sub_mov.name}")
+        else:
             run([sys.executable, str(RENDER), str(PROFILES["jingpin"]["subtitle_tpl"]), str(sub_mov),
                  "--config", str(sub_cfg), "--duration", f"{total:.3f}", "--fps", str(fps),
                  "--transparent", "--premultiply"], quiet=False)
@@ -609,6 +671,39 @@ def main():
                     return cand
                 v += 1
 
+        pb_mov = None
+        pb_cfg = None
+        pb_lead = float(plan[0]["start"]) if plan else float((cfg.get("intro") or {}).get("lead", 0.0))
+        if cfg.get("progressChapters"):
+            pb_cfg = fx_dir / "_progress_config.json"
+            pb_dur = max(0.5, (float(outro["_at"]) if outro else total) - pb_lead)
+            pb_chapters = []
+            for ch in cfg["progressChapters"]:
+                if "clip" in ch:
+                    ch_abs = to_abs(ch, plan)
+                    ch_st = float(ch_abs.get("start", pb_lead)) - pb_lead
+                    ch_ed = float(ch_abs.get("end", pb_dur + pb_lead)) - pb_lead
+                else:
+                    ch_st = float(ch.get("start", 0.0))
+                    ch_ed = float(ch.get("end", pb_dur))
+                pb_chapters.append({"label": ch.get("label", ""), "start": max(0.0, ch_st), "end": max(0.0, ch_ed)})
+            pb_payload = {
+                "theme": cfg.get("theme", "laochen"),
+                "chapters": pb_chapters,
+            }
+            pb_tpl = TPL_ROOT / "tpl_progress_bar.html"
+            pb_mtime = int(pb_tpl.stat().st_mtime) if pb_tpl.exists() else 0
+            pb_sig = hashlib.md5((json.dumps(pb_payload, sort_keys=True, ensure_ascii=False) + f"_{pb_dur:.3f}_{fps}_{pb_mtime}").encode()).hexdigest()[:10]
+            pb_mov = card_cache_dir / f"_pb_{pb_sig}.mov"
+            pb_cfg.write_text(json.dumps(pb_payload, ensure_ascii=False), encoding="utf-8")
+            if pb_tpl.exists():
+                if pb_mov.exists():
+                    print(f"复用进度条缓存：{pb_mov.name}")
+                else:
+                    run([sys.executable, str(RENDER), str(pb_tpl), str(pb_mov),
+                         "--config", str(pb_cfg), "--duration", f"{pb_dur:.3f}", "--fps", str(fps),
+                         "--transparent", "--premultiply"], quiet=False)
+
         wrap_mov = _next_free_mov(fx_dir / f"00_全片顶层包装_透明带音效{tag}.mov")
         intro_f = resolve_file((cfg.get("intro") or {})["mov"], proj) if (cfg.get("intro") or {}).get("mov") else None
         top_f = resolve_file(cfg["topTitle"], proj) if cfg.get("topTitle") else None
@@ -616,6 +711,7 @@ def main():
         if top_f and top_f.exists() and (intro_f or outro_f or subtitles):
             has_intro = bool(intro_f and intro_f.exists())
             has_outro = bool(outro_f and outro_f.exists())
+            has_pb = bool(pb_mov and pb_mov.exists())
             outro_at = float(outro["_at"]) if outro else total
             if not args.two_mov:
                 w_in = [
@@ -625,6 +721,12 @@ def main():
                 cur_w = "1:v"
                 w_v = []
                 idx_v = 2
+                if has_pb:
+                    w_in += ["-i", str(pb_mov)]
+                    w_v.append(f"[{idx_v}:v]setpts=PTS+{pb_lead:.3f}/TB[pbv]")
+                    w_v.append(f"[{cur_w}][pbv]overlay=0:0:format=rgb:enable='between(t,{pb_lead:.3f},{outro_at:.3f})':eof_action=pass[wpb]")
+                    cur_w = "wpb"
+                    idx_v += 1
                 if has_intro:
                     w_in += ["-i", str(intro_f)]
                     w_v.append(f"[{cur_w}][{idx_v}:v]overlay=0:0:format=rgb:enable='between(t,0.000,1.050)':eof_action=pass[wi]")
@@ -690,8 +792,8 @@ def main():
                  "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
                  "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "2", "-movflags", "+faststart", "-t", f"{total:.3f}", str(wrap_mov)])
             print(f"导出整片顶层包装：{wrap_mov.name}（总长 {total:.2f}s）")
-            # 清理本次临时生成的字幕中间文件，保留 intro/top/outro 源文件以便后续重跑
-            for tmp_p in (sub_mov, sub_cfg):
+            # 清理本次临时生成的 JSON 配置文件，保留 _sub_*.mov / _pb_*.mov 缓存以便下次秒级复用
+            for tmp_p in (sub_cfg, pb_cfg):
                 if tmp_p and tmp_p.exists():
                     tmp_p.unlink(missing_ok=True)
         elif sub_mov.exists():
@@ -704,7 +806,6 @@ def main():
         draft_cards = []
         if resolved.get("remotionLayers"):
             from collections import defaultdict
-            import hashlib
             bundle_dir = ensure_remotion_bundle(REMOTION_ROOT / ".remotion_bundle")
             cache_dir = fx_dir / "_remotion_cache"
 
@@ -718,21 +819,24 @@ def main():
                     sc = float(ly.get("scale", 1.0))
                     is_hollow = ly_render["props"].get("hollowMode") is True
                     has_box = ("box" in ly) and (not is_hollow)
-                    has_backdrop = bool(ly.get("backdrop")) and (not is_hollow)
+                    has_dim_broll = bool(ly.get("dimBroll")) and (not is_hollow)
+                    has_backdrop = bool(ly.get("backdrop")) and (not is_hollow) and (not has_dim_broll)
                     need_fs_bg = ((ly_render["props"].get("transparentBg") is False) and (has_box or abs(sc - 1.0) > 1e-3)) or has_backdrop
-                    if need_fs_bg:
+                    if need_fs_bg or has_dim_broll:
                         ly_render["props"]["transparentBg"] = True
-                    raw_mov = render_remotion_layer(ly_render, cache_dir, bundle_dir, args.skip_render)
                     cid = ly["compositionId"]
                     st = float(ly.get("start", ly.get("at", 0.0)))
                     ed = float(ly.get("end", st + 3.5))
                     slot_dur = max(0.1, round(ed - st, 3))
+                    if slot_dur > 3.13 and (ly_render.get("props") or {}).get("cueFrames") and "durationInFrames" not in ly_render["props"]:
+                        ly_render["props"]["durationInFrames"] = int(round(slot_dur * fps)) + 11
+                    raw_mov = render_remotion_layer(ly_render, cache_dir, bundle_dir, args.skip_render)
                     events = _resolve_layer_sfx_events(sfx_map, ly, fps=fps)
                     sig_obj = {
                         "raw": raw_mov.name, "slot_dur": slot_dur, "box": ly.get("box"),
                         "sc": sc, "x": ly.get("x"), "y": ly.get("y"), "cy": ly.get("centerY"),
                         "align": ly.get("align", "center"), "fs_bg": need_fs_bg,
-                        "theme": ly_render["props"].get("theme", "jingpin"),
+                        "theme": ly_render["props"].get("theme", "laochen"),
                         "hardCut": ly.get("hardCut", True), "events": events,
                     }
                     h = hashlib.md5(json.dumps(sig_obj, sort_keys=True).encode("utf-8")).hexdigest()[:10]
@@ -759,31 +863,38 @@ def main():
                             scale_f = f"scale={sw}:{sh}:flags=lanczos,"
                             al = ly.get("align", "center")
                             ox = tx if al == "left" else (tx + tw - sw if al == "right" else tx + (tw - sw) // 2)
-                            oy = ty
+                            oy = ty + (th - sh) // 2
                         else:
                             crop_f = ""
                             sw, sh = (int(round(W * sc)) // 2 * 2, int(round(H * sc)) // 2 * 2) if abs(sc - 1.0) > 1e-3 else (W, H)
                             scale_f = f"scale={sw}:{sh}:flags=lanczos," if abs(sc - 1.0) > 1e-3 else ""
                             ox = int(ly.get("x", (W - sw) // 2))
                             oy = int(ly["centerY"] - sh // 2) if "centerY" in ly else int(ly.get("y", (H - sh) // 2))
-                        th_name = ly_render["props"].get("theme", "jingpin")
-                        if need_fs_bg:
-                            bd_png = card_cache_dir / f"_backdrop_{th_name}_clean.png"
+                        th_name = ly_render["props"].get("theme", "laochen")
+                        if has_dim_broll:
+                            dim_op = float(ly.get("dimOpacity", 0.65 if th_name == "jack" else 0.45))
+                            dim_col = f"white@{dim_op:.2f}" if th_name == "jack" else f"0x081022@{dim_op:.2f}"
+                            c_in = ["-f", "lavfi", "-i", f"color=c={dim_col}:s={W}x{H}:r={fps}:d={slot_dur + 0.100:.3f},format=rgba", "-i", str(raw_mov)]
+                        elif need_fs_bg:
+                            bd_png = card_cache_dir / f"_backdrop_{th_name}_v2.png"
                             if not bd_png.exists():
                                 from playwright.sync_api import sync_playwright
                                 is_j = (th_name == "jack")
                                 bg_css = (
-                                    "radial-gradient(circle at 82% 16%, rgba(91,61,245,0.11), transparent 46%),"
-                                    "radial-gradient(circle at 18% 82%, rgba(91,61,245,0.08), transparent 48%),"
-                                    "linear-gradient(165deg, #F7F8FC 0%, #FFFFFF 100%)"
+                                    "radial-gradient(circle at 80% 16%, rgba(91,61,245,0.16), transparent 48%),"
+                                    "radial-gradient(circle at 18% 84%, rgba(124,92,255,0.11), transparent 46%),"
+                                    "linear-gradient(165deg, #F5F6FC 0%, #FFFFFF 100%)"
                                 ) if is_j else (
-                                    "radial-gradient(circle at 80% 18%, rgba(59,130,246,0.22), transparent 48%),"
-                                    "radial-gradient(circle at 20% 80%, rgba(255,225,105,0.08), transparent 44%),"
-                                    "linear-gradient(160deg, #13254A 0%, #0A152C 100%)"
+                                    "radial-gradient(circle at 80% 16%, rgba(59,130,246,0.32), transparent 46%),"
+                                    "radial-gradient(circle at 18% 84%, rgba(59,130,246,0.24), transparent 46%),"
+                                    "radial-gradient(circle at 22% 78%, rgba(255,225,105,0.08), transparent 40%),"
+                                    "linear-gradient(160deg, #162B56 0%, #0E1D3B 55%, #0A152C 100%)"
                                 )
-                                grid_c = "rgba(91,61,245,0.045)" if is_j else "rgba(255,255,255,0.035)"
+                                grid_c = "rgba(91,61,245,0.085)" if is_j else "rgba(255,255,255,0.085)"
+                                major_c = "rgba(91,61,245,0.060)" if is_j else "rgba(255,225,105,0.055)"
                                 bd_html = f"""<!DOCTYPE html><html><body style="margin:0;width:1080px;height:1920px;overflow:hidden;position:relative;background:{bg_css};">
-                                <div style="position:absolute;inset:0;background-image:linear-gradient({grid_c} 1px,transparent 1px),linear-gradient(90deg,{grid_c} 1px,transparent 1px);background-size:48px 48px;"></div>
+                                <div style="position:absolute;inset:0;background-image:linear-gradient({grid_c} 1.5px,transparent 1.5px),linear-gradient(90deg,{grid_c} 1.5px,transparent 1.5px);background-size:56px 56px;"></div>
+                                <div style="position:absolute;inset:0;background-image:linear-gradient({major_c} 2px,transparent 2px),linear-gradient(90deg,{major_c} 2px,transparent 2px);background-size:224px 224px;"></div>
                                 </body></html>"""
                                 with sync_playwright() as _p:
                                     _b = _p.chromium.launch(channel="chrome")
@@ -925,7 +1036,7 @@ def main():
                                 ox = int(ly.get("x", (W - sw) // 2))
                                 oy = int(ly["centerY"] - sh // 2) if "centerY" in ly else int(ly.get("y", (H - sh) // 2))
                             if need_fs_bg:
-                                th_name = ly_render["props"].get("theme", "jingpin")
+                                th_name = ly_render["props"].get("theme", "laochen")
                                 fs_hex = "0xFFFFFF" if th_name == "jack" else "0x0A152C"
                                 in_args += ["-f", "lavfi", "-i", f"color=c={fs_hex}@1.0:s={W}x{H}:r={fps}:d={scene_dur:.3f},format=rgba"]
                                 vparts.append(f"[{cur}][{v_idx}:v]overlay=0:0:enable='between(t,{at_s:.3f},{end_s:.3f})':eof_action=pass[fs{i_ly}]")
@@ -977,7 +1088,8 @@ def main():
                 shutil.copy2(src_f, aud_dir / fn)
         if not args.two_mov:
             from jianying_draft_exporter import export_jianying_draft
-            bgm_p = aud_dir / "BGM_通用底乐.wav"
+            bgm_cfg_file, bgm_vol = _resolve_bgm_cfg(cfg, proj)
+            bgm_p = bgm_cfg_file if (bgm_cfg_file and bgm_cfg_file.exists()) else (aud_dir / "BGM_通用底乐.wav")
             w_mov = wrap_mov if ("wrap_mov" in locals() and wrap_mov.exists()) else None
             broll_items = [
                 {**to_abs(b, plan), "file": str(resolve_file(b["file"], proj))}
@@ -999,6 +1111,8 @@ def main():
                          "-an", "-t", "1.050", str(top_fade_mov)])
             master_audio_p = resolve_file(cfg["masterAudio"], proj) if cfg.get("masterAudio") else None
             master_audio_st = float(cfg.get("masterAudioStart", float(plan[0]["start"]) if plan else 0.0))
+            if not (master_audio_p and master_audio_p.exists()) and plan:
+                master_audio_p = build_master_voice_from_clips(plan, aud_dir / "master_voice_auto.wav")
             export_jianying_draft(
                 proj.name,
                 plan,
@@ -1011,7 +1125,7 @@ def main():
                 broll_items=broll_items,
                 pip_items=pip_items,
                 camera_zooms=cam_zooms,
-                bgm_volume=float(cfg.get("bgmVolume", 0.507)),
+                bgm_volume=bgm_vol,
                 total_dur=total,
                 master_audio_path=master_audio_p if (master_audio_p and master_audio_p.exists()) else None,
                 master_audio_start=master_audio_st,
@@ -1045,15 +1159,29 @@ def main():
             target_list = top_overlays if z_mode == "top" else under_overlays
             target_list.append((mov_path, at_s, False, extra))
 
-    if profile == "jack":
+    if profile == "fast":
         ov = fx_dir / f"整片包装_透明{tag}.mov"
         cfg_for_tpl = fx_dir / f"_overlay_config{tag}.json"
         cfg_for_tpl.write_text(json.dumps(resolved, ensure_ascii=False), encoding="utf-8")
-        tpl_path = resolve_file(cfg["overlayTemplate"], proj) if cfg.get("overlayTemplate") else PROFILES["jack"]["overlay_tpl"]
+        tpl_path = resolve_file(cfg["overlayTemplate"], proj) if cfg.get("overlayTemplate") else PROFILES["fast"]["overlay_tpl"]
         if not (args.skip_render and ov.exists()):
             run([sys.executable, str(RENDER), str(tpl_path), str(ov),
                  "--config", str(cfg_for_tpl), "--duration", f"{total:.3f}", "--fps", str(fps), "--transparent"], quiet=False)
         mid_overlays.append((ov, 0.0, False, {}))
+        if cfg.get("progressChapters"):
+            pb_mov_f = fx_dir / f"02b_章节进度条_透明{tag}.mov"
+            pb_cfg_f = fx_dir / f"_progress_config{tag}.json"
+            pb_cfg_f.write_text(json.dumps({
+                "theme": cfg.get("theme", "jack"),
+                "chapters": [{"label": c.get("label", ""), "start": float(c.get("start", 0.0)), "end": float(c.get("end", total))} for c in cfg["progressChapters"]],
+            }, ensure_ascii=False), encoding="utf-8")
+            pb_tpl = TPL_ROOT / "tpl_progress_bar.html"
+            if pb_tpl.exists() and not (args.skip_render and pb_mov_f.exists()):
+                run([sys.executable, str(RENDER), str(pb_tpl), str(pb_mov_f),
+                     "--config", str(pb_cfg_f), "--duration", f"{total:.3f}", "--fps", str(fps),
+                     "--transparent", "--premultiply"], quiet=False)
+            if pb_mov_f.exists():
+                mid_overlays.append((pb_mov_f, 0.0, False, {}))
     else:
         sub_mov = fx_dir / f"03_动态花字字幕_透明{tag}.mov"
         sub_cfg = fx_dir / "_subtitles_config.json"
@@ -1090,8 +1218,11 @@ def main():
     for i, c in enumerate(plan):
         clip_video_chain(i, c, profile, fps, f"{i}:v", f"v{i}", parts)
         st, ed = c["trim"]
+        dur_a = max(0.02, (ed - st) / c["speed"])
+        fd_a = min(0.006, dur_a / 4.0)
         atempo = f"atempo={c['speed']:.4f}," if abs(c["speed"] - 1) > 1e-4 else ""
         parts.append(f"[{i}:a]atrim=start={st:.4f}:end={ed:.4f},asetpts=PTS-STARTPTS,{atempo}"
+                     f"afade=t=in:st=0:d={fd_a:.4f},afade=t=out:st={max(0.0, dur_a - fd_a):.4f}:d={fd_a:.4f},"
                      f"aresample=48000,aformat=channel_layouts=stereo[a{i}]")
         concat.append(f"[v{i}][a{i}]")
     parts.append(f"{''.join(concat)}concat=n={n}:v=1:a=1[body0][voice0]")
@@ -1127,7 +1258,7 @@ def main():
         k += 1
     parts.append(f"[{cur}]trim=0:{total:.3f},format=yuv420p[vout]")
     inputs += ["-i", str(mix)]
-    parts.append(f"[voice0]loudnorm=I=-16:TP=-1.5:LRA=11,adelay={int(lead * 1000)}|{int(lead * 1000)},"
+    parts.append(f"[voice0]{VOICE_CHAIN_AF},adelay={int(lead * 1000)}|{int(lead * 1000)},"
                  f"apad,atrim=0:{total:.3f}[voice]")
     parts.append(f"[voice][{k}:a]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,alimiter=limit=0.95[aout]")
 

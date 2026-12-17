@@ -742,6 +742,94 @@
       "supportsTransparent": true,
       "category": "01-Explain-Cue",
       "supportsCueFrames": true
+    },
+    {
+      "code": "A147",
+      "id": "A147-VGBrollCenteredStage",
+      "sourceLib": "VG-Pro",
+      "name": "纯居中B-roll媒体卡（上下留白可配07分类挂件）",
+      "layerType": "broll_card",
+      "defaultTransparent": false,
+      "supportsTransparent": true,
+      "category": "06-B-Broll-And-Single",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "A148",
+      "id": "A148-VGTopEyebrowHeadline",
+      "sourceLib": "VG-Pro",
+      "name": "上方挂件：眉标+主标题条（410-535px）",
+      "layerType": "pure_overlay",
+      "defaultTransparent": true,
+      "supportsTransparent": true,
+      "category": "07-Stage-TopBottom-Cue",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "A149",
+      "id": "A149-VGImpactHeadline",
+      "sourceLib": "VG-Pro",
+      "name": "全屏大字冲击短镜（1.5-2.5s转折重锤）",
+      "layerType": "pure_overlay",
+      "defaultTransparent": true,
+      "supportsTransparent": true,
+      "category": "06-B-Broll-And-Single",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "A150",
+      "id": "A150-VGBubbleCompare",
+      "sourceLib": "VG-Pro",
+      "name": "体量与金额对比圆泡（大小悬殊可视化）",
+      "layerType": "full_card",
+      "defaultTransparent": false,
+      "supportsTransparent": true,
+      "category": "03-Data-Cue",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "A151",
+      "id": "A151-VGDocHighlightZoom",
+      "sourceLib": "VG-Pro",
+      "name": "文件与法规原文高亮放大镜（荧光笔划重点）",
+      "layerType": "full_card",
+      "defaultTransparent": false,
+      "supportsTransparent": true,
+      "category": "06-B-Broll-And-Single",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "A152",
+      "id": "A152-VGTopQuestionBanner",
+      "sourceLib": "VG-Pro",
+      "name": "上方挂件：痛点提问横幅（410-535px）",
+      "layerType": "pure_overlay",
+      "defaultTransparent": true,
+      "supportsTransparent": true,
+      "category": "07-Stage-TopBottom-Cue",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "A153",
+      "id": "A153-VGBottomCalloutBar",
+      "sourceLib": "VG-Pro",
+      "name": "下方挂件：标签+结论金句条（1155-1285px）",
+      "layerType": "pure_overlay",
+      "defaultTransparent": true,
+      "supportsTransparent": true,
+      "category": "07-Stage-TopBottom-Cue",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "A154",
+      "id": "A154-VGBottomMetricPill",
+      "sourceLib": "VG-Pro",
+      "name": "下方挂件：核心数字重锤条（1155-1285px）",
+      "layerType": "pure_overlay",
+      "defaultTransparent": true,
+      "supportsTransparent": true,
+      "category": "07-Stage-TopBottom-Cue",
+      "supportsCueFrames": true
     }
   ],
   "pendingReview": []

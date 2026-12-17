@@ -23,7 +23,7 @@ const outerSubStyle: React.CSSProperties = {
 
 // A84 <- GL38PolaroidSnapshot
 export const GL38PolaroidSnapshotSchema = z.object({
-  theme: ThemeIdSchema.default("jingpin"),
+  theme: ThemeIdSchema.default("laochen"),
   transparentBg: z.boolean().default(true),
   stat: z.string().default("¥82.4W"),
   caption: z.string().default("单月复购回款实录"),
@@ -102,7 +102,7 @@ export const GL58LaptopPhonePairSchema = z.object({
   title: z.string().default("PC中台与移动端协同"),
   desktopStat: z.string().default("总控 128 项流程"),
   mobileStat: z.string().default("手机随时签批"),
-  theme: ThemeIdSchema.default("jingpin"),
+  theme: ThemeIdSchema.default("laochen"),
   transparentBg: z.boolean().default(true),
 });
 
@@ -226,7 +226,7 @@ export const GL60NotificationStackPhoneSchema = z.object({
   notif1: z.string().default("新客户已完成线上主体认证"),
   notif2: z.string().default("系统已自动生成首份合作协议"),
   notif3: z.string().default("今日自动结算款项已到账"),
-  theme: ThemeIdSchema.default("jingpin"),
+  theme: ThemeIdSchema.default("laochen"),
   transparentBg: z.boolean().default(true),
 
   cueFrames: z.array(z.number()).optional(),
@@ -330,7 +330,7 @@ export const GL75OglShadowPillarStageSchema = z.object({
       { label: "主体合规", val: 92 },
       { label: "自动交付", val: 84 },
     ]),
-  theme: ThemeIdSchema.default("jingpin"),
+  theme: ThemeIdSchema.default("laochen"),
   transparentBg: z.boolean().default(true),
 
   cueFrames: z.array(z.number()).optional(),
@@ -411,7 +411,7 @@ export const GL80OglPostBloomCounterSchema = z.object({
   targetNum: z.number().default(1280),
   unit: z.string().default("家"),
   caption: z.string().default("累计服务手艺人转型企业"),
-  theme: ThemeIdSchema.default("jingpin"),
+  theme: ThemeIdSchema.default("laochen"),
   transparentBg: z.boolean().default(true),
 });
 
@@ -481,7 +481,7 @@ export const GL83OglSceneGraphTreeSchema = z.object({
   title: z.string().default("主体股权与业务树状图"),
   rootNode: z.string().default("核心控股主体"),
   children: z.array(z.string()).default(["商业IP运营", "财税合规池", "SaaS交付中心"]),
-  theme: ThemeIdSchema.default("jingpin"),
+  theme: ThemeIdSchema.default("laochen"),
   transparentBg: z.boolean().default(true),
 
   cueFrames: z.array(z.number()).optional(),

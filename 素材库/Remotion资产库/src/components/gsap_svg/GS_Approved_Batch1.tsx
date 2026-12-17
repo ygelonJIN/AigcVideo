@@ -15,12 +15,12 @@ import {
 } from "../../themes/tokens";
 
 const BaseEditorial = {
-  theme: ThemeIdSchema.default("jingpin"),
+  theme: ThemeIdSchema.default("laochen"),
   transparentBg: z.boolean().default(true),
 };
 
 const BaseDark = {
-  theme: ThemeIdSchema.default("jingpin"),
+  theme: ThemeIdSchema.default("laochen"),
   transparentBg: z.boolean().default(true),
 };
 
@@ -82,7 +82,8 @@ export const GS17EditorialAuditStamp: React.FC<z.infer<typeof GS17EditorialAudit
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
-  const stamp = spring({ frame: frame - 36, fps, config: { damping: 10, stiffness: 180 } });
+  const stampFrame = cueFrames?.[items.length] ?? 36;
+  const stamp = spring({ frame: frame - stampFrame, fps, config: { damping: 10, stiffness: 180 } });
   const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, padding: "0 56px", opacity: transparentBg ? exit : 1 }}>
@@ -100,7 +101,7 @@ export const GS17EditorialAuditStamp: React.FC<z.infer<typeof GS17EditorialAudit
             );
           })}
         </div>
-        {frame >= 36 && (
+        {frame >= stampFrame && (
           <div style={{ position: "absolute", right: 44, bottom: 42, padding: "18px 34px", border: `7px solid ${t.stamp}`, borderRadius: t.radiusInner, color: t.stamp, fontSize: 46, fontWeight: 900, transform: `rotate(-12deg) scale(${interpolate(stamp, [0, 1], [2.4, 1])})`, opacity: stamp }}>{stampWord}</div>
         )}
       </div>
@@ -135,7 +136,7 @@ export const GS26MagnifyChartPeak: React.FC<z.infer<typeof GS26MagnifyChartPeakS
         <div style={{ fontSize: 44, fontWeight: 900, color: t.ink, marginBottom: 22 }}>{title}</div>
         <svg viewBox="0 0 840 440" style={{ width: "100%", height: 440 }}>
           <path d="M 40 380 L 180 350 L 320 365 L 470 260 L 620 190 L 750 86" fill="none" stroke={t.accent} strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="960" strokeDashoffset={960 * (1 - draw)} />
-          {frame >= 32 && (
+          {frame >= (cueFrames?.[1] ?? 32) && (
             <g opacity={pop}>
               <circle cx="750" cy="86" r="34" fill="none" stroke={t.success} strokeWidth="5" />
               <rect x="460" y="28" width="240" height="66" rx="10" fill={t.success} />

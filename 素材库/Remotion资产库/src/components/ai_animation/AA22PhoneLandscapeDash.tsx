@@ -5,7 +5,7 @@ import { FONT_MONO, THEMES, ThemeIdSchema } from "../../themes/tokens";
 import { StageShell, clamp } from "./_shared";
 
 export const AA22PhoneLandscapeDashSchema = z.object({
-  theme: ThemeIdSchema.default("jingpin"),
+  theme: ThemeIdSchema.default("laochen"),
   transparentBg: z.boolean().default(true),
   dashTitle: z.string().default("LANDSCAPE TELEMETRY · 实时看板"),
   bars: z.array(z.number()).default([38, 52, 61, 74, 88, 96]),

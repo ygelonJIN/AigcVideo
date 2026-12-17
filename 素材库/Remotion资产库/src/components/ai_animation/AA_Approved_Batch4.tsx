@@ -6,7 +6,7 @@ import { StageShell, clamp } from "./_shared";
 
 /* ==================== A43 (原 AA91): 3 层 3D 视差产品窗口错位浮起 ==================== */
 export const AA91ParallaxWindowStackSchema = z.object({
-  theme: ThemeIdSchema.default("jingpin"),
+  theme: ThemeIdSchema.default("laochen"),
   transparentBg: z.boolean().default(true),
   eyebrow: z.string().default("PARALLAX WORKSPACE"),
   windows: z
@@ -87,7 +87,7 @@ export const AA91ParallaxWindowStack: React.FC<z.infer<typeof AA91ParallaxWindow
 
 /* ==================== A44 (原 AA104): 需求输入 → 瞬间生成标准方案 ==================== */
 export const AA104PromptToOutputCardSchema = z.object({
-  theme: ThemeIdSchema.default("jingpin"),
+  theme: ThemeIdSchema.default("laochen"),
   transparentBg: z.boolean().default(true),
   promptText: z.string().default("我想把个人手艺升级成正规高客单企业"),
   outputs: z.array(z.string()).default(["01 企业主体 + 对公财税全包", "02 高溢价产品矩阵与官网背书", "03 标准化 SOP 交付与合同风控"]),
@@ -138,7 +138,7 @@ export const AA104PromptToOutputCard: React.FC<z.infer<typeof AA104PromptToOutpu
 
 /* ==================== A45 (原 AA106): 高定对公电子发票/结算单 ==================== */
 export const AA106InvoicePaymentPaidSchema = z.object({
-  theme: ThemeIdSchema.default("jingpin"),
+  theme: ThemeIdSchema.default("laochen"),
   transparentBg: z.boolean().default(true),
   invoiceNo: z.string().default("INV-2026-0891"),
   client: z.string().default("华东精密制造集团有限公司"),
@@ -223,7 +223,7 @@ export const AA106InvoicePaymentPaid: React.FC<z.infer<typeof AA106InvoicePaymen
 
 /* ==================== A46 (原 AA115): 专业版能力对比矩阵 ==================== */
 export const AA115ChecklistCompareProSchema = z.object({
-  theme: ThemeIdSchema.default("jingpin"),
+  theme: ThemeIdSchema.default("laochen"),
   transparentBg: z.boolean().default(true),
   title: z.string().default("为什么大客户只选正规企业"),
   rows: z
@@ -279,7 +279,7 @@ export const AA115ChecklistComparePro: React.FC<z.infer<typeof AA115ChecklistCom
 
 /* ==================== A47 (原 AA119): 多层企业风控盾牌核验 ==================== */
 export const AA119SecurityShieldCheckSchema = z.object({
-  theme: ThemeIdSchema.default("jingpin"),
+  theme: ThemeIdSchema.default("laochen"),
   transparentBg: z.boolean().default(true),
   title: z.string().default("四重企业合规安全盾"),
   checks: z.array(z.string()).default(["工商主体合法合规", "公私账彻底隔离", "专票税务全流程", "法务合同兜底"]),

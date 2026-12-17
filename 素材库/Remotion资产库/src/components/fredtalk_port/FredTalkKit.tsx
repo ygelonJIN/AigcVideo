@@ -4,13 +4,13 @@ import { z } from "zod";
 import { FONT_DISPLAY, FONT_MONO, THEMES, ThemeIdSchema, ThemeTokens } from "../../themes/tokens";
 
 export const FTBaseSchema = {
-  theme: ThemeIdSchema.default("jingpin"),
+  theme: ThemeIdSchema.default("laochen"),
   transparentBg: z.boolean().default(true),
   cueFrames: z.array(z.number()).optional(),
 };
 
 export const FTStage: React.FC<{
-  theme: "jingpin" | "jack";
+  theme: "laochen" | "jack";
   transparentBg: boolean;
   children: React.ReactNode;
 }> = ({ theme, transparentBg, children }) => {

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   公共底盘 · BASE DESIGN TOKENS（精品流 style_H 与 jack快速 共同继承）
+   公共底盘 · BASE DESIGN TOKENS（剪映流 style_H 与 本地流 共同继承）
    作用：锁死两套工作流必须 100% 一致的字体栈、字号、字距、描边粗细、安全区、
          间距栅格、动效节奏与全局 Disallow 禁令；两套风格各自只管自己的颜色与材质。
    ========================================================================== */
@@ -20,7 +20,7 @@
   --base-card-top:       430px;       /* 组件/截图安全区：430–1080px */
   --base-card-max-h:     650px;
   --base-card-bottom-y:  1080px;      /* 硬锁底线，留 90px 呼吸空白给字幕 */
-  --base-sub-top:        1310px;      /* 动态花字字幕区：1310–1530px（距1750红线留220px） */
+  --base-sub-top:        1330px;      /* 动态花字字幕区：1330–1550px（距1750红线留200px） */
   --base-sub-h:          220px;
   --base-scrim-top-h:    700px;
   --base-scrim-bottom-h: 800px;
@@ -34,9 +34,9 @@
 
   --sub-font:           var(--base-font-display);
   --sub-weight:         900;
-  --sub-stroke-w:       1.8px;
-  --sub-size-base:      54px;
-  --sub-size-kw:        90px;
+  --sub-stroke-w:       3px;
+  --sub-size-base:      58px;
+  --sub-size-kw:        92px;
   --sub-size-kinetic:   104px;
   --sub-size-clean:     40px;
   --sub-safe-x:         var(--base-safe-x);

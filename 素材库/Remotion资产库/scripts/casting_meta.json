@@ -394,5 +394,37 @@
   "A141-ProMilestoneGantt": {
     "intent": "落地排期·并行推进（W1-W4甘特泳道展示30天全包交付节奏）",
     "anti": "只有1-2个静态步骤、无时间跨度排期时不用"
+  },
+  "A147-VGBrollCenteredStage": {
+    "intent": "居中实拍·B-roll媒体槽（垂直居中在410-1300px舞台，上下留白可按需叠加07-Stage-TopBottom-Cue挂件，brollTracks配scale:0.87,transformY:0.11）",
+    "anti": "需要全屏铺满压暗做底图时改用A111，不适合用A147"
+  },
+  "A148-VGTopEyebrowHeadline": {
+    "intent": "上方挂件·眉标主标题条（410-535px透明叠加在居中B-roll或居中卡片上方，点明本镜主题或核心问题，支持left/center/right避让）",
+    "anti": "主体本身已占满410-1300px全屏高度时不要叠加"
+  },
+  "A149-VGImpactHeadline": {
+    "intent": "全屏大字冲击·短镜重锤（1.5-2.5s转折或金句砸出，128px超大粗体+高亮副标条，可透明叠在压暗实拍上）",
+    "anti": "需要展示多条细则或对比数据时不用"
+  },
+  "A150-VGBubbleCompare": {
+    "intent": "体量对比·金额悬殊圆泡（用大小圆泡面积直观对比小成本vs大风险/高代价，如390元vs70200元）",
+    "anti": "没有明确两组体量或金额悬殊对比时不用"
+  },
+  "A151-VGDocHighlightZoom": {
+    "intent": "原文证据·法规公告高亮放大（奶油纸条文+镜头慢推+荧光笔动态划出核心条款+红标批注）",
+    "anti": "纯口播观点无具体条款/原文/公告文字时不用"
+  },
+  "A152-VGTopQuestionBanner": {
+    "intent": "上方挂件·痛点提问横幅（410-535px透明叠加在居中B-roll或居中卡片上方，带徽章与焦点提问）",
+    "anti": "主体本身已占满410-1300px全屏高度时不要叠加"
+  },
+  "A153-VGBottomCalloutBar": {
+    "intent": "下方挂件·结论金句条（1155-1285px透明叠加在居中B-roll或居中卡片下方，支持align避让PipSpeaker小窗）",
+    "anti": "下方正中间或同侧已有冲突元素、或主体卡片高度超过560px时不要叠加"
+  },
+  "A154-VGBottomMetricPill": {
+    "intent": "下方挂件·核心数字重锤条（1155-1285px透明叠加在居中B-roll或居中卡片下方，突出金额/倍数/天数结果，支持align避让小窗）",
+    "anti": "没有明确核心数字结果、或主体卡片高度超过560px时不要叠加"
   }
 }

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>5种穿插形态预览（加粗顶栏/字幕 · 无上下渐变 · 全屏居中大圆窗）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0b0e14; color: #e5e7eb;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Lantinghei SC", sans-serif;
+    padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 22px;
+  }
+  .toolbar {
+    width: 100%; max-width: 1400px;
+    background: #141923; border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px; padding: 14px 20px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+  }
+  .toolbar h2 { font-size: 16px; color: #fff; }
+  .toolbar p { font-size: 13px; color: #9ca3af; }
+  .btn-group { display: flex; gap: 8px; }
+  button {
+    background: #1f2937; color: #f3f4f6; border: 1px solid rgba(255,255,255,0.15);
+    padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600;
+  }
+  button.active { background: #2563eb; border-color: #60a5fa; color: #fff; }
+  button.active-jack { background: #5B3DF5; border-color: #A78BFA; color: #fff; }
+
+  .grid {
+    display: flex; flex-wrap: wrap; gap: 26px; justify-content: center;
+    width: 100%; max-width: 1520px;
+  }
+  .item { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 310px; }
+  .item-title { font-size: 14px; font-weight: 700; color: #fff; text-align: center; }
+  .item-desc { font-size: 12px; color: #9ca3af; text-align: center; line-height: 1.45; min-height: 36px; }
+
+  .frame {
+    width: 306px; height: 544px; border-radius: 18px; overflow: hidden; position: relative;
+    border: 2px solid rgba(255,255,255,0.16); box-shadow: 0 18px 45px rgba(0,0,0,0.6);
+  }
+  .c1080 {
+    width: 1080px; height: 1920px;
+    transform: scale(0.2833333); transform-origin: top left;
+    position: relative; overflow: hidden;
+  }
+
+  /* 统一增强背景（网格清晰可见，无上下渐变遮罩） */
+  .bg-enhanced {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 78% 16%, rgba(59,130,246,0.30), transparent 46%),
+      radial-gradient(circle at 22% 82%, rgba(255,225,105,0.10), transparent 44%),
+      linear-gradient(160deg, #162B56 0%, #0E1D3B 55%, #0A152C 100%);
+  }
+  .theme-jack .bg-enhanced {
+    background:
+      radial-gradient(circle at 80% 18%, rgba(91,61,245,0.16), transparent 48%),
+      radial-gradient(circle at 18% 82%, rgba(124,92,255,0.11), transparent 46%),
+      linear-gradient(165deg, #F5F6FC 0%, #FFFFFF 100%);
+  }
+  .bg-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.085) 1.5px, transparent 1.5px),
+      linear-gradient(90deg, rgba(255,255,255,0.085) 1.5px, transparent 1.5px);
+    background-size: 56px 56px;
+  }
+  .theme-jack .bg-grid {
+    background-image:
+      linear-gradient(rgba(91,61,245,0.085) 1.5px, transparent 1.5px),
+      linear-gradient(90deg, rgba(91,61,245,0.085) 1.5px, transparent 1.5px);
+    background-size: 56px 56px;
+  }
+  .bg-grid-major {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,225,105,0.055) 2px, transparent 2px),
+      linear-gradient(90deg, rgba(255,225,105,0.055) 2px, transparent 2px);
+    background-size: 224px 224px;
+  }
+  .theme-jack .bg-grid-major {
+    background-image:
+      linear-gradient(rgba(91,61,245,0.06) 2px, transparent 2px),
+      linear-gradient(90deg, rgba(91,61,245,0.06) 2px, transparent 2px);
+    background-size: 224px 224px;
+  }
+
+  /* 顶栏加粗 + 放大至 84px + 强立体描边投影（无顶部渐变底，靠自身轮廓清晰立住） */
+  .v4-top {
+    position: absolute; left: 48px; right: 48px; top: 88px; z-index: 30;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+  }
+  .v4-tag {
+    font-size: 26px; font-weight: 800; color: rgba(255,253,247,0.96);
+    letter-spacing: 0.26em; margin-bottom: 8px;
+    text-shadow: 0 3px 10px rgba(0,0,0,0.75);
+  }
+  .v4-title {
+    font-size: 84px; font-weight: 900; color: #FFFFFF; line-height: 1.08; letter-spacing: 0.02em;
+    paint-order: stroke fill;
+    -webkit-text-stroke: 4px rgba(8, 16, 34, 0.82);
+    text-shadow: 0 5px 0 rgba(8,16,34,0.85), 0 12px 28px rgba(0,0,0,0.65);
+  }
+  .v4-title .hl { color: #FFE169; }
+  .v4-sub {
+    margin-top: 10px; font-size: 35px; font-weight: 800; color: #FFFDF7;
+    paint-order: stroke fill;
+    -webkit-text-stroke: 2.5px rgba(8, 16, 34, 0.72);
+    text-shadow: 0 3px 12px rgba(0,0,0,0.75);
+  }
+  .v4-sub .warn { color: #FF6B35; }
+
+  .theme-jack .v4-tag { color: #4338ca; text-shadow: 0 2px 8px rgba(255,255,255,0.95); }
+  .theme-jack .v4-title {
+    color: #14161B;
+    -webkit-text-stroke: 4px rgba(255, 255, 255, 0.92);
+    text-shadow: 0 4px 0 rgba(91,61,245,0.16), 0 10px 22px rgba(255,255,255,0.85);
+  }
+  .theme-jack .v4-title .hl { color: #5B3DF5; }
+  .theme-jack .v4-sub {
+    color: #1f2937;
+    -webkit-text-stroke: 2.5px rgba(255, 255, 255, 0.92);
+    text-shadow: 0 2px 10px rgba(255,255,255,0.9);
+  }
+
+  /* 样式 C 进度条（y=292~338px，仍在 340px 顶栏空间内） */
+  .pb-c-zone { position: absolute; top: 292px; left: 56px; right: 56px; z-index: 30; display: flex; gap: 10px; }
+  .pb-c-seg { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+  .pb-c-bar { height: 8px; border-radius: 99px; background: rgba(255,253,247,0.22); overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.35); }
+  .pb-c-fill { height: 100%; background: #FFE169; border-radius: 99px; }
+  .pb-c-lbl { font-size: 23px; font-weight: 700; color: rgba(255,253,247,0.58); text-align: center; text-shadow: 0 2px 6px rgba(0,0,0,0.7); }
+  .pb-c-seg.active .pb-c-lbl { color: #FFE169; font-weight: 900; }
+  .pb-c-seg.done .pb-c-lbl { color: rgba(255,253,247,0.88); }
+  .theme-jack .pb-c-bar { background: rgba(91,61,245,0.18); box-shadow: none; }
+  .theme-jack .pb-c-fill { background: #5B3DF5; }
+  .theme-jack .pb-c-lbl { color: rgba(20,22,27,0.5); text-shadow: 0 1px 6px rgba(255,255,255,0.9); }
+  .theme-jack .pb-c-seg.active .pb-c-lbl { color: #5B3DF5; }
+  .theme-jack .pb-c-seg.done .pb-c-lbl { color: rgba(20,22,27,0.8); }
+
+  /* 人物圆框小窗 & 全屏居中大圆窗 */
+  .pip-circle {
+    position: absolute; top: 370px; right: 56px; width: 220px; height: 220px;
+    border-radius: 50%; overflow: hidden; z-index: 25;
+    border: 4px solid rgba(255,255,255,0.32); box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+  }
+  .pip-circle img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; }
+
+  .pip-center-circle {
+    position: absolute; top: 620px; left: 50%; transform: translateX(-50%);
+    width: 440px; height: 440px; border-radius: 50%; overflow: hidden; z-index: 24;
+    border: 6px solid rgba(255,255,255,0.36); box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+  }
+  .theme-jack .pip-center-circle { border-color: rgba(91,61,245,0.35); }
+  .pip-center-circle img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; }
+
+  /* 字幕区（加粗描边，无底部渐变暗纱） */
+  .sub-zone {
+    position: absolute; top: 1320px; left: 72px; right: 72px; z-index: 25;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .sub-zone.center { align-items: center; text-align: center; }
+  .sub-l {
+    font-size: 56px; font-weight: 900; color: #FFFDF7;
+    paint-order: stroke fill;
+    -webkit-text-stroke: 4px rgba(8, 15, 30, 0.88);
+    text-shadow: 0 4px 14px rgba(0,0,0,0.85);
+  }
+  .sub-hl { color: #FFE169; font-size: 64px; }
+  .theme-jack .sub-l {
+    color: #14161B;
+    -webkit-text-stroke: 4px rgba(255, 255, 255, 0.95);
+    text-shadow: 0 3px 12px rgba(255,255,255,0.95);
+  }
+  .theme-jack .sub-hl { color: #5B3DF5; }
+
+  /* HTML 卡片 */
+  .html-card {
+    position: absolute; top: 560px; left: 48px; right: 48px; z-index: 20;
+    background: rgba(16, 33, 68, 0.88); border: 2px solid rgba(255,255,255,0.18);
+    border-radius: 26px; padding: 38px 36px; box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  }
+  .theme-jack .html-card {
+    background: rgba(255,255,255,0.92); border: 2px solid rgba(91,61,245,0.16);
+    box-shadow: 0 18px 44px rgba(91,61,245,0.10);
+  }
+  .card-h { font-size: 40px; font-weight: 800; color: #fff; margin-bottom: 24px; }
+  .theme-jack .card-h { color: #14161B; }
+  .card-row {
+    display: flex; justify-content: space-between; padding: 20px 0;
+    border-top: 1px solid rgba(255,255,255,0.12); font-size: 32px; color: #e5e7eb;
+  }
+  .theme-jack .card-row { border-color: rgba(91,61,245,0.12); color: #14161B; }
+
+  /* 小 B-roll 卡（A147） */
+  .broll-card {
+    position: absolute; top: 580px; left: 68px; right: 68px; height: 540px; z-index: 20;
+    border-radius: 24px; overflow: hidden;
+    border: 3px solid rgba(255,255,255,0.22); box-shadow: 0 22px 54px rgba(0,0,0,0.45);
+  }
+  .broll-card img { width: 100%; height: 100%; object-fit: cover; }
+  .broll-badge {
+    position: absolute; top: 22px; left: 22px; background: #2563eb; color: #fff;
+    padding: 8px 18px; border-radius: 10px; font-size: 26px; font-weight: 800;
+  }
+  .theme-jack .broll-badge { background: #5B3DF5; }
+  .broll-cap {
+    position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 26px 20px;
+    background: linear-gradient(to top, rgba(0,0,0,0.82), transparent);
+    color: #fff; font-size: 30px; font-weight: 800;
+  }
+  .bottom-callout {
+    position: absolute; top: 1155px; left: 68px; right: 68px; z-index: 20;
+    background: rgba(16,33,68,0.92); border: 1.5px solid rgba(255,255,255,0.18);
+    border-radius: 14px; padding: 14px 20px; display: flex; align-items: center; gap: 14px;
+    font-size: 28px; color: #fff; font-weight: 700;
+  }
+  .theme-jack .bottom-callout { background: rgba(255,255,255,0.94); border-color: rgba(91,61,245,0.18); color: #14161B; }
+  .callout-tag { background: #FF6B35; color: #fff; padding: 4px 12px; border-radius: 8px; font-size: 24px; }
+
+  /* 全屏铺满（无上下渐变） */
+  .fs-media { position: absolute; inset: 0; z-index: 5; }
+  .fs-media img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* 全屏 B-roll 上叠加透明 HTML 挂件 */
+  .float-headline {
+    position: absolute; top: 410px; left: 56px; right: 56px; z-index: 22;
+    font-size: 66px; font-weight: 900; color: #fff; line-height: 1.18;
+    paint-order: stroke fill;
+    -webkit-text-stroke: 4px rgba(0,0,0,0.82);
+    text-shadow: 0 6px 20px rgba(0,0,0,0.85);
+  }
+  .float-headline span { color: #FFE169; }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div>
+    <h2>5 种穿插画面形态（顶栏/字幕加粗 · 去掉上下渐变 · 居中大圆窗为全屏底）</h2>
+    <p>穿插原则：由导演按每句语义灵活搭配，核心只避开连续 2–3 镜同一形态</p>
+  </div>
+  <div class="btn-group">
+    <button id="btnL" class="active" onclick="setTheme('laochen')">老陈 · 深钴海蓝</button>
+    <button id="btnJ" onclick="setTheme('jack')">Jack · 纯正白紫</button>
+  </div>
+</div>
+
+<div class="grid">
+  <!-- 形态 1 -->
+  <div class="item">
+    <div class="item-title">① 全屏 HTML + 增强网格 + 小窗</div>
+    <div class="item-desc">网格 1.5px / 8.5% 清晰可见，顶栏加粗加描边立体投影</div>
+    <div class="frame" data-t>
+      <div class="c1080">
+        <div class="bg-enhanced"><div class="bg-grid"></div><div class="bg-grid-major"></div></div>
+        <div class="v4-top">
+          <div class="v4-tag">商业合规 · 深度拆解</div>
+          <div class="v4-title"><span class="hl">390块</span>缴职工社保</div>
+          <div class="v4-sub">拆解“持证兼职”背后的<span class="warn">4个致命坑</span></div>
+        </div>
+        <div class="pb-c-zone">
+          <div class="pb-c-seg done" style="flex:28"><div class="pb-c-bar"><div class="pb-c-fill" style="width:100%"></div></div><div class="pb-c-lbl">套路</div></div>
+          <div class="pb-c-seg active" style="flex:31"><div class="pb-c-bar"><div class="pb-c-fill" style="width:55%"></div></div><div class="pb-c-lbl">漏洞</div></div>
+          <div class="pb-c-seg" style="flex:26"><div class="pb-c-bar"><div class="pb-c-fill" style="width:0%"></div></div><div class="pb-c-lbl">后果</div></div>
+          <div class="pb-c-seg" style="flex:20"><div class="pb-c-bar"><div class="pb-c-fill" style="width:0%"></div></div><div class="pb-c-lbl">老板</div></div>
+          <div class="pb-c-seg" style="flex:12"><div class="pb-c-bar"><div class="pb-c-fill" style="width:0%"></div></div><div class="pb-c-lbl">建议</div></div>
+        </div>
+        <div class="pip-circle"><img src="../01_人物与参考图/HeyGen_脚本18_首帧.png" /></div>
+        <div class="html-card">
+          <div class="card-h">非全日制用工 · 为什么给你缴养老？</div>
+          <div class="card-row"><span>工伤险（国家强制）</span><span style="color:#60a5fa">✓ 必须缴</span></div>
+          <div class="card-row"><span>养老 / 失业险（企业自愿）</span><span style="color:#FF6B35">✗ 凭什么自愿</span></div>
+          <div class="card-row"><span>真实目的：凑建筑资质</span><span style="color:#FFE169">⚠ 挂证换名</span></div>
+        </div>
+        <div class="sub-zone">
+          <div class="sub-l">非全日制用工</div>
+          <div class="sub-l">法律只强制缴 <span class="sub-hl">工伤险</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 形态 2 -->
+  <div class="item">
+    <div class="item-title">② 全屏增强背景 + 小 B-roll + 小窗</div>
+    <div class="item-desc">不压暗！与形态 ① 完全同底，彻底告别背景明暗跳变</div>
+    <div class="frame" data-t>
+      <div class="c1080">
+        <div class="bg-enhanced"><div class="bg-grid"></div><div class="bg-grid-major"></div></div>
+        <div class="v4-top">
+          <div class="v4-tag">商业合规 · 深度拆解</div>
+          <div class="v4-title"><span class="hl">390块</span>缴职工社保</div>
+          <div class="v4-sub">拆解“持证兼职”背后的<span class="warn">4个致命坑</span></div>
+        </div>
+        <div class="pb-c-zone">
+          <div class="pb-c-seg active" style="flex:28"><div class="pb-c-bar"><div class="pb-c-fill" style="width:75%"></div></div><div class="pb-c-lbl">套路</div></div>
+          <div class="pb-c-seg" style="flex:31"><div class="pb-c-bar"><div class="pb-c-fill" style="width:0%"></div></div><div class="pb-c-lbl">漏洞</div></div>
+          <div class="pb-c-seg" style="flex:26"><div class="pb-c-bar"><div class="pb-c-fill" style="width:0%"></div></div><div class="pb-c-lbl">后果</div></div>
+          <div class="pb-c-seg" style="flex:20"><div class="pb-c-bar"><div class="pb-c-fill" style="width:0%"></div></div><div class="pb-c-lbl">老板</div></div>
+          <div class="pb-c-seg" style="flex:12"><div class="pb-c-bar"><div class="pb-c-fill" style="width:0%"></div></div><div class="pb-c-lbl">建议</div></div>
+        </div>
+        <div class="pip-circle"><img src="../01_人物与参考图/HeyGen_脚本18_首帧.png" /></div>
+        <div class="broll-card">
+          <img src="../03_外部B-roll素材/B3_12333查询.png" />
+          <div class="broll-badge">三渠核验</div>
+          <div class="broll-cap">有合同有备案 · 12333能查到</div>
+        </div>
+        <div class="bottom-callout">
+          <span class="callout-tag">核心误区</span>
+          <span>系统能查到记录，不代表劳动关系合法</span>
+        </div>
+        <div class="sub-zone">
+          <div class="sub-l">对方说有合同有备案</div>
+          <div class="sub-l"><span class="sub-hl">12333</span> 也能查</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 形态 3 -->
+  <div class="item">
+    <div class="item-title">③ 全屏 B-roll + 透明 HTML 挂件</div>
+    <div class="item-desc">无上下渐变遮罩，B-roll 原画铺满 + 透明大字挂件 + 小窗</div>
+    <div class="frame" data-t>
+      <div class="c1080">
+        <div class="fs-media"><img src="../03_外部B-roll素材/B7_门店用工.png" /></div>
+        <div class="v4-top">
+          <div class="v4-tag">商业合规 · 深度拆解</div>
+          <div class="v4-title"><span class="hl">390块</span>缴职工社保</div>
+          <div class="v4-sub">拆解“持证兼职”背后的<span class="warn">4个致命坑</span></div>
+        </div>
+        <div class="pb-c-zone">
+          <div class="pb-c-seg done" style="flex:28"><div class="pb-c-bar"><div class="pb-c-fill" style="width:100%"></div></div><div class="pb-c-lbl">套路</div></div>
+          <div class="pb-c-seg done" style="flex:31"><div class="pb-c-bar"><div class="pb-c-fill" style="width:100%"></div></div><div class="pb-c-lbl">漏洞</div></div>
+          <div class="pb-c-seg done" style="flex:26"><div class="pb-c-bar"><div class="pb-c-fill" style="width:100%"></div></div><div class="pb-c-lbl">后果</div></div>
+          <div class="pb-c-seg active" style="flex:20"><div class="pb-c-bar"><div class="pb-c-fill" style="width:60%"></div></div><div class="pb-c-lbl">老板</div></div>
+          <div class="pb-c-seg" style="flex:12"><div class="pb-c-bar"><div class="pb-c-fill" style="width:0%"></div></div><div class="pb-c-lbl">建议</div></div>
+        </div>
+        <div class="float-headline">员工在店干活<br /><span>社保挂别人名下</span></div>
+        <div class="pip-circle" style="top:580px;"><img src="../01_人物与参考图/HeyGen_脚本18_首帧.png" /></div>
+        <div class="sub-zone">
+          <div class="sub-l">这叫 <span class="sub-hl">假外包</span></div>
+          <div class="sub-l">被查后照样赔经济补偿</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 形态 4：全屏 B-roll + 居中大圆窗（非上下分屏） -->
+  <div class="item">
+    <div class="item-title">④ 全屏 B-roll + 居中大圆窗</div>
+    <div class="item-desc">全屏实拍背景（不压暗/无分屏），人物居中大圆窗展示</div>
+    <div class="frame" data-t>
+      <div class="c1080">
+        <div class="fs-media"><img src="../03_外部B-roll素材/B5_退休核算.png" /></div>
+        <div class="v4-top">
+          <div class="v4-tag">商业合规 · 深度拆解</div>
+          <div class="v4-title"><span class="hl">390块</span>缴职工社保</div>
+          <div class="v4-sub">拆解“持证兼职”背后的<span class="warn">4个致命坑</span></div>
+        </div>
+        <div class="pb-c-zone">
+          <div class="pb-c-seg done" style="flex:28"><div class="pb-c-bar"><div class="pb-c-fill" style="width:100%"></div></div><div class="pb-c-lbl">套路</div></div>
+          <div class="pb-c-seg done" style="flex:31"><div class="pb-c-bar"><div class="pb-c-fill" style="width:100%"></div></div><div class="pb-c-lbl">漏洞</div></div>
+          <div class="pb-c-seg active" style="flex:26"><div class="pb-c-bar"><div class="pb-c-fill" style="width:45%"></div></div><div class="pb-c-lbl">后果</div></div>
+          <div class="pb-c-seg" style="flex:20"><div class="pb-c-bar"><div class="pb-c-fill" style="width:0%"></div></div><div class="pb-c-lbl">老板</div></div>
+          <div class="pb-c-seg" style="flex:12"><div class="pb-c-bar"><div class="pb-c-fill" style="width:0%"></div></div><div class="pb-c-lbl">建议</div></div>
+        </div>
+        <div class="pip-center-circle"><img src="../01_人物与参考图/HeyGen_脚本18_首帧.png" /></div>
+        <div class="sub-zone center">
+          <div class="sub-l">统筹部分退不回来</div>
+          <div class="sub-l"><span class="sub-hl">快退休</span> 才查出最惨</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 形态 5：全屏真人 -->
+  <div class="item">
+    <div class="item-title">⑤ 全屏真人呼吸位</div>
+    <div class="item-desc">无上下渐变遮罩，顶栏与字幕靠自身粗描边+投影立住</div>
+    <div class="frame" data-t>
+      <div class="c1080">
+        <div class="fs-media"><img src="../01_人物与参考图/HeyGen_脚本18_首帧.png" /></div>
+        <div class="v4-top">
+          <div class="v4-tag">商业合规 · 深度拆解</div>
+          <div class="v4-title"><span class="hl">390块</span>缴职工社保</div>
+          <div class="v4-sub">拆解“持证兼职”背后的<span class="warn">4个致命坑</span></div>
+        </div>
+        <div class="pb-c-zone">
+          <div class="pb-c-seg done" style="flex:28"><div class="pb-c-bar"><div class="pb-c-fill" style="width:100%"></div></div><div class="pb-c-lbl">套路</div></div>
+          <div class="pb-c-seg done" style="flex:31"><div class="pb-c-bar"><div class="pb-c-fill" style="width:100%"></div></div><div class="pb-c-lbl">漏洞</div></div>
+          <div class="pb-c-seg done" style="flex:26"><div class="pb-c-bar"><div class="pb-c-fill" style="width:100%"></div></div><div class="pb-c-lbl">后果</div></div>
+          <div class="pb-c-seg done" style="flex:20"><div class="pb-c-bar"><div class="pb-c-fill" style="width:100%"></div></div><div class="pb-c-lbl">老板</div></div>
+          <div class="pb-c-seg active" style="flex:12"><div class="pb-c-bar"><div class="pb-c-fill" style="width:70%"></div></div><div class="pb-c-lbl">建议</div></div>
+        </div>
+        <div class="sub-zone">
+          <div class="sub-l">但坑就埋在</div>
+          <div class="sub-l"><span class="sub-hl">顺的地方！</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function setTheme(name) {
+  document.querySelectorAll("[data-t]").forEach(el => {
+    el.classList.toggle("theme-jack", name === "jack");
+  });
+  document.getElementById("btnL").className = name === "laochen" ? "active" : "";
+  document.getElementById("btnJ").className = name === "jack" ? "active-jack" : "";
+}
+</script>
+</body>
+</html>

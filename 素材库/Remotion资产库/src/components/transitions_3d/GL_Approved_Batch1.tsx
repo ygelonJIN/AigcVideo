@@ -12,17 +12,17 @@ import { FONT_DISPLAY, FONT_MONO, THEMES, ThemeIdSchema } from "../../themes/tok
 import { HollowCutoutStage } from "../visual_charts/VG_Shared";
 
 const BaseEditorial = {
-  theme: ThemeIdSchema.default("jingpin"),
+  theme: ThemeIdSchema.default("laochen"),
   transparentBg: z.boolean().default(true),
 };
 
 const BaseJack = {
-  theme: ThemeIdSchema.default("jingpin"),
+  theme: ThemeIdSchema.default("laochen"),
   transparentBg: z.boolean().default(true),
 };
 
 const BaseDark = {
-  theme: ThemeIdSchema.default("jingpin"),
+  theme: ThemeIdSchema.default("laochen"),
   transparentBg: z.boolean().default(true),
 };
 
