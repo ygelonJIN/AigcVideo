@@ -514,6 +514,7 @@ def main():
             sys.exit("配置错误：本地流（profile: 'fast'）严禁配置 intro 或 outro，必须无片头片尾。")
         if cfg.get("theme") and cfg.get("theme") != "jack":
             sys.exit(f"配置错误：本地流（profile: 'fast'）仅支持 theme: 'jack'，当前为：{cfg.get('theme')!r}")
+        cfg.setdefault("theme", "jack")
     fps = int(cfg.get("fps", 30))
     clips = list_clips(proj)
     if not clips:

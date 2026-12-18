@@ -284,7 +284,7 @@ if __name__ == "__main__":
     p1.add_argument("--shots", type=int, default=15)
     p2 = sub.add_parser("align")
     p2.add_argument("proj")
-    p2.add_argument("--lead", type=float, default=0.50)
+    p2.add_argument("--lead", type=float, required=True, help="镜1前置静帧秒数（有1.05s开场传 0.50，无开场传 0.0）")
     args = ap.parse_args()
     if args.cmd == "prepare":
         cmd_prepare(Path(args.proj), Path(args.raw), args.shots)
