@@ -424,7 +424,7 @@ def _resolve_bgm_cfg(cfg, proj):
             vol = bgm_raw.get("volume")
     elif bgm_raw:
         bgm_file = resolve_file(bgm_raw, proj)
-    return bgm_file, float(0.125 if vol is None else vol)
+    return bgm_file, float(0.36 if vol is None else vol)
 
 
 def build_bgm_sfx(cfg, plan, total, proj, out_wav):
@@ -439,7 +439,9 @@ def build_bgm_sfx(cfg, plan, total, proj, out_wav):
             expr = f"if(gt({conds},0),0,{vol})"
         else:
             expr = str(vol)
-        parts.append(f"[0:a]atrim=0:{total:.3f},asetpts=PTS-STARTPTS,volume='{expr}':eval=frame,"
+        parts.append(f"[0:a]atrim=0:{total:.3f},asetpts=PTS-STARTPTS,"
+                     f"loudnorm=I=-14:TP=-1.5:LRA=7,"
+                     f"volume='{expr}':eval=frame,"
                      f"afade=t=out:st={max(0, total - 1.2):.3f}:d=1.2[bgm]")
         labels.append("[bgm]")
         idx = 1
@@ -530,6 +532,24 @@ def main():
         cfg["intro"]["_at"] = 0.0
 
     subtitles = build_subtitles(cfg, plan)
+    se_js = ENGINE / "subtitle_engine.js"
+    if se_js.exists():
+        import re as _re
+        _se_txt = se_js.read_text(encoding="utf-8")
+        _valid_modes = set(_re.findall(r'registerMode\(\s*"([^"]+)"', _se_txt))
+        _valid_anims = set(_re.findall(r'registerAnim\(\s*"([^"]+)"', _se_txt)) | {"none"}
+        _valid_kwanims = set(_re.findall(r'registerKwAnim\(\s*"([^"]+)"', _se_txt)) | {"none"}
+        for _si, _sc in enumerate(subtitles, 1):
+            _m = _sc.get("mode", "flash_relay")
+            if _m not in _valid_modes:
+                sys.exit(f"❌ 字幕第 {_si} 条使用了未注册的 mode: '{_m}'（可用：{sorted(_valid_modes)}）")
+            if _sc.get("anim") and _sc["anim"] not in _valid_anims:
+                sys.exit(f"❌ 字幕第 {_si} 条使用了未注册的 anim: '{_sc['anim']}'（可用：{sorted(_valid_anims - {'none'})}）")
+            for _ln in _sc.get("lines", []):
+                if _ln.get("anim") and _ln["anim"] not in _valid_anims:
+                    sys.exit(f"❌ 字幕第 {_si} 条行级使用了未注册的 anim: '{_ln['anim']}'")
+                if _ln.get("kwAnim") and _ln["kwAnim"] not in _valid_kwanims:
+                    sys.exit(f"❌ 字幕第 {_si} 条使用了未注册的 kwAnim: '{_ln['kwAnim']}'（可用：{sorted(_valid_kwanims - {'none'})}）")
     if len(subtitles) >= 6:
         from collections import Counter
         modes = [s.get("mode", "flash_relay") for s in subtitles]
@@ -541,6 +561,25 @@ def main():
             run_len = run_len + 1 if modes[idx_m] == modes[idx_m - 1] else 1
             if run_len == 4:
                 print(f"⚠️  字幕连续重复警告：第 {idx_m - 2}–{idx_m + 1} 条连续使用 {modes[idx_m]}，建议不超过 3 条连续同模式！")
+    # 检查连续纯全屏真人空窗（未被 remotionLayers / brollTracks 覆盖且 > 7s）
+    for _c in plan:
+        _cs, _ce = _c["start"], _c["start"] + _c["dur"]
+        _pts = sorted({_cs, _ce} | {
+            max(_cs, min(_ce, to_abs(x, plan)["start"]))
+            for k in ("remotionLayers", "brollTracks") for x in cfg.get(k, [])
+            if int(x.get("clip", 1)) == _c["index"]
+        } | {
+            max(_cs, min(_ce, to_abs(x, plan)["end"]))
+            for k in ("remotionLayers", "brollTracks") for x in cfg.get(k, [])
+            if int(x.get("clip", 1)) == _c["index"]
+        })
+        _occ = [(to_abs(x, plan)["start"], to_abs(x, plan)["end"])
+                for k in ("remotionLayers", "brollTracks") for x in cfg.get(k, [])
+                if int(x.get("clip", 1)) == _c["index"]]
+        for _i in range(len(_pts) - 1):
+            _a, _b = _pts[_i], _pts[_i + 1]
+            if _b - _a > 7.0 and not any(os_ <= (_a + _b) / 2 <= oe_ for os_, oe_ in _occ):
+                print(f"⚠️  全屏真人超时警告：{_a:.2f}s–{_b:.2f}s 连续 {_b - _a:.2f}s 纯全屏真人（建议 ≤ 5–7s 切换一次组件或 B-roll）！")
     resolved = {
         "profile": profile, "duration": total, "fps": fps,
         "timeline": [{"clip": c["index"], "file": c["path"].name, "start": round(c["start"], 3),

@@ -27,7 +27,7 @@
     justify-content:flex-start;padding-top:10px;pointer-events:none;z-index:var(--sub-z,70);}
   .se-layer{width:100%;position:relative;display:flex;flex-direction:column;}
   .se-line{font-weight:var(--sub-weight,900);line-height:1.18;letter-spacing:0.02em;max-width:100%;
-    word-break:keep-all;paint-order:stroke fill;will-change:transform,opacity,clip-path,filter;}
+    padding-bottom:18px;word-break:keep-all;paint-order:stroke fill;will-change:transform,opacity,clip-path,filter;}
   .se-kw{display:inline-block;position:relative;margin:0 3px;paint-order:stroke fill;}
   .se-kw-box{display:inline-block;padding:2px 16px 6px;border-radius:var(--sub-box-radius,8px);
     margin:0 5px;-webkit-text-stroke:0 !important;text-shadow:none !important;vertical-align:baseline;}
@@ -118,23 +118,12 @@
     el.style.opacity = "1";
     el.style.clipPath = `inset(0 ${(1 - ec) * 100}% 0 0)`;
   });
-  registerAnim("flip", (el, lt) => {
-    const p = clamp01(lt / 0.22), ec = Ease.outCubic(p);
-    el.style.opacity = String(clamp01(p * 2));
-    el.style.transform = `perspective(600px) rotateX(${(1 - ec) * -65}deg) translateY(${(1 - ec) * 18}px)`;
-  });
   // 新增：景深对焦（与 A3 片尾同语言）
   registerAnim("blur_in", (el, lt) => {
     const ec = Ease.outCubic(lt / 0.3);
     el.style.opacity = String(ec);
     el.style.transform = `scale(${1.06 - 0.06 * ec})`;
     el.style.filter = `blur(${(1 - ec) * 6}px)`;
-  });
-  // 新增：上滑轻入（克制版）
-  registerAnim("rise", (el, lt) => {
-    const ec = Ease.outQuart(lt / 0.26);
-    el.style.opacity = String(ec);
-    el.style.transform = `translateY(${(1 - ec) * 40}px)`;
   });
   // 已定新增：印章干脆重落（短结论 0.14s 砸下 + 极微回弹）
   registerAnim("stamp_drop", (el, lt) => {
@@ -148,12 +137,6 @@
     const p = Ease.outCubic(lt / 0.28);
     el.style.opacity = String(clamp01(lt / 0.12));
     el.style.letterSpacing = ((1 - p) * 18).toFixed(1) + "px";
-  });
-  // 已定新增：顶降轻弹落位（bounce_drop）
-  registerAnim("bounce_drop", (el, lt) => {
-    const p = Ease.outBack(lt / 0.24);
-    el.style.opacity = String(clamp01(lt / 0.10));
-    el.style.transform = `translateY(${((1 - p) * -32).toFixed(1)}px)`;
   });
   registerAnim("marker", ANIMS.pop); // marker 是关键词动画，整行用 pop 入场
 
@@ -200,13 +183,11 @@
     span.style.color = "#FFFFFF";
     span.style.textShadow = `${d1}px ${d1}px 0 ${col}, ${d2}px ${d2}px 0 rgba(108,77,255,0.35), ${ctx.tk.shadow}`;
   });
-  registerKwAnim("box_highlight", (span, lp, ctx) => {
-    const p = Ease.outBack((lp - 0.10) / 0.45);
-    span.classList.add("se-kw-box");
-    const isDanger = ctx.accentKey === "danger";
-    span.style.background = isDanger ? ctx.tk.danger : (ctx.tk.boxBg || ctx.tk.accent);
-    span.style.color = ctx.tk.tagText || "#FFFFFF";
-    span.style.transform = `scale(${0.78 + 0.22 * p})`;
+  // 保留：关键词轻弹呼吸缩放
+  registerKwAnim("kw_pulse", (span, lp) => {
+    const p = clamp01((lp - 0.1) / 0.6);
+    const bump = Math.sin(p * Math.PI) * 0.14;
+    span.style.transform = `scale(${(1 + bump).toFixed(3)})`;
   });
 
   /* ---------- 富文本：普通字 + 放大变色关键词 ---------- */
@@ -257,8 +238,10 @@
     if (tk.stroke && !light) el.style.webkitTextStroke = tk.stroke;
     el.style.fontSize = opts.size + "px";
     if (opts.align) el.style.textAlign = opts.align;
+    const hl = ln.highlight || ln.danger;
+    const acc = ln.accent || (ln.danger && !ln.highlight ? "danger" : (opts.accent || "accent"));
     const kwAnim = ln.kwAnim || (opts.anim === "marker" ? "marker" : (opts.kwAnim || tk.defaultKwAnim));
-    el.appendChild(buildRich(ln.text, ln.highlight, ln.accent || opts.accent || "accent",
+    el.appendChild(buildRich(ln.text, hl, acc,
       opts.kw, ctx, kwAnim, clamp01(opts.lt / (opts.kwDur || 0.3))));
     (ANIMS[opts.anim] || ANIMS.pop)(el, opts.lt);
     return el;
@@ -269,16 +252,26 @@
   function registerMode(name, fn) { MODES[name] = fn; }
 
   registerMode("flash_relay", (ctx, cue, t, layer) => {
-    const ln = cue.lines[0]; if (!ln) return;
-    const { base, kw } = safeSizes(ln.text, !!ln.highlight, ctx.tk);
-    layer.appendChild(makeLine(ctx, ln, { size: base, kw, align: "center",
-      anim: cue.anim || "pop", lt: t - (ln.at ?? cue.start), kwDur: 0.28 }));
+    layer.style.gap = "14px";
+    layer.style.alignItems = "center";
+    (cue.lines || []).forEach((ln, idx) => {
+      const at = ln.at ?? cue.start + idx * 0.4;
+      if (t < at) return;
+      const { base, kw } = safeSizes(ln.text, !!(ln.highlight || ln.danger), ctx.tk);
+      layer.appendChild(makeLine(ctx, ln, { size: base, kw, align: "center",
+        anim: ln.anim || cue.anim || "pop", lt: t - at, kwDur: 0.28 }));
+    });
   });
   registerMode("kinetic_pop", (ctx, cue, t, layer) => {
-    const ln = cue.lines[0]; if (!ln) return;
-    const k = ln.text.length > 7 ? Math.min(86, ctx.tk.sizeKinetic) : ctx.tk.sizeKinetic;
-    layer.appendChild(makeLine(ctx, ln, { size: k, kw: Math.min(118, k + 10), align: "center",
-      anim: cue.anim || "slam", accent: ln.accent || "accent", lt: t - (ln.at ?? cue.start), kwDur: 0.25 }));
+    layer.style.gap = "14px";
+    layer.style.alignItems = "center";
+    (cue.lines || []).forEach((ln, idx) => {
+      const at = ln.at ?? cue.start + idx * 0.4;
+      if (t < at) return;
+      const k = ln.text.length > 7 ? Math.min(86, ctx.tk.sizeKinetic) : ctx.tk.sizeKinetic;
+      layer.appendChild(makeLine(ctx, ln, { size: k, kw: Math.min(118, k + 10), align: "center",
+        anim: ln.anim || cue.anim || "slam", accent: ln.accent || "accent", lt: t - at, kwDur: 0.25 }));
+    });
   });
   registerMode("stack_clear", (ctx, cue, t, layer) => {
     layer.style.gap = "14px";
@@ -286,7 +279,7 @@
     cue.lines.forEach((ln, idx) => {
       const at = ln.at ?? cue.start + idx * 0.45;
       if (t < at) return;
-      const { base, kw } = safeSizes(ln.text, !!ln.highlight, ctx.tk);
+      const { base, kw } = safeSizes(ln.text, !!(ln.highlight || ln.danger), ctx.tk);
       const el = makeLine(ctx, ln, { size: base, kw, anim: ln.anim || cue.anim || "pop", lt: t - at });
       el.style.paddingLeft = ["12px", "42px", "72px"][Math.min(idx, 2)];
       layer.appendChild(el);
@@ -297,7 +290,7 @@
     cue.lines.slice(0, 2).forEach((ln, idx) => {
       const at = ln.at ?? cue.start + idx * 0.4;
       if (t < at) return;
-      const { base, kw } = safeSizes(ln.text, !!ln.highlight, ctx.tk);
+      const { base, kw } = safeSizes(ln.text, !!(ln.highlight || ln.danger), ctx.tk);
       const el = makeLine(ctx, ln, { size: base, kw, align: idx === 0 ? "left" : "right",
         anim: ln.anim || cue.anim || (idx === 1 ? "slam" : "pop"), lt: t - at, kwDur: 0.32 });
       el.style.maxWidth = "84%";
@@ -305,36 +298,17 @@
       layer.appendChild(el);
     });
   });
-  registerMode("tag_burst", (ctx, cue, t, layer) => {
-    const grid = document.createElement("div");
-    grid.className = "se-tag-grid";
-    (cue.tags || []).forEach((tg, idx) => {
-      const at = tg.at ?? cue.start + idx * 0.35;
-      if (t < at) return;
-      const pill = document.createElement("div");
-      pill.className = "se-tag";
-      pill.textContent = tg.text;
-      pill.style.color = ctx.light ? ctx.tk.tagTextLight : ctx.tk.tagText;
-      pill.style.background = resolveAccent(tg.accent || "accent", ctx.light, ctx.tk);
-      pill.style.boxShadow = ctx.tk.tagShadow;
-      ANIMS.slam(pill, t - at);
-      grid.appendChild(pill);
-    });
-    layer.appendChild(grid);
-  });
   registerMode("clean_anchor", (ctx, cue, t, layer) => {
-    const ln = cue.lines[0]; if (!ln) return;
-    const el = document.createElement("div");
-    el.className = "se-line";
-    el.style.textAlign = "center";
-    el.style.fontWeight = "700";
-    el.style.fontSize = ctx.tk.sizeClean + "px";
-    el.style.color = ctx.light ? ctx.tk.lightColor : ctx.tk.color;
-    el.style.textShadow = ctx.light ? ctx.tk.lightShadow : ctx.tk.shadow;
-    if (ctx.tk.stroke && !ctx.light) el.style.webkitTextStroke = ctx.tk.stroke;
-    el.style.opacity = String(clamp01((t - (ln.at ?? cue.start)) / 0.16));
-    el.textContent = ln.text;
-    layer.appendChild(el);
+    layer.style.gap = "12px";
+    layer.style.alignItems = "center";
+    (cue.lines || []).forEach((ln, idx) => {
+      const at = ln.at ?? cue.start + idx * 0.4;
+      if (t < at) return;
+      const el = makeLine(ctx, ln, { size: ctx.tk.sizeClean, kw: ctx.tk.sizeBase, align: "center",
+        anim: ln.anim || cue.anim || "blur_in", lt: t - at, kwDur: 0.28 });
+      el.style.fontWeight = "700";
+      layer.appendChild(el);
+    });
   });
   // 已定新增：上下巨型数字冲击（lines[0] 为超大数字，lines[1] 为精炼结论）
   registerMode("counter_punch", (ctx, cue, t, layer) => {
@@ -358,13 +332,13 @@
       if (t >= subAt) {
         const lt1 = t - subAt;
         const p1 = Ease.outCubic(lt1 / 0.22);
-        const sEl = makeLine(ctx, cue.lines[1], { size: ctx.tk.sizeBase, kw: ctx.tk.sizeKw, align: "center", anim: "rise", lt: lt1 });
+        const sEl = makeLine(ctx, cue.lines[1], { size: ctx.tk.sizeBase, kw: ctx.tk.sizeKw, align: "center", anim: "pop", lt: lt1 });
         sEl.style.opacity = String(p1);
         layer.appendChild(sEl);
       }
     }
   });
-  // 逐字快切打字机（支持单行/多行 + 保留 highlight/danger 变色放大）
+  // 逐字快切打字机（固定字槽预排版对齐 + 关键词包进 se-kw 支持 kwAnim + 外层支持 anim）
   registerMode("type_reveal", (ctx, cue, t, layer) => {
     layer.style.gap = "14px";
     layer.style.alignItems = "center";
@@ -374,20 +348,65 @@
       const lt = Math.max(0, t - at);
       const dur = Math.max(0.25, Math.min(0.75, ln.text.length * 0.045));
       const chars = Math.min(ln.text.length, Math.max(1, Math.ceil((lt / dur) * ln.text.length)));
-      const partialLn = { ...ln, text: ln.text.slice(0, chars) };
-      const { base, kw } = safeSizes(ln.text, !!ln.highlight || !!ln.danger, ctx.tk);
-      const el = makeLine(ctx, partialLn, { size: base, kw, align: "center", anim: "none", lt });
+      const { base, kw } = safeSizes(ln.text, !!(ln.highlight || ln.danger), ctx.tk);
+      const el = document.createElement("div");
+      el.className = "se-line";
+      el.style.textAlign = "center";
+      el.style.fontSize = base + "px";
+      el.style.color = ctx.light ? ctx.tk.lightColor : ctx.tk.color;
+      el.style.textShadow = ctx.light ? ctx.tk.lightShadow : ctx.tk.shadow;
+      if (ctx.tk.stroke && !ctx.light) el.style.webkitTextStroke = ctx.tk.stroke;
+      const hlRaw = ln.highlight || ln.danger;
+      const hls = (Array.isArray(hlRaw) ? hlRaw : [hlRaw]).filter((h) => h && ln.text.includes(h));
+      const marks = hls.map((h) => ({ h, i: ln.text.indexOf(h) })).sort((a, b) => a.i - b.i);
+      const accKey = ln.accent || (ln.danger && !ln.highlight ? "danger" : "accent");
+      const kwAnim = ln.kwAnim || ctx.tk.defaultKwAnim;
+      const appendChars = (parent, str, offset) => {
+        [...str].forEach((ch, ci) => {
+          const sp = document.createElement("span");
+          sp.textContent = ch;
+          sp.style.opacity = (offset + ci) < chars ? "1" : "0";
+          parent.appendChild(sp);
+        });
+      };
+      let cur = 0;
+      for (const { h, i } of marks) {
+        if (i < cur) continue;
+        if (i > cur) appendChars(el, ln.text.slice(cur, i), cur);
+        const kwSpan = document.createElement("span");
+        kwSpan.className = "se-kw";
+        kwSpan.style.color = resolveAccent(accKey, ctx.light, ctx.tk);
+        kwSpan.style.fontSize = kw + "px";
+        appendChars(kwSpan, h, i);
+        const fn = KW_ANIMS[kwAnim];
+        if (fn && chars > i) fn(kwSpan, clamp01((lt - (i / ln.text.length) * dur) / 0.3), { ...ctx, accentKey: accKey });
+        el.appendChild(kwSpan);
+        cur = i + h.length;
+      }
+      if (cur < ln.text.length) appendChars(el, ln.text.slice(cur), cur);
+      if (ln.anim || cue.anim) (ANIMS[ln.anim || cue.anim] || ANIMS.pop)(el, lt);
       layer.appendChild(el);
     });
   });
-  // 逐词咬字弹入（纯文字高亮，严禁实心底框 se-kw-box）
+  // 逐词咬字弹入（支持 cue.words 逐词；若传 cue.lines 则按行内关键词局部高亮，绝不整行变色）
   registerMode("word_cascade", (ctx, cue, t, layer) => {
+    if (!cue.words && Array.isArray(cue.lines)) {
+      layer.style.gap = "14px";
+      layer.style.alignItems = "center";
+      cue.lines.forEach((ln, i) => {
+        const at = ln.at ?? cue.start + i * 0.28;
+        if (t < at) return;
+        const { base, kw } = safeSizes(ln.text, !!(ln.highlight || ln.danger), ctx.tk);
+        layer.appendChild(makeLine(ctx, ln, {
+          size: base, kw, align: "center",
+          anim: ln.anim || cue.anim || "pop", lt: t - at, kwDur: 0.28,
+        }));
+      });
+      return;
+    }
     const row = document.createElement("div");
     row.style.cssText = "display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:14px;";
-    const words = cue.words || (cue.lines || []).map((l, i) => ({
-      text: l.text, at: l.at ?? cue.start + i * 0.24,
-      accent: l.danger ? "danger" : (l.accent || (l.highlight ? "accent" : "")),
-    }));
+    const words = cue.words || [];
     words.forEach((w, i) => {
       const at = w.at ?? cue.start + i * 0.22;
       if (t < at) return;
@@ -407,38 +426,87 @@
     });
     layer.appendChild(row);
   });
-  // 已定新增：逐字波浪轻跃（char_wave，脚本02同源，支持句内放大主色词）
+  // 逐字波浪轻跃（支持多行 + 关键词包进 se-kw 支持 kwAnim）
   registerMode("char_wave", (ctx, cue, t, layer) => {
-    const ln = cue.lines[0]; if (!ln) return;
-    const baseAt = ln.at ?? cue.start;
-    const { base, kw } = safeSizes(ln.text, !!ln.highlight, ctx.tk);
-    const el = document.createElement("div");
-    el.className = "se-line";
-    el.style.textAlign = "center";
-    el.style.color = ctx.light ? ctx.tk.lightColor : ctx.tk.color;
-    el.style.textShadow = ctx.light ? ctx.tk.lightShadow : ctx.tk.shadow;
-    if (ctx.tk.stroke && !ctx.light) el.style.webkitTextStroke = ctx.tk.stroke;
-    const hl = Array.isArray(ln.highlight) ? (ln.highlight[0] || "") : (ln.highlight || "");
-    const hlStart = hl ? ln.text.indexOf(hl) : -1;
-    const hlEnd = hlStart >= 0 ? hlStart + hl.length : -1;
-    [...ln.text].forEach((ch, idx) => {
-      const sp = document.createElement("span");
-      sp.style.display = "inline-block";
-      const isHi = idx >= hlStart && idx < hlEnd;
-      sp.style.fontSize = (isHi ? kw : base) + "px";
-      if (isHi) sp.style.color = resolveAccent(ln.accent || "accent", ctx.light, ctx.tk);
-      const lt = t - (baseAt + idx * 0.04);
-      if (lt < 0) {
-        sp.style.opacity = "0";
-      } else {
-        const p = Ease.outBack(lt / 0.22);
-        sp.style.opacity = String(clamp01(lt / 0.08));
-        sp.style.transform = `translateY(${((1 - p) * 26).toFixed(1)}px)`;
+    layer.style.gap = "14px";
+    layer.style.alignItems = "center";
+    (cue.lines || []).forEach((ln, lineIdx) => {
+      const baseAt = ln.at ?? cue.start + lineIdx * 0.45;
+      if (t < baseAt) return;
+      const { base, kw } = safeSizes(ln.text, !!(ln.highlight || ln.danger), ctx.tk);
+      const el = document.createElement("div");
+      el.className = "se-line";
+      el.style.textAlign = "center";
+      el.style.fontSize = base + "px";
+      el.style.color = ctx.light ? ctx.tk.lightColor : ctx.tk.color;
+      el.style.textShadow = ctx.light ? ctx.tk.lightShadow : ctx.tk.shadow;
+      if (ctx.tk.stroke && !ctx.light) el.style.webkitTextStroke = ctx.tk.stroke;
+      const hlRaw = ln.highlight || ln.danger;
+      const hls = (Array.isArray(hlRaw) ? hlRaw : [hlRaw]).filter((h) => h && ln.text.includes(h));
+      const marks = hls.map((h) => ({ h, i: ln.text.indexOf(h) })).sort((a, b) => a.i - b.i);
+      const accKey = ln.accent || (ln.danger && !ln.highlight ? "danger" : "accent");
+      const kwAnim = ln.kwAnim || ctx.tk.defaultKwAnim;
+      const appendWave = (parent, str, offset) => {
+        [...str].forEach((ch, ci) => {
+          const sp = document.createElement("span");
+          sp.style.display = "inline-block";
+          const lt = t - (baseAt + (offset + ci) * 0.04);
+          if (lt < 0) {
+            sp.style.opacity = "0";
+          } else {
+            const p = Ease.outBack(lt / 0.22);
+            sp.style.opacity = String(clamp01(lt / 0.08));
+            sp.style.transform = `translateY(${((1 - p) * 26).toFixed(1)}px)`;
+          }
+          sp.textContent = ch;
+          parent.appendChild(sp);
+        });
+      };
+      let cur = 0;
+      for (const { h, i } of marks) {
+        if (i < cur) continue;
+        if (i > cur) appendWave(el, ln.text.slice(cur, i), cur);
+        const kwSpan = document.createElement("span");
+        kwSpan.className = "se-kw";
+        kwSpan.style.color = resolveAccent(accKey, ctx.light, ctx.tk);
+        kwSpan.style.fontSize = kw + "px";
+        appendWave(kwSpan, h, i);
+        const fn = KW_ANIMS[kwAnim];
+        if (fn && t >= baseAt + i * 0.04) fn(kwSpan, clamp01((t - (baseAt + i * 0.04)) / 0.35), { ...ctx, accentKey: accKey });
+        el.appendChild(kwSpan);
+        cur = i + h.length;
       }
-      sp.textContent = ch;
-      el.appendChild(sp);
+      if (cur < ln.text.length) appendWave(el, ln.text.slice(cur), cur);
+      layer.appendChild(el);
     });
-    layer.appendChild(el);
+  });
+  // 新增：旧词划掉 → 新词顶替（strike_replace）
+  registerMode("strike_replace", (ctx, cue, t, layer) => {
+    layer.style.gap = "10px";
+    layer.style.alignItems = "center";
+    const l0 = cue.lines[0];
+    const l1 = cue.lines[1];
+    if (l0 && t >= (l0.at ?? cue.start)) {
+      const lt0 = t - (l0.at ?? cue.start);
+      const { base, kw } = safeSizes(l0.text, !!(l0.highlight || l0.danger), ctx.tk);
+      const el0 = makeLine(ctx, l0, { size: Math.round(base * 0.86), kw: Math.round(kw * 0.86),
+        align: "center", anim: "wipe", lt: lt0 });
+      const l1At = l1 ? (l1.at ?? cue.start + 0.55) : cue.end;
+      if (t >= l1At) {
+        el0.style.opacity = "0.52";
+        el0.style.textDecoration = "line-through";
+        el0.style.textDecorationColor = resolveAccent("danger", ctx.light, ctx.tk);
+        el0.style.textDecorationThickness = "5px";
+      }
+      layer.appendChild(el0);
+    }
+    if (l1 && t >= (l1.at ?? cue.start + 0.55)) {
+      const lt1 = t - (l1.at ?? cue.start + 0.55);
+      const { base, kw } = safeSizes(l1.text, !!(l1.highlight || l1.danger), ctx.tk);
+      const el1 = makeLine(ctx, l1, { size: base, kw, align: "center",
+        anim: l1.anim || "stamp_drop", lt: lt1, kwDur: 0.28 });
+      layer.appendChild(el1);
+    }
   });
   // 旧 jack 模式名兼容
   registerMode("pop_in", (ctx, cue, t, layer) => MODES.flash_relay(ctx, { ...cue, anim: cue.anim || "pop" }, t, layer));

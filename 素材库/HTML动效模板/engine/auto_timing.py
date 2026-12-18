@@ -210,7 +210,7 @@ def build_clip_cues(clip_cfg: dict, info: dict, clip_index: int, has_card: bool 
                          "lines": [x[0] for x in grp]})
     else:   # auto：智能调度 10 模式 + 9 入场 + 4 关键词特效（裸字优先，绝不单调）
         k = 0
-        line_anims = ["pop", "slam", "wipe", "flip", "blur_in", "rise", "stamp_drop", "tracking_snap", "bounce_drop"]
+        line_anims = ["pop", "slam", "wipe", "blur_in", "stamp_drop", "tracking_snap"]
         single_modes = ["char_wave", "type_reveal", "kinetic_pop", "flash_relay"]
         kw_anims = ["wave_underline_svg", "", "kw_slam", "kinetic_shadow_layer", "marker", ""]
         ai = clip_index * 2
@@ -223,7 +223,7 @@ def build_clip_cues(clip_cfg: dict, info: dict, clip_index: int, has_card: bool 
             # 1. 短痛点 / 反问爆点 -> 轮换 kinetic_pop / stamp_drop / slam
             if is_punch or mode == "kinetic_pop":
                 if last_mode != "kinetic_pop":
-                    cues.append({"mode": "kinetic_pop", "anim": "bounce_drop", "start": st, "end": end_of(k), "lines": [ln]})
+                    cues.append({"mode": "kinetic_pop", "anim": "stamp_drop", "start": st, "end": end_of(k), "lines": [ln]})
                     last_mode = "kinetic_pop"
                 else:
                     cues.append({"mode": "flash_relay", "anim": "stamp_drop", "start": st, "end": end_of(k), "lines": [ln]})

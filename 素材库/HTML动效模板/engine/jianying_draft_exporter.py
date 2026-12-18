@@ -56,7 +56,7 @@ def export_jianying_draft(
     broll_items: Optional[List[Dict]] = None,
     pip_items: Optional[List[Dict]] = None,
     camera_zooms: Optional[List[Dict]] = None,
-    bgm_volume: float = 0.125,
+    bgm_volume: float = 0.36,
     total_dur: float = 0.0,
     master_audio_path: Optional[Path] = None,
     master_audio_start: float = 0.0,
@@ -239,12 +239,13 @@ def export_jianying_draft(
         target_dur = max(target_dur, float(top_title_dur or 0.0))
         bgm_src = bgm_path
         if target_dur > 1.5:
-            looped_bgm = Path(tempfile.gettempdir()) / f"_jy_bgm_{bgm_path.stem}_{int(round(target_dur*1000))}ms.wav"
+            vol_f = float(bgm_volume)
+            looped_bgm = Path(tempfile.gettempdir()) / f"_jy_bgm_{bgm_path.stem}_{int(round(target_dur*1000))}ms_v{int(round(vol_f*1000))}.wav"
             fade_st = max(0.0, target_dur - 1.2)
             subprocess.run([
                 "ffmpeg", "-y", "-stream_loop", "-1", "-i", str(bgm_path),
                 "-t", f"{target_dur:.3f}",
-                "-af", f"afade=t=out:st={fade_st:.3f}:d=1.2",
+                "-af", f"loudnorm=I=-14:TP=-1.5:LRA=7,volume={vol_f:.4f},afade=t=out:st={fade_st:.3f}:d=1.2",
                 "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le",
                 str(looped_bgm)
             ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -257,7 +258,7 @@ def export_jianying_draft(
             track_name="BGM",
         )
         if seg is not None and hasattr(seg, "volume"):
-            seg.volume = float(bgm_volume)
+            seg.volume = 1.0  # 响度与底乐衰减已固化进 WAV，剪映轨道滑块保持 0 dB
 
     p.save()
     draft_path = Path(p.draft_dir)

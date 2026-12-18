@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>字幕字体 & 动效全量审阅台（已有 + 新增）</title>
+  <link rel="stylesheet" href="../engine/base_tokens.css" />
+  <link rel="stylesheet" href="../style_H/tokens.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 28px 32px 80px;
+      background: #0b1120; color: #f8fafc;
+      font-family: 'PingFang SC', 'Hiragino Sans GB', sans-serif;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 16px 22px; margin: -28px -32px 28px;
+      background: rgba(11, 17, 32, 0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .topbar h1 { margin: 0; font-size: 20px; font-weight: 800; }
+    .topbar .sub { font-size: 13px; color: #94a3b8; margin-top: 4px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    button {
+      cursor: pointer; border: 1px solid rgba(148,163,184,0.3); background: #1e293b; color: #f8fafc;
+      padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600;
+    }
+    button:hover { background: #334155; }
+    button.active { background: #5B3DF5; border-color: #7C5CFF; }
+    button.primary { background: #FFE169; color: #0E1B36; border-color: #FFE169; }
+    .sec-title {
+      margin: 34px 0 14px; font-size: 18px; font-weight: 800;
+      display: flex; align-items: center; gap: 10px;
+      border-left: 4px solid #FFE169; padding-left: 12px;
+    }
+    .sec-title span { font-size: 13px; font-weight: 500; color: #94a3b8; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 18px;
+    }
+    .card {
+      background: #131c31; border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 14px; overflow: hidden; display: flex; flex-direction: column;
+    }
+    .card.marked-del { border-color: #ef4444; opacity: 0.62; }
+    .card-head {
+      padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      border-bottom: 1px solid rgba(148,163,184,0.12);
+    }
+    .card-title { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .code {
+      font-family: ui-monospace, Menlo, monospace; font-size: 12px;
+      background: #0f172a; color: #38bdf8; padding: 2px 7px; border-radius: 5px;
+    }
+    .badge { font-size: 11px; padding: 2px 7px; border-radius: 999px; font-weight: 700; }
+    .badge-old { background: rgba(148,163,184,0.18); color: #cbd5e1; }
+    .badge-new { background: rgba(16,185,129,0.2); color: #34d399; }
+    .badge-ban { background: rgba(239,68,68,0.22); color: #f87171; }
+    .del-toggle { display: flex; align-items: center; gap: 5px; font-size: 12px; color: #fca5a5; cursor: pointer; }
+    .stage-wrap {
+      position: relative; width: 100%; height: 185px; overflow: hidden;
+      background: linear-gradient(160deg, #13254A 0%, #0A152C 100%);
+    }
+    body.theme-jack .stage-wrap {
+      background: linear-gradient(160deg, #271a59 0%, #130b33 100%);
+    }
+    .stage {
+      position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+      transform: scale(0.3333); transform-origin: top left;
+      pointer-events: none;
+    }
+    .stage .se-zone { top: 80px !important; height: 420px !important; }
+    body.theme-jack .stage {
+      --sub-accent: #7C5CFF;
+      --sub-danger: #FF5C4D;
+      --sub-gold: #7C5CFF;
+      --sub-box-bg: #5B3DF5;
+      --sub-stroke: 3px rgba(19,11,51,0.85);
+      --sub-shadow: 2.5px 3.5px 0 rgba(19,11,51,0.92), 0 8px 18px rgba(12,7,34,0.32);
+    }
+    .card-desc { padding: 10px 14px; font-size: 12px; color: #94a3b8; line-height: 1.5; }
+    .font-sample {
+      padding: 20px 16px; min-height: 132px;
+      display: flex; flex-direction: column; justify-content: center; gap: 8px;
+      background: linear-gradient(160deg, #13254A 0%, #0A152C 100%);
+    }
+    .font-line-main {
+      font-size: 28px; font-weight: 900; color: #FFFFFF;
+      text-shadow: 2px 3px 0 rgba(14,27,54,0.9);
+    }
+    .font-line-main em { font-style: normal; color: #FFE169; font-size: 34px; }
+    .font-line-sub { font-size: 16px; color: #cbd5e1; opacity: 0.9; }
+    #exportModal {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 200;
+      align-items: center; justify-content: center; padding: 24px;
+    }
+    #exportBox {
+      background: #1e293b; border: 1px solid #475569; border-radius: 14px;
+      padding: 20px; width: min(640px, 100%);
+    }
+    #exportText {
+      width: 100%; height: 220px; background: #0f172a; color: #e2e8f0;
+      border: 1px solid #334155; border-radius: 8px; padding: 12px; font-family: monospace; font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div>
+      <h1>字幕字体 & 动效全量审阅台</h1>
+      <div class="sub">实时调用 <code>SubtitleEngine</code> 渲染，支持勾选“待删除”后导出清单</div>
+    </div>
+    <div class="controls">
+      <button id="btnLaochen" class="active" onclick="setTheme('laochen')">老陈深钴蓝</button>
+      <button id="btnJack" onclick="setTheme('jack')">Jack 紫</button>
+      <button onclick="replayAll()">重播全部动画</button>
+      <button id="btnPause" onclick="togglePause()">暂停</button>
+      <button class="primary" onclick="exportList()">导出审阅清单 (<span id="delCount">0</span> 待删)</button>
+    </div>
+  </div>
+
+  <div class="sec-title">一、字体审阅 <span>已有主力 + 跨电脑通用建议（只需装 1–2 款风格差异大的开源免费字体）</span></div>
+  <div class="grid" id="fontGrid"></div>
+
+  <div class="sec-title">二、字幕排版模式 MODES <span>10 个保留（含 type_reveal 固定字槽对齐打字机）</span></div>
+  <div class="grid" id="modeGrid"></div>
+
+  <div class="sec-title">三、整行入场动画 ANIMS <span>6 个保留</span></div>
+  <div class="grid" id="animGrid"></div>
+
+  <div class="sec-title">四、关键词特效 KW_ANIMS <span>5 个保留（含 kw_pulse）</span></div>
+  <div class="grid" id="kwGrid"></div>
+
+  <div id="exportModal">
+    <div id="exportBox">
+      <h3 style="margin:0 0 10px">审阅清单（可直接复制发给我处理）</h3>
+      <textarea id="exportText" readonly></textarea>
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:12px">
+        <button onclick="copyExport()">复制</button>
+        <button onclick="document.getElementById('exportModal').style.display='none'">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../engine/subtitle_engine.js"></script>
+  <script>
+    const FONTS = [
+      { id: "Lantinghei SC", tag: "已有主力（仅 Mac）", badge: "old", family: "'Lantinghei SC', sans-serif", desc: "当前 --base-font-display 默认主力，稳重清晰；仅 macOS 自带，换 Windows 电脑会回退成微软雅黑。" },
+      { id: "DIN Alternate", tag: "已有数字", badge: "old", family: "'DIN Alternate', sans-serif", desc: "当前 --base-font-num，专门用于数字与金额。", sample: "每月 390 元 · 15年 ¥70,200+" },
+      { id: "Smiley Sans (得意黑)", tag: "推荐装 · 跨平台通用", badge: "new", family: "'Smiley Sans', 'Lantinghei SC', sans-serif", desc: "免费可商用，斜切锐角很有短视频网感。把 .woff2/.ttf 放进 engine/fonts/ 用 @font-face 引入，任何电脑打开效果 100% 一致。" },
+      { id: "Source Han Serif SC (思源宋体)", tag: "推荐装 · 跨平台通用", badge: "new", family: "'Source Han Serif SC', 'Songti SC', serif", desc: "免费可商用，财经杂志衬线感，和黑体形成明显反差，适合深度金句/权威条文。放进 engine/fonts/ 即可全平台通用。" }
+    ];
+
+    const MODES = [
+      { id: "staggered", badge: "old", desc: "双行左一右一错落，最常用主排版。", cue: { mode: "staggered", anim: "wipe", start: 0, end: 3.2, lines: [{ text: "每月只收三百九", at: 0.1, highlight: "三百九" }, { text: "但坑就埋在顺的地方", at: 0.7, danger: "坑就埋在顺的地方", kwAnim: "kw_slam" }] } },
+      { id: "stack_clear", badge: "old", desc: "多行左对齐阶梯缩进，适合递进要点。", cue: { mode: "stack_clear", anim: "pop", start: 0, end: 3.2, lines: [{ text: "最关键的是", at: 0.1 }, { text: "劳动关系认干活不认材料", at: 0.65, highlight: "认干活不认材料" }] } },
+      { id: "flash_relay", badge: "old", desc: "单行居中快切（仅支持 1 行）。", cue: { mode: "flash_relay", anim: "pop", start: 0, end: 3.2, lines: [{ text: "企业凭什么自愿给你缴养老？", at: 0.1, highlight: "凭什么自愿" }] } },
+      { id: "kinetic_pop", badge: "old", desc: "单行超大字冲击（104px，仅支持 1 行）。", cue: { mode: "kinetic_pop", anim: "slam", start: 0, end: 3.2, lines: [{ text: "直接清零！", at: 0.1, accent: "danger" }] } },
+      { id: "type_reveal", badge: "new", desc: "已升级：固定字槽对齐打字机（整行先占位对齐，逐字亮起不左右跳动）。", cue: { mode: "type_reveal", anim: "pop", start: 0, end: 3.2, lines: [{ text: "第二，工伤和医疗", at: 0.1 }, { text: "这两条线等于没有", at: 0.75, danger: "等于没有" }] } },
+      { id: "word_cascade", badge: "old", desc: "已修复：传 lines 时仅局部关键词放大变色，不再整行变黄。", cue: { mode: "word_cascade", anim: "pop", start: 0, end: 3.2, lines: [{ text: "先花八百考个证", at: 0.1, highlight: "八百" }, { text: "再把你挂进建筑公司", at: 0.7, highlight: "建筑公司" }] } },
+      { id: "char_wave", badge: "old", desc: "单行逐字波浪轻跃（仅支持 1 行）。", cue: { mode: "char_wave", start: 0, end: 3.2, lines: [{ text: "12333也能查到记录", at: 0.1, highlight: "12333" }] } },
+      { id: "counter_punch", badge: "old", desc: "上行超大数字 + 下行精炼结论。", cue: { mode: "counter_punch", start: 0, end: 3.2, lines: [{ text: "¥70,200+", at: 0.1, accent: "danger" }, { text: "15年统筹部分退不回来", at: 0.55, highlight: "退不回来" }] } },
+      { id: "clean_anchor", badge: "old", desc: "40px 极简稳重小字淡入。", cue: { mode: "clean_anchor", start: 0, end: 3.2, lines: [{ text: "我是共享CFO老陈，只帮你算真实风险账", at: 0.1 }] } },
+      { id: "strike_replace", badge: "old", desc: "第1句划红线退居，第2句重砸顶替，适合拆穿话术。", cue: { mode: "strike_replace", start: 0, end: 3.2, lines: [{ text: "以前叫挂证", at: 0.1 }, { text: "现在换名“持证兼职”", at: 0.75, danger: "持证兼职" }] } }
+    ];
+
+    const ANIMS = [
+      { id: "pop", badge: "old", desc: "弹性回弹弹出" },
+      { id: "slam", badge: "old", desc: "1.38x 缩放入场重击" },
+      { id: "wipe", badge: "old", desc: "左向右擦除展开" },
+      { id: "blur_in", badge: "old", desc: "模糊景深对焦" },
+      { id: "stamp_drop", badge: "old", desc: "0.14s 印章干脆重落微弹" },
+      { id: "tracking_snap", badge: "old", desc: "字距由宽收拢聚焦" }
+    ];
+
+    const KW_ANIMS = [
+      { id: "kw_slam", badge: "old", desc: "关键词晚 0.12s 缩放砸下" },
+      { id: "marker", badge: "old", desc: "关键词底部色条扫过" },
+      { id: "wave_underline_svg", badge: "old", desc: "SVG 手绘弧线划过" },
+      { id: "kinetic_shadow_layer", badge: "old", desc: "多层立体错位叠影" },
+      { id: "kw_pulse", badge: "old", desc: "关键词落位后轻弹呼吸缩放" }
+    ];
+
+    const deleted = new Set();
+    const players = [];
+
+    function makeCard({ key, title, badge, desc, isStage = true }) {
+      const card = document.createElement("div");
+      card.className = "card";
+      const badgeCls = badge === "new" ? "badge-new" : (badge === "ban" ? "badge-ban" : "badge-old");
+      const badgeTxt = badge === "new" ? "新增" : (badge === "ban" ? "规范禁用" : "已有");
+      card.innerHTML = `
+        <div class="card-head">
+          <div class="card-title"><span class="code">${title}</span><span class="badge ${badgeCls}">${badgeTxt}</span></div>
+          <label class="del-toggle"><input type="checkbox" onchange="toggleDel('${key}', this.checked, this)" /> 待删除</label>
+        </div>
+        ${isStage ? '<div class="stage-wrap"><div class="stage"></div></div>' : '<div class="font-sample"></div>'}
+        <div class="card-desc">${desc}</div>
+      `;
+      return card;
+    }
+
+    // 1. 字体
+    const fontGrid = document.getElementById("fontGrid");
+    FONTS.forEach(f => {
+      const card = makeCard({ key: `字体:${f.id}`, title: f.id, badge: f.badge, desc: `${f.tag}｜${f.desc}`, isStage: false });
+      const box = card.querySelector(".font-sample");
+      box.style.fontFamily = f.family;
+      box.innerHTML = `
+        <div class="font-line-main">${f.sample || "劳动关系<em>认干活</em>不认材料"}</div>
+        <div class="font-line-sub">390块缴职工社保 · 12333可查 ≠ 合规</div>
+      `;
+      fontGrid.appendChild(card);
+    });
+
+    // 2. Modes
+    const modeGrid = document.getElementById("modeGrid");
+    MODES.forEach(m => {
+      const card = makeCard({ key: `Mode:${m.id}`, title: m.id, badge: m.badge, desc: m.desc });
+      modeGrid.appendChild(card);
+      const renderAt = SubtitleEngine.mount(card.querySelector(".stage"), [m.cue]);
+      players.push({ renderAt, dur: 3.2 });
+    });
+
+    // 3. Anims
+    const animGrid = document.getElementById("animGrid");
+    ANIMS.forEach(a => {
+      const card = makeCard({ key: `Anim:${a.id}`, title: a.id, badge: a.badge, desc: a.desc });
+      animGrid.appendChild(card);
+      const cue = { mode: "flash_relay", anim: a.id, start: 0, end: 2.6, lines: [{ text: "一查就是虚构参保", at: 0.1, danger: "虚构参保" }] };
+      const renderAt = SubtitleEngine.mount(card.querySelector(".stage"), [cue]);
+      players.push({ renderAt, dur: 2.6 });
+    });
+
+    // 4. KwAnims
+    const kwGrid = document.getElementById("kwGrid");
+    KW_ANIMS.forEach(k => {
+      const card = makeCard({ key: `KwAnim:${k.id}`, title: k.id, badge: k.badge, desc: k.desc });
+      kwGrid.appendChild(card);
+      const cue = { mode: "flash_relay", anim: "pop", start: 0, end: 2.8, lines: [{ text: "统筹部分退不回来", at: 0.1, danger: "退不回来", kwAnim: k.id }] };
+      const renderAt = SubtitleEngine.mount(card.querySelector(".stage"), [cue]);
+      players.push({ renderAt, dur: 2.8 });
+    });
+
+    let startTs = performance.now();
+    let paused = false;
+    let pauseAt = 0;
+
+    function tick(now) {
+      if (!paused) {
+        const elapsed = (now - startTs) / 1000;
+        for (const p of players) p.renderAt(elapsed % p.dur);
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+
+    function replayAll() {
+      paused = false;
+      document.getElementById("btnPause").textContent = "暂停";
+      startTs = performance.now();
+    }
+    function togglePause() {
+      paused = !paused;
+      if (paused) pauseAt = performance.now() - startTs;
+      else startTs = performance.now() - pauseAt;
+      document.getElementById("btnPause").textContent = paused ? "继续" : "暂停";
+    }
+    function setTheme(t) {
+      document.body.classList.toggle("theme-jack", t === "jack");
+      document.getElementById("btnLaochen").classList.toggle("active", t === "laochen");
+      document.getElementById("btnJack").classList.toggle("active", t === "jack");
+      replayAll();
+    }
+    function toggleDel(key, checked, el) {
+      if (checked) deleted.add(key); else deleted.delete(key);
+      el.closest(".card").classList.toggle("marked-del", checked);
+      document.getElementById("delCount").textContent = deleted.size;
+    }
+    function exportList() {
+      const list = Array.from(deleted);
+      document.getElementById("exportText").value = list.length
+        ? "以下勾选项目准备删除：\n" + list.map(x => "- " + x).join("\n")
+        : "暂未勾选任何待删除项目。";
+      document.getElementById("exportModal").style.display = "flex";
+    }
+    function copyExport() {
+      const ta = document.getElementById("exportText");
+      ta.select();
+      navigator.clipboard?.writeText(ta.value);
+    }
+  </script>
+</body>
+</html>

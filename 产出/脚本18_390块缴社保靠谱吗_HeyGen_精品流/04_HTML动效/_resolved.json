@@ -36,7 +36,7 @@
   },
   {
    "mode": "type_reveal",
-   "anim": "rise",
+   "anim": "pop",
    "start": 5.817,
    "end": 10.047,
    "lines": [
@@ -71,7 +71,7 @@
   },
   {
    "mode": "word_cascade",
-   "anim": "rise",
+   "anim": "pop",
    "start": 13.367,
    "end": 17.287,
    "lines": [
@@ -106,7 +106,7 @@
   },
   {
    "mode": "staggered",
-   "anim": "rise",
+   "anim": "blur_in",
    "start": 21.007,
    "end": 25.697,
    "lines": [
@@ -158,7 +158,7 @@
   },
   {
    "mode": "flash_relay",
-   "anim": "flip",
+   "anim": "pop",
    "start": 34.207,
    "end": 37.837,
    "lines": [
@@ -171,7 +171,7 @@
   },
   {
    "mode": "type_reveal",
-   "anim": "rise",
+   "anim": "pop",
    "start": 37.887,
    "end": 42.037,
    "lines": [
@@ -188,25 +188,25 @@
    ]
   },
   {
-   "mode": "staggered",
+   "mode": "strike_replace",
    "anim": "wipe",
    "start": 42.087,
    "end": 46.867,
    "lines": [
     {
-     "text": "建筑企业要凑资质",
+     "text": "以前叫挂证",
      "at": 42.087
     },
     {
-     "text": "以前叫挂证，现在换名",
+     "text": "现在换名“持证兼职”",
      "at": 44.357,
-     "danger": "挂证"
+     "danger": "持证兼职"
     }
    ]
   },
   {
    "mode": "stack_clear",
-   "anim": "wipe",
+   "anim": "tracking_snap",
    "start": 46.917,
    "end": 51.867,
    "lines": [
@@ -260,8 +260,8 @@
    ]
   },
   {
-   "mode": "staggered",
-   "anim": "rise",
+   "mode": "stack_clear",
+   "anim": "stamp_drop",
    "start": 60.667,
    "end": 64.767,
    "lines": [
@@ -298,7 +298,7 @@
   },
   {
    "mode": "type_reveal",
-   "anim": "rise",
+   "anim": "pop",
    "start": 69.877,
    "end": 73.727,
    "lines": [
@@ -314,8 +314,8 @@
    ]
   },
   {
-   "mode": "staggered",
-   "anim": "wipe",
+   "mode": "word_cascade",
+   "anim": "stamp_drop",
    "start": 73.777,
    "end": 78.237,
    "lines": [
@@ -327,13 +327,14 @@
     {
      "text": "真出工伤查无用工也撤销",
      "at": 75.087,
-     "danger": "撤销"
+     "danger": "撤销",
+     "kwAnim": "kw_slam"
     }
    ]
   },
   {
    "mode": "word_cascade",
-   "anim": "rise",
+   "anim": "pop",
    "start": 78.287,
    "end": 83.067,
    "lines": [
@@ -368,7 +369,7 @@
   },
   {
    "mode": "staggered",
-   "anim": "rise",
+   "anim": "slam",
    "start": 87.027,
    "end": 91.147,
    "lines": [
@@ -402,8 +403,8 @@
    ]
   },
   {
-   "mode": "stack_clear",
-   "anim": "rise",
+   "mode": "char_wave",
+   "anim": "pop",
    "start": 95.367,
    "end": 100.197,
    "lines": [
@@ -422,7 +423,7 @@
   },
   {
    "mode": "flash_relay",
-   "anim": "flip",
+   "anim": "pop",
    "start": 100.247,
    "end": 104.237,
    "lines": [
@@ -434,8 +435,8 @@
    ]
   },
   {
-   "mode": "staggered",
-   "anim": "rise",
+   "mode": "kinetic_pop",
+   "anim": "slam",
    "start": 104.287,
    "end": 107.007,
    "lines": [
@@ -453,7 +454,7 @@
   },
   {
    "mode": "staggered",
-   "anim": "rise",
+   "anim": "pop",
    "start": 107.057,
    "end": 110.507,
    "lines": [
@@ -537,17 +538,111 @@
    "scale": 1.0
   },
   {
+   "start": 10.087,
+   "end": 13.367,
+   "layout": "full_stage",
+   "backdrop": true,
+   "compositionId": "A149-VGImpactHeadline",
+   "props": {
+    "theme": "laochen",
+    "transparentBg": false,
+    "eyebrow": "本质拆穿",
+    "headline": "套利链路",
+    "subline": "卖的不是社保 · 是挂证套利",
+    "tone": "danger",
+    "cueFrames": [
+     0,
+     28
+    ]
+   },
+   "scale": 1.0
+  },
+  {
+   "start": 13.367,
+   "end": 17.337,
+   "layout": "full_stage",
+   "backdrop": true,
+   "compositionId": "A93-DUTimelineDelivery",
+   "props": {
+    "theme": "laochen",
+    "transparentBg": false,
+    "camera": {
+     "motion": "slow_push"
+    },
+    "eyebrow": "套利链路拆解",
+    "title": "390元“持证兼职参保”四步走",
+    "nodes": [
+     {
+      "day": "STEP 01",
+      "title": "花800元考个证",
+      "sub": "取得建筑类兼职资格"
+     },
+     {
+      "day": "STEP 02",
+      "title": "挂进外地建筑公司",
+      "sub": "凑企业资质所需人头"
+     },
+     {
+      "day": "STEP 03",
+      "title": "签非全日制合同",
+      "sub": "法律仅强制缴工伤险"
+     },
+     {
+      "day": "STEP 04",
+      "title": "每月只收390元",
+      "sub": "表面有备案 · 12333可查"
+     }
+    ],
+    "cueFrames": [
+     0,
+     32,
+     68,
+     96
+    ]
+   },
+   "scale": 1.0
+  },
+  {
+   "start": 17.337,
+   "end": 21.007,
+   "layout": "full_stage",
+   "compositionId": "A148-VGTopEyebrowHeadline",
+   "props": {
+    "theme": "laochen",
+    "transparentBg": true,
+    "eyebrow": "合同包装",
+    "title": "签非全日制合同 · 每月只收390元",
+    "align": "center",
+    "tone": "highlight"
+   },
+   "scale": 1.0
+  },
+  {
    "start": 21.007,
    "end": 25.747,
    "layout": "full_stage",
-   "compositionId": "A147-VGBrollCenteredStage",
+   "compositionId": "A111-VGBrollFullscreenDim",
    "props": {
     "theme": "laochen",
     "transparentBg": true,
     "hollowMode": true,
-    "badge": "三渠核验",
-    "caption": "有合同有备案 · 12333能查到",
-    "height": 540
+    "dimOpacity": 0.22,
+    "cornerTag": "三渠核验 · 12333可查"
+   },
+   "scale": 1.0
+  },
+  {
+   "start": 17.337,
+   "end": 21.007,
+   "layout": "full_stage",
+   "compositionId": "A148-VGTopEyebrowHeadline",
+   "props": {
+    "theme": "laochen",
+    "transparentBg": true,
+    "eyebrow": "合同包装",
+    "title": "签非全日制合同 · 每月只收390元",
+    "align": "center",
+    "tone": "highlight"
    },
    "scale": 1.0
   },
@@ -561,7 +656,7 @@
     "transparentBg": true,
     "badge": "核心误区",
     "text": "系统能查到缴费记录，不代表劳动关系合法",
-    "align": "left",
+    "align": "center",
     "tone": "danger"
    },
    "scale": 1.0
@@ -622,6 +717,26 @@
     "badge": "建筑资质凑证",
     "caption": "要的不是你干活 · 要的是你的证书数量",
     "height": 580
+   },
+   "scale": 1.0
+  },
+  {
+   "start": 42.077,
+   "end": 46.917,
+   "layout": "full_stage",
+   "backdrop": true,
+   "compositionId": "A149-VGImpactHeadline",
+   "props": {
+    "theme": "laochen",
+    "transparentBg": false,
+    "eyebrow": "建筑资质凑证",
+    "headline": "换名挂证",
+    "subline": "以前叫挂证 · 现在叫“持证兼职”",
+    "tone": "danger",
+    "cueFrames": [
+     0,
+     36
+    ]
    },
    "scale": 1.0
   },
@@ -744,14 +859,13 @@
    "start": 91.197,
    "end": 100.247,
    "layout": "full_stage",
-   "compositionId": "A147-VGBrollCenteredStage",
+   "compositionId": "A111-VGBrollFullscreenDim",
    "props": {
     "theme": "laochen",
     "transparentBg": true,
     "hollowMode": true,
-    "badge": "老板风险 · 假外包",
-    "caption": "员工在店里干活 · 社保挂在别人名下",
-    "height": 540
+    "dimOpacity": 0.22,
+    "cornerTag": "老板风险 · 假外包"
    },
    "scale": 1.0
   },
@@ -765,8 +879,73 @@
     "transparentBg": true,
     "badge": "连带赔偿",
     "text": "被查后公司照样赔经济补偿，切勿图省钱",
-    "align": "right",
+    "align": "center",
     "tone": "danger"
+   },
+   "scale": 1.0
+  },
+  {
+   "start": 100.247,
+   "end": 104.287,
+   "layout": "full_stage",
+   "compositionId": "A148-VGTopEyebrowHeadline",
+   "props": {
+    "theme": "laochen",
+    "transparentBg": true,
+    "eyebrow": "话术盲区",
+    "title": "每一句都是真的 · 但活没干",
+    "align": "center",
+    "tone": "highlight"
+   },
+   "scale": 1.0
+  },
+  {
+   "start": 104.287,
+   "end": 107.057,
+   "layout": "full_stage",
+   "backdrop": true,
+   "compositionId": "A149-VGImpactHeadline",
+   "props": {
+    "theme": "laochen",
+    "transparentBg": false,
+    "eyebrow": "真相拆穿",
+    "headline": "就是虚构！",
+    "subline": "材料齐了 · 活没干 = 虚构参保",
+    "tone": "danger",
+    "cueFrames": [
+     0,
+     22
+    ]
+   },
+   "scale": 1.0
+  },
+  {
+   "start": 107.057,
+   "end": 110.557,
+   "layout": "full_stage",
+   "compositionId": "A148-VGTopEyebrowHeadline",
+   "props": {
+    "theme": "laochen",
+    "transparentBg": true,
+    "eyebrow": "合规路径 01",
+    "title": "要么找份真工作 · 正规上五险",
+    "align": "center",
+    "tone": "highlight"
+   },
+   "scale": 1.0
+  },
+  {
+   "start": 110.557,
+   "end": 114.367,
+   "layout": "full_stage",
+   "compositionId": "A153-VGBottomCalloutBar",
+   "props": {
+    "theme": "laochen",
+    "transparentBg": true,
+    "badge": "合规建议",
+    "text": "真工作上五险 · 或社保局办灵活就业（贵点但踏实）",
+    "align": "center",
+    "tone": "highlight"
    },
    "scale": 1.0
   }
