@@ -1,8 +1,8 @@
 import React from "react";
 import { Folder } from "remotion";
 import { SfxComposition } from "../utils/SfxComposition";
-import { AA52DocumentaryStatBar, AA52DocumentaryStatBarSchema, AA33ReceiptCostBreakdown, AA33ReceiptCostBreakdownSchema, AA86MultiScreenFlow, AA86MultiScreenFlowSchema } from "../components/ai_animation/AA_Approved_Batch2";
-import { AA106InvoicePaymentPaid, AA106InvoicePaymentPaidSchema, AA115ChecklistComparePro, AA115ChecklistCompareProSchema, AA104PromptToOutputCard, AA104PromptToOutputCardSchema, AA119SecurityShieldCheck, AA119SecurityShieldCheckSchema, AA91ParallaxWindowStack, AA91ParallaxWindowStackSchema } from "../components/ai_animation/AA_Approved_Batch4";
+import { AA86MultiScreenFlow, AA86MultiScreenFlowSchema } from "../components/ai_animation/AA_Approved_Batch2";
+import { AA106InvoicePaymentPaid, AA106InvoicePaymentPaidSchema, AA119SecurityShieldCheck, AA119SecurityShieldCheckSchema, AA91ParallaxWindowStack, AA91ParallaxWindowStackSchema } from "../components/ai_animation/AA_Approved_Batch4";
 import { AA121BankWireTransferCard, AA121BankWireTransferCardSchema, AA140PatentCertShowcase, AA140PatentCertShowcaseSchema, AA139EditorialPullQuoteGrid, AA139EditorialPullQuoteGridSchema, AA126IsometricStackCards, AA126IsometricStackCardsSchema, AA135KnowledgeGraphCluster, AA135KnowledgeGraphClusterSchema, AA164MindMapBranchGrow, AA164MindMapBranchGrowSchema, AA128PerspectiveCardFan, AA128PerspectiveCardFanSchema } from "../components/ai_animation/AA_Approved_Batch5";
 import { AA01StackedDataDeck, AA01StackedDataDeckSchema } from "../components/ai_animation/AA01StackedDataDeck";
 import { AA05Coverflow3DStage, AA05Coverflow3DStageSchema } from "../components/ai_animation/AA05Coverflow3DStage";
@@ -11,13 +11,10 @@ import { AA12SwissNestedLayers, AA12SwissNestedLayersSchema } from "../component
 import { AA14NewspaperHeadlineSlam, AA14NewspaperHeadlineSlamSchema } from "../components/ai_animation/AA14NewspaperHeadlineSlam";
 import { AA16EvidenceCorkboard, AA16EvidenceCorkboardSchema } from "../components/ai_animation/AA16EvidenceCorkboard";
 import { AA19PhoneLockNotifications, AA19PhoneLockNotificationsSchema } from "../components/ai_animation/AA19PhoneLockNotifications";
-import { AA21PhoneChatStampDrama, AA21PhoneChatStampDramaSchema } from "../components/ai_animation/AA21PhoneChatStampDrama";
 import { AA22PhoneLandscapeDash, AA22PhoneLandscapeDashSchema } from "../components/ai_animation/AA22PhoneLandscapeDash";
-import { AA24SystemAlertCascade, AA24SystemAlertCascadeSchema } from "../components/ai_animation/AA24SystemAlertCascade";
 import { AA28PacketLayerExplode, AA28PacketLayerExplodeSchema } from "../components/ai_animation/AA28PacketLayerExplode";
-import { AA29ScholarNotebookCard, AA29ScholarNotebookCardSchema } from "../components/ai_animation/AA29ScholarNotebookCard";
-import { DU31ChatConsultFlow, DU31ChatConsultFlowSchema, DU02TimelineDelivery, DU02TimelineDeliverySchema, DU03BreadcrumbsPath, DU03BreadcrumbsPathSchema, DU06NavbarCommandHeader, DU06NavbarCommandHeaderSchema, DU20ListDeliverables, DU20ListDeliverablesSchema } from "../components/daisyui/DU_Approved_Batch1";
-import { GS26MagnifyChartPeak, GS26MagnifyChartPeakSchema, GS17EditorialAuditStamp, GS17EditorialAuditStampSchema } from "../components/gsap_svg/GS_Approved_Batch1";
+import { DU02TimelineDelivery, DU02TimelineDeliverySchema, DU03BreadcrumbsPath, DU03BreadcrumbsPathSchema, DU06NavbarCommandHeader, DU06NavbarCommandHeaderSchema } from "../components/daisyui/DU_Approved_Batch1";
+import { GS26MagnifyChartPeak, GS26MagnifyChartPeakSchema } from "../components/gsap_svg/GS_Approved_Batch1";
 import { GS72FloatSparklineRibbon, GS72FloatSparklineRibbonSchema } from "../components/gsap_svg/GS_Approved_Batch2";
 import { M07ScrollVelocityBanner, M07ScrollVelocityBannerSchema } from "../components/magicui/M07ScrollVelocityBanner";
 import { MagicHeroVideoDialog, MagicHeroVideoDialogSchema, MagicTweetCardProof, MagicTweetCardProofSchema, MagicPointerClickGuide, MagicPointerClickGuideSchema, MagicPulsatingCTARing, MagicPulsatingCTARingSchema } from "../components/magicui/MagicApproved_07_14";
@@ -29,37 +26,46 @@ import { PX44LottieGearInterlock, PX44LottieGearInterlockSchema } from "../compo
 import { ProDonutBreakdown, ProDonutBreakdownSchema, ProStackedCostBar, ProStackedCostBarSchema } from "../components/pro_commercial/ProBizCharts";
 import { ProTremorKpiGrid, ProTremorKpiGridSchema, ProOrderFunnelDashboard, ProOrderFunnelDashboardSchema } from "../components/pro_commercial/ProDashboards";
 import {
-  VGBrollCenteredStage, VGBrollCenteredStageSchema,
-  VGTopEyebrowHeadline, VGTopEyebrowHeadlineSchema,
-  VGTopQuestionBanner, VGTopQuestionBannerSchema,
-  VGBottomCalloutBar, VGBottomCalloutBarSchema,
-  VGBottomMetricPill, VGBottomMetricPillSchema,
-  VGImpactHeadline, VGImpactHeadlineSchema,
-  VGBubbleCompare, VGBubbleCompareSchema,
-  VGDocHighlightZoom, VGDocHighlightZoomSchema,
+  VGTopEyebrowHeadline,
+  VGTopEyebrowHeadlineSchema,
+  VGTopQuestionBanner,
+  VGTopQuestionBannerSchema,
+  VGBottomCalloutBar,
+  VGBottomCalloutBarSchema,
+  VGBottomMetricPill,
+  VGBottomMetricPillSchema,
+  VGImpactHeadline,
+  VGImpactHeadlineSchema,
+  VGDocHighlightZoom,
+  VGDocHighlightZoomSchema,
 } from "../components/visual_charts/VG_Pro_Upgrade_Batch";
-import { ProOfficialInvoiceCard, ProOfficialInvoiceCardSchema, ProTaxCostCalculator, ProTaxCostCalculatorSchema, ProMilestoneGantt, ProMilestoneGanttSchema } from "../components/pro_commercial/ProFinanceOps";
+import { ProOfficialInvoiceCard, ProOfficialInvoiceCardSchema, ProMilestoneGantt, ProMilestoneGanttSchema } from "../components/pro_commercial/ProFinanceOps";
 import { ProChinaRouteMap, ProChinaRouteMapSchema, ProChinaRegionalHeat, ProChinaRegionalHeatSchema } from "../components/pro_commercial/ProMaps";
-import { ProTaxSocialCompareUI, ProTaxSocialCompareUISchema, ProWeChatDealThread, ProWeChatDealThreadSchema, ProEquityPenetrationGraph, ProEquityPenetrationGraphSchema } from "../components/pro_commercial/ProSystemUI";
-import { RB12BounceCards, RB12BounceCardsSchema, RB02SplitFlapText, RB02SplitFlapTextSchema } from "../components/react_bits/RB_Approved_Batch1";
+import { ProEquityPenetrationGraph, ProEquityPenetrationGraphSchema } from "../components/pro_commercial/ProSystemUI";
+import { RB02SplitFlapText, RB02SplitFlapTextSchema } from "../components/react_bits/RB_Approved_Batch1";
 import { RB53StaggeredMenu, RB53StaggeredMenuSchema } from "../components/react_bits/RB_Approved_Batch2";
 import { RB67FerrofluidCore, RB67FerrofluidCoreSchema } from "../components/react_bits/RB_Approved_Batch3";
 import { RB93SloshGauge, RB93SloshGaugeSchema, RB99CallChip, RB99CallChipSchema, RB115LatticeLoader, RB115LatticeLoaderSchema } from "../components/react_bits/RB_Approved_Batch4";
-import { TM57ElasticBarComparison, TM57ElasticBarComparisonSchema, TM31ChatHeadsChain, TM31ChatHeadsChainSchema } from "../components/transition_motion/TM_Approved_Batch1";
-import { GL11DeviceMacBookPro, GL11DeviceMacBookProSchema, GL12DeviceProDisplayXDR, GL12DeviceProDisplayXDRSchema, GL14DeviceIPhone14Pro, GL14DeviceIPhone14ProSchema, GL17DeviceEcosystemTrio, GL17DeviceEcosystemTrioSchema, GL26OglHelixChain, GL26OglHelixChainSchema, GL27OglFlowmapRibbon, GL27OglFlowmapRibbonSchema, GL03CardDealFan, GL03CardDealFanSchema, GL04AccordionFoldReveal, GL04AccordionFoldRevealSchema, GL06ComicPanelsGrid, GL06ComicPanelsGridSchema } from "../components/transitions_3d/GL_Approved_Batch1";
+import { TM31ChatHeadsChain, TM31ChatHeadsChainSchema } from "../components/transition_motion/TM_Approved_Batch1";
+import { GL11DeviceMacBookPro, GL11DeviceMacBookProSchema, GL12DeviceProDisplayXDR, GL12DeviceProDisplayXDRSchema, GL14DeviceIPhone14Pro, GL14DeviceIPhone14ProSchema, GL17DeviceEcosystemTrio, GL17DeviceEcosystemTrioSchema, GL26OglHelixChain, GL26OglHelixChainSchema, GL27OglFlowmapRibbon, GL27OglFlowmapRibbonSchema, GL03CardDealFan, GL03CardDealFanSchema, GL06ComicPanelsGrid, GL06ComicPanelsGridSchema } from "../components/transitions_3d/GL_Approved_Batch1";
 import { GL38PolaroidSnapshot, GL38PolaroidSnapshotSchema, GL58LaptopPhonePair, GL58LaptopPhonePairSchema, GL60NotificationStackPhone, GL60NotificationStackPhoneSchema, GL75OglShadowPillarStage, GL75OglShadowPillarStageSchema, GL83OglSceneGraphTree, GL83OglSceneGraphTreeSchema } from "../components/transitions_3d/GL_Approved_Batch2";
 import { VG22NivoFunnelConvert, VG22NivoFunnelConvertSchema, VG31NivoGroupedBar, VG31NivoGroupedBarSchema, VG33NivoDivergingBar, VG33NivoDivergingBarSchema, VG04ImageLoupeZoom, VG04ImageLoupeZoomSchema, VG05ImageCropZoomIn, VG05ImageCropZoomInSchema, VG13ImageStatBadge, VG13ImageStatBadgeSchema, VG74PyramidLayers, VG74PyramidLayersSchema } from "../components/visual_charts/VG_Approved_Batch1";
 import { VGBrollFullscreenDim, VGBrollFullscreenDimSchema, VGBrollRoundedCard, VGBrollRoundedCardSchema, VGBrollSplitCompare, VGBrollSplitCompareSchema, VGBrollMultiCutGrid, VGBrollMultiCutGridSchema, VGBrollFilmstripScroll, VGBrollFilmstripScrollSchema, VGBrollFocusWindow, VGBrollFocusWindowSchema } from "../components/visual_charts/VG_Broll_Batch2";
-import { VGNonlinearCostCurve3D, VGNonlinearCostCurve3DSchema, VGOdometerZeroCounter, VGOdometerZeroCounterSchema, VGRankRaceBars, VGRankRaceBarsSchema, VGValueSplitBar100, VGValueSplitBar100Schema, VGAreaTrendPulse, VGAreaTrendPulseSchema, VGCeilingDualCurve, VGCeilingDualCurveSchema } from "../components/visual_charts/VG_Charts_Batch2";
+import { VGNonlinearCostCurve3D, VGNonlinearCostCurve3DSchema, VGOdometerZeroCounter, VGOdometerZeroCounterSchema, VGValueSplitBar100, VGValueSplitBar100Schema, VGAreaTrendPulse, VGAreaTrendPulseSchema, VGCeilingDualCurve, VGCeilingDualCurveSchema } from "../components/visual_charts/VG_Charts_Batch2";
 import { VGPriceSlashTransform, VGPriceSlashTransformSchema, VGEntityRelationWeb, VGEntityRelationWebSchema, VGPipelineStepBar, VGPipelineStepBarSchema } from "../components/visual_charts/VG_Logic_Batch2";
 import {
-  FTP04_LineFocusArrow, FTP04_LineFocusArrowSchema,
-  FTP16_CountToBranches, FTP16_CountToBranchesSchema,
-  FTP34_CamFocusFloatInput, FTP34_CamFocusFloatInputSchema,
-  FTP35_CamWorkToBrushGroup, FTP35_CamWorkToBrushGroupSchema,
+  FTP04_LineFocusArrow,
+  FTP04_LineFocusArrowSchema,
+  FTP16_CountToBranches,
+  FTP16_CountToBranchesSchema,
+  FTP34_CamFocusFloatInput,
+  FTP34_CamFocusFloatInputSchema,
+  FTP35_CamWorkToBrushGroup,
+  FTP35_CamWorkToBrushGroupSchema,
 } from "../components/fredtalk_pro/FTPro_Approved_Batch1";
 import {
-  FTP130_ChapterToRecording, FTP130_ChapterToRecordingSchema,
+  FTP130_ChapterToRecording,
+  FTP130_ChapterToRecordingSchema,
 } from "../components/fredtalk_pro/FTPro_Approved_Batch3";
 
 export const ApprovedByCategory: React.FC = () => (
@@ -67,17 +73,12 @@ export const ApprovedByCategory: React.FC = () => (
     <Folder name="01-Explain-Cue">
       <SfxComposition id="A24-AAEvidenceCorkboard" component={AA16EvidenceCorkboard} schema={AA16EvidenceCorkboardSchema} defaultProps={AA16EvidenceCorkboardSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
       <SfxComposition id="A29-AAPacketLayerExplode" component={AA28PacketLayerExplode} schema={AA28PacketLayerExplodeSchema} defaultProps={AA28PacketLayerExplodeSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <SfxComposition id="A33-RBBounceCards" component={RB12BounceCards} schema={RB12BounceCardsSchema} defaultProps={RB12BounceCardsSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <SfxComposition id="A44-AAPromptToOutputCard" component={AA104PromptToOutputCard} schema={AA104PromptToOutputCardSchema} defaultProps={AA104PromptToOutputCardSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <SfxComposition id="A60-GSEditorialAuditStamp" component={GS17EditorialAuditStamp} schema={GS17EditorialAuditStampSchema} defaultProps={GS17EditorialAuditStampSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
       <SfxComposition id="A69-GLCardDealFan" component={GL03CardDealFan} schema={GL03CardDealFanSchema} defaultProps={GL03CardDealFanSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <SfxComposition id="A70-GLAccordionFoldReveal" component={GL04AccordionFoldReveal} schema={GL04AccordionFoldRevealSchema} defaultProps={GL04AccordionFoldRevealSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
       <SfxComposition id="A80-GLOglHelixChain" component={GL26OglHelixChain} schema={GL26OglHelixChainSchema} defaultProps={GL26OglHelixChainSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
       <SfxComposition id="A90-GLOglSceneGraphTree" component={GL83OglSceneGraphTree} schema={GL83OglSceneGraphTreeSchema} defaultProps={GL83OglSceneGraphTreeSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
       <SfxComposition id="A93-DUTimelineDelivery" component={DU02TimelineDelivery} schema={DU02TimelineDeliverySchema} defaultProps={DU02TimelineDeliverySchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
       <SfxComposition id="A141-ProMilestoneGantt" component={ProMilestoneGantt} schema={ProMilestoneGanttSchema} defaultProps={ProMilestoneGanttSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
       <SfxComposition id="A41-AAMultiScreenFlow" component={AA86MultiScreenFlow} schema={AA86MultiScreenFlowSchema} defaultProps={AA86MultiScreenFlowSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <SfxComposition id="A30-AAScholarNotebookCard" component={AA29ScholarNotebookCard} schema={AA29ScholarNotebookCardSchema} defaultProps={AA29ScholarNotebookCardSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
       <SfxComposition id="A18-AACoverflow3DStage" component={AA05Coverflow3DStage} schema={AA05Coverflow3DStageSchema} defaultProps={AA05Coverflow3DStageSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
       <SfxComposition id="A137-ProEquityPenetrationGraph" component={ProEquityPenetrationGraph} schema={ProEquityPenetrationGraphSchema} defaultProps={ProEquityPenetrationGraphSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
       <SfxComposition id="A21-AASwissNestedLayers" component={AA12SwissNestedLayers} schema={AA12SwissNestedLayersSchema} defaultProps={AA12SwissNestedLayersSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
@@ -89,7 +90,6 @@ export const ApprovedByCategory: React.FC = () => (
       <SfxComposition id="A146-FTChapterToRecording" component={FTP130_ChapterToRecording} schema={FTP130_ChapterToRecordingSchema} defaultProps={FTP130_ChapterToRecordingSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
     </Folder>
     <Folder name="02-Compare-Cost-Cue">
-      <SfxComposition id="A46-AAChecklistComparePro" component={AA115ChecklistComparePro} schema={AA115ChecklistCompareProSchema} defaultProps={AA115ChecklistCompareProSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
       <SfxComposition
       id="A103-OVGrowthBars"
       component={OV07GrowthBars}
@@ -102,15 +102,9 @@ export const ApprovedByCategory: React.FC = () => (
       />
       <SfxComposition id="A108-VGNivoGroupedBar" component={VG31NivoGroupedBar} schema={VG31NivoGroupedBarSchema} defaultProps={VG31NivoGroupedBarSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
       <SfxComposition id="A109-VGNivoDivergingBar" component={VG33NivoDivergingBar} schema={VG33NivoDivergingBarSchema} defaultProps={VG33NivoDivergingBarSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <SfxComposition id="A120-VGRankRaceBars" component={VGRankRaceBars} schema={VGRankRaceBarsSchema} defaultProps={VGRankRaceBarsSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
       <SfxComposition id="A131-ProChinaRegionalHeat" component={ProChinaRegionalHeat} schema={ProChinaRegionalHeatSchema} defaultProps={ProChinaRegionalHeatSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
       <SfxComposition id="A133-ProStackedCostBar" component={ProStackedCostBar} schema={ProStackedCostBarSchema} defaultProps={ProStackedCostBarSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
-      <SfxComposition id="A136-ProTaxSocialCompareUI" component={ProTaxSocialCompareUI} schema={ProTaxSocialCompareUISchema} defaultProps={ProTaxSocialCompareUISchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
-      <SfxComposition id="A138-ProTaxCostCalculator" component={ProTaxCostCalculator} schema={ProTaxCostCalculatorSchema} defaultProps={ProTaxCostCalculatorSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
       <SfxComposition id="A20-AAModeSwitchCardMorph" component={AA07ModeSwitchCardMorph} schema={AA07ModeSwitchCardMorphSchema} defaultProps={AA07ModeSwitchCardMorphSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <SfxComposition id="A35-AAReceiptCostBreakdown" component={AA33ReceiptCostBreakdown} schema={AA33ReceiptCostBreakdownSchema} defaultProps={AA33ReceiptCostBreakdownSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <SfxComposition id="A37-AADocumentaryStatBar" component={AA52DocumentaryStatBar} schema={AA52DocumentaryStatBarSchema} defaultProps={AA52DocumentaryStatBarSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <SfxComposition id="A101-TMElasticBarComparison" component={TM57ElasticBarComparison} schema={TM57ElasticBarComparisonSchema} defaultProps={TM57ElasticBarComparisonSchema.parse({})} durationInFrames={100} fps={30} width={1080} height={1920} />
       <SfxComposition id="A117-VGCeilingDualCurve" component={VGCeilingDualCurve} schema={VGCeilingDualCurveSchema} defaultProps={VGCeilingDualCurveSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
       <SfxComposition id="A118-VGNonlinearCostCurve3D" component={VGNonlinearCostCurve3D} schema={VGNonlinearCostCurve3DSchema} defaultProps={VGNonlinearCostCurve3DSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
     </Folder>
@@ -119,7 +113,6 @@ export const ApprovedByCategory: React.FC = () => (
       <SfxComposition id="A54-AAKnowledgeGraphCluster" component={AA135KnowledgeGraphCluster} schema={AA135KnowledgeGraphClusterSchema} defaultProps={AA135KnowledgeGraphClusterSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
       <SfxComposition id="A62-AAMindMapBranchGrow" component={AA164MindMapBranchGrow} schema={AA164MindMapBranchGrowSchema} defaultProps={AA164MindMapBranchGrowSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
       <SfxComposition id="A88-GLOglShadowPillarStage" component={GL75OglShadowPillarStage} schema={GL75OglShadowPillarStageSchema} defaultProps={GL75OglShadowPillarStageSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
-      <SfxComposition id="A98-DUListDeliverables" component={DU20ListDeliverables} schema={DU20ListDeliverablesSchema} defaultProps={DU20ListDeliverablesSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
       <SfxComposition id="A107-VGNivoFunnelConvert" component={VG22NivoFunnelConvert} schema={VG22NivoFunnelConvertSchema} defaultProps={VG22NivoFunnelConvertSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
       <SfxComposition id="A130-ProChinaRouteMap" component={ProChinaRouteMap} schema={ProChinaRouteMapSchema} defaultProps={ProChinaRouteMapSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
       <SfxComposition id="A132-ProDonutBreakdown" component={ProDonutBreakdown} schema={ProDonutBreakdownSchema} defaultProps={ProDonutBreakdownSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
@@ -129,15 +122,10 @@ export const ApprovedByCategory: React.FC = () => (
       <SfxComposition id="A52-AAIsometricStackCards" component={AA126IsometricStackCards} schema={AA126IsometricStackCardsSchema} defaultProps={AA126IsometricStackCardsSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
       <SfxComposition id="A61-GSMagnifyChartPeak" component={GS26MagnifyChartPeak} schema={GS26MagnifyChartPeakSchema} defaultProps={GS26MagnifyChartPeakSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
       <SfxComposition id="A122-VGAreaTrendPulse" component={VGAreaTrendPulse} schema={VGAreaTrendPulseSchema} defaultProps={VGAreaTrendPulseSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <SfxComposition id="A150-VGBubbleCompare" component={VGBubbleCompare} schema={VGBubbleCompareSchema} defaultProps={VGBubbleCompareSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
     </Folder>
     <Folder name="04-Devices-UI-Cue">
       <SfxComposition id="A25-AAPhoneLockNotifications" component={AA19PhoneLockNotifications} schema={AA19PhoneLockNotificationsSchema} defaultProps={AA19PhoneLockNotificationsSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
-      <SfxComposition id="A26-AAPhoneChatStampDrama" component={AA21PhoneChatStampDrama} schema={AA21PhoneChatStampDramaSchema} defaultProps={AA21PhoneChatStampDramaSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
-      <SfxComposition id="A28-AASystemAlertCascade" component={AA24SystemAlertCascade} schema={AA24SystemAlertCascadeSchema} defaultProps={AA24SystemAlertCascadeSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
       <SfxComposition id="A43-AAParallaxWindowStack" component={AA91ParallaxWindowStack} schema={AA91ParallaxWindowStackSchema} defaultProps={AA91ParallaxWindowStackSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <SfxComposition id="A99-DUChatConsultFlow" component={DU31ChatConsultFlow} schema={DU31ChatConsultFlowSchema} defaultProps={DU31ChatConsultFlowSchema.parse({})} durationInFrames={115} fps={30} width={1080} height={1920} />
-      <SfxComposition id="A140-ProWeChatDealThread" component={ProWeChatDealThread} schema={ProWeChatDealThreadSchema} defaultProps={ProWeChatDealThreadSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
       <SfxComposition id="A144-FTCamFocusFloatInput" component={FTP34_CamFocusFloatInput} schema={FTP34_CamFocusFloatInputSchema} defaultProps={FTP34_CamFocusFloatInputSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
     </Folder>
     <Folder name="05-Transition-Cue">
@@ -150,7 +138,6 @@ export const ApprovedByCategory: React.FC = () => (
       <SfxComposition id="A111-VGBrollFullscreenDim" component={VGBrollFullscreenDim} schema={VGBrollFullscreenDimSchema} defaultProps={VGBrollFullscreenDimSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
       <SfxComposition id="A106-VGImageStatBadge" component={VG13ImageStatBadge} schema={VG13ImageStatBadgeSchema} defaultProps={VG13ImageStatBadgeSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
       <SfxComposition id="A112-VGBrollRoundedCard" component={VGBrollRoundedCard} schema={VGBrollRoundedCardSchema} defaultProps={VGBrollRoundedCardSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <SfxComposition id="A147-VGBrollCenteredStage" component={VGBrollCenteredStage} schema={VGBrollCenteredStageSchema} defaultProps={VGBrollCenteredStageSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
       <SfxComposition id="A149-VGImpactHeadline" component={VGImpactHeadline} schema={VGImpactHeadlineSchema} defaultProps={VGImpactHeadlineSchema.parse({})} durationInFrames={75} fps={30} width={1080} height={1920} />
       <SfxComposition id="A151-VGDocHighlightZoom" component={VGDocHighlightZoom} schema={VGDocHighlightZoomSchema} defaultProps={VGDocHighlightZoomSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
       <SfxComposition id="A14-MagicPulsatingCTARing" component={MagicPulsatingCTARing} schema={MagicPulsatingCTARingSchema} defaultProps={MagicPulsatingCTARingSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />

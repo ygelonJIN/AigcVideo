@@ -351,6 +351,7 @@ export const GL75OglShadowPillarStage: React.FC<z.infer<typeof GL75OglShadowPill
         background: transparentBg ? "transparent" : t.bgCanvas,
         justifyContent: "center",
         alignItems: "center",
+        perspective: 1200,
       }}
     >
       <div style={{ position: "absolute", top: 185, textAlign: "center", opacity: hP }}>
@@ -372,14 +373,16 @@ export const GL75OglShadowPillarStage: React.FC<z.infer<typeof GL75OglShadowPill
           justifyContent: "space-around",
           alignItems: "flex-end",
           opacity: hP,
+          transformStyle: "preserve-3d",
+          transform: `rotateX(${interpolate(hP, [0, 1], [18, 10])}deg) rotateY(-4deg)`,
         }}
       >
         {pillars.slice(0, 3).map((pl, idx) => {
           const p = spring({ frame: Math.max(0, frame - (cueFrames?.[idx] ?? (idx * 8))), fps, config: { damping: 13, stiffness: 100 } });
           const h = interpolate(p, [0, 1], [30, pl.val * 3.1]);
           return (
-            <div key={idx} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16 }}>
-              <div style={{ fontFamily: FONT_MONO, fontSize: 28, fontWeight: 800, color: t.accent }}>
+            <div key={idx} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16, transform: `translateZ(${28 + idx * 14}px)` }}>
+              <div style={{ fontFamily: FONT_MONO, fontSize: 28, fontWeight: 800, color: t.accent, transform: "translateZ(20px)" }}>
                 {Math.round(pl.val * p)}%
               </div>
               <div

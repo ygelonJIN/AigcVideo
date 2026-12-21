@@ -30,42 +30,22 @@ import {
   AA19PhoneLockNotificationsSchema,
 } from "../components/ai_animation/AA19PhoneLockNotifications";
 import {
-  AA21PhoneChatStampDrama,
-  AA21PhoneChatStampDramaSchema,
-} from "../components/ai_animation/AA21PhoneChatStampDrama";
-import {
   AA22PhoneLandscapeDash,
   AA22PhoneLandscapeDashSchema,
 } from "../components/ai_animation/AA22PhoneLandscapeDash";
-import {
-  AA24SystemAlertCascade,
-  AA24SystemAlertCascadeSchema,
-} from "../components/ai_animation/AA24SystemAlertCascade";
 import {
   AA28PacketLayerExplode,
   AA28PacketLayerExplodeSchema,
 } from "../components/ai_animation/AA28PacketLayerExplode";
 import {
-  AA29ScholarNotebookCard,
-  AA29ScholarNotebookCardSchema,
-} from "../components/ai_animation/AA29ScholarNotebookCard";
-import {
-  AA33ReceiptCostBreakdown,
-  AA33ReceiptCostBreakdownSchema,
-  AA52DocumentaryStatBar,
-  AA52DocumentaryStatBarSchema,
   AA86MultiScreenFlow,
   AA86MultiScreenFlowSchema,
 } from "../components/ai_animation/AA_Approved_Batch2";
 import {
   AA91ParallaxWindowStack,
   AA91ParallaxWindowStackSchema,
-  AA104PromptToOutputCard,
-  AA104PromptToOutputCardSchema,
   AA106InvoicePaymentPaid,
   AA106InvoicePaymentPaidSchema,
-  AA115ChecklistComparePro,
-  AA115ChecklistCompareProSchema,
   AA119SecurityShieldCheck,
   AA119SecurityShieldCheckSchema,
 } from "../components/ai_animation/AA_Approved_Batch4";
@@ -96,18 +76,11 @@ export const AiAnimationApprovedItems: React.FC = () => {
       <SfxComposition id="A23-AANewspaperHeadlineSlam" component={AA14NewspaperHeadlineSlam} schema={AA14NewspaperHeadlineSlamSchema} defaultProps={AA14NewspaperHeadlineSlamSchema.parse({})} durationInFrames={96} fps={30} width={1080} height={1920} />
       <SfxComposition id="A24-AAEvidenceCorkboard" component={AA16EvidenceCorkboard} schema={AA16EvidenceCorkboardSchema} defaultProps={AA16EvidenceCorkboardSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
       <SfxComposition id="A25-AAPhoneLockNotifications" component={AA19PhoneLockNotifications} schema={AA19PhoneLockNotificationsSchema} defaultProps={AA19PhoneLockNotificationsSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
-      <SfxComposition id="A26-AAPhoneChatStampDrama" component={AA21PhoneChatStampDrama} schema={AA21PhoneChatStampDramaSchema} defaultProps={AA21PhoneChatStampDramaSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
       <SfxComposition id="A27-AAPhoneLandscapeDash" component={AA22PhoneLandscapeDash} schema={AA22PhoneLandscapeDashSchema} defaultProps={AA22PhoneLandscapeDashSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <SfxComposition id="A28-AASystemAlertCascade" component={AA24SystemAlertCascade} schema={AA24SystemAlertCascadeSchema} defaultProps={AA24SystemAlertCascadeSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
       <SfxComposition id="A29-AAPacketLayerExplode" component={AA28PacketLayerExplode} schema={AA28PacketLayerExplodeSchema} defaultProps={AA28PacketLayerExplodeSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <SfxComposition id="A30-AAScholarNotebookCard" component={AA29ScholarNotebookCard} schema={AA29ScholarNotebookCardSchema} defaultProps={AA29ScholarNotebookCardSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <SfxComposition id="A35-AAReceiptCostBreakdown" component={AA33ReceiptCostBreakdown} schema={AA33ReceiptCostBreakdownSchema} defaultProps={AA33ReceiptCostBreakdownSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <SfxComposition id="A37-AADocumentaryStatBar" component={AA52DocumentaryStatBar} schema={AA52DocumentaryStatBarSchema} defaultProps={AA52DocumentaryStatBarSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
       <SfxComposition id="A41-AAMultiScreenFlow" component={AA86MultiScreenFlow} schema={AA86MultiScreenFlowSchema} defaultProps={AA86MultiScreenFlowSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
       <SfxComposition id="A43-AAParallaxWindowStack" component={AA91ParallaxWindowStack} schema={AA91ParallaxWindowStackSchema} defaultProps={AA91ParallaxWindowStackSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <SfxComposition id="A44-AAPromptToOutputCard" component={AA104PromptToOutputCard} schema={AA104PromptToOutputCardSchema} defaultProps={AA104PromptToOutputCardSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
       <SfxComposition id="A45-AAInvoicePaymentPaid" component={AA106InvoicePaymentPaid} schema={AA106InvoicePaymentPaidSchema} defaultProps={AA106InvoicePaymentPaidSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <SfxComposition id="A46-AAChecklistComparePro" component={AA115ChecklistComparePro} schema={AA115ChecklistCompareProSchema} defaultProps={AA115ChecklistCompareProSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
       <SfxComposition id="A47-AASecurityShieldCheck" component={AA119SecurityShieldCheck} schema={AA119SecurityShieldCheckSchema} defaultProps={AA119SecurityShieldCheckSchema.parse({})} durationInFrames={100} fps={30} width={1080} height={1920} />
       <SfxComposition id="A51-AABankWireTransferCard" component={AA121BankWireTransferCard} schema={AA121BankWireTransferCardSchema} defaultProps={AA121BankWireTransferCardSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
       <SfxComposition id="A52-AAIsometricStackCards" component={AA126IsometricStackCards} schema={AA126IsometricStackCardsSchema} defaultProps={AA126IsometricStackCardsSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />

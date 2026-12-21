@@ -68,7 +68,7 @@ function main() {
       code: it.code,
       id: it.id,
       name: it.name,
-      category: it.category || "06-Fixed-NoCue",
+      category: it.category || "06-B-Broll-And-Single",
       supportsCueFrames: Boolean(it.supportsCueFrames),
       layerType: it.layerType,
       intent: m.intent || "",

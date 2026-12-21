@@ -2,34 +2,49 @@ import React from "react";
 import { Composition } from "remotion";
 import { SfxComposition } from "../utils/SfxComposition";
 import {
-  GL03CardDealFan, GL03CardDealFanSchema,
-  GL04AccordionFoldReveal, GL04AccordionFoldRevealSchema,
-  GL06ComicPanelsGrid, GL06ComicPanelsGridSchema,
-  GL11DeviceMacBookPro, GL11DeviceMacBookProSchema,
-  GL12DeviceProDisplayXDR, GL12DeviceProDisplayXDRSchema,
-  GL14DeviceIPhone14Pro, GL14DeviceIPhone14ProSchema,
-  GL17DeviceEcosystemTrio, GL17DeviceEcosystemTrioSchema,
-  GL23OglParticleWaveGrid, GL23OglParticleWaveGridSchema,
-  GL26OglHelixChain, GL26OglHelixChainSchema,
-  GL27OglFlowmapRibbon, GL27OglFlowmapRibbonSchema,
-  GL28OglHologramBarTower, GL28OglHologramBarTowerSchema,
+  GL03CardDealFan,
+  GL03CardDealFanSchema,
+  GL06ComicPanelsGrid,
+  GL06ComicPanelsGridSchema,
+  GL11DeviceMacBookPro,
+  GL11DeviceMacBookProSchema,
+  GL12DeviceProDisplayXDR,
+  GL12DeviceProDisplayXDRSchema,
+  GL14DeviceIPhone14Pro,
+  GL14DeviceIPhone14ProSchema,
+  GL17DeviceEcosystemTrio,
+  GL17DeviceEcosystemTrioSchema,
+  GL23OglParticleWaveGrid,
+  GL23OglParticleWaveGridSchema,
+  GL26OglHelixChain,
+  GL26OglHelixChainSchema,
+  GL27OglFlowmapRibbon,
+  GL27OglFlowmapRibbonSchema,
+  GL28OglHologramBarTower,
+  GL28OglHologramBarTowerSchema,
 } from "../components/transitions_3d/GL_Approved_Batch1";
 import {
-  GL38PolaroidSnapshot, GL38PolaroidSnapshotSchema,
-  GL58LaptopPhonePair, GL58LaptopPhonePairSchema,
-  GL60NotificationStackPhone, GL60NotificationStackPhoneSchema,
-  GL75OglShadowPillarStage, GL75OglShadowPillarStageSchema,
-  GL80OglPostBloomCounter, GL80OglPostBloomCounterSchema,
-  GL83OglSceneGraphTree, GL83OglSceneGraphTreeSchema,
+  GL38PolaroidSnapshot,
+  GL38PolaroidSnapshotSchema,
+  GL58LaptopPhonePair,
+  GL58LaptopPhonePairSchema,
+  GL60NotificationStackPhone,
+  GL60NotificationStackPhoneSchema,
+  GL75OglShadowPillarStage,
+  GL75OglShadowPillarStageSchema,
+  GL80OglPostBloomCounter,
+  GL80OglPostBloomCounterSchema,
+  GL83OglSceneGraphTree,
+  GL83OglSceneGraphTreeSchema,
 } from "../components/transitions_3d/GL_Approved_Batch2";
 import {
-  GL114LiquidFillLevel, GL114LiquidFillLevelSchema,
+  GL114LiquidFillLevel,
+  GL114LiquidFillLevelSchema,
 } from "../components/transitions_3d/GL_Approved_Batch3";
 
 export const Transitions3dApprovedItems: React.FC = () => (
   <>
     <SfxComposition id="A69-GLCardDealFan" component={GL03CardDealFan} schema={GL03CardDealFanSchema} defaultProps={GL03CardDealFanSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-    <SfxComposition id="A70-GLAccordionFoldReveal" component={GL04AccordionFoldReveal} schema={GL04AccordionFoldRevealSchema} defaultProps={GL04AccordionFoldRevealSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
     <SfxComposition id="A72-GLComicPanelsGrid" component={GL06ComicPanelsGrid} schema={GL06ComicPanelsGridSchema} defaultProps={GL06ComicPanelsGridSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
     <SfxComposition id="A74-GLDeviceMacBookPro" component={GL11DeviceMacBookPro} schema={GL11DeviceMacBookProSchema} defaultProps={GL11DeviceMacBookProSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
     <SfxComposition id="A75-GLDeviceProDisplayXDR" component={GL12DeviceProDisplayXDR} schema={GL12DeviceProDisplayXDRSchema} defaultProps={GL12DeviceProDisplayXDRSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />

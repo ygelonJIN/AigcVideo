@@ -28,10 +28,12 @@ export const VGCeilingDualCurve: React.FC<z.infer<typeof VGCeilingDualCurveSchem
   const sysLen = 1050;
   return (
     <VGStage theme={theme} transparentBg={transparentBg}>
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 20 }}>
-        <VGTitle title={title} badge="GROWTH MODEL" t={t} />
-        <div style={{ ...vgBox(t), padding: 28, position: "relative" }}>
-          <svg width="880" height="420" viewBox="0 0 880 420">
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 20, transformStyle: "preserve-3d" }}>
+        <div style={{ transform: "translateZ(28px)" }}>
+          <VGTitle title={title} badge="GROWTH MODEL" t={t} />
+        </div>
+        <div style={{ ...vgBox(t), padding: 28, position: "relative", transformStyle: "preserve-3d" }}>
+          <svg width="880" height="420" viewBox="0 0 880 420" style={{ transform: "translateZ(0px)" }}>
             {/* 天花板虚线 */}
             <line x1="40" y1="215" x2="840" y2="215" stroke={t.danger} strokeWidth="4" strokeDasharray="12 10" />
             <text x="640" y="200" fill={t.danger} fontSize="21" fontWeight="800">{ceilingLabel}</text>
@@ -48,11 +50,11 @@ export const VGCeilingDualCurve: React.FC<z.infer<typeof VGCeilingDualCurveSchem
               strokeDasharray={sysLen} strokeDashoffset={sysLen * (1 - prog)}
             />
           </svg>
-          <div style={{ display: "flex", justifyContent: "space-between", marginTop: 6, fontSize: 22, fontWeight: 800 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", marginTop: 6, fontSize: 22, fontWeight: 800, transform: "translateZ(18px)" }}>
             <span style={{ color: t.danger }}>● {soloLabel}</span>
             <span style={{ color: t.accent }}>● {sysLabel}</span>
           </div>
-          <div style={{ position: "absolute", right: 34, bottom: 88, padding: "12px 22px", borderRadius: t.radiusInner, backgroundColor: t.danger, color: vgFg(t), fontSize: 22, fontWeight: 900, transform: `scale(${pop})` }}>
+          <div style={{ position: "absolute", right: 34, bottom: 88, padding: "12px 22px", borderRadius: t.radiusInner, backgroundColor: t.danger, color: vgFg(t), fontSize: 22, fontWeight: 900, boxShadow: "0 18px 34px rgba(0,0,0,0.28)", transform: `translateZ(68px) scale(${pop})` }}>
             {alertText}
           </div>
         </div>
@@ -144,54 +146,6 @@ export const VGOdometerZeroCounter: React.FC<z.infer<typeof VGOdometerZeroCounte
 };
 
 // A120: 多主体横向条形排名赛跑
-export const VGRankRaceBarsSchema = z.object({
-  ...vgBase,
-  title: z.string().default("不同经营模式人效对比"),
-  bars: z.array(z.object({ label: z.string(), value: z.number(), display: z.string() })).default([
-    { label: "纯个人接单", value: 28, display: "28%" },
-    { label: "松散外包", value: 46, display: "46%" },
-    { label: "半流程化", value: 68, display: "68%" },
-    { label: "全包系统", value: 94, display: "94%" },
-  ]),
-
-  cueFrames: z.array(z.number()).optional(),
-});
-export const VGRankRaceBars: React.FC<z.infer<typeof VGRankRaceBarsSchema>> = ({
-  theme, transparentBg, title, bars,
-
-  cueFrames,}) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const t = THEMES[theme];
-  const maxVal = Math.max(...bars.map((b) => b.value), 1);
-  return (
-    <VGStage theme={theme} transparentBg={transparentBg}>
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 22 }}>
-        <VGTitle title={title} badge="RANKING" t={t} />
-        <div style={{ ...vgBox(t), padding: 32, display: "flex", flexDirection: "column", gap: 22 }}>
-          {bars.map((b, i) => {
-            const p = spring({ frame: Math.max(0, frame - (cueFrames?.[i] ?? (i * 8))), fps, config: { damping: 16, stiffness: 100 } });
-            const w = interpolate(p, [0, 1], [0, (b.value / maxVal) * 100]);
-            const isTop = i === bars.length - 1;
-            return (
-              <div key={i} style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                <div style={{ display: "flex", justifyContent: "space-between", fontSize: 24, fontWeight: 800 }}>
-                  <span>{b.label}</span>
-                  <span style={{ fontFamily: FONT_MONO, color: isTop ? t.accent : t.inkSecondary }}>{b.display}</span>
-                </div>
-                <div style={{ width: "100%", height: 32, borderRadius: t.radiusPill, backgroundColor: t.surfaceSub, overflow: "hidden" }}>
-                  <div style={{ width: `${w}%`, height: "100%", borderRadius: t.radiusPill, backgroundColor: isTop ? t.accent : t.chart[i % t.chart.length] }} />
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </VGStage>
-  );
-};
-
-// A121: 百元/百分比价值拆解横条
 export const VGValueSplitBar100Schema = z.object({
   ...vgBase,
   title: z.string().default("每 100 元营收的真实去向"),

@@ -7,193 +7,6 @@ import { vgBase, vgBox, vgFg, VGStage, VGTitle } from "../visual_charts/VG_Share
 // ============================================================================
 // P14: 电子税务局·个税与社保基数自动比对界面（Ant Design Pro / shadcn Data Table 风格）
 // ============================================================================
-export const ProTaxSocialCompareUISchema = z.object({
-  ...vgBase,
-  title: z.string().default("电子税务局个税与社保自动比对预警"),
-  badge: z.string().default("TAX SYSTEM UI"),
-  systemTitle: z.string().default("电子税务局 / 社保费与个税智能比对台"),
-  companyCode: z.string().default("纳税人识别号 91330106MA2K****8X / 2026年Q3"),
-  rows: z
-    .array(
-      z.object({
-        item: z.string(),
-        taxVal: z.string(),
-        socialVal: z.string(),
-        diff: z.string(),
-        risk: z.boolean(),
-      })
-    )
-    .default([
-      { item: "申报在职人数", taxVal: "18 人", socialVal: "7 人", diff: "差额 11 人", risk: true },
-      { item: "月均申报工资基数", taxVal: "¥14,800", socialVal: "¥4,520", diff: "低报 69%", risk: true },
-      { item: "外包/劳务代发占比", taxVal: "¥92,000", socialVal: "无参保记录", diff: "疑似拆薪", risk: true },
-      { item: "对公代扣代缴状态", taxVal: "已申报", socialVal: "已核定", diff: "口径正常", risk: false },
-    ]),
-  alertBanner: z.string().default("系统检出 3 项口径不一致，已自动推送金税四期核查提示"),
-
-  cueFrames: z.array(z.number()).optional(),
-});
-
-export const ProTaxSocialCompareUI: React.FC<z.infer<typeof ProTaxSocialCompareUISchema>> = ({
-  theme,
-  transparentBg,
-  title,
-  badge,
-  systemTitle,
-  companyCode,
-  rows,
-  alertBanner,
-
-  cueFrames,}) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const t = THEMES[theme];
-
-  const alertPop = spring({ frame: Math.max(0, frame - 52), fps, config: { damping: 14, stiffness: 150 } });
-
-  return (
-    <VGStage theme={theme} transparentBg={transparentBg}>
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}>
-        <VGTitle title={title} badge={badge} t={t} />
-        <div style={{ ...vgBox(t), padding: 0 }}>
-          {/* 系统顶栏 */}
-          <div
-            style={{
-              backgroundColor: t.surfaceDark,
-              color: t.onAccent,
-              padding: "16px 24px",
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-            }}
-          >
-            <div>
-              <div style={{ fontSize: 21, fontWeight: 900 }}>{systemTitle}</div>
-              <div style={{ fontSize: 14, fontFamily: FONT_MONO, opacity: 0.78, marginTop: 4 }}>{companyCode}</div>
-            </div>
-            <div
-              style={{
-                padding: "6px 14px",
-                borderRadius: t.radiusTag,
-                backgroundColor: t.danger,
-                color: vgFg(t),
-                fontSize: 15,
-                fontWeight: 900,
-              }}
-            >
-              异常 3 项
-            </div>
-          </div>
-
-          <div style={{ padding: "20px 24px 24px" }}>
-            {/* 表头 */}
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "1.35fr 1fr 1fr 1.05fr",
-                gap: 12,
-                padding: "12px 16px",
-                borderRadius: t.radiusTag,
-                backgroundColor: t.surfaceSub,
-                border: `1px solid ${t.border}`,
-                fontSize: 16,
-                fontWeight: 900,
-                color: t.inkSecondary,
-              }}
-            >
-              <span>核查维度</span>
-              <span style={{ textAlign: "right" }}>个税申报口径</span>
-              <span style={{ textAlign: "right" }}>社保缴费口径</span>
-              <span style={{ textAlign: "center" }}>比对结论</span>
-            </div>
-
-            {/* 数据行逐条扫描入场 */}
-            <div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 12 }}>
-              {rows.map((r, idx) => {
-                const enter = spring({
-                  frame: Math.max(0, frame - (cueFrames?.[idx] ?? (10 + idx * 9))),
-                  fps,
-                  config: { damping: 16, stiffness: 150 },
-                });
-                return (
-                  <div
-                    key={r.item + idx}
-                    style={{
-                      display: "grid",
-                      gridTemplateColumns: "1.35fr 1fr 1fr 1.05fr",
-                      gap: 12,
-                      alignItems: "center",
-                      padding: "16px 16px",
-                      borderRadius: t.radiusInner,
-                      backgroundColor: r.risk ? t.dangerSoft : t.surfaceSub,
-                      border: `1px solid ${r.risk ? t.danger : t.border}`,
-                      opacity: enter,
-                      transform: `translateY(${interpolate(enter, [0, 1], [14, 0])}px)`,
-                    }}
-                  >
-                    <span style={{ fontSize: 19, fontWeight: 900, color: t.ink }}>{r.item}</span>
-                    <span style={{ fontSize: 20, fontFamily: FONT_MONO, fontWeight: 900, color: t.ink, textAlign: "right" }}>
-                      {r.taxVal}
-                    </span>
-                    <span
-                      style={{
-                        fontSize: 20,
-                        fontFamily: FONT_MONO,
-                        fontWeight: 900,
-                        color: r.risk ? t.danger : t.inkSecondary,
-                        textAlign: "right",
-                      }}
-                    >
-                      {r.socialVal}
-                    </span>
-                    <span
-                      style={{
-                        textAlign: "center",
-                        padding: "6px 10px",
-                        borderRadius: t.radiusTag,
-                        backgroundColor: r.risk ? t.danger : t.successSoft,
-                        color: r.risk ? vgFg(t) : t.success,
-                        fontSize: 15,
-                        fontWeight: 900,
-                      }}
-                    >
-                      {r.diff}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* 底部风控横幅 */}
-            <div
-              style={{
-                marginTop: 18,
-                padding: "15px 20px",
-                borderRadius: t.radiusInner,
-                backgroundColor: t.danger,
-                color: vgFg(t),
-                fontSize: 19,
-                fontWeight: 900,
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                transform: `scale(${interpolate(alertPop, [0, 1], [0.95, 1])})`,
-                opacity: alertPop,
-              }}
-            >
-              <span>{alertBanner}</span>
-              <span style={{ fontFamily: FONT_MONO, fontSize: 15 }}>ALERT</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </VGStage>
-  );
-};
-
-// ============================================================================
-// P15: 企查查式·工商股权穿透与风险隔离拓扑图（React Flow / AntV G6 风格）
-// ============================================================================
 export const ProEquityPenetrationGraphSchema = z.object({
   ...vgBase,
   title: z.string().default("双层股权穿透与风险隔离防火墙架构"),
@@ -237,7 +50,8 @@ export const ProEquityPenetrationGraph: React.FC<z.infer<typeof ProEquityPenetra
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
 
-  const p1 = spring({ frame: Math.max(0, frame - (cueFrames?.[0] ?? 4)), fps, config: { damping: 16, stiffness: 140 } });
+  // 顶层节点第 0 帧立即进场，防 cueFrames[0] 过晚导致空屏
+  const p1 = spring({ frame, fps, config: { damping: 16, stiffness: 140 } });
   const edge1 = interpolate(frame, [(cueFrames?.[0] ?? 4) + 10, cueFrames?.[1] ?? 34], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const p2 = spring({ frame: Math.max(0, frame - (cueFrames?.[1] ?? 24)), fps, config: { damping: 16, stiffness: 140 } });
   const edge2 = interpolate(frame, [(cueFrames?.[1] ?? 24) + 10, cueFrames?.[2] ?? 56], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
@@ -246,18 +60,21 @@ export const ProEquityPenetrationGraph: React.FC<z.infer<typeof ProEquityPenetra
 
   return (
     <VGStage theme={theme} transparentBg={transparentBg}>
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}>
-        <VGTitle title={title} badge={badge} t={t} />
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 18, transformStyle: "preserve-3d" }}>
+        <div style={{ transform: "translateZ(30px)" }}>
+          <VGTitle title={title} badge={badge} t={t} />
+        </div>
         <div
           style={{
             ...vgBox(t),
             padding: "24px 26px 26px",
             backgroundImage: `radial-gradient(${t.gridColor} 1.5px, transparent 1.5px)`,
             backgroundSize: "20px 20px",
+            transformStyle: "preserve-3d",
           }}
         >
-          {/* 顶层自然人节点 */}
-          <div style={{ display: "flex", justifyContent: "center" }}>
+          {/* 顶层自然人节点（最高层悬浮） */}
+          <div style={{ display: "flex", justifyContent: "center", transform: "translateZ(56px)" }}>
             <div
               style={{
                 width: 520,
@@ -312,8 +129,8 @@ export const ProEquityPenetrationGraph: React.FC<z.infer<typeof ProEquityPenetra
             )}
           </svg>
 
-          {/* 中层两家控股/持股平台 */}
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24, opacity: p2, transform: `translateY(${interpolate(p2, [0, 1], [14, 0])}px)` }}>
+          {/* 中层两家控股/持股平台（中层悬浮） */}
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24, opacity: p2, transform: `translateZ(34px) translateY(${interpolate(p2, [0, 1], [14, 0])}px)`, transformStyle: "preserve-3d" }}>
             {[midLeft, midRight].map((m, idx) => (
               <div
                 key={m.name}
@@ -355,8 +172,8 @@ export const ProEquityPenetrationGraph: React.FC<z.infer<typeof ProEquityPenetra
             ))}
           </svg>
 
-          {/* 底层 3 个业务子公司 */}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 16, opacity: p3, transform: `translateY(${interpolate(p3, [0, 1], [16, 0])}px)` }}>
+          {/* 底层 3 个业务子公司（浅浮层） */}
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 16, opacity: p3, transform: `translateZ(18px) translateY(${interpolate(p3, [0, 1], [16, 0])}px)` }}>
             {bottomNodes.slice(0, 3).map((b) => (
               <div
                 key={b.name}
@@ -395,156 +212,6 @@ export const ProEquityPenetrationGraph: React.FC<z.infer<typeof ProEquityPenetra
 
 // ============================================================================
 // P19: 真实微信工作群 / 客户谈判多轮对话推进卡（Mobile Chat Kit 风格）
-// ============================================================================
-export const ProWeChatDealThreadSchema = z.object({
-  ...vgBase,
-  title: z.string().default("从质疑到当场打款的真实成交推进"),
-  badge: z.string().default("DEAL CHAT"),
-  chatHeader: z.string().default("王总（华辰实业采购负责人）"),
-  messages: z
-    .array(
-      z.object({
-        side: z.enum(["left", "right"]),
-        sender: z.string(),
-        text: z.string(),
-        cardTitle: z.string().optional(),
-        cardSub: z.string().optional(),
-      })
-    )
-    .default([
-      {
-        side: "left",
-        sender: "客户王总",
-        text: "你们和普通个人工作室有什么区别？我们集团采购必须走对公专票和合规验收。",
-      },
-      {
-        side: "right",
-        sender: "企业全包顾问",
-        text: "我们是独立企业主体，全套 6% 专票 + 标准交付 SOP + 违约兜底条款，这是资质包。",
-        cardTitle: "《企业合规资质与标准交付协议.pdf》",
-        cardSub: "2.8 MB / 对公专票直开",
-      },
-      {
-        side: "left",
-        sender: "客户王总",
-        text: "法务刚看完了，条款很规范！直接按年度方案签，今天安排财务打首付款。",
-      },
-      {
-        side: "right",
-        sender: "财务对公通知",
-        text: "已收到华辰实业对公首付款，项目交付群已自动建档启动。",
-        cardTitle: "对公银行入账 ¥128,000.00",
-        cardSub: "已核验 / 专票开具中",
-      },
-    ]),
-
-  cueFrames: z.array(z.number()).optional(),
-});
-
-export const ProWeChatDealThread: React.FC<z.infer<typeof ProWeChatDealThreadSchema>> = ({
-  theme,
-  transparentBg,
-  title,
-  badge,
-  chatHeader,
-  messages,
-
-  cueFrames,}) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const t = THEMES[theme];
-
-  return (
-    <VGStage theme={theme} transparentBg={transparentBg}>
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}>
-        <VGTitle title={title} badge={badge} t={t} />
-        <div style={{ ...vgBox(t), padding: 0 }}>
-          {/* 仿微信顶栏 */}
-          <div
-            style={{
-              backgroundColor: t.surfaceDark,
-              color: t.onAccent,
-              padding: "16px 24px",
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-            }}
-          >
-            <span style={{ fontSize: 22, fontWeight: 900 }}>{chatHeader}</span>
-            <span style={{ fontSize: 14, fontFamily: FONT_MONO, color: t.highlight, fontWeight: 800 }}>
-              VERIFIED CHAT
-            </span>
-          </div>
-
-          {/* 聊天消息流 */}
-          <div style={{ padding: "22px 26px 26px", display: "flex", flexDirection: "column", gap: 16 }}>
-            {messages.map((m, idx) => {
-              const pop = spring({
-                frame: Math.max(0, frame - (cueFrames?.[idx] ?? (8 + idx * 18))),
-                fps,
-                config: { damping: 15, stiffness: 145 },
-              });
-              const isRight = m.side === "right";
-              return (
-                <div
-                  key={idx}
-                  style={{
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: isRight ? "flex-end" : "flex-start",
-                    opacity: pop,
-                    transform: `translateY(${interpolate(pop, [0, 1], [18, 0])}px)`,
-                  }}
-                >
-                  <div style={{ fontSize: 14, fontWeight: 800, color: t.inkMuted, marginBottom: 5 }}>
-                    {m.sender}
-                  </div>
-                  <div
-                    style={{
-                      maxWidth: "82%",
-                      padding: "14px 18px",
-                      borderRadius: t.radiusInner,
-                      backgroundColor: isRight ? t.accent : t.surfaceSub,
-                      color: isRight ? vgFg(t) : t.ink,
-                      border: `1px solid ${isRight ? t.accent : t.borderStrong}`,
-                      fontSize: 20,
-                      lineHeight: 1.48,
-                      fontWeight: 700,
-                    }}
-                  >
-                    <div>{m.text}</div>
-                    {m.cardTitle && (
-                      <div
-                        style={{
-                          marginTop: 10,
-                          padding: "12px 14px",
-                          borderRadius: t.radiusTag,
-                          backgroundColor: t.surface,
-                          color: t.ink,
-                          border: `1px solid ${t.borderStrong}`,
-                        }}
-                      >
-                        <div style={{ fontSize: 18, fontWeight: 900, color: t.accent }}>{m.cardTitle}</div>
-                        {m.cardSub && (
-                          <div style={{ fontSize: 14, color: t.inkMuted, fontWeight: 700, marginTop: 3 }}>
-                            {m.cardSub}
-                          </div>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-    </VGStage>
-  );
-};
-
-// ============================================================================
-// P21: 纯透明·多条实时系统/微信风控与成交弹窗叠层（Sonner / Magic UI Animated List 风格）
 // ============================================================================
 export const ProSystemToastStackSchema = z.object({
   ...vgBase,

@@ -74,52 +74,6 @@ export const GL03CardDealFan: React.FC<z.infer<typeof GL03CardDealFanSchema>> = 
 };
 
 // A70 (GL04): GLAccordionFoldReveal
-export const GL04AccordionFoldRevealSchema = z.object({
-  ...BaseEditorial,
-  title: z.string().default("为什么企业化后利润翻倍？"),
-  panels: z.array(z.object({ label: z.string(), val: z.string(), sub: z.string() })).default([
-    { label: "客单价", val: "3.5×", sub: "从散单到企服年包" },
-    { label: "交付人效", val: "+140%", sub: "SOP 标准化去人治" },
-    { label: "综合税负", val: "降至 6%", sub: "合规专票对公结算" },
-  ]),
-
-  cueFrames: z.array(z.number()).optional(),
-});
-export const GL04AccordionFoldReveal: React.FC<z.infer<typeof GL04AccordionFoldRevealSchema>> = ({
-  theme,
-  transparentBg,
-  title,
-  panels,
-
-  cueFrames,}) => {
-  const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
-  const t = THEMES[theme];
-  const exit = 1;
-
-  return (
-    <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, padding: "0 52px", perspective: 1400, opacity: transparentBg ? exit : 1 }}>
-      <div style={{ fontSize: 48, fontWeight: 900, color: "#F8FAFC", textShadow: "0 4px 18px rgba(0,0,0,0.85)", marginBottom: 38 }}>{title}</div>
-      <div style={{ width: "100%", display: "flex", flexDirection: "column", gap: 18 }}>
-        {panels.map((p, i) => {
-          const unfold = spring({ frame: frame - (cueFrames?.[i] ?? (4 + i * 10)), fps, config: { damping: 14, stiffness: 110 } });
-          const rx = interpolate(unfold, [0, 1], [-88, 0]);
-          return (
-            <div key={i} style={{ padding: "34px 38px", borderRadius: t.radiusCard, backgroundColor: t.surface, border: `${t.borderWidth}px solid ${t.borderStrong}`, boxShadow: t.cardShadow, display: "flex", justifyContent: "space-between", alignItems: "center", transformOrigin: "top center", transform: `rotateX(${rx}deg)`, opacity: unfold }}>
-              <div>
-                <div style={{ fontSize: 38, fontWeight: 900, color: t.ink }}>{p.label}</div>
-                <div style={{ fontSize: 24, fontWeight: 700, color: t.inkMuted, marginTop: 6 }}>{p.sub}</div>
-              </div>
-              <div style={{ fontFamily: FONT_MONO, fontSize: 56, fontWeight: 900, color: t.accent }}>{p.val}</div>
-            </div>
-          );
-        })}
-      </div>
-    </AbsoluteFill>
-  );
-};
-
-// A72 (GL06): GLComicPanelsGrid
 export const GL06ComicPanelsGridSchema = z.object({
   ...BaseEditorial,
   panels: z.array(z.object({ tag: z.string(), title: z.string() })).default([

@@ -86,57 +86,6 @@ export const AA91ParallaxWindowStack: React.FC<z.infer<typeof AA91ParallaxWindow
 };
 
 /* ==================== A44 (原 AA104): 需求输入 → 瞬间生成标准方案 ==================== */
-export const AA104PromptToOutputCardSchema = z.object({
-  theme: ThemeIdSchema.default("laochen"),
-  transparentBg: z.boolean().default(true),
-  promptText: z.string().default("我想把个人手艺升级成正规高客单企业"),
-  outputs: z.array(z.string()).default(["01 企业主体 + 对公财税全包", "02 高溢价产品矩阵与官网背书", "03 标准化 SOP 交付与合同风控"]),
-
-  cueFrames: z.array(z.number()).optional(),
-});
-
-export const AA104PromptToOutputCard: React.FC<z.infer<typeof AA104PromptToOutputCardSchema>> = ({
-  theme,
-  transparentBg,
-  promptText,
-  outputs,
-
-  cueFrames,}) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const t = THEMES[theme];
-  const typedLen = Math.floor(interpolate(frame, [4, 30], [0, promptText.length], clamp));
-
-  return (
-    <StageShell theme={theme} transparentBg={transparentBg} grid>
-      <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", justifyContent: "center", gap: 32, padding: "0 58px" }}>
-        <div style={{ borderRadius: t.radiusCard, background: t.surface, border: `${t.borderWidth}px solid ${t.accent}`, padding: "36px 38px", boxShadow: t.cardShadow }}>
-          <div style={{ fontFamily: FONT_MONO, fontSize: 20, color: t.accent, fontWeight: 900, marginBottom: 14 }}>INPUT // 老板诉求</div>
-          <div style={{ fontSize: 36, fontWeight: 900, color: t.ink }}>
-            {promptText.slice(0, typedLen)}
-            <span style={{ opacity: Math.floor(frame / 6) % 2 === 0 ? 1 : 0, color: t.accent }}>|</span>
-          </div>
-        </div>
-
-        <div style={{ borderRadius: t.radiusCard, background: t.surface, border: `${t.borderWidth}px solid ${t.borderStrong}`, padding: "42px 38px", boxShadow: t.cardShadow }}>
-          <div style={{ fontFamily: FONT_MONO, fontSize: 20, color: t.success, fontWeight: 900, marginBottom: 24 }}>OUTPUT // 定制交付蓝图</div>
-          <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-            {outputs.map((out, idx) => {
-              const sp = spring({ frame: frame - (cueFrames?.[idx] ?? (32 + idx * 12)), fps, config: { damping: 14, stiffness: 160 } });
-              return (
-                <div key={idx} style={{ padding: "26px 28px", borderRadius: t.radiusInner, background: t.surfaceSub, fontSize: 30, fontWeight: 800, color: t.ink, opacity: sp, transform: `translateY(${interpolate(sp, [0, 1], [30, 0])}px)` }}>
-                  {out}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-    </StageShell>
-  );
-};
-
-/* ==================== A45 (原 AA106): 高定对公电子发票/结算单 ==================== */
 export const AA106InvoicePaymentPaidSchema = z.object({
   theme: ThemeIdSchema.default("laochen"),
   transparentBg: z.boolean().default(true),
@@ -222,62 +171,6 @@ export const AA106InvoicePaymentPaid: React.FC<z.infer<typeof AA106InvoicePaymen
 };
 
 /* ==================== A46 (原 AA115): 专业版能力对比矩阵 ==================== */
-export const AA115ChecklistCompareProSchema = z.object({
-  theme: ThemeIdSchema.default("laochen"),
-  transparentBg: z.boolean().default(true),
-  title: z.string().default("为什么大客户只选正规企业"),
-  rows: z
-    .array(z.object({ dim: z.string(), solo: z.boolean(), corp: z.boolean() }))
-    .default([
-      { dim: "开具 6% / 13% 增值税专票", solo: false, corp: true },
-      { dim: "正规对公账户与法务合同", solo: false, corp: true },
-      { dim: "标准团队 SLA 兜底交付", solo: false, corp: true },
-      { dim: "承接 20 万以上年度框架", solo: false, corp: true },
-    ]),
-
-  cueFrames: z.array(z.number()).optional(),
-});
-
-export const AA115ChecklistComparePro: React.FC<z.infer<typeof AA115ChecklistCompareProSchema>> = ({
-  theme,
-  transparentBg,
-  title,
-  rows,
-
-  cueFrames,}) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const t = THEMES[theme];
-
-  return (
-    <StageShell theme={theme} transparentBg={transparentBg} grid>
-      <div style={{ position: "absolute", inset: 0, display: "flex", justifyContent: "center", alignItems: "center", padding: "0 56px" }}>
-        <div style={{ width: "100%", borderRadius: t.radiusCard, background: t.surface, border: `${t.borderWidth}px solid ${t.borderStrong}`, boxShadow: t.cardShadow, padding: "52px 42px" }}>
-          <div style={{ fontSize: 44, fontWeight: 900, color: t.ink, marginBottom: 38 }}>{title}</div>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 140px 160px", gap: 16, paddingBottom: 18, borderBottom: `1.5px solid ${t.borderStrong}`, fontSize: 24, fontWeight: 900, color: t.inkMuted }}>
-            <span>核心资质维度</span>
-            <span style={{ textAlign: "center" }}>个人</span>
-            <span style={{ textAlign: "center", color: t.accent }}>企业全包</span>
-          </div>
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            {rows.map((r, idx) => {
-              const sp = spring({ frame: frame - (cueFrames?.[idx] ?? (10 + idx * 12)), fps, config: { damping: 14, stiffness: 160 } });
-              return (
-                <div key={idx} style={{ display: "grid", gridTemplateColumns: "1fr 140px 160px", gap: 16, padding: "28px 0", borderBottom: `1px solid ${t.border}`, alignItems: "center", opacity: sp }}>
-                  <span style={{ fontSize: 28, fontWeight: 800, color: t.ink }}>{r.dim}</span>
-                  <span style={{ textAlign: "center", fontSize: 32, fontWeight: 900, color: t.danger }}>✕</span>
-                  <span style={{ textAlign: "center", fontSize: 34, fontWeight: 900, color: t.success }}>✓</span>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-    </StageShell>
-  );
-};
-
-/* ==================== A47 (原 AA119): 多层企业风控盾牌核验 ==================== */
 export const AA119SecurityShieldCheckSchema = z.object({
   theme: ThemeIdSchema.default("laochen"),
   transparentBg: z.boolean().default(true),

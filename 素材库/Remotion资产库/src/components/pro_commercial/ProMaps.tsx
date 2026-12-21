@@ -222,12 +222,15 @@ export const ProChinaRouteMap: React.FC<z.infer<typeof ProChinaRouteMapSchema>> 
 
   return (
     <VGStage theme={theme} transparentBg={transparentBg}>
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}>
-        <VGTitle title={title} badge={badge} t={t} />
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 18, transformStyle: "preserve-3d" }}>
+        <div style={{ transform: "translateZ(30px)" }}>
+          <VGTitle title={title} badge={badge} t={t} />
+        </div>
         <div
           style={{
             ...vgBox(t),
             padding: "20px 24px 22px",
+            transformStyle: "preserve-3d",
             transform: `translateY(${interpolate(cardIn, [0, 1], [24, 0])}px)`,
             opacity: cardIn,
           }}
@@ -241,6 +244,7 @@ export const ProChinaRouteMap: React.FC<z.infer<typeof ProChinaRouteMapSchema>> 
               paddingBottom: 12,
               borderBottom: `1px solid ${t.border}`,
               marginBottom: 8,
+              transform: "translateZ(20px)",
             }}
           >
             <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
@@ -262,8 +266,8 @@ export const ProChinaRouteMap: React.FC<z.infer<typeof ProChinaRouteMapSchema>> 
             </div>
           </div>
 
-          {/* 地图 + 飞线层 */}
-          <div style={{ display: "flex", justifyContent: "center" }}>
+          {/* 地图 + 飞线层（浮层 Z 轴分离） */}
+          <div style={{ display: "flex", justifyContent: "center", transform: "translateZ(26px)" }}>
             <ChinaBaseSvg t={t} highlightRegions={["华东", "华南", "华北"]}>
               {routes.map((rt, idx) => {
                 const [tx, ty] = getCityXY(rt.to, idx + 1);

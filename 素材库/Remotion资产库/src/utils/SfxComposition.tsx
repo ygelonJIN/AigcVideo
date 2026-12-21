@@ -61,7 +61,7 @@ export const SfxComposition: React.FC<SfxCompositionProps> = ({
       const env = getRemotionEnvironment();
       return (
         <>
-          <CameraRig camera={props?.camera}>
+          <CameraRig camera={props?.camera} cueFrames={props?.cueFrames}>
             <Comp {...props} />
           </CameraRig>
           {env.isStudio &&

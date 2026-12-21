@@ -4,84 +4,6 @@ import { z } from "zod";
 import { FONT_DISPLAY, FONT_MONO, THEMES } from "../../themes/tokens";
 import { HollowCutoutStage, vgBase, vgFg, VGPhoto, VGStage, VGTitle } from "./VG_Shared";
 
-// A147: 纯居中 B-roll 媒体卡（垂直居中在 410-1300 舞台区，上方与下方留白可自由叠加 07-Stage-TopBottom-Cue 独立挂件）
-export const VGBrollCenteredStageSchema = z.object({
-  ...vgBase,
-  videoUrl: z.string().default(""),
-  imageUrl: z.string().default(""),
-  badge: z.string().default("现场实拍"),
-  caption: z.string().default(""),
-  height: z.number().min(360).max(660).default(540),
-  hollowMode: z.boolean().default(false),
-  cueFrames: z.array(z.number()).optional(),
-});
-
-export const VGBrollCenteredStage: React.FC<z.infer<typeof VGBrollCenteredStageSchema>> = ({
-  theme, transparentBg, videoUrl, imageUrl, badge, caption, height, hollowMode, cueFrames,
-}) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const t = THEMES[theme];
-  const pCard = spring({ frame: Math.max(0, frame - (cueFrames?.[0] ?? 0)), fps, config: { damping: 14, stiffness: 120 } });
-
-  const winW = 936;
-  const winH = height;
-  const winX = (1080 - winW) / 2;
-  const winY = Math.round(410 + (890 - winH) / 2); // 严格垂直居中在 410-1300 舞台区
-
-  const mediaBox = (
-    <div
-      style={{
-        position: "absolute",
-        left: winX,
-        top: winY,
-        width: winW,
-        height: winH,
-        borderRadius: t.radiusCard,
-        border: `${t.borderWidth}px solid ${t.borderStrong}`,
-        boxShadow: t.cardShadow,
-        overflow: "hidden",
-        transform: `scale(${interpolate(pCard, [0, 1], [0.95, 1])})`,
-        opacity: pCard,
-      }}
-    >
-      {!hollowMode && (
-        videoUrl?.trim() ? (
-          <OffthreadVideo src={videoUrl} muted style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
-        ) : imageUrl?.trim() ? (
-          <Img src={imageUrl} style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
-        ) : (
-          <VGPhoto variant="shop" t={t} />
-        )
-      )}
-      {badge && (
-        <div style={{ position: "absolute", top: 20, left: 20, padding: "8px 18px", borderRadius: t.radiusPill, backgroundColor: t.accent, color: vgFg(t), fontSize: 24, fontWeight: 900, fontFamily: FONT_DISPLAY }}>
-          {badge}
-        </div>
-      )}
-      {caption && (
-        <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, padding: "40px 26px 22px", background: "linear-gradient(to top, rgba(0,0,0,0.84), rgba(0,0,0,0))", color: "#FFFFFF", fontSize: 30, fontWeight: 800, fontFamily: FONT_DISPLAY }}>
-          {caption}
-        </div>
-      )}
-    </div>
-  );
-
-  if (hollowMode) {
-    return (
-      <HollowCutoutStage t={t} maskId="a147-hollow-mask" holes={[{ x: winX, y: winY, width: winW, height: winH }]}>
-        {mediaBox}
-      </HollowCutoutStage>
-    );
-  }
-
-  return (
-    <VGStage theme={theme} transparentBg={transparentBg}>
-      {mediaBox}
-    </VGStage>
-  );
-};
-
 // A148: 上方挂件 · 眉标 + 主标题条（专放居中组件上方 410-535px，支持一屏多组件叠加）
 export const VGTopEyebrowHeadlineSchema = z.object({
   ...vgBase,
@@ -375,84 +297,6 @@ export const VGImpactHeadline: React.FC<z.infer<typeof VGImpactHeadlineSchema>> 
 };
 
 // A150: 《华纳》风体量/金额对比圆泡（直观展示大小悬殊，如 390元 vs 15年70200元）
-export const VGBubbleCompareSchema = z.object({
-  ...vgBase,
-  title: z.string().default("看似每月只花三百九，实际风险有多大？"),
-  leftLabel: z.string().default("每月代缴成本"),
-  leftValue: z.string().default("¥390"),
-  leftSub: z.string().default("号称三渠道可查"),
-  leftRadius: z.number().min(80).max(220).default(118),
-  rightLabel: z.string().default("15年累计沉没"),
-  rightValue: z.string().default("¥70,200+"),
-  rightSub: z.string().default("查实清零 · 退不了休"),
-  rightRadius: z.number().min(120).max(280).default(225),
-  cueFrames: z.array(z.number()).optional(),
-});
-
-export const VGBubbleCompare: React.FC<z.infer<typeof VGBubbleCompareSchema>> = ({
-  theme, transparentBg, title, leftLabel, leftValue, leftSub, leftRadius, rightLabel, rightValue, rightSub, rightRadius, cueFrames,
-}) => {
-  const frame = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const t = THEMES[theme];
-  const p1 = spring({ frame: Math.max(0, frame - (cueFrames?.[0] ?? 4)), fps, config: { damping: 13, stiffness: 120 } });
-  const p2 = spring({ frame: Math.max(0, frame - (cueFrames?.[1] ?? 22)), fps, config: { damping: 12, stiffness: 110 } });
-
-  return (
-    <VGStage theme={theme} transparentBg={transparentBg}>
-      <div style={{ position: "absolute", inset: "420px 56px 630px", display: "flex", flexDirection: "column", justifyContent: "space-between", alignItems: "center" }}>
-        <VGTitle title={title} t={t} />
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 44, width: "100%", flex: 1 }}>
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 18, transform: `scale(${p1})`, opacity: p1 }}>
-            <div
-              style={{
-                width: leftRadius * 2,
-                height: leftRadius * 2,
-                borderRadius: "50%",
-                background: `radial-gradient(circle at 32% 28%, ${t.accentSecondary}, ${t.accent})`,
-                border: `2px solid ${t.border}`,
-                boxShadow: t.cardShadow,
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                justifyContent: "center",
-                padding: 16,
-              }}
-            >
-              <div style={{ fontSize: 22, fontWeight: 700, color: "#FFFFFF", opacity: 0.9, fontFamily: FONT_DISPLAY }}>{leftLabel}</div>
-              <div style={{ fontSize: 46, fontWeight: 900, color: "#FFFFFF", fontFamily: FONT_MONO, marginTop: 4 }}>{leftValue}</div>
-            </div>
-            <div style={{ fontSize: 24, fontWeight: 700, color: t.inkSecondary, fontFamily: FONT_DISPLAY }}>{leftSub}</div>
-          </div>
-
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 18, transform: `scale(${p2})`, opacity: p2 }}>
-            <div
-              style={{
-                width: rightRadius * 2,
-                height: rightRadius * 2,
-                borderRadius: "50%",
-                background: `radial-gradient(circle at 32% 28%, ${t.danger}, ${t.surfaceDark})`,
-                border: `3px solid ${t.highlight}`,
-                boxShadow: t.cardShadow,
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                justifyContent: "center",
-                padding: 24,
-              }}
-            >
-              <div style={{ fontSize: 26, fontWeight: 800, color: t.highlight, fontFamily: FONT_DISPLAY }}>{rightLabel}</div>
-              <div style={{ fontSize: 64, fontWeight: 900, color: "#FFFFFF", fontFamily: FONT_MONO, marginTop: 6 }}>{rightValue}</div>
-            </div>
-            <div style={{ fontSize: 26, fontWeight: 800, color: t.danger, fontFamily: FONT_DISPLAY }}>{rightSub}</div>
-          </div>
-        </div>
-      </div>
-    </VGStage>
-  );
-};
-
-// A151: 《华纳》风文件/法规原文高亮放大镜（镜头慢推 + 荧光笔动态刷出核心条款 + 批注标）
 export const VGDocHighlightZoomSchema = z.object({
   ...vgBase,
   sourceLabel: z.string().default("社保稽核认定标准 · 节选"),
@@ -469,10 +313,13 @@ export const VGDocHighlightZoom: React.FC<z.infer<typeof VGDocHighlightZoomSchem
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
-  const pCard = spring({ frame: Math.max(0, frame - (cueFrames?.[0] ?? 0)), fps, config: { damping: 14, stiffness: 120 } });
-  const swipe = interpolate(frame, [(cueFrames?.[1] ?? 18), (cueFrames?.[1] ?? 18) + 22], [0, 100], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  // 卡片本体从第 0 帧立即进场（严禁等第一个词触发才显示导致前几秒空屏）；cueFrames 用于荧光笔高亮与角标
+  const pCard = spring({ frame, fps, config: { damping: 14, stiffness: 120 } });
+  const swipeCue = cueFrames?.[1] ?? cueFrames?.[0] ?? 18;
+  const tagCue = cueFrames?.[2] ?? cueFrames?.[1] ?? 36;
+  const swipe = interpolate(frame, [swipeCue, swipeCue + 22], [0, 100], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const zoom = interpolate(frame, [0, 105], [1.0, 1.06], { extrapolateRight: "clamp" });
-  const pTag = spring({ frame: Math.max(0, frame - (cueFrames?.[2] ?? 36)), fps, config: { damping: 13, stiffness: 140 } });
+  const pTag = spring({ frame: Math.max(0, frame - tagCue), fps, config: { damping: 13, stiffness: 140 } });
 
   return (
     <VGStage theme={theme} transparentBg={transparentBg}>

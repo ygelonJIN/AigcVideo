@@ -45,9 +45,10 @@ export const AA22PhoneLandscapeDash: React.FC<AA22PhoneLandscapeDashProps> = ({
           justifyContent: "center",
           alignItems: "center",
           padding: "0 44px",
+          perspective: 1200,
         }}
       >
-        {/* 横屏真机壳 */}
+        {/* 横屏真机壳（真实 3D 透视 + 分层 Z 轴） */}
         <div
           style={{
             width: 980,
@@ -60,10 +61,11 @@ export const AA22PhoneLandscapeDash: React.FC<AA22PhoneLandscapeDashProps> = ({
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
-            transform: `rotate(${rz}deg) scale(${scale})`,
+            transformStyle: "preserve-3d",
+            transform: `rotateX(${interpolate(rotateSp, [0, 1], [20, 8])}deg) rotateY(${interpolate(rotateSp, [0, 1], [-18, -6])}deg) rotate(${rz}deg) scale(${scale})`,
           }}
         >
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", transform: "translateZ(20px)" }}>
             <div style={{ fontFamily: FONT_MONO, fontSize: 22, fontWeight: 800, color: t.accentSecondary }}>
               {dashTitle}
             </div>
@@ -72,9 +74,9 @@ export const AA22PhoneLandscapeDash: React.FC<AA22PhoneLandscapeDashProps> = ({
             </div>
           </div>
 
-          <div style={{ display: "flex", gap: 40, alignItems: "flex-end", height: 340 }}>
+          <div style={{ display: "flex", gap: 40, alignItems: "flex-end", height: 340, transformStyle: "preserve-3d" }}>
             {/* 左侧大指标 */}
-            <div style={{ width: 320 }}>
+            <div style={{ width: 320, transform: "translateZ(42px)" }}>
               <div
                 style={{
                   fontFamily: FONT_MONO,

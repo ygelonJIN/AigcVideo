@@ -2,7 +2,7 @@
   "version": "1.21.0",
   "engine": "remotion",
   "themes": [
-    "jingpin",
+    "laochen",
     "jack"
   ],
   "approved": [
@@ -95,17 +95,6 @@
       "supportsCueFrames": true
     },
     {
-      "code": "A26",
-      "id": "A26-AAPhoneChatStampDrama",
-      "sourceLib": "AI_Animation-master",
-      "name": "真机对话气泡+签单盖章微震",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "04-Devices-UI-Cue",
-      "supportsCueFrames": true
-    },
-    {
       "code": "A27",
       "id": "A27-AAPhoneLandscapeDash",
       "sourceLib": "AI_Animation-master",
@@ -117,17 +106,6 @@
       "supportsCueFrames": true
     },
     {
-      "code": "A28",
-      "id": "A28-AASystemAlertCascade",
-      "sourceLib": "AI_Animation-master",
-      "name": "连环报错弹窗→一键清零修复",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "04-Devices-UI-Cue",
-      "supportsCueFrames": true
-    },
-    {
       "code": "A29",
       "id": "A29-AAPacketLayerExplode",
       "sourceLib": "AI_Animation-master",
@@ -136,50 +114,6 @@
       "defaultTransparent": true,
       "supportsTransparent": true,
       "category": "01-Explain-Cue",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A30",
-      "id": "A30-AAScholarNotebookCard",
-      "sourceLib": "AI_Animation-master",
-      "name": "学霸横线笔记本+荧光笔/便利贴",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "01-Explain-Cue",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A33",
-      "id": "A33-RBBounceCards",
-      "sourceLib": "react-bits-main.zip",
-      "name": "扇形弹性弹开卡片组",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "01-Explain-Cue",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A35",
-      "id": "A35-AAReceiptCostBreakdown",
-      "sourceLib": "AI_Animation-master",
-      "name": "热敏小票逐行打印隐形成本账单",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "02-Compare-Cost-Cue",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A37",
-      "id": "A37-AADocumentaryStatBar",
-      "sourceLib": "AI_Animation-master",
-      "name": "90秒数据纪录片横条竞速",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "02-Compare-Cost-Cue",
       "supportsCueFrames": true
     },
     {
@@ -202,28 +136,6 @@
       "defaultTransparent": true,
       "supportsTransparent": true,
       "category": "04-Devices-UI-Cue",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A44",
-      "id": "A44-AAPromptToOutputCard",
-      "sourceLib": "AI_Animation-master",
-      "name": "需求输入→生成定制交付蓝图",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "01-Explain-Cue",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A46",
-      "id": "A46-AAChecklistComparePro",
-      "sourceLib": "AI_Animation-master",
-      "name": "专业版资质对比矩阵",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "02-Compare-Cost-Cue",
       "supportsCueFrames": true
     },
     {
@@ -260,17 +172,6 @@
       "supportsCueFrames": true
     },
     {
-      "code": "A60",
-      "id": "A60-GSEditorialAuditStamp",
-      "sourceLib": "GSAP-master+rough-notation",
-      "name": "审计报告单+手绘勾画+红章重砸",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "01-Explain-Cue",
-      "supportsCueFrames": true
-    },
-    {
       "code": "A61",
       "id": "A61-GSMagnifyChartPeak",
       "sourceLib": "GSAP-master+rough-notation",
@@ -297,17 +198,6 @@
       "id": "A69-GLCardDealFan",
       "sourceLib": "gl-transitions-master",
       "name": "荷官发牌三卡扇形甩出",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "01-Explain-Cue",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A70",
-      "id": "A70-GLAccordionFoldReveal",
-      "sourceLib": "gl-transitions-master",
-      "name": "手风琴三折弹性展开",
       "layerType": "floating_object",
       "defaultTransparent": true,
       "supportsTransparent": true,
@@ -378,39 +268,6 @@
       "defaultTransparent": true,
       "supportsTransparent": true,
       "category": "01-Explain-Cue",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A98",
-      "id": "A98-DUListDeliverables",
-      "sourceLib": "daisyui-master.zip",
-      "name": "首月核心实体交付物清单列表",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "03-Data-Charts-Cue",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A99",
-      "id": "A99-DUChatConsultFlow",
-      "sourceLib": "daisyui-master.zip",
-      "name": "手艺人老板与全包顾问双边对话流",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "04-Devices-UI-Cue",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A101",
-      "id": "A101-TMElasticBarComparison",
-      "sourceLib": "motion-main",
-      "name": "个人作坊与企业化全包弹性柱状对比",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "02-Compare-Cost-Cue",
       "supportsCueFrames": true
     },
     {
@@ -546,17 +403,6 @@
       "supportsCueFrames": true
     },
     {
-      "code": "A120",
-      "id": "A120-VGRankRaceBars",
-      "sourceLib": "visual-charts",
-      "name": "多主体横向条形排名赛跑对比",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "02-Compare-Cost-Cue",
-      "supportsCueFrames": true
-    },
-    {
       "code": "A122",
       "id": "A122-VGAreaTrendPulse",
       "sourceLib": "visual-charts",
@@ -634,17 +480,6 @@
       "supportsCueFrames": true
     },
     {
-      "code": "A136",
-      "id": "A136-ProTaxSocialCompareUI",
-      "sourceLib": "pro-commercial",
-      "name": "电子税务局个税与社保基数自动比对预警界面",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "02-Compare-Cost-Cue",
-      "supportsCueFrames": true
-    },
-    {
       "code": "A137",
       "id": "A137-ProEquityPenetrationGraph",
       "sourceLib": "pro-commercial",
@@ -653,28 +488,6 @@
       "defaultTransparent": true,
       "supportsTransparent": true,
       "category": "01-Explain-Cue",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A138",
-      "id": "A138-ProTaxCostCalculator",
-      "sourceLib": "pro-commercial",
-      "name": "老板算账器单干高税vs企业合规实时差额对比",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "02-Compare-Cost-Cue",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A140",
-      "id": "A140-ProWeChatDealThread",
-      "sourceLib": "pro-commercial",
-      "name": "真实微信工作群客户谈判多轮对话推进卡",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "04-Devices-UI-Cue",
       "supportsCueFrames": true
     },
     {
@@ -744,17 +557,6 @@
       "supportsCueFrames": true
     },
     {
-      "code": "A147",
-      "id": "A147-VGBrollCenteredStage",
-      "sourceLib": "VG-Pro",
-      "name": "纯居中B-roll媒体卡（上下留白可配07分类挂件）",
-      "layerType": "broll_card",
-      "defaultTransparent": false,
-      "supportsTransparent": true,
-      "category": "06-B-Broll-And-Single",
-      "supportsCueFrames": true
-    },
-    {
       "code": "A148",
       "id": "A148-VGTopEyebrowHeadline",
       "sourceLib": "VG-Pro",
@@ -774,17 +576,6 @@
       "defaultTransparent": true,
       "supportsTransparent": true,
       "category": "06-B-Broll-And-Single",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A150",
-      "id": "A150-VGBubbleCompare",
-      "sourceLib": "VG-Pro",
-      "name": "体量与金额对比圆泡（大小悬殊可视化）",
-      "layerType": "full_card",
-      "defaultTransparent": false,
-      "supportsTransparent": true,
-      "category": "03-Data-Cue",
       "supportsCueFrames": true
     },
     {

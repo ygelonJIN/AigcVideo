@@ -1,32 +1,4 @@
 {
-  "A01-MagicIPhoneShowcase": {
-    "intent": "对话还原·由疑转明（真机聊出关键痛点）",
-    "anti": "纯数据对比、不涉及双人沟通时不用"
-  },
-  "A03-MagicMarqueeWall": {
-    "intent": "口碑铺量·信任背书（双行案例/评价滚动）",
-    "anti": "单点算账、单一政策条款讲解时不用"
-  },
-  "A04-MagicLensMagnifier": {
-    "intent": "局部聚焦·放大查错（放大镜扫出隐藏问题）",
-    "anti": "无局部细节可指、纯宏观口号时不用"
-  },
-  "A06-MagicScrollVelocityBanner": {
-    "intent": "高频铺垫·痛点轰炸（三层标语错向飞驰）",
-    "anti": "需要安静阅读长句或具体数字表格时不用"
-  },
-  "A07-MagicTweetCardProof": {
-    "intent": "海外背书·真实证言（社媒卡片呈现买家反馈）",
-    "anti": "纯国内财税/社保政策、无海外社媒语境时不用"
-  },
-  "A11-MagicHeroVideoDialog": {
-    "intent": "演示切片·系统实景（弹窗式播放产品/现场）",
-    "anti": "无产品演示或操作切片语境时不用"
-  },
-  "A13-MagicPointerClickGuide": {
-    "intent": "操作引导·动作聚焦（仿真鼠标飞入点击）",
-    "anti": "纯理念陈述、无界面点击动作时不用"
-  },
   "A14-MagicPulsatingCTARing": {
     "intent": "收尾召唤·行动触发（强脉冲按钮引导互动）",
     "anti": "视频前中段正文讲痛点/步骤时禁用（只放结尾）"
@@ -59,105 +31,33 @@
     "intent": "连续反馈·商机涌入（锁屏连环弹出通知）",
     "anti": "讲静态政策文件或反面警告时不用"
   },
-  "A26-AAPhoneChatStampDrama": {
-    "intent": "沟通定音·合规落槌（对话后盖章确认）",
-    "anti": "纯报错警示不签单时禁用"
-  },
   "A27-AAPhoneLandscapeDash": {
     "intent": "全貌看板·实时监控（横屏真机展示经营仪表盘）",
     "anti": "讲单一细节数字或纸质合规单据时不用"
-  },
-  "A28-AASystemAlertCascade": {
-    "intent": "问题→解决·先破后立（3连报错弹窗后清零打勾）",
-    "anti": "纯警示不反转的句子禁用（结尾带打勾成功卡）"
   },
   "A29-AAPacketLayerExplode": {
     "intent": "全包拆解·立体展开（3D等距4层服务包弹开）",
     "anti": "讲单点痛点或警告罚款时不用"
   },
-  "A30-AAScholarNotebookCard": {
-    "intent": "干货划重点·避坑笔记（横线本+荧光笔+便利贴）",
-    "anti": "讲高冲击金融暴雷数字或软件实时界面时不用"
-  },
-  "A33-RBBounceCards": {
-    "intent": "多点并列·轻快展开（3张卡片扇形弹开）",
-    "anti": "讲严重违法后果或沉重滞纳金时不用"
-  },
-  "A35-AAReceiptCostBreakdown": {
-    "intent": "算账震慑·隐形叠加（小票逐行打出明细→砸出总账）",
-    "anti": "纯正向增长收益或步骤教程时禁用"
-  },
-  "A37-AADocumentaryStatBar": {
-    "intent": "横向竞速·差距拉大（纪录片级横条数据推进）",
-    "anti": "无横向对比数据、纯定性说理时不用"
-  },
-  "A39-RBStaggeredMenu": {
-    "intent": "全屏转场·大纲切篇（斜切色块幕布铺满整屏）",
-    "anti": "需要露真人表情或叠在截图上时禁用（会遮全屏）"
-  },
   "A41-AAMultiScreenFlow": {
     "intent": "数字化交付·界面矩阵（多屏斜切瀑布流展示）",
     "anti": "聚焦单一一张截图细节时不用"
-  },
-  "A42-RBFerrofluidCore": {
-    "intent": "纯透明概念·核心引擎（磁流体脉动象征驱动力）",
-    "anti": "需要精确数值、条款或具体截图时不用"
   },
   "A43-AAParallaxWindowStack": {
     "intent": "系统协同·视差叠起（3层窗口错位浮起）",
     "anti": "讲单一痛点或纯线下单据时不用"
   },
-  "A44-AAPromptToOutputCard": {
-    "intent": "输入→产出·方案定制（输条件生成交付蓝图）",
-    "anti": "讲违规惩罚或负面警告时不用"
-  },
-  "A45-AAInvoicePaymentPaid": {
-    "intent": "对公结算·合规立信（电子专票已入公户）",
-    "anti": "讲偷漏税或私账风险反面例子时不用"
-  },
-  "A46-AAChecklistComparePro": {
-    "intent": "二元对比·错对分明（左右矩阵对照红叉与通过）",
-    "anti": "讲单一线性步骤或单一数据时不用"
-  },
-  "A47-AASecurityShieldCheck": {
-    "intent": "合规兜底·防线守护（四重安全盾依次点亮）",
-    "anti": "讲进攻获客爆发或纯报错警告时不用"
-  },
-  "A49-RBCallChip": {
-    "intent": "纯透明轻提示·即时来电（悬浮来电/消息胶囊）",
-    "anti": "需要大面积卡片讲清复杂逻辑时不用"
-  },
   "A50-RBLatticeLoader": {
     "intent": "纯透明科技·扫描核验（点阵晶格扫描动效）",
     "anti": "需要文字大字标题承载信息时不用"
-  },
-  "A51-AABankWireTransferCard": {
-    "intent": "大额回款·公户实证（银行转账回单+红章）",
-    "anti": "讲亏损、罚款或负向痛点时不用"
   },
   "A52-AAIsometricStackCards": {
     "intent": "能力叠层·立体沉淀（等距3D多层能力浮起）",
     "anti": "讲单一数字或单一页面操作时不用"
   },
-  "A53-AAPerspectiveCardFan": {
-    "intent": "产品展开·多端呈现（3D透视扇形产品卡）",
-    "anti": "讲严肃合规警告或算账时不用"
-  },
   "A54-AAKnowledgeGraphCluster": {
     "intent": "三核联动·关系图谱（商业/企业/合规三核聚类）",
     "anti": "讲线性123步骤或纯数据图表时不用"
-  },
-  "A56-AAEditorialPullQuoteGrid": {
-    "intent": "金句定调·杂志排版（非对称网格大字金句）",
-    "anti": "需要展示具体数字、截图或步骤清单时不用"
-  },
-  "A57-AAPatentCertShowcase": {
-    "intent": "资质壁垒·权威认证（高定证书展示）",
-    "anti": "讲负面踩坑或未过审痛点时不用"
-  },
-  "A60-GSEditorialAuditStamp": {
-    "intent": "核查盖章·结果落槌（报告单勾选+印章重砸）",
-    "anti": "纯报错崩溃不涉及核查结论时不用"
   },
   "A61-GSMagnifyChartPeak": {
     "intent": "峰值锁定·趋势突破（折线绘制+放大镜定格峰值）",
@@ -167,37 +67,9 @@
     "intent": "业务延展·结构生长（贝塞尔分枝逐级长出）",
     "anti": "讲单一痛点或合规警告时不用"
   },
-  "A65-GSFloatSparklineRibbon": {
-    "intent": "纯透明曲线·轻量点睛（无底板悬浮折线峰值）",
-    "anti": "需要多行文字解释背景时不用"
-  },
   "A69-GLCardDealFan": {
     "intent": "牌面摊开·方案亮底（荷官发牌3卡扇形甩出）",
     "anti": "讲单一警告或沉重合规惩罚时不用"
-  },
-  "A70-GLAccordionFoldReveal": {
-    "intent": "三折揭秘·逐层展开（手风琴3折弹开重点）",
-    "anti": "需要高密度表格或真实截图时不用"
-  },
-  "A72-GLComicPanelsGrid": {
-    "intent": "三格叙事·场景递进（杂志3格连续揭晓）",
-    "anti": "讲单一数字或单一证件时不用"
-  },
-  "A74-GLDeviceMacBookPro": {
-    "intent": "后台实景·桌面开盖（MacBook展示产品截图/KPI）",
-    "anti": "纯手机端聊天场景或纸质单据时不用"
-  },
-  "A75-GLDeviceProDisplayXDR": {
-    "intent": "大屏驾驶舱·经营总览（Pro Display展示高清图/KPI）",
-    "anti": "讲个人痛点情绪或手机微操作时不用"
-  },
-  "A76-GLDeviceIPhone14Pro": {
-    "intent": "手机实景·验号直聊（iPhone 14 Pro展示截图/状态）",
-    "anti": "纯电脑后台大表场景时不用"
-  },
-  "A77-GLDeviceEcosystemTrio": {
-    "intent": "三端全闭环·数字基建（桌面+平板+手机同框）",
-    "anti": "只讲单一软件界面细节时不用"
   },
   "A80-GLOglHelixChain": {
     "intent": "双轮驱动·互为支撑（双螺旋左右配对上升）",
@@ -206,18 +78,6 @@
   "A81-GLOglFlowmapRibbon": {
     "intent": "跃迁路径·阶段里程碑（流光飘带串起3个节点）",
     "anti": "讲静态对比或亏损算账时不用"
-  },
-  "A84-GLPolaroidSnapshot": {
-    "intent": "现场定格·战绩抓拍（拍立得相纸闪光弹出）",
-    "anti": "讲抽象财务公式或法规条文时不用"
-  },
-  "A85-GLLaptopPhonePair": {
-    "intent": "PC+手机双端协同（笔电与手机同框同步）",
-    "anti": "讲单一端细节或负面痛点时不用"
-  },
-  "A86-GLNotificationStackPhone": {
-    "intent": "自动化推送·消息堆叠（手机锁屏连续弹单）",
-    "anti": "讲负面报错或警告罚款时不用"
   },
   "A88-GLOglShadowPillarStage": {
     "intent": "三大支柱·稳固结构（3根投影柱台稳稳立住）",
@@ -231,33 +91,9 @@
     "intent": "长周期规划·时间轴（中轴交错展开4阶段节点）",
     "anti": "只讲当下单一痛点不讲周期时不用"
   },
-  "A94-DUBreadcrumbsPath": {
-    "intent": "步骤递进·层层筛锁（面包屑4步路径逐一亮起）",
-    "anti": "讲两方对立或纯算账时不用"
-  },
   "A95-DUNavbarCommandHeader": {
     "intent": "精准检索·系统筛选（顶部搜索栏自动输入出结果）",
     "anti": "讲情绪金句或政策处罚时不用"
-  },
-  "A98-DUListDeliverables": {
-    "intent": "交付清单·逐项验收（实体交付物列表依次打出）",
-    "anti": "讲单一痛点警告或动态趋势曲线时不用"
-  },
-  "A99-DUChatConsultFlow": {
-    "intent": "问答拆解·一针见血（顾问与老板双边对话流）",
-    "anti": "纯单向政策宣讲、无问答场景时不用"
-  },
-  "A100-TMChatHeadsChain": {
-    "intent": "节点接力·全链路动（5个圆节点弹性链式亮起）",
-    "anti": "讲二元对立或单一数字时不用"
-  },
-  "A101-TMElasticBarComparison": {
-    "intent": "高低对比·弹性拉差（作坊 vs 全包双柱弹性对比）",
-    "anti": "超过2组以上多维数据时改用A108"
-  },
-  "A102-PXLottieGearInterlock": {
-    "intent": "纯透明协同·齿轮咬合（三齿轮咬合象征体系联动）",
-    "anti": "需要具体数字或大段文字清单时不用"
   },
   "A103-OVGrowthBars": {
     "intent": "前后涨幅+要点列（两柱拉差+贴纸+右侧结论）",
@@ -299,22 +135,6 @@
     "intent": "圆角媒体卡（优雅嵌入单段实拍视频或大图）",
     "anti": "需对比两套画面时改用A113"
   },
-  "A113-VGBrollSplitCompare": {
-    "intent": "双屏实景对比（改造前vs改造后/错误vs正确）",
-    "anti": "仅有单组素材或纯数字图表时不用"
-  },
-  "A114-VGBrollMultiCutGrid": {
-    "intent": "多镜头节拍快切（连续展示多个场景或产品切片）",
-    "anti": "需要长时间看清单一静态画面细节时不用"
-  },
-  "A115-VGBrollFilmstripScroll": {
-    "intent": "胶片滚动切片带（连续呈现流程案例或历史瞬间）",
-    "anti": "只有1-2张图、无连续感时不用"
-  },
-  "A116-VGBrollFocusWindow": {
-    "intent": "取景框实拍特写（带参数角标突出关键画面）",
-    "anti": "纯抽象概念或无实拍素材时不用"
-  },
   "A117-VGCeilingDualCurve": {
     "intent": "双曲线天花板对比（单干遇瓶颈 vs 系统持续放大）",
     "anti": "不涉及长期增长与瓶颈对比时不用"
@@ -323,29 +143,9 @@
     "intent": "非线性成本飙升（3D双曲线放大隐性代价暴涨）",
     "anti": "讲正向收益增长或平缓趋势时不用"
   },
-  "A120-VGRankRaceBars": {
-    "intent": "多主体横向排行（条形赛跑拉开梯队差距）",
-    "anti": "只有2组对比时改用A101/A103"
-  },
-  "A121-VGValueSplitBar100": {
-    "intent": "100%结构横条拆解（直观切分成本/价值占比）",
-    "anti": "非占比类、无总额拆分概念时不用"
-  },
   "A122-VGAreaTrendPulse": {
     "intent": "趋势折线+峰值脉冲（强调上升曲线与拐点突破）",
     "anti": "讲下降亏损或静态占比时不用"
-  },
-  "A124-VGPriceSlashTransform": {
-    "intent": "旧数划掉换新数（降本/涨价/提效的直接数值反转）",
-    "anti": "不涉及前后数值替换时不用"
-  },
-  "A126-VGEntityRelationWeb": {
-    "intent": "中心辐射关系网（展现核心主体对外链接多方资源）",
-    "anti": "讲线性123时间步骤时不用"
-  },
-  "A128-VGPipelineStepBar": {
-    "intent": "5节点流水线进度条（展示标准化自动推进流程）",
-    "anti": "节点少于3个或非串联流程时不用"
   },
   "A130-ProChinaRouteMap": {
     "intent": "跨区辐射·全国联动（总部向多城发射飞线与节点统计）",
@@ -371,33 +171,13 @@
     "intent": "后台实景·成交闭环（SaaS中台顶栏+周回款柱图+实时对公流水）",
     "anti": "讲负面罚款警告或纯理论概念时不用"
   },
-  "A136-ProTaxSocialCompareUI": {
-    "intent": "系统比对·风控预警（电子税务局双口径逐行标红查差额）",
-    "anti": "不涉及税务/社保/双口径系统核查时不用"
-  },
   "A137-ProEquityPenetrationGraph": {
     "intent": "股权穿透·风险隔离（创始人→控股/持股平台→防火墙业务公司）",
     "anti": "不涉及公司股权架构、防火墙或关联主体时不用"
   },
-  "A138-ProTaxCostCalculator": {
-    "intent": "实时算账·差额冲击（单干高税vs企业合规左右逐项扣除算到手）",
-    "anti": "没有明确两组金额扣除对比时不用"
-  },
-  "A139-ProOfficialInvoiceCard": {
-    "intent": "实证亮证·合规背书（高仿真数电专票+6%税率高亮+发票专用章）",
-    "anti": "讲抽象理念、不涉及开票/抵扣/对公收款时不用"
-  },
-  "A140-ProWeChatDealThread": {
-    "intent": "对话成交·信任反转（客户质疑→甩资质包→当场签单对公打款）",
-    "anti": "纯宏观数据、不涉及客户沟通与签单对话时不用"
-  },
   "A141-ProMilestoneGantt": {
     "intent": "落地排期·并行推进（W1-W4甘特泳道展示30天全包交付节奏）",
     "anti": "只有1-2个静态步骤、无时间跨度排期时不用"
-  },
-  "A147-VGBrollCenteredStage": {
-    "intent": "居中实拍·B-roll媒体槽（垂直居中在410-1300px舞台，上下留白可按需叠加07-Stage-TopBottom-Cue挂件，brollTracks配scale:0.87,transformY:0.11）",
-    "anti": "需要全屏铺满压暗做底图时改用A111，不适合用A147"
   },
   "A148-VGTopEyebrowHeadline": {
     "intent": "上方挂件·眉标主标题条（410-535px透明叠加在居中B-roll或居中卡片上方，点明本镜主题或核心问题，支持left/center/right避让）",
@@ -406,10 +186,6 @@
   "A149-VGImpactHeadline": {
     "intent": "全屏大字冲击·短镜重锤（1.5-2.5s转折或金句砸出，128px超大粗体+高亮副标条，可透明叠在压暗实拍上）",
     "anti": "需要展示多条细则或对比数据时不用"
-  },
-  "A150-VGBubbleCompare": {
-    "intent": "体量对比·金额悬殊圆泡（用大小圆泡面积直观对比小成本vs大风险/高代价，如390元vs70200元）",
-    "anti": "没有明确两组体量或金额悬殊对比时不用"
   },
   "A151-VGDocHighlightZoom": {
     "intent": "原文证据·法规公告高亮放大（奶油纸条文+镜头慢推+荧光笔动态划出核心条款+红标批注）",
@@ -426,5 +202,25 @@
   "A154-VGBottomMetricPill": {
     "intent": "下方挂件·核心数字重锤条（1155-1285px透明叠加在居中B-roll或居中卡片下方，突出金额/倍数/天数结果，支持align避让小窗）",
     "anti": "没有明确核心数字结果、或主体卡片高度超过560px时不要叠加"
+  },
+  "A142-FTLineFocusArrow": {
+    "intent": "重点逐行聚焦·箭头指读（深色窗口3行重点+左向大箭头逐行推进）",
+    "anti": "需要数据曲线、真实截图对比或超过3条要点时不用"
+  },
+  "A143-FTCountToBranches": {
+    "intent": "总分拆解·大数引出3条分支（顶部胶囊+大数字拉出3条SVG分支卡）",
+    "anti": "只有单一结论、没有明确1拆3结构时不用"
+  },
+  "A144-FTCamFocusFloatInput": {
+    "intent": "3D镜头换焦·输入框Z轴浮起（演示搜索/输入触发三项荧光刷出）",
+    "anti": "纯传统线下单据、无输入检索动作时不用"
+  },
+  "A145-FTCamWorkToBrushGroup": {
+    "intent": "3D镜头推进·案例转要点（从左侧案例媒体推向右侧三项荧光要点）",
+    "anti": "没有案例图或需要严肃报表对比时不用"
+  },
+  "A146-FTChapterToRecording": {
+    "intent": "章节交接·转入实操录屏（章节标题平滑过渡到真实操作画面）",
+    "anti": "纯观点总结或没有实操录屏素材时不用"
   }
 }

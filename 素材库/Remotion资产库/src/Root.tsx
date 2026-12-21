@@ -1,6 +1,6 @@
 import React from "react";
 import { Folder } from "remotion";
-import { ApprovedByCategory } from "./folders/ApprovedByCategory";
+import { Review25DFolder } from "./folders/Review25DFolder";
 import { ReactBitsFolder } from "./folders/ReactBitsFolder";
 import { GsapSvgFolder } from "./folders/GsapSvgFolder";
 import { Transitions3dFolder } from "./folders/Transitions3dFolder";
@@ -15,8 +15,8 @@ import { FredTalkProFolder } from "./folders/FredTalkProFolder";
 export const RemotionRoot: React.FC = () => {
   return (
     <>
-      <Folder name="00-Approved">
-        <ApprovedByCategory />
+      <Folder name="00-25D-Review">
+        <Review25DFolder />
       </Folder>
       <ReactBitsFolder />
       <GsapSvgFolder />

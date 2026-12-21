@@ -9,9 +9,9 @@ node_modules/
 .remotion_bundle/
 _remotion_cache/
 
+# 本地 Whisper 大模型（1.5GB，仅保留在本地外接盘）
+素材库/HTML动效模板/engine/models/
+
 # 大体积视频与可重渲透明成片（避免超 GitHub 100MB 单文件上限，保留本地外接盘）
 *.mov
 *.mp4
-
-# 仅 5KB 的主轨黑屏垫底母件例外放行
-!素材库/片头片尾/主轨垫底_黑屏无声_0.72s.mp4

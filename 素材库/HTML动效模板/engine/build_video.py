@@ -496,7 +496,7 @@ def main():
     ap = argparse.ArgumentParser(description="统一合片引擎")
     ap.add_argument("project_dir", type=Path)
     ap.add_argument("--resolve-only", action="store_true", help="只算时间轴与字幕，写出 _resolved.json 供审核")
-    ap.add_argument("--export-jianying", action="store_true", help="精品流专用：默认直出剪映草稿（单卡缓存 MOV + 自动摆轨）；加 --two-mov 走两段 MOV 兜底归档")
+    ap.add_argument("--export-jianying", action="store_true", help="剪映流专用：默认直出剪映草稿（单卡缓存 MOV + 自动摆轨）；加 --two-mov 走两段 MOV 兜底归档")
     ap.add_argument("--two-mov", action="store_true", help="配合 --export-jianying 使用：合出整条 01_中段全屏动效.mov + 00_全片顶层包装.mov（兜底归档）")
     ap.add_argument("--skip-render", action="store_true", help="复用已渲染的透明层（时间轴没变时用）")
     ap.add_argument("--config", default="video_config.json", help="配置文件名（默认 video_config.json）")
@@ -624,12 +624,36 @@ def main():
         return f"/_broll/{cand.name}"
 
     if resolved.get("remotionLayers"):
+        # 若存在 05_音频与字幕/words.json，则自动把 props.cueWords 解析为相对组件 start 的 cueFrames
+        words_file = proj / "05_音频与字幕" / "words.json"
+        if cfg.get("wordsJson"):
+            words_file = proj / cfg["wordsJson"]
+        words_data = None
+        if words_file.exists():
+            try:
+                words_data = json.loads(words_file.read_text(encoding="utf-8")).get("words", [])
+            except Exception as e:
+                print(f"⚠️  读取 words.json 失败：{e}")
+        from word_timing import resolve_cue_words  # noqa: E402
         for ly in resolved["remotionLayers"]:
             preset = LAYOUT_PRESETS.get(ly.get("layout", ""))
             if preset:
                 for pk, pv in preset.items():
                     ly.setdefault(pk, pv)
             props = ly.get("props", {})
+            if props.get("cueWords") and not props.get("cueFrames"):
+                if words_data:
+                    ls = float(ly.get("start", 0.0))
+                    le = float(ly.get("end", ls + 5.0))
+                    cf, cws = resolve_cue_words(props["cueWords"], words_data, ls, le, fps=int(cfg.get("fps", 30)))
+                    props["cueFrames"] = cf
+                    print(f"  🎯 cueWords [{ly.get('compositionId')}] {props['cueWords']} -> cueFrames {cf}")
+                    if cf and cf[0] > 15:
+                        print(f"     ℹ️  首词帧号 {cf[0]} ({cf[0]/int(cfg.get('fps', 30)):.2f}s > 0.5s)：确保该组件主体第 0 帧已进场，避免前段空屏")
+                    for cw in cws:
+                        print(f"     ⚠️  {cw}")
+                else:
+                    print(f"  ⚠️  [{ly.get('compositionId')}] 配了 cueWords 但未找到 {words_file.name}，请先运行 engine/word_timing.py")
             for bk in ("imageUrl", "videoUrl", "leftImageUrl", "rightImageUrl", "leftVideoUrl", "rightVideoUrl"):
                 if bk in props:
                     props[bk] = _resolve_broll_val(props[bk])
@@ -647,6 +671,11 @@ def main():
             bad_ids = [ly["compositionId"] for ly in resolved["remotionLayers"] if ly.get("compositionId") not in approved_ids]
             if bad_ids:
                 print(f"⚠️  选角警告：以下组件已从 registry.json 退库或未入库，请更换：{', '.join(bad_ids)}")
+        for ly in resolved["remotionLayers"]:
+            cid_check = ly.get("compositionId", "")
+            pr_check = ly.get("props") or {}
+            if cid_check.startswith(("A104-", "A105-", "A106-", "A111-", "A112-")) and not pr_check.get("hollowMode") and not pr_check.get("imageUrl") and not pr_check.get("videoUrl"):
+                print(f"⚠️  B-roll 警告：{cid_check}（{float(ly.get('start', 0)):.2f}s）未填 imageUrl/videoUrl 且未开 hollowMode: true，会渲染内置模拟占位图！")
         rl = resolved["remotionLayers"]
         for ly in rl:
             ls = float(ly.get("start", 0.0))
@@ -673,7 +702,7 @@ def main():
         return
 
     if profile == "jingpin" and not args.export_jianying:
-        sys.exit("防呆拦截：精品流（profile: jingpin）走剪映手动精剪，禁止自动合片 .mp4！\n"
+        sys.exit("防呆拦截：剪映流（profile: jingpin）走剪映手动精剪，禁止自动合片 .mp4！\n"
                  "请改用 --resolve-only 预算时间轴，或用 --export-jianying 导出带音效散件。")
 
     if args.export_jianying:
@@ -881,7 +910,7 @@ def main():
                     }
                     h = hashlib.md5(json.dumps(sig_obj, sort_keys=True).encode("utf-8")).hexdigest()[:10]
                     card_mov = card_cache_dir / f"{i_ly:02d}_{cid}_{h}.mov"
-                    if not card_mov.exists():
+                    if not card_mov.exists() or card_mov.stat().st_mtime < raw_mov.stat().st_mtime:
                         raw_dur = ffprobe_duration(raw_mov)
                         eff_dur = raw_dur
                         trim_f = ""
