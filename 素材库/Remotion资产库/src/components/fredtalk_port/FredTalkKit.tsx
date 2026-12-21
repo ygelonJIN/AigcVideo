@@ -17,10 +17,7 @@ export const FTStage: React.FC<{
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
-  const exit = interpolate(frame, [durationInFrames - 8, durationInFrames], [1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  const exit = 1;
   return (
     <AbsoluteFill
       style={{

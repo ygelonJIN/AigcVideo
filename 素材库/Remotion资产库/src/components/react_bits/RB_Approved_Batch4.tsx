@@ -35,10 +35,7 @@ export const RB93SloshGauge: React.FC<z.infer<typeof RB93SloshGaugeSchema>> = ({
   const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
   const fill = spring({ frame, fps, config: { damping: 18, stiffness: 55 } });
-  const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  const exit = 1;
   const curPct = Math.round(interpolate(fill, [0, 1], [0, pct]));
   const waveY = 500 - (curPct / 100) * 480;
   const shift = (frame * 12) % 400;
@@ -112,10 +109,7 @@ export const RB99CallChip: React.FC<z.infer<typeof RB99CallChipSchema>> = ({
   const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
   const pop = spring({ frame, fps, config: { damping: 12, stiffness: 150 } });
-  const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  const exit = 1;
   const ring = Math.sin(frame * 0.6) * 8;
   return (
     <AbsoluteFill
@@ -199,10 +193,7 @@ export const RB115LatticeLoader: React.FC<z.infer<typeof RB115LatticeLoaderSchem
   const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
   const pop = spring({ frame: Math.max(0, frame - (cueFrames?.[0] ?? 0)), fps, config: { damping: 14, stiffness: 140 } });
-  const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  const exit = 1;
   return (
     <AbsoluteFill
       style={{

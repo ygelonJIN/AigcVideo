@@ -34,7 +34,7 @@ export const GS72FloatSparklineRibbon: React.FC<z.infer<typeof GS72FloatSparklin
   const t = THEMES[theme];
   const draw = spring({ frame: frame - 4, fps, config: { damping: 18, stiffness: 65 } });
   const pop = spring({ frame: frame - 30, fps, config: { damping: 12, stiffness: 150 } });
-  const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const exit = 1;
   return (
     <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, opacity: transparentBg ? exit : 1 }}>
       <div style={{ position: "relative", width: 820, height: 340 }}>

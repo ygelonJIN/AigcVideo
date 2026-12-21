@@ -37,7 +37,7 @@ description: 为企业服务口播视频（剪映流 jingpin / 本地流 fast）
 
 ## 二、 布局安全区、B-roll 与音效纪律
 
-1. **构图与安全区**：统一遵循 `经验文档/动效组件与安全区.md`（精品流布局预设 `full_stage` / `split_left` / `split_right` / `corner_bl` / `corner_br`，`hardCut` 裁淡出防闪底，纯 2D `<CameraRig>` `props.camera` 运镜，`hollowMode: true` 的 `badge` 严禁写“剪映替换”字样；`jack` 保持最简透明叠卡）。
+1. **构图与安全区**：统一遵循 `经验文档/动效组件与安全区.md`（精品流布局预设 `full_stage` / `split_left` / `split_right` / `corner_bl` / `corner_br`，纯 2D `<CameraRig>` `props.camera` 运镜，`hollowMode: true` 的 `badge` 严禁写“剪映替换”字样；`jack` 保持最简透明叠卡）。
 2. **B-roll 双模式接入与采购提示**：
    - 输出《脚本与分镜表.md》的「待准备 B-roll 素材表」时，每条必须写清：**去哪里找（推荐渠道如后台录屏/客户实拍/Pexels/爱给网）、找什么核心动作、安全区去壳要求（不要自带浏览器/手机黑框）、画幅比例（9:16 或 16:9）、最小时长、无硬字幕与原声去留**。
    - **按素材到位情况二选一选卡**：

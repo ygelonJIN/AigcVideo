@@ -52,12 +52,7 @@ export const MagicIPhoneShowcase: React.FC<MagicIPhoneShowcaseProps> = ({
   const t = THEMES[theme];
 
   const enter = spring({ frame, fps, config: { damping: 14, stiffness: 110 } });
-  const exit = interpolate(
-    frame,
-    [durationInFrames - 12, durationInFrames],
-    [1, 0],
-    { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
-  );
+  const exit = 1;
 
   // 3D 悬浮微动 + 机身玻璃斜向高光扫过（MagicUI iphone + glare-hover）
   const tiltY = interpolate(enter, [0, 1], [-18, -5]) + Math.sin(frame / 22) * 2.5;

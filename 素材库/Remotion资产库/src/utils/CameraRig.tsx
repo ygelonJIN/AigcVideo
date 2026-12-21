@@ -13,6 +13,7 @@ export interface CameraKeyframe {
   scale?: number;
   x?: number;
   y?: number;
+  easing?: "linear" | "easeInOutCubic" | "expoOut";
 }
 
 export interface CameraConfig {
@@ -20,8 +21,17 @@ export interface CameraConfig {
   keyframes?: CameraKeyframe[];
 }
 
+function applyEase(t: number, mode?: CameraKeyframe["easing"]): number {
+  if (mode === "expoOut") return t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+  if (mode === "easeInOutCubic") {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+  return t;
+}
+
 /**
  * 纯平面 2D 镜头推拉/平移聚焦包装（仅 scale + translateX/Y，严禁 3D 旋转与立体厚边）。
+ * 支持 AE 式分段缓动插值（默认 easeInOutCubic）。
  */
 export const CameraRig: React.FC<{
   camera?: CameraConfig;
@@ -41,13 +51,30 @@ export const CameraRig: React.FC<{
 
   if (camera.keyframes && camera.keyframes.length >= 2) {
     const kfs = [...camera.keyframes].sort((a, b) => a.frame - b.frame);
-    const frames = kfs.map((k) => k.frame);
-    const scales = kfs.map((k) => k.scale ?? 1);
-    const xs = kfs.map((k) => k.x ?? 0);
-    const ys = kfs.map((k) => k.y ?? 0);
-    scale = interpolate(frame, frames, scales, { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-    tx = interpolate(frame, frames, xs, { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-    ty = interpolate(frame, frames, ys, { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+    if (frame <= kfs[0].frame) {
+      scale = kfs[0].scale ?? 1;
+      tx = kfs[0].x ?? 0;
+      ty = kfs[0].y ?? 0;
+    } else if (frame >= kfs[kfs.length - 1].frame) {
+      const last = kfs[kfs.length - 1];
+      scale = last.scale ?? 1;
+      tx = last.x ?? 0;
+      ty = last.y ?? 0;
+    } else {
+      for (let i = 0; i < kfs.length - 1; i++) {
+        const a = kfs[i];
+        const b = kfs[i + 1];
+        if (frame >= a.frame && frame <= b.frame) {
+          const span = Math.max(1, b.frame - a.frame);
+          const raw = Math.min(1, Math.max(0, (frame - a.frame) / span));
+          const p = applyEase(raw, b.easing ?? "easeInOutCubic");
+          scale = (a.scale ?? 1) + ((b.scale ?? 1) - (a.scale ?? 1)) * p;
+          tx = (a.x ?? 0) + ((b.x ?? 0) - (a.x ?? 0)) * p;
+          ty = (a.y ?? 0) + ((b.y ?? 0) - (a.y ?? 0)) * p;
+          break;
+        }
+      }
+    }
   } else {
     const motion = camera.motion ?? "none";
     const easeOut = Easing.out(Easing.cubic);

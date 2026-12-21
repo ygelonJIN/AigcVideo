@@ -44,10 +44,7 @@ export const useTmAnim = () => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const enter = spring({ frame, fps, config: { damping: 14, stiffness: 110 } });
-  const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  const exit = 1;
   return { frame, fps, durationInFrames, enter, exit };
 };
 

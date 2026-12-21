@@ -48,7 +48,7 @@ export const GL03CardDealFan: React.FC<z.infer<typeof GL03CardDealFanSchema>> = 
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
-  const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const exit = 1;
 
   return (
     <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, padding: "0 48px", opacity: transparentBg ? exit : 1 }}>
@@ -95,7 +95,7 @@ export const GL04AccordionFoldReveal: React.FC<z.infer<typeof GL04AccordionFoldR
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
-  const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const exit = 1;
 
   return (
     <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, padding: "0 52px", perspective: 1400, opacity: transparentBg ? exit : 1 }}>
@@ -139,7 +139,7 @@ export const GL06ComicPanelsGrid: React.FC<z.infer<typeof GL06ComicPanelsGridSch
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
-  const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const exit = 1;
 
   return (
     <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, padding: "0 48px", opacity: transparentBg ? exit : 1 }}>
@@ -182,7 +182,7 @@ export const GL11DeviceMacBookPro: React.FC<z.infer<typeof GL11DeviceMacBookProS
   const t = THEMES[theme];
   const open = spring({ frame: frame - 4, fps, config: { damping: 15, stiffness: 85 } });
   const rx = interpolate(open, [0, 1], [-65, 0]);
-  const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const exit = 1;
 
   if (hollowMode) {
     return (
@@ -264,7 +264,7 @@ export const GL12DeviceProDisplayXDR: React.FC<z.infer<typeof GL12DeviceProDispl
   const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
   const sp = spring({ frame, fps, config: { damping: 16, stiffness: 100 } });
-  const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const exit = 1;
 
   if (hollowMode) {
     return (
@@ -330,7 +330,7 @@ export const GL14DeviceIPhone14Pro: React.FC<z.infer<typeof GL14DeviceIPhone14Pr
   const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
   const sp = spring({ frame, fps, config: { damping: 14, stiffness: 115 } });
-  const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const exit = 1;
 
   if (hollowMode) {
     return (
@@ -386,7 +386,7 @@ export const GL17DeviceEcosystemTrio: React.FC<z.infer<typeof GL17DeviceEcosyste
   const sp1 = spring({ frame: frame - 4, fps, config: { damping: 15, stiffness: 100 } });
   const sp2 = spring({ frame: frame - 14, fps, config: { damping: 14, stiffness: 110 } });
   const sp3 = spring({ frame: frame - 24, fps, config: { damping: 13, stiffness: 120 } });
-  const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const exit = 1;
 
   return (
     <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, opacity: transparentBg ? exit : 1 }}>
@@ -431,7 +431,7 @@ export const GL23OglParticleWaveGrid: React.FC<z.infer<typeof GL23OglParticleWav
   const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
   const sp = spring({ frame, fps, config: { damping: 16, stiffness: 100 } });
-  const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const exit = 1;
 
   return (
     <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, padding: "0 52px", opacity: transparentBg ? exit : 1 }}>
@@ -475,7 +475,7 @@ export const GL26OglHelixChain: React.FC<z.infer<typeof GL26OglHelixChainSchema>
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
-  const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const exit = 1;
 
   return (
     <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, padding: "0 48px", opacity: transparentBg ? exit : 1 }}>
@@ -516,7 +516,7 @@ export const GL27OglFlowmapRibbon: React.FC<z.infer<typeof GL27OglFlowmapRibbonS
   const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
   const draw = spring({ frame: frame - 4, fps, config: { damping: 18, stiffness: 65 } });
-  const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const exit = 1;
 
   return (
     <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, padding: "0 48px", opacity: transparentBg ? exit : 1 }}>
@@ -562,7 +562,7 @@ export const GL28OglHologramBarTower: React.FC<z.infer<typeof GL28OglHologramBar
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
-  const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const exit = 1;
 
   return (
     <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, padding: "0 48px", opacity: transparentBg ? exit : 1 }}>

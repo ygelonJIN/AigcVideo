@@ -50,12 +50,7 @@ export const MagicLensMagnifier: React.FC<MagicLensMagnifierProps> = ({
   const t = THEMES[theme];
 
   const enter = spring({ frame, fps, config: { damping: 15, stiffness: 120 } });
-  const exit = interpolate(
-    frame,
-    [durationInFrames - 12, durationInFrames],
-    [1, 0],
-    { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
-  );
+  const exit = 1;
 
   // 放大镜平滑轨迹：从左下方扫到核心高亮行（第 2 行右侧 WA 已验通）
   const moveP = spring({

@@ -36,7 +36,7 @@ export const GS16RoughArrowDiagram: React.FC<z.infer<typeof GS16RoughArrowDiagra
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
-  const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const exit = 1;
   const a1 = spring({ frame: frame - 14, fps, config: { damping: 16, stiffness: 90 } });
   const a2 = spring({ frame: frame - 30, fps, config: { damping: 16, stiffness: 90 } });
   return (
@@ -84,7 +84,7 @@ export const GS17EditorialAuditStamp: React.FC<z.infer<typeof GS17EditorialAudit
   const t = THEMES[theme];
   const stampFrame = cueFrames?.[items.length] ?? 36;
   const stamp = spring({ frame: frame - stampFrame, fps, config: { damping: 10, stiffness: 180 } });
-  const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const exit = 1;
   return (
     <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, padding: "0 56px", opacity: transparentBg ? exit : 1 }}>
       <div style={{ position: "relative", width: "100%", padding: "54px 46px", borderRadius: t.radiusInner, backgroundColor: t.paper, color: t.paperInk, boxShadow: t.cardShadow, border: `2px solid ${t.border}` }}>
@@ -129,7 +129,7 @@ export const GS26MagnifyChartPeak: React.FC<z.infer<typeof GS26MagnifyChartPeakS
   const t = THEMES[theme];
   const draw = spring({ frame: frame - (cueFrames?.[0] ?? 4), fps, config: { damping: 18, stiffness: 70 } });
   const pop = spring({ frame: frame - (cueFrames?.[1] ?? 32), fps, config: { damping: 12, stiffness: 150 } });
-  const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const exit = 1;
   return (
     <AbsoluteFill style={{ backgroundColor: transparentBg ? "transparent" : t.bgCanvas, justifyContent: "center", alignItems: "center", fontFamily: FONT_DISPLAY, padding: "0 56px", opacity: transparentBg ? exit : 1 }}>
       <div style={{ width: "100%", padding: "46px 40px", borderRadius: t.radiusCard, backgroundColor: t.surface, border: `${t.borderWidth}px solid ${t.borderStrong}`, boxShadow: t.cardShadow }}>

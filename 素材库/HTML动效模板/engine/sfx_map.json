@@ -525,12 +525,6 @@
         "cueIndex": 0
       },
       {
-        "frame": 28,
-        "sfx": "音效14_键盘打字Type.wav",
-        "volume": 0.72,
-        "cueIndex": 1
-      },
-      {
         "frame": 60,
         "sfx": "音效08_印章重砸Stamp.wav",
         "volume": 0.88,
@@ -1515,12 +1509,6 @@
         "sfx": "音效11_数据上升Rise.wav",
         "volume": 0.65,
         "cueIndex": 1
-      },
-      {
-        "frame": 36,
-        "sfx": "音效05_干货高亮Ding.wav",
-        "volume": 0.78,
-        "cueIndex": 2
       }
     ]
   },
@@ -1555,18 +1543,6 @@
         "sfx": "音效02_切卡转场Whoosh.wav",
         "volume": 0.72,
         "cueIndex": 0
-      },
-      {
-        "frame": 18,
-        "sfx": "音效11_数据上升Rise.wav",
-        "volume": 0.68,
-        "cueIndex": 1
-      },
-      {
-        "frame": 42,
-        "sfx": "音效05_干货高亮Ding.wav",
-        "volume": 0.78,
-        "cueIndex": 2
       }
     ]
   },
@@ -1607,12 +1583,6 @@
         "sfx": "音效04_数字与浮层弹出Pop.wav",
         "volume": 0.74,
         "cueIndex": 1
-      },
-      {
-        "frame": 38,
-        "sfx": "音效05_干货高亮Ding.wav",
-        "volume": 0.78,
-        "cueIndex": 2
       }
     ]
   },

@@ -877,22 +877,15 @@ def main():
                         "sc": sc, "x": ly.get("x"), "y": ly.get("y"), "cy": ly.get("centerY"),
                         "align": ly.get("align", "center"), "fs_bg": need_fs_bg,
                         "theme": ly_render["props"].get("theme", "laochen"),
-                        "hardCut": ly.get("hardCut", True), "events": events,
+                        "events": events,
                     }
                     h = hashlib.md5(json.dumps(sig_obj, sort_keys=True).encode("utf-8")).hexdigest()[:10]
                     card_mov = card_cache_dir / f"{i_ly:02d}_{cid}_{h}.mov"
                     if not card_mov.exists():
                         raw_dur = ffprobe_duration(raw_mov)
-                        raw_frames = int(round(raw_dur * fps))
-                        hard_cut = ly.get("hardCut", True)
-                        if hard_cut and raw_frames > 20:
-                            keep_frames = raw_frames - 11
-                            eff_dur = keep_frames / float(fps)
-                            trim_f = f"trim=end_frame={keep_frames},"
-                        else:
-                            eff_dur = raw_dur
-                            trim_f = ""
-                        pad_f = f"{trim_f}tpad=stop_mode=clone:stop_duration={max(0.100, slot_dur - eff_dur + 0.100):.3f},"
+                        eff_dur = raw_dur
+                        trim_f = ""
+                        pad_f = f"tpad=stop_mode=clone:stop_duration={max(0.100, slot_dur - eff_dur + 0.100):.3f},"
                         if has_box and (ly_render["props"].get("transparentBg") is True):
                             tx, ty, tw, th = [int(v) for v in ly["box"]]
                             bx, by, bw, bh = probe_alpha_bbox(raw_mov, max(0.2, eff_dur - 0.15))
@@ -1048,15 +1041,8 @@ def main():
                             end_s = round(float(ly.get("end", scene_end)) - scene_start, 3)
                             slot_dur = max(0.1, end_s - at_s)
                             raw_dur = ffprobe_duration(raw_mov)
-                            raw_frames = int(round(raw_dur * fps))
-                            hard_cut = ly.get("hardCut", True)
-                            if hard_cut and raw_frames > 20:
-                                keep_frames = raw_frames - 11
-                                eff_dur = keep_frames / float(fps)
-                                trim_f = f"trim=end_frame={keep_frames},"
-                            else:
-                                eff_dur = raw_dur
-                                trim_f = ""
+                            eff_dur = raw_dur
+                            trim_f = ""
                             pad_f = f"{trim_f}tpad=stop_mode=clone:stop_duration={max(0.100, slot_dur - eff_dur + 0.100):.3f},"
                             if has_box and (ly_render["props"].get("transparentBg") is True):
                                 tx, ty, tw, th = [int(v) for v in ly["box"]]

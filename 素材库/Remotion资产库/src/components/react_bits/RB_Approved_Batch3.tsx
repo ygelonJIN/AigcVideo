@@ -32,10 +32,7 @@ export const RB67FerrofluidCore: React.FC<z.infer<typeof RB67FerrofluidCoreSchem
   const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
   const pop = spring({ frame, fps, config: { damping: 13, stiffness: 140 } });
-  const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  const exit = 1;
   const r1 = 42 + Math.sin(frame * 0.14) * 14;
   const r2 = 58 - Math.sin(frame * 0.14) * 14;
   const r3 = 48 + Math.cos(frame * 0.12) * 16;

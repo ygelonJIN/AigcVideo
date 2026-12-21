@@ -43,10 +43,7 @@ export const MagicTweetCardProof: React.FC<z.infer<typeof MagicTweetCardProofSch
   const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
   const pop = spring({ frame, fps, config: { damping: 14, stiffness: 130 } });
-  const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  const exit = 1;
   return (
     <AbsoluteFill
       style={{
@@ -132,10 +129,7 @@ export const MagicCoolModeEmojiBurst: React.FC<z.infer<typeof MagicCoolModeEmoji
   const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
   const pop = spring({ frame, fps, config: { damping: 12, stiffness: 150 } });
-  const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  const exit = 1;
   const particles = Array.from({ length: 24 }, (_, i) => {
     const a = ((i * 137.5) % 360) * (Math.PI / 180);
     const spd = 280 + ((i * 59) % 340);
@@ -206,10 +200,7 @@ export const MagicGlyphMatrixDecode: React.FC<z.infer<typeof MagicGlyphMatrixDec
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
-  const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  const exit = 1;
   const glyphs = "01XZ#$@&%*";
   const reveal = Math.floor(
     interpolate(frame, [0, 42], [0, secretCode.length], { extrapolateRight: "clamp" })
@@ -270,10 +261,7 @@ export const MagicHeroVideoDialog: React.FC<z.infer<typeof MagicHeroVideoDialogS
   const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
   const pop = spring({ frame, fps, config: { damping: 14, stiffness: 120 } });
-  const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  const exit = 1;
   const pulse = 1 + Math.sin(frame * 0.22) * 0.08;
   return (
     <AbsoluteFill
@@ -372,10 +360,7 @@ export const MagicPointerClickGuide: React.FC<z.infer<typeof MagicPointerClickGu
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  const exit = 1;
   const px = interpolate(move, [0, 1], [340, 110]);
   const py = interpolate(move, [0, 1], [190, 42]);
   return (
@@ -454,10 +439,7 @@ export const MagicPulsatingCTARing: React.FC<z.infer<typeof MagicPulsatingCTARin
   const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
   const pop = spring({ frame, fps, config: { damping: 12, stiffness: 150 } });
-  const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  const exit = 1;
   const p = (frame % 30) / 30;
   return (
     <AbsoluteFill

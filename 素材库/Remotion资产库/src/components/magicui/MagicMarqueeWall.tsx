@@ -52,12 +52,7 @@ export const MagicMarqueeWall: React.FC<MagicMarqueeWallProps> = ({
   const t = THEMES[theme];
 
   const enter = spring({ frame, fps, config: { damping: 16, stiffness: 110 } });
-  const exit = interpolate(
-    frame,
-    [durationInFrames - 12, durationInFrames],
-    [1, 0],
-    { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
-  );
+  const exit = 1;
 
   // 错向平滑滚动（MagicUI marquee）
   const shift1 = -((frame * 6) % 1680);

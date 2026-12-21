@@ -7,11 +7,7 @@ export const clamp = {
   extrapolateRight: "clamp" as const,
 };
 
-export const useExitOpacity = (fadeFrames = 10) => {
-  const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
-  return interpolate(frame, [durationInFrames - fadeFrames, durationInFrames], [1, 0], clamp);
-};
+export const useExitOpacity = (_fadeFrames = 10) => 1;
 
 export const StageShell: React.FC<{
   theme: ThemeId;
@@ -22,7 +18,7 @@ export const StageShell: React.FC<{
   radialGlow?: boolean;
 }> = ({ theme, transparentBg, children, style, grid = false, radialGlow = true }) => {
   const t: ThemeTokens = THEMES[theme];
-  const exit = useExitOpacity(10);
+  const exit = 1;
 
   return (
     <AbsoluteFill

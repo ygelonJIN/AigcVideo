@@ -37,10 +37,7 @@ export const RB02SplitFlapText: React.FC<z.infer<typeof RB02SplitFlapTextSchema>
   const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
   const pop = spring({ frame, fps, config: { damping: 14, stiffness: 145 } });
-  const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  const exit = 1;
   const pool = "0123456789.%+$ABCDEFGHIJKLMNOPQRSTUVWXYZ";
   return (
     <AbsoluteFill
@@ -145,10 +142,7 @@ export const RB12BounceCards: React.FC<z.infer<typeof RB12BounceCardsSchema>> = 
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
-  const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  const exit = 1;
   return (
     <AbsoluteFill
       style={{
@@ -238,10 +232,7 @@ export const RB17MechanicalCounter: React.FC<z.infer<typeof RB17MechanicalCounte
   const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
   const sp = spring({ frame, fps, config: { damping: 24, stiffness: 65 } });
-  const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  const exit = 1;
   const val = Math.round(interpolate(sp, [0, 1], [0, targetNum]));
   const digits = String(val).padStart(String(targetNum).length, "0").split("");
   return (

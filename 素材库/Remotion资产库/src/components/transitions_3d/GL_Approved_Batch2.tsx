@@ -45,10 +45,7 @@ export const GL38PolaroidSnapshot: React.FC<z.infer<typeof GL38PolaroidSnapshotS
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  const exit = 1;
   return (
     <AbsoluteFill
       style={{

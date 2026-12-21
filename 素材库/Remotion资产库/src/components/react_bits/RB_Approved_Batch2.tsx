@@ -37,10 +37,7 @@ export const RB53StaggeredMenu: React.FC<z.infer<typeof RB53StaggeredMenuSchema>
   const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
   const wipe = spring({ frame, fps, config: { damping: 16, stiffness: 100 } });
-  const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  const exit = 1;
   return (
     <AbsoluteFill
       style={{
@@ -104,10 +101,7 @@ export const RB54ClickSparkBurst: React.FC<z.infer<typeof RB54ClickSparkBurstSch
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
+  const exit = 1;
   return (
     <AbsoluteFill
       style={{

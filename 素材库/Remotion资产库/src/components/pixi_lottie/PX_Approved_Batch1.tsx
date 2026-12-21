@@ -22,7 +22,7 @@ export const PX44LottieGearInterlock: React.FC<z.infer<typeof PX44LottieGearInte
   const { fps, durationInFrames } = useVideoConfig();
   const t = THEMES[theme];
   const pop = spring({ frame, fps, config: { damping: 14, stiffness: 135 } });
-  const exit = interpolate(frame, [durationInFrames - 10, durationInFrames], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const exit = 1;
   const rotA = frame * 1.6;
   const rotB = -frame * 2.1 + 15;
   const rotC = frame * 2.4;
