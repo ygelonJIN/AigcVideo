@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>逐字字幕动效预览实验室｜老陈 &amp; Jack 双皮肤</title>
+<style>
+  :root {
+    --ui-bg: #0b1020;
+    --ui-panel: #121a30;
+    --ui-border: rgba(255,255,255,0.10);
+    --ui-text: #eef2ff;
+    --ui-muted: #94a3b8;
+    --ui-accent: #ffe169;
+
+    /* 动态皮肤变量 */
+    --stage-bg-dark: linear-gradient(180deg, #0b1630 0%, #13254a 60%, #091224 100%);
+    --stage-bg-light: linear-gradient(180deg, #f3f5fa 0%, #e7ecf5 100%);
+    --sub-color-dark: #ffffff;
+    --sub-color-light: #0e1b36;
+    --sub-accent: #ffe169;
+    --sub-accent-light: #d97706;
+    --sub-danger: #ff6b35;
+    --sub-stroke: 2px rgba(4, 10, 26, 0.90);
+    --sub-shadow-dark: 0 5px 18px rgba(0, 0, 0, 0.72), 0 1px 3px rgba(0, 0, 0, 0.85);
+    --sub-shadow-light: 0 2px 8px rgba(14, 27, 54, 0.10);
+    --sub-glow: rgba(255, 225, 105, 0.72);
+    --sub-dim-dark: rgba(255, 255, 255, 0.30);
+    --sub-dim-light: rgba(14, 27, 54, 0.22);
+    --tag-bg: rgba(255, 225, 105, 0.16);
+    --tag-fg: #ffe169;
+  }
+
+  body.theme-jack {
+    --ui-accent: #7c5cff;
+    --stage-bg-dark: linear-gradient(180deg, #1b1638 0%, #2b2259 60%, #120d26 100%);
+    --stage-bg-light: linear-gradient(180deg, #ffffff 0%, #f1edff 100%);
+    --sub-color-dark: #ffffff;
+    --sub-color-light: #14161b;
+    --sub-accent: #a78bfa;
+    --sub-accent-light: #5b3df5;
+    --sub-danger: #ff5c4d;
+    --sub-stroke: 2px rgba(19, 11, 51, 0.88);
+    --sub-shadow-dark: 0 5px 18px rgba(19, 11, 51, 0.70);
+    --sub-shadow-light: 0 2px 10px rgba(91, 61, 245, 0.12);
+    --sub-glow: rgba(124, 92, 255, 0.78);
+    --sub-dim-dark: rgba(255, 255, 255, 0.30);
+    --sub-dim-light: rgba(20, 22, 27, 0.20);
+    --tag-bg: rgba(124, 92, 255, 0.20);
+    --tag-fg: #c4b5fd;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--ui-bg);
+    color: var(--ui-text);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 64px;
+  }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(11, 16, 32, 0.90);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--ui-border);
+    padding: 14px 24px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px;
+  }
+  .brand { font-size: 18px; font-weight: 800; letter-spacing: 0.02em; margin-right: auto; }
+  .brand span { color: var(--ui-accent); }
+  .ctrl-group {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--ui-border);
+    border-radius: 10px;
+    padding: 4px;
+  }
+  .btn {
+    border: none; background: transparent; color: var(--ui-muted);
+    font-size: 13px; font-weight: 600; padding: 6px 11px;
+    border-radius: 7px; cursor: pointer; transition: all 0.15s ease;
+    font-family: inherit;
+  }
+  .btn:hover { color: #fff; background: rgba(255,255,255,0.06); }
+  .btn.active { background: var(--ui-accent); color: #0b1020; font-weight: 800; }
+  body.theme-jack .btn.active { color: #fff; }
+  .btn-primary {
+    background: var(--ui-accent); color: #0b1020; font-weight: 800;
+    padding: 7px 14px; border-radius: 8px;
+  }
+  body.theme-jack .btn-primary { color: #fff; }
+
+  .speed-wrap {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; color: var(--ui-muted);
+  }
+  .speed-wrap input[type="range"] { width: 100px; accent-color: var(--ui-accent); }
+  .speed-val { color: #fff; font-weight: 700; min-width: 58px; font-variant-numeric: tabular-nums; }
+
+  .custom-bar {
+    max-width: 1440px; margin: 18px auto 0; padding: 0 24px;
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+  }
+  .custom-bar input {
+    background: var(--ui-panel); border: 1px solid var(--ui-border);
+    color: #fff; padding: 9px 12px; border-radius: 9px; font-size: 14px;
+    font-family: inherit; outline: none;
+  }
+  .custom-bar input:focus { border-color: var(--ui-accent); }
+  .in-text { flex: 1; min-width: 240px; }
+  .in-kw { width: 160px; }
+  .hint { font-size: 12px; color: var(--ui-muted); }
+
+  .section-title {
+    max-width: 1440px; margin: 28px auto 12px; padding: 0 24px;
+    display: flex; align-items: baseline; gap: 12px;
+  }
+  .section-title h2 { font-size: 17px; font-weight: 800; }
+  .section-title span { font-size: 12px; color: var(--ui-muted); }
+
+  .grid {
+    max-width: 1440px; margin: 0 auto; padding: 0 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+    gap: 18px;
+  }
+
+  .card {
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .card:hover { border-color: rgba(255,255,255,0.22); }
+  .card.fav { border-color: var(--ui-accent); box-shadow: 0 0 0 1px rgba(255,225,105,0.25); }
+  body.theme-jack .card.fav { box-shadow: 0 0 0 1px rgba(124,92,255,0.35); }
+
+  .card-head {
+    padding: 11px 14px;
+    display: flex; align-items: center; gap: 8px;
+    border-bottom: 1px solid var(--ui-border);
+  }
+  .card-id {
+    font-size: 11px; font-weight: 800; font-family: ui-monospace, SFMono-Regular, monospace;
+    padding: 2px 7px; border-radius: 6px;
+    background: var(--tag-bg); color: var(--tag-fg);
+  }
+  .card-id.existing { background: rgba(148,163,184,0.16); color: #cbd5e1; }
+  .card-id.top { background: rgba(255,107,53,0.22); color: #ff9c75; }
+  .card-title { font-size: 14px; font-weight: 700; flex: 1; }
+  .card-actions { display: flex; gap: 4px; }
+  .mini-btn {
+    border: 1px solid var(--ui-border); background: rgba(255,255,255,0.03);
+    color: var(--ui-muted); font-size: 11px; padding: 3px 8px; border-radius: 6px;
+    cursor: pointer; font-family: inherit;
+  }
+  .mini-btn:hover { color: #fff; background: rgba(255,255,255,0.08); }
+  .mini-btn.selected { background: var(--ui-accent); color: #0b1020; border-color: transparent; font-weight: 800; }
+  body.theme-jack .mini-btn.selected { color: #fff; }
+
+  .stage {
+    position: relative;
+    height: 158px;
+    display: flex; align-items: center; justify-content: center;
+    padding: 16px 20px;
+    background: var(--stage-bg-dark);
+    overflow: hidden;
+  }
+  .stage::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  body.bg-light .stage { background: var(--stage-bg-light); }
+  body.bg-light .stage::before {
+    background-image:
+      linear-gradient(rgba(14,27,54,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(14,27,54,0.05) 1px, transparent 1px);
+  }
+  body.bg-video .stage {
+    background:
+      radial-gradient(ellipse at 50% 25%, rgba(255,220,185,0.20) 0%, transparent 45%),
+      linear-gradient(135deg, #2b2420 0%, #1b2230 50%, #11151d 100%);
+  }
+
+  .sub-line {
+    position: relative; z-index: 2;
+    font-size: 32px; font-weight: 900; line-height: 1.25;
+    letter-spacing: 0.02em; text-align: center;
+    color: var(--sub-color-dark);
+    text-shadow: var(--sub-shadow-dark);
+    paint-order: stroke fill;
+    perspective: 700px;
+    word-break: keep-all;
+  }
+  body.bg-light .sub-line {
+    color: var(--sub-color-light);
+    text-shadow: var(--sub-shadow-light);
+  }
+  .ch {
+    display: inline-block;
+    will-change: transform, opacity, filter;
+    transform-origin: center center;
+  }
+  .ch.kw {
+    color: var(--sub-accent);
+    font-size: 1.18em;
+  }
+  body.bg-light .ch.kw {
+    color: var(--sub-accent-light);
+  }
+  .mask-wrap {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    line-height: 1.22;
+    padding: 0 0.5px;
+  }
+  .cursor-bar {
+    display: inline-block;
+    width: 3px; height: 0.95em;
+    background: var(--sub-accent);
+    margin-left: 3px;
+    vertical-align: -0.10em;
+    border-radius: 2px;
+  }
+  body.bg-light .cursor-bar { background: var(--sub-accent-light); }
+
+  .card-foot {
+    padding: 10px 14px;
+    font-size: 12px; color: var(--ui-muted); line-height: 1.5;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    display: flex; justify-content: space-between; gap: 10px; align-items: center;
+  }
+  .fit-tag {
+    font-size: 11px; white-space: nowrap; color: #cbd5e1;
+    background: rgba(255,255,255,0.06); padding: 2px 7px; border-radius: 99px;
+  }
+
+  .summary-bar {
+    position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%);
+    z-index: 120;
+    background: rgba(15, 23, 42, 0.94);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 999px;
+    padding: 8px 18px;
+    display: none; align-items: center; gap: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    font-size: 13px;
+  }
+  .summary-bar.show { display: flex; }
+</style>
+</head>
+<body class="theme-laochen bg-dark">
+
+<div class="topbar">
+  <div class="brand">逐字字幕动效实验室 · <span>SubtitleEngine</span> 预览</div>
+
+  <div class="ctrl-group" id="themeSwitch">
+    <button class="btn active" data-theme="laochen">老陈 · 深钴蓝</button>
+    <button class="btn" data-theme="jack">Jack · 纯正白紫</button>
+  </div>
+
+  <div class="ctrl-group" id="bgSwitch">
+    <button class="btn active" data-bg="dark">深底</button>
+    <button class="btn" data-bg="light">浅底 (lightRanges)</button>
+    <button class="btn" data-bg="video">模拟人像底</button>
+  </div>
+
+  <div class="speed-wrap">
+    <span>语速</span>
+    <input type="range" id="speedSlider" min="3.0" max="6.5" step="0.1" value="4.6" />
+    <span class="speed-val" id="speedVal">4.6 字/秒</span>
+  </div>
+
+  <button class="btn btn-primary" id="replayAllBtn">全部重播</button>
+</div>
+
+<div class="custom-bar">
+  <input class="in-text" id="sampleText" value="不是社保贵，是你根本没算清合规账" placeholder="输入自定义测试台词…" />
+  <input class="in-kw" id="sampleKw" value="合规账" placeholder="高亮关键词" />
+  <span class="hint">点每张卡片右上角「★ 选中」可勾选你想要的样式，底部自动汇总名称发我直接入库 `subtitle_engine.js`。</span>
+</div>
+
+<div class="section-title">
+  <h2>A. 现有逐字 / 逐词模式（已在 `subtitle_engine.js` 内 · 3 款）</h2>
+  <span>可与下方新增款对比留用或升级</span>
+</div>
+<div class="grid" id="gridExisting"></div>
+
+<div class="section-title">
+  <h2>B. 新增「逐字 / 逐词出现」候选动效（12 款高质感 · 建议主力用这些）</h2>
+  <span>全部兼容 `lightRanges` 深浅底切换 + 双皮肤 Token + 关键词局部高亮放大 + Whisper 真实字级时间戳</span>
+</div>
+<div class="grid" id="gridNew"></div>
+
+<div class="section-title">
+  <h2>C. 现有整行 / 非逐字模式（已在 `subtitle_engine.js` 内 · 7 款，供审核留删）</h2>
+  <span>这 7 款都是整行直接进场，没有逐字出字效果；你可以勾选保留哪几款作点缀（如数字冲击、旧词划掉）</span>
+</div>
+<div class="grid" id="gridLine"></div>
+
+<div class="summary-bar" id="summaryBar">
+  <span id="summaryText">已选 0 款</span>
+  <button class="mini-btn selected" id="copyBtn">复制选中列表</button>
+  <button class="mini-btn" id="clearBtn">清空</button>
+</div>
+
+<script>
+(function () {
+  const clamp01 = (v) => Math.min(1, Math.max(0, v));
+  const Ease = {
+    outCubic: (x) => 1 - Math.pow(1 - clamp01(x), 3),
+    outQuart: (x) => 1 - Math.pow(1 - clamp01(x), 4),
+    outBack: (x, c1 = 1.65) => {
+      const t = clamp01(x), c3 = c1 + 1;
+      return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+    }
+  };
+
+  function getKwRange(text, kw) {
+    if (!kw || !text.includes(kw)) return [-1, -1];
+    const i = text.indexOf(kw);
+    return [i, i + kw.length];
+  }
+
+  function isKwIndex(i, range) {
+    return i >= range[0] && i < range[1];
+  }
+
+  /* 简易中文语义分词（用于演示 word_snap_scale） */
+  function splitSemanticWords(text, kw) {
+    if (kw && text.includes(kw)) {
+      const idx = text.indexOf(kw);
+      const left = text.slice(0, idx);
+      const right = text.slice(idx + kw.length);
+      return [
+        ...chunkWords(left, 0),
+        { text: kw, start: idx, isKw: true },
+        ...chunkWords(right, idx + kw.length)
+      ];
+    }
+    return chunkWords(text, 0);
+  }
+  function chunkWords(str, offset) {
+    const out = [];
+    let i = 0;
+    while (i < str.length) {
+      const ch = str[i];
+      if (/[，。？！、；：]/.test(ch)) {
+        if (out.length) out[out.length - 1].text += ch;
+        else out.push({ text: ch, start: offset + i, isKw: false });
+        i += 1;
+        continue;
+      }
+      const len = Math.min(str.length - i, (str.length - i === 3 ? 3 : 2));
+      out.push({ text: str.slice(i, i + len), start: offset + i, isKw: false });
+      i += len;
+    }
+    return out;
+  }
+
+  const EFFECTS = [
+    // ---------- A. 现有 ----------
+    {
+      group: "existing", id: "type_reveal", badge: "现有", title: "逐字快切打字机",
+      desc: "固定字槽预排版，到字即显，零位移。", fit: "稳妥/信息密集",
+      render(line, text, kw, t, cps) {
+        const kr = getKwRange(text, kw), step = 1 / cps;
+        [...text].forEach((ch, i) => {
+          const sp = document.createElement("span");
+          sp.className = "ch" + (isKwIndex(i, kr) ? " kw" : "");
+          sp.textContent = ch;
+          sp.style.opacity = t >= i * step ? "1" : "0";
+          line.appendChild(sp);
+        });
+      }
+    },
+    {
+      group: "existing", id: "char_wave", badge: "现有", title: "逐字波浪轻跃",
+      desc: "每字从下方 26px 回弹跳入，轻快有弹性。", fit: "Jack/轻松口播",
+      render(line, text, kw, t, cps) {
+        const kr = getKwRange(text, kw), step = 1 / cps;
+        [...text].forEach((ch, i) => {
+          const sp = document.createElement("span");
+          sp.className = "ch" + (isKwIndex(i, kr) ? " kw" : "");
+          sp.textContent = ch;
+          const lt = t - i * step;
+          if (lt < 0) sp.style.opacity = "0";
+          else {
+            const p = Ease.outBack(lt / 0.24);
+            sp.style.opacity = String(clamp01(lt / 0.08));
+            sp.style.transform = `translateY(${((1 - p) * 24).toFixed(1)}px)`;
+          }
+          line.appendChild(sp);
+        });
+      }
+    },
+    {
+      group: "existing", id: "word_cascade", badge: "现有", title: "逐词咬字弹入",
+      desc: "按词组依次弹出（需传 words 时间戳）。", fit: "节奏感/重点句",
+      render(line, text, kw, t, cps) {
+        const words = splitSemanticWords(text, kw);
+        const step = 1 / cps;
+        words.forEach((w) => {
+          const sp = document.createElement("span");
+          sp.className = "ch" + (w.isKw ? " kw" : "");
+          sp.style.margin = "0 4px";
+          sp.textContent = w.text;
+          const lt = t - w.start * step;
+          if (lt < 0) sp.style.opacity = "0";
+          else {
+            const p = Ease.outBack(lt / 0.22);
+            sp.style.opacity = String(clamp01(lt / 0.08));
+            sp.style.transform = `translateY(${((1 - p) * 18).toFixed(1)}px) scale(${(0.88 + 0.12 * p).toFixed(3)})`;
+          }
+          line.appendChild(sp);
+        });
+      }
+    },
+
+    // ---------- B. 新增逐字效果 ----------
+    {
+      group: "new", id: "char_karaoke_fill", badge: "推荐 ★", badgeType: "top", title: "逐字扫读点亮（KTV/财经风）",
+      desc: "全行先以 30% 暗字预排稳住视线，讲到哪字点亮哪字，最不累眼。", fit: "主力默认/老陈&图表段",
+      render(line, text, kw, t, cps) {
+        const kr = getKwRange(text, kw), step = 1 / cps;
+        const isLight = document.body.classList.contains("bg-light");
+        const dimColor = isLight ? "var(--sub-dim-light)" : "var(--sub-dim-dark)";
+        [...text].forEach((ch, i) => {
+          const sp = document.createElement("span");
+          const kwHit = isKwIndex(i, kr);
+          sp.className = "ch" + (kwHit ? " kw" : "");
+          sp.textContent = ch;
+          const lt = t - i * step;
+          if (lt < 0) {
+            sp.style.color = dimColor;
+            sp.style.textShadow = "none";
+          } else {
+            const p = Ease.outCubic(lt / 0.12);
+            sp.style.transform = `scale(${(1 + (1 - p) * (kwHit ? 0.18 : 0.06)).toFixed(3)})`;
+          }
+          line.appendChild(sp);
+        });
+      }
+    },
+    {
+      group: "new", id: "char_slide_up_mask", badge: "推荐 ★", badgeType: "top", title: "逐字遮罩升起（苹果/播客风）",
+      desc: "每字从基线隐形裁切槽向上滑出，极度干净克制、零花哨。", fit: "主力默认/高端商务",
+      render(line, text, kw, t, cps) {
+        const kr = getKwRange(text, kw), step = 1 / cps;
+        [...text].forEach((ch, i) => {
+          const wrap = document.createElement("span");
+          wrap.className = "mask-wrap";
+          const sp = document.createElement("span");
+          sp.className = "ch" + (isKwIndex(i, kr) ? " kw" : "");
+          sp.textContent = ch;
+          const lt = t - i * step;
+          if (lt < 0) {
+            sp.style.transform = "translateY(115%)";
+            sp.style.opacity = "0";
+          } else {
+            const p = Ease.outQuart(lt / 0.24);
+            sp.style.transform = `translateY(${((1 - p) * 115).toFixed(1)}%)`;
+            sp.style.opacity = "1";
+          }
+          wrap.appendChild(sp);
+          line.appendChild(wrap);
+        });
+      }
+    },
+    {
+      group: "new", id: "char_blur_focus", badge: "推荐 ★", badgeType: "top", title: "逐字景深对焦",
+      desc: "每字由模糊 10px 丝滑对焦清晰，带轻微缩小落位，质感极强。", fit: "深度拆解/老陈金句",
+      render(line, text, kw, t, cps) {
+        const kr = getKwRange(text, kw), step = 1 / cps;
+        [...text].forEach((ch, i) => {
+          const sp = document.createElement("span");
+          sp.className = "ch" + (isKwIndex(i, kr) ? " kw" : "");
+          sp.textContent = ch;
+          const lt = t - i * step;
+          if (lt < 0) sp.style.opacity = "0";
+          else {
+            const p = Ease.outCubic(lt / 0.24);
+            sp.style.opacity = p.toFixed(3);
+            sp.style.filter = `blur(${((1 - p) * 9).toFixed(1)}px)`;
+            sp.style.transform = `scale(${(1.16 - 0.16 * p).toFixed(3)})`;
+          }
+          line.appendChild(sp);
+        });
+      }
+    },
+    {
+      group: "new", id: "char_pop_spring", badge: "新增", title: "逐字 Q 弹缩放",
+      desc: "每字原地 0.35x → 1.0x 弹性鼓出，比波浪更紧凑不占上下空间。", fit: "Jack 白紫/短句",
+      render(line, text, kw, t, cps) {
+        const kr = getKwRange(text, kw), step = 1 / cps;
+        [...text].forEach((ch, i) => {
+          const sp = document.createElement("span");
+          sp.className = "ch" + (isKwIndex(i, kr) ? " kw" : "");
+          sp.textContent = ch;
+          const lt = t - i * step;
+          if (lt < 0) sp.style.opacity = "0";
+          else {
+            const p = Ease.outBack(lt / 0.20, 2.2);
+            sp.style.opacity = String(clamp01(lt / 0.06));
+            sp.style.transform = `scale(${(0.35 + 0.65 * p).toFixed(3)})`;
+          }
+          line.appendChild(sp);
+        });
+      }
+    },
+    {
+      group: "new", id: "char_slam_drop", badge: "新增", title: "逐字重落砸屏",
+      desc: "每个字从 1.65x 干脆砸下，适合强调警告、辟谣、硬核结论。", fit: "反常识/痛点暴击",
+      render(line, text, kw, t, cps) {
+        const kr = getKwRange(text, kw), step = 1 / cps;
+        [...text].forEach((ch, i) => {
+          const sp = document.createElement("span");
+          sp.className = "ch" + (isKwIndex(i, kr) ? " kw" : "");
+          sp.textContent = ch;
+          const lt = t - i * step;
+          if (lt < 0) sp.style.opacity = "0";
+          else {
+            const p = Ease.outCubic(lt / 0.14);
+            sp.style.opacity = String(clamp01(lt / 0.04));
+            sp.style.transform = `scale(${(1.65 - 0.65 * p).toFixed(3)})`;
+          }
+          line.appendChild(sp);
+        });
+      }
+    },
+    {
+      group: "new", id: "char_type_cursor", badge: "新增", title: "逐字打字机 + 闪烁光标",
+      desc: "带主题色竖线光标紧跟出字推进，停顿后保持 2Hz 闪烁。", fit: "暗访/数据披露/AI演示",
+      render(line, text, kw, t, cps) {
+        const kr = getKwRange(text, kw), step = 1 / cps;
+        const n = Math.min(text.length, Math.max(0, Math.floor(t / step) + 1));
+        [...text].slice(0, n).forEach((ch, i) => {
+          const sp = document.createElement("span");
+          sp.className = "ch" + (isKwIndex(i, kr) ? " kw" : "");
+          sp.textContent = ch;
+          line.appendChild(sp);
+        });
+        const cur = document.createElement("span");
+        cur.className = "cursor-bar";
+        const done = n >= text.length;
+        cur.style.opacity = done ? (Math.floor(t * 2.5) % 2 === 0 ? "1" : "0.15") : "1";
+        line.appendChild(cur);
+      }
+    },
+    {
+      group: "new", id: "char_glow_ignite", badge: "推荐 ★", badgeType: "top", title: "逐字辉光点亮",
+      desc: "出字瞬间带主题色柔和霓虹光晕，0.20s 内收敛回锐利清晰文字。", fit: "数字/金句/科技感",
+      render(line, text, kw, t, cps) {
+        const kr = getKwRange(text, kw), step = 1 / cps;
+        [...text].forEach((ch, i) => {
+          const sp = document.createElement("span");
+          sp.className = "ch" + (isKwIndex(i, kr) ? " kw" : "");
+          sp.textContent = ch;
+          const lt = t - i * step;
+          if (lt < 0) sp.style.opacity = "0";
+          else {
+            const p = Ease.outCubic(lt / 0.22);
+            const g = (1 - p);
+            sp.style.opacity = String(clamp01(lt / 0.06));
+            sp.style.transform = `translateY(${(g * 6).toFixed(1)}px)`;
+            sp.style.textShadow = g > 0.06 ? `0 0 ${(g * 22).toFixed(1)}px var(--sub-glow), 0 0 ${(g * 8).toFixed(1)}px var(--sub-glow)` : "";
+          }
+          line.appendChild(sp);
+        });
+      }
+    },
+    {
+      group: "new", id: "char_flip_3d", badge: "新增", title: "逐字 3D 翻牌落位",
+      desc: "每字沿 X 轴 80° → 0° 翻转立体立起，像机场翻牌显示屏。", fit: "清单/数据/SaaS演示",
+      render(line, text, kw, t, cps) {
+        const kr = getKwRange(text, kw), step = 1 / cps;
+        [...text].forEach((ch, i) => {
+          const sp = document.createElement("span");
+          sp.className = "ch" + (isKwIndex(i, kr) ? " kw" : "");
+          sp.textContent = ch;
+          const lt = t - i * step;
+          if (lt < 0) sp.style.opacity = "0";
+          else {
+            const p = Ease.outBack(lt / 0.28, 1.3);
+            sp.style.opacity = String(clamp01(lt / 0.08));
+            sp.style.transform = `rotateX(${((1 - p) * 82).toFixed(1)}deg)`;
+          }
+          line.appendChild(sp);
+        });
+      }
+    },
+    {
+      group: "new", id: "char_ink_stamp", badge: "新增", title: "逐字盖章旋入",
+      desc: "奇偶字交替 ±12° 倾斜砸落回正 0°，自带手账/印章冲击力。", fit: "反转/吐槽/态度句",
+      render(line, text, kw, t, cps) {
+        const kr = getKwRange(text, kw), step = 1 / cps;
+        [...text].forEach((ch, i) => {
+          const sp = document.createElement("span");
+          sp.className = "ch" + (isKwIndex(i, kr) ? " kw" : "");
+          sp.textContent = ch;
+          const lt = t - i * step;
+          if (lt < 0) sp.style.opacity = "0";
+          else {
+            const p = Ease.outBack(lt / 0.20, 1.8);
+            const rot = ((i % 2 === 0 ? -1 : 1) * 14 * (1 - p)).toFixed(1);
+            sp.style.opacity = String(clamp01(lt / 0.05));
+            sp.style.transform = `rotate(${rot}deg) scale(${(1.32 - 0.32 * p).toFixed(3)})`;
+          }
+          line.appendChild(sp);
+        });
+      }
+    },
+    {
+      group: "new", id: "char_wave_color_shift", badge: "新增", title: "逐字读音高光扫过",
+      desc: "当前读到的那个字短暂变主题色并上抬 5px，读完落回白字。", fit: "长句/跟读节奏极强",
+      render(line, text, kw, t, cps) {
+        const kr = getKwRange(text, kw), step = 1 / cps;
+        [...text].forEach((ch, i) => {
+          const sp = document.createElement("span");
+          const kwHit = isKwIndex(i, kr);
+          sp.className = "ch" + (kwHit ? " kw" : "");
+          sp.textContent = ch;
+          const lt = t - i * step;
+          if (lt < 0) sp.style.opacity = "0";
+          else {
+            const flash = lt < 0.22 ? 1 - lt / 0.22 : 0;
+            sp.style.opacity = String(clamp01(lt / 0.06));
+            sp.style.transform = `translateY(${(-flash * 7).toFixed(1)}px) scale(${(1 + flash * 0.14).toFixed(3)})`;
+            if (flash > 0.25 && !kwHit) {
+              sp.style.color = document.body.classList.contains("bg-light") ? "var(--sub-accent-light)" : "var(--sub-accent)";
+            }
+          }
+          line.appendChild(sp);
+        });
+      }
+    },
+    {
+      group: "new", id: "char_tracking_lock", badge: "新增", title: "逐字右推收拢",
+      desc: "每字从右侧 +22px 丝滑滑入左推锁紧，类似新闻片尾精密排字。", fit: "数据结论/章节标题",
+      render(line, text, kw, t, cps) {
+        const kr = getKwRange(text, kw), step = 1 / cps;
+        [...text].forEach((ch, i) => {
+          const sp = document.createElement("span");
+          sp.className = "ch" + (isKwIndex(i, kr) ? " kw" : "");
+          sp.textContent = ch;
+          const lt = t - i * step;
+          if (lt < 0) sp.style.opacity = "0";
+          else {
+            const p = Ease.outQuart(lt / 0.26);
+            sp.style.opacity = String(clamp01(lt / 0.10));
+            sp.style.transform = `translateX(${((1 - p) * 24).toFixed(1)}px)`;
+          }
+          line.appendChild(sp);
+        });
+      }
+    },
+    {
+      group: "new", id: "word_snap_scale", badge: "推荐 ★", badgeType: "top", title: "语义逐词快弹（奶盐爆款风）",
+      desc: "按语义短词切分依次落位，关键词单独重击放大，阅读效率最高。", fit: "爆款口播/全场景通杀",
+      render(line, text, kw, t, cps) {
+        const words = splitSemanticWords(text, kw);
+        const step = 1 / cps;
+        words.forEach((w) => {
+          const sp = document.createElement("span");
+          sp.className = "ch" + (w.isKw ? " kw" : "");
+          sp.style.margin = "0 3px";
+          sp.textContent = w.text;
+          const lt = t - w.start * step;
+          if (lt < 0) sp.style.opacity = "0";
+          else {
+            const p = w.isKw ? Ease.outCubic(lt / 0.14) : Ease.outQuart(lt / 0.18);
+            const s = w.isKw ? (1.42 - 0.42 * p) : (0.86 + 0.14 * p);
+            sp.style.opacity = String(clamp01(lt / 0.05));
+            sp.style.transform = `scale(${s.toFixed(3)})`;
+          }
+          line.appendChild(sp);
+        });
+      }
+    },
+
+    // ---------- C. 现有整行 / 非逐字模式（供审核） ----------
+    {
+      group: "line", id: "flash_relay", badge: "现有整行", title: "居中快闪接力 (flash_relay)",
+      desc: "整行向上回弹弹出，关键词放大变色。", fit: "常规整行/可保留作兜底",
+      render(line, text, kw, t, cps) {
+        const p = Ease.outBack(t / 0.24, 1.5);
+        line.style.opacity = String(clamp01(t / 0.10));
+        line.style.transform = `translateY(${((1 - p) * 24).toFixed(1)}px) scale(${(0.92 + 0.08 * p).toFixed(3)})`;
+        appendRichPlain(line, text, kw);
+      }
+    },
+    {
+      group: "line", id: "kinetic_pop", badge: "现有整行", title: "动态大字撞击 (kinetic_pop)",
+      desc: "大号整行从 1.38x 砸回 1.0x，适合短促金句。", fit: "短句强调/建议保留少量",
+      render(line, text, kw, t, cps) {
+        const p = Ease.outCubic(t / 0.22);
+        line.style.fontSize = "38px";
+        line.style.opacity = String(clamp01(t / 0.09));
+        line.style.transform = `scale(${(1.38 - 0.38 * p).toFixed(3)})`;
+        appendRichPlain(line, text, kw);
+      }
+    },
+    {
+      group: "line", id: "stack_clear", badge: "现有整行", title: "阶梯左对齐叠放 (stack_clear)",
+      desc: "两行按 12px / 42px 缩进依次弹出，带层级感。", fit: "并列短句/偏PPT风",
+      render(line, text, kw, t, cps) {
+        const mid = Math.ceil(text.length / 2);
+        const l1 = text.slice(0, mid), l2 = text.slice(mid);
+        line.style.textAlign = "left";
+        [l1, l2].forEach((part, idx) => {
+          const lt = t - idx * 0.38;
+          const div = document.createElement("div");
+          div.style.paddingLeft = idx === 0 ? "8px" : "42px";
+          if (lt < 0) div.style.opacity = "0";
+          else {
+            const p = Ease.outBack(lt / 0.22, 1.5);
+            div.style.opacity = String(clamp01(lt / 0.09));
+            div.style.transform = `translateY(${((1 - p) * 20).toFixed(1)}px)`;
+          }
+          appendRichPlain(div, part, kw);
+          line.appendChild(div);
+        });
+      }
+    },
+    {
+      group: "line", id: "staggered", badge: "现有整行", title: "错落对角双行 (staggered)",
+      desc: "第一行左对齐弹出，第二行右对齐砸下。", fit: "转折反差/可保留作调剂",
+      render(line, text, kw, t, cps) {
+        const mid = Math.ceil(text.length / 2);
+        const l1 = text.slice(0, mid), l2 = text.slice(mid);
+        const d1 = document.createElement("div");
+        d1.style.textAlign = "left";
+        const p1 = Ease.outBack(t / 0.22, 1.5);
+        d1.style.opacity = String(clamp01(t / 0.09));
+        d1.style.transform = `translateY(${((1 - p1) * 18).toFixed(1)}px)`;
+        appendRichPlain(d1, l1, kw);
+        line.appendChild(d1);
+
+        const d2 = document.createElement("div");
+        d2.style.textAlign = "right";
+        const lt2 = t - 0.36;
+        if (lt2 < 0) d2.style.opacity = "0";
+        else {
+          const p2 = Ease.outCubic(lt2 / 0.20);
+          d2.style.opacity = String(clamp01(lt2 / 0.08));
+          d2.style.transform = `scale(${(1.26 - 0.26 * p2).toFixed(3)})`;
+        }
+        appendRichPlain(d2, l2, kw);
+        line.appendChild(d2);
+      }
+    },
+    {
+      group: "line", id: "clean_anchor", badge: "现有整行", title: "极简景深淡入 (clean_anchor)",
+      desc: "字号略小、细一些，blur(6px)→0 温和淡入。", fit: "数据图表段克制字幕",
+      render(line, text, kw, t, cps) {
+        const p = Ease.outCubic(t / 0.32);
+        line.style.fontSize = "25px";
+        line.style.fontWeight = "700";
+        line.style.opacity = p.toFixed(3);
+        line.style.transform = `scale(${(1.06 - 0.06 * p).toFixed(3)})`;
+        line.style.filter = `blur(${((1 - p) * 6).toFixed(1)}px)`;
+        appendRichPlain(line, text, kw);
+      }
+    },
+    {
+      group: "line", id: "counter_punch", badge: "现有整行", title: "巨型数字冲击 (counter_punch)",
+      desc: "上行超大数字弹入，下行精炼结论跟进。", fit: "报数据/强烈建议保留",
+      render(line, text, kw, t, cps) {
+        const n = document.createElement("div");
+        n.style.fontSize = "44px";
+        n.style.color = document.body.classList.contains("bg-light") ? "var(--sub-accent-light)" : "var(--sub-accent)";
+        const p0 = Ease.outBack(t / 0.24, 1.7);
+        n.style.opacity = String(clamp01(t / 0.09));
+        n.style.transform = `scale(${(0.76 + 0.24 * p0).toFixed(3)})`;
+        n.textContent = kw || "390元";
+        line.appendChild(n);
+
+        const s = document.createElement("div");
+        s.style.fontSize = "24px";
+        const lt1 = t - 0.28;
+        if (lt1 < 0) s.style.opacity = "0";
+        else {
+          const p1 = Ease.outCubic(lt1 / 0.22);
+          s.style.opacity = p1.toFixed(3);
+          s.style.transform = `translateY(${((1 - p1) * 12).toFixed(1)}px)`;
+        }
+        s.textContent = text;
+        line.appendChild(s);
+      }
+    },
+    {
+      group: "line", id: "strike_replace", badge: "现有整行", title: "旧词划掉→新词顶替 (strike_replace)",
+      desc: "先亮误区旧句，随后红线划掉并在下方砸出正解。", fit: "辟谣反转/强烈建议保留",
+      render(line, text, kw, t, cps) {
+        const mid = Math.ceil(text.length / 2);
+        const l0 = text.slice(0, mid), l1 = text.slice(mid);
+        const d0 = document.createElement("div");
+        d0.style.fontSize = "25px";
+        const p0 = Ease.outCubic(t / 0.22);
+        d0.style.clipPath = `inset(0 ${((1 - p0) * 100).toFixed(1)}% 0 0)`;
+        if (t >= 0.52) {
+          d0.style.opacity = "0.52";
+          d0.style.textDecoration = "line-through";
+          d0.style.textDecorationColor = "var(--sub-danger)";
+          d0.style.textDecorationThickness = "4px";
+        }
+        d0.textContent = l0;
+        line.appendChild(d0);
+
+        const d1 = document.createElement("div");
+        d1.style.fontSize = "30px";
+        const lt1 = t - 0.52;
+        if (lt1 < 0) d1.style.opacity = "0";
+        else {
+          const p1 = Ease.outCubic(lt1 / 0.14);
+          d1.style.opacity = String(clamp01(lt1 / 0.05));
+          d1.style.transform = `scale(${(1.52 - 0.52 * p1).toFixed(3)})`;
+        }
+        appendRichPlain(d1, l1, kw);
+        line.appendChild(d1);
+      }
+    }
+  ];
+
+  function appendRichPlain(parent, text, kw) {
+    if (!kw || !text.includes(kw)) {
+      parent.appendChild(document.createTextNode(text));
+      return;
+    }
+    const i = text.indexOf(kw);
+    if (i > 0) parent.appendChild(document.createTextNode(text.slice(0, i)));
+    const sp = document.createElement("span");
+    sp.className = "ch kw";
+    sp.textContent = kw;
+    parent.appendChild(sp);
+    if (i + kw.length < text.length) parent.appendChild(document.createTextNode(text.slice(i + kw.length)));
+  }
+
+  const selected = new Set();
+  const cardState = new Map();
+
+  function buildCard(eff) {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.dataset.id = eff.id;
+    const badgeCls = eff.badgeType === "top" ? "card-id top" : (eff.group === "existing" ? "card-id existing" : "card-id");
+    card.innerHTML = `
+      <div class="card-head">
+        <span class="${badgeCls}">${eff.badge}</span>
+        <span class="card-title">${eff.title}</span>
+        <div class="card-actions">
+          <button class="mini-btn js-replay">重播</button>
+          <button class="mini-btn js-fav">★ 选中</button>
+        </div>
+      </div>
+      <div class="stage"><div class="sub-line"></div></div>
+      <div class="card-foot">
+        <span>${eff.desc}</span>
+        <span class="fit-tag">${eff.fit}</span>
+      </div>
+    `;
+    const line = card.querySelector(".sub-line");
+    cardState.set(eff.id, { eff, card, line, startMs: performance.now() });
+
+    card.querySelector(".js-replay").addEventListener("click", () => {
+      cardState.get(eff.id).startMs = performance.now();
+    });
+    const favBtn = card.querySelector(".js-fav");
+    favBtn.addEventListener("click", () => {
+      if (selected.has(eff.id)) {
+        selected.delete(eff.id);
+        card.classList.remove("fav");
+        favBtn.classList.remove("selected");
+        favBtn.textContent = "★ 选中";
+      } else {
+        selected.add(eff.id);
+        card.classList.add("fav");
+        favBtn.classList.add("selected");
+        favBtn.textContent = "✓ 已选";
+      }
+      updateSummary();
+    });
+    return card;
+  }
+
+  const gridExisting = document.getElementById("gridExisting");
+  const gridNew = document.getElementById("gridNew");
+  const gridLine = document.getElementById("gridLine");
+  EFFECTS.forEach((eff) => {
+    const c = buildCard(eff);
+    const target = eff.group === "existing" ? gridExisting : (eff.group === "new" ? gridNew : gridLine);
+    target.appendChild(c);
+  });
+
+  function updateSummary() {
+    const bar = document.getElementById("summaryBar");
+    const txt = document.getElementById("summaryText");
+    if (!selected.size) { bar.classList.remove("show"); return; }
+    bar.classList.add("show");
+    txt.textContent = `已选 ${selected.size} 款：` + [...selected].join("、");
+  }
+
+  document.getElementById("copyBtn").addEventListener("click", () => {
+    const list = [...selected].join(", ");
+    navigator.clipboard?.writeText(list);
+    const btn = document.getElementById("copyBtn");
+    btn.textContent = "已复制!";
+    setTimeout(() => (btn.textContent = "复制选中列表"), 1200);
+  });
+  document.getElementById("clearBtn").addEventListener("click", () => {
+    selected.clear();
+    document.querySelectorAll(".card").forEach((c) => {
+      c.classList.remove("fav");
+      const b = c.querySelector(".js-fav");
+      b.classList.remove("selected");
+      b.textContent = "★ 选中";
+    });
+    updateSummary();
+  });
+
+  // 主题与背景切换
+  document.querySelectorAll("#themeSwitch .btn").forEach((b) => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll("#themeSwitch .btn").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+      document.body.classList.toggle("theme-jack", b.dataset.theme === "jack");
+      document.body.classList.toggle("theme-laochen", b.dataset.theme === "laochen");
+    });
+  });
+  document.querySelectorAll("#bgSwitch .btn").forEach((b) => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll("#bgSwitch .btn").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+      document.body.classList.remove("bg-dark", "bg-light", "bg-video");
+      document.body.classList.add("bg-" + b.dataset.bg);
+    });
+  });
+
+  const speedSlider = document.getElementById("speedSlider");
+  const speedVal = document.getElementById("speedVal");
+  speedSlider.addEventListener("input", () => {
+    speedVal.textContent = Number(speedSlider.value).toFixed(1) + " 字/秒";
+  });
+
+  const resetAll = () => {
+    const now = performance.now();
+    cardState.forEach((s) => (s.startMs = now));
+  };
+  document.getElementById("replayAllBtn").addEventListener("click", resetAll);
+  document.getElementById("sampleText").addEventListener("input", resetAll);
+  document.getElementById("sampleKw").addEventListener("input", resetAll);
+
+  // 动画主循环（自动循环播放，便于对比节奏）
+  function tick(now) {
+    const text = document.getElementById("sampleText").value || "不是社保贵，是你没算清账";
+    const kw = document.getElementById("sampleKw").value.trim();
+    const cps = Number(speedSlider.value || 4.6);
+    const loopDur = text.length / cps + 1.35; // 读完后停 1.35s 再重播
+
+    cardState.forEach((s) => {
+      let t = (now - s.startMs) / 1000;
+      if (t > loopDur) {
+        s.startMs = now;
+        t = 0;
+      }
+      s.line.innerHTML = "";
+      s.eff.render(s.line, text, kw, t, cps);
+    });
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

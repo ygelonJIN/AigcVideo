@@ -26,14 +26,6 @@ import { PX44LottieGearInterlock, PX44LottieGearInterlockSchema } from "../compo
 import { ProDonutBreakdown, ProDonutBreakdownSchema, ProStackedCostBar, ProStackedCostBarSchema } from "../components/pro_commercial/ProBizCharts";
 import { ProTremorKpiGrid, ProTremorKpiGridSchema, ProOrderFunnelDashboard, ProOrderFunnelDashboardSchema } from "../components/pro_commercial/ProDashboards";
 import {
-  VGTopEyebrowHeadline,
-  VGTopEyebrowHeadlineSchema,
-  VGTopQuestionBanner,
-  VGTopQuestionBannerSchema,
-  VGBottomCalloutBar,
-  VGBottomCalloutBarSchema,
-  VGBottomMetricPill,
-  VGBottomMetricPillSchema,
   VGImpactHeadline,
   VGImpactHeadlineSchema,
   VGDocHighlightZoom,
@@ -180,10 +172,6 @@ export const ApprovedByCategory: React.FC = () => (
       <SfxComposition id="A50-RBLatticeLoader" component={RB115LatticeLoader} schema={RB115LatticeLoaderSchema} defaultProps={RB115LatticeLoaderSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
     </Folder>
     <Folder name="07-Stage-TopBottom-Cue">
-      <SfxComposition id="A148-VGTopEyebrowHeadline" component={VGTopEyebrowHeadline} schema={VGTopEyebrowHeadlineSchema} defaultProps={VGTopEyebrowHeadlineSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <SfxComposition id="A152-VGTopQuestionBanner" component={VGTopQuestionBanner} schema={VGTopQuestionBannerSchema} defaultProps={VGTopQuestionBannerSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <SfxComposition id="A153-VGBottomCalloutBar" component={VGBottomCalloutBar} schema={VGBottomCalloutBarSchema} defaultProps={VGBottomCalloutBarSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
-      <SfxComposition id="A154-VGBottomMetricPill" component={VGBottomMetricPill} schema={VGBottomMetricPillSchema} defaultProps={VGBottomMetricPillSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
     </Folder>
   </>
 );

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>方案 3/4/5 效果预览｜进度条 · 全屏大屏化 · 底图与新组件</title>
+<style>
+  :root {
+    --bg: #080d1a;
+    --panel: #10182c;
+    --border: rgba(255,255,255,0.10);
+    --text: #eef2ff;
+    --muted: #94a3b8;
+    --accent: #ffe169;
+    --accent2: #ff6b35;
+    --accent-rgb: 255,225,105;
+    --phone-bg: linear-gradient(180deg, #0b1630 0%, #13254a 55%, #071022 100%);
+    --grid-line: rgba(255,255,255,0.06);
+  }
+  body.theme-jack {
+    --accent: #7c5cff;
+    --accent2: #ff5c4d;
+    --accent-rgb: 124,92,255;
+    --phone-bg: linear-gradient(180deg, #f6f4ff 0%, #ece8ff 55%, #ffffff 100%);
+    --grid-line: rgba(91,61,245,0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, sans-serif;
+    padding-bottom: 72px;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(8,13,26,0.92); backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .brand { font-size: 18px; font-weight: 800; margin-right: auto; }
+  .brand span { color: var(--accent); }
+  .ctrl { display: inline-flex; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 10px; padding: 3px; gap: 4px; }
+  .btn { border: none; background: transparent; color: var(--muted); font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 7px; cursor: pointer; font-family: inherit; }
+  .btn.active { background: var(--accent); color: #091124; }
+  body.theme-jack .btn.active { color: #fff; }
+
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 0 24px; }
+  .sec-head { margin: 30px 0 14px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .sec-head h2 { font-size: 19px; font-weight: 800; }
+  .sec-head .tag { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 99px; background: rgba(var(--accent-rgb), 0.16); color: var(--accent); }
+  .sec-head p { width: 100%; color: var(--muted); font-size: 13px; margin-top: 2px; }
+
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+    padding: 20px; margin-bottom: 18px;
+  }
+  .pb-row { margin-bottom: 20px; }
+  .pb-row:last-child { margin-bottom: 0; }
+  .pb-lbl { font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between; }
+  .pb-lbl strong { color: #fff; }
+
+  /* 旧进度条模拟 */
+  .pb-old {
+    position: relative; width: 100%; max-width: 720px; height: 38px;
+    background: rgba(7,15,34,0.88); border-bottom: 1px solid rgba(255,225,105,0.32);
+    overflow: hidden;
+  }
+  .pb-old-fill { position: absolute; inset: 0 auto 0 0; width: 0%; background: linear-gradient(90deg, rgba(255,225,105,0.24), rgba(255,225,105,0.46)); }
+  .pb-old-labels { position: relative; z-index: 2; display: flex; height: 100%; padding: 0 20px; align-items: center; }
+  .pb-old-item { font-size: 15px; font-weight: 700; text-align: center; color: rgba(255,253,247,0.58); border-right: 1px solid rgba(255,255,255,0.12); white-space: nowrap; overflow: hidden; }
+  .pb-old-item:last-child { border-right: none; }
+  .pb-old-item.active { color: #ffe169; font-weight: 900; }
+  .pb-old-item.done { color: #fff; }
+
+  /* 新进度条模拟 */
+  .pb-new {
+    position: relative; width: 100%; max-width: 720px; height: 48px;
+    background: rgba(6,13,30,0.92);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(var(--accent-rgb), 0.35);
+    padding: 5px 14px; display: flex; align-items: center; gap: 6px;
+    overflow: hidden;
+  }
+  body.theme-jack .pb-new { background: rgba(244,241,255,0.95); border-top-color: rgba(91,61,245,0.10); }
+  .pb-seg {
+    position: relative; height: 100%; min-width: 72px;
+    border-radius: 7px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  body.theme-jack .pb-seg { background: rgba(91,61,245,0.05); border-color: rgba(91,61,245,0.10); }
+  .pb-seg-fill {
+    position: absolute; inset: 0 auto 0 0; width: 0%;
+    background: linear-gradient(90deg, rgba(var(--accent-rgb), 0.18), rgba(var(--accent-rgb), 0.38));
+  }
+  .pb-seg-bar {
+    position: absolute; left: 8px; right: 8px; bottom: 2px; height: 3px; border-radius: 99px;
+    background: var(--accent); opacity: 0; transform: scaleX(0.3); transition: all 0.22s ease;
+  }
+  .pb-seg-txt {
+    position: relative; z-index: 2; font-size: 14px; font-weight: 700;
+    color: rgba(255,255,255,0.48); white-space: nowrap;
+  }
+  body.theme-jack .pb-seg-txt { color: rgba(20,22,27,0.48); }
+  .pb-seg.done .pb-seg-fill { width: 100% !important; background: rgba(255,255,255,0.10); }
+  .pb-seg.done .pb-seg-txt { color: rgba(255,255,255,0.88); }
+  body.theme-jack .pb-seg.done .pb-seg-txt { color: rgba(20,22,27,0.82); }
+  .pb-seg.active { border-color: rgba(var(--accent-rgb), 0.65); box-shadow: 0 0 14px rgba(var(--accent-rgb), 0.20); }
+  .pb-seg.active .pb-seg-bar { opacity: 1; transform: scaleX(1); }
+  .pb-seg.active .pb-seg-txt { color: var(--accent); font-weight: 900; }
+  .pb-seg.flash::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+    animation: sweep 0.38s ease-out forwards;
+  }
+  @keyframes sweep { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+
+  /* 9:16 手机预览框对比 */
+  .phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; justify-items: center; }
+  .phone-wrap { width: 290px; }
+  .phone-cap { font-size: 13px; font-weight: 700; text-align: center; margin-bottom: 10px; color: #e2e8f0; }
+  .phone-cap span { color: var(--accent); }
+  .phone {
+    position: relative; width: 290px; height: 515px; border-radius: 24px;
+    overflow: hidden; border: 2px solid rgba(255,255,255,0.16);
+    background: #050811; box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+  }
+  .p-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .p-header {
+    position: absolute; top: 0; left: 0; right: 0; height: 78px; z-index: 20;
+    background: linear-gradient(180deg, rgba(4,9,22,0.96), rgba(10,21,46,0.88));
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 8px;
+    border-bottom: 2px solid rgba(var(--accent-rgb), 0.5);
+  }
+  body.theme-jack .p-header { background: linear-gradient(180deg, #fff, rgba(242,238,255,0.94)); color: #14161b; }
+  .p-header b { font-size: 15px; }
+  .p-header small { font-size: 9px; opacity: 0.78; margin-top: 2px; }
+  .p-sub {
+    position: absolute; left: 16px; right: 16px; top: 368px; z-index: 20;
+    text-align: center; font-size: 16px; font-weight: 900; color: #fff;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.9);
+  }
+  body.theme-jack .p-sub { color: #14161b; text-shadow: 0 1px 6px rgba(255,255,255,0.95); }
+  .p-sub em { font-style: normal; color: var(--accent); font-size: 1.15em; }
+
+  /* 旧版限框图表 */
+  .stage-box-old {
+    position: absolute; left: 10px; right: 10px; top: 108px; height: 240px;
+    border-radius: 12px; border: 1px dashed rgba(255,255,255,0.22);
+    background: rgba(16,30,62,0.85); padding: 14px;
+    display: flex; flex-direction: column;
+  }
+  /* 新版全屏大屏图表（含字幕下方空间） */
+  .stage-full-new {
+    position: absolute; inset: 0;
+    background: var(--phone-bg);
+    transform: perspective(700px) rotateX(6deg) rotateY(-5deg) scale(1.06);
+    transform-origin: 50% 42%;
+    padding: 104px 18px 28px;
+    display: flex; flex-direction: column;
+  }
+  .chart-title { font-size: 13px; font-weight: 800; color: #fff; }
+  body.theme-jack .chart-title { color: #14161b; }
+  .chart-sub { font-size: 9px; color: rgba(255,255,255,0.55); margin-top: 2px; }
+  body.theme-jack .chart-sub { color: rgba(20,22,27,0.55); }
+  .bars {
+    position: relative; flex: 1; display: flex; align-items: flex-end; gap: 10px;
+    padding: 20px 6px 26px; border-bottom: 1px solid rgba(255,255,255,0.18);
+    margin-bottom: 12px;
+  }
+  .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; position: relative; z-index: 2; }
+  .bar { width: 100%; border-radius: 4px 4px 0 0; background: rgba(96,165,250,0.68); transition: height 0.4s ease; }
+  .bar.hot { background: var(--accent2); }
+  .bar.dim { opacity: 0.36; }
+  .bar-val { font-size: 9px; font-weight: 800; color: #fff; }
+  body.theme-jack .bar-val { color: #14161b; }
+  .bar-lbl { font-size: 8px; color: rgba(255,255,255,0.65); }
+  .spotlight {
+    position: absolute; right: 2px; bottom: 18px; width: 42%; height: 76%;
+    border: 2px solid var(--accent); border-radius: 8px;
+    background: rgba(var(--accent-rgb), 0.08);
+    box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.40);
+    pointer-events: none; z-index: 1;
+  }
+  .spotlight-tag {
+    position: absolute; top: -16px; right: 0; font-size: 8px; font-weight: 900;
+    background: var(--accent); color: #0b1020; padding: 1px 6px; border-radius: 4px;
+  }
+  body.theme-jack .spotlight-tag { color: #fff; }
+  .src-note {
+    font-size: 8px; color: rgba(255,255,255,0.42); text-align: right; margin-top: auto;
+    padding-bottom: 10px;
+  }
+  body.theme-jack .src-note { color: rgba(20,22,27,0.45); }
+
+  /* 板块 5：人亮景暗 + 侧边毛玻璃词条 + 圆角竖框 PiP */
+  .person-scene {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 86% 24%, rgba(56,189,248,0.16), transparent 36%),
+      radial-gradient(circle at 52% 48%, rgba(255,220,185,0.22), transparent 34%),
+      linear-gradient(135deg, #0b1224 0%, #111c36 52%, #070b14 100%);
+  }
+  .person-silhouette {
+    position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+    width: 150px; height: 290px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  }
+  .p-head { width: 82px; height: 100px; border-radius: 50% 50% 45% 45%; background: linear-gradient(135deg, #f3d2bc, #c89b7e); box-shadow: 0 0 28px rgba(255,225,185,0.35); margin-bottom: 8px; }
+  .p-body { width: 148px; height: 168px; border-radius: 68px 68px 0 0; background: linear-gradient(180deg, #4b5563, #1f2937); border-top: 2px solid rgba(255,255,255,0.20); }
+  .glass-pills {
+    position: absolute; left: 14px; top: 156px; z-index: 15;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .pill {
+    padding: 7px 11px; border-radius: 10px;
+    background: rgba(255,255,255,0.12); backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.26);
+    border-left: 3px solid var(--accent);
+    color: #fff; font-size: 11px; font-weight: 800;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    animation: pillIn 2.8s ease infinite;
+  }
+  .pill:nth-child(2) { animation-delay: 0.35s; }
+  .pill:nth-child(3) { animation-delay: 0.70s; }
+  @keyframes pillIn {
+    0%, 10% { opacity: 0; transform: translateX(-14px); }
+    20%, 82% { opacity: 1; transform: translateX(0); }
+    95%, 100% { opacity: 0; transform: translateX(-8px); }
+  }
+  .anchor-box {
+    position: absolute; right: 14px; top: 142px; width: 64px; height: 42px;
+    border-radius: 6px; border: 1px solid rgba(96,165,250,0.45);
+    background: linear-gradient(135deg, rgba(30,64,175,0.35), rgba(15,23,42,0.7));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 8px; color: rgba(191,219,254,0.85);
+  }
+  .pip-rect {
+    position: absolute; left: 14px; bottom: 162px; width: 84px; height: 112px;
+    border-radius: 12px; overflow: hidden; z-index: 15;
+    border: 2px solid var(--accent);
+    background: radial-gradient(circle at 50% 35%, #e7c2aa, #4b5563 72%, #111827);
+    box-shadow: 0 10px 26px rgba(0,0,0,0.55);
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  }
+  .pip-rect .h2 { width: 34px; height: 42px; border-radius: 50%; background: #f3d2bc; margin-bottom: 4px; }
+  .pip-rect .b2 { width: 62px; height: 42px; border-radius: 26px 26px 0 0; background: #334155; }
+  .rank-card {
+    position: absolute; right: 14px; top: 118px; width: 166px; z-index: 10;
+    background: rgba(10,18,38,0.86); border: 1px solid rgba(var(--accent-rgb), 0.35);
+    border-radius: 12px; padding: 12px;
+  }
+  .rank-row { display: flex; justify-content: space-between; font-size: 10px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.08); color: #fff; }
+  .rank-row b { color: var(--accent); }
+  .rank-row:last-child { border-bottom: none; }
+
+  .play-bar { display: flex; align-items: center; gap: 12px; margin-top: 10px; font-size: 12px; color: var(--muted); }
+  .play-bar button { padding: 5px 12px; border-radius: 7px; border: none; background: var(--accent); color: #091124; font-weight: 800; cursor: pointer; }
+  body.theme-jack .play-bar button { color: #fff; }
+</style>
+</head>
+<body class="theme-laochen">
+
+<div class="topbar">
+  <div class="brand">待拍板预览｜<span>第 3 / 4 / 5 项</span> 效果对比</div>
+  <div class="ctrl">
+    <button class="btn active" id="tLaochen">老陈 · 深钴蓝</button>
+    <button class="btn" id="tJack">Jack · 纯正白紫</button>
+  </div>
+</div>
+
+<div class="wrap">
+  <!-- 第 3 项：进度条 -->
+  <div class="sec-head">
+    <span class="tag">第 3 项</span>
+    <h2>进度条槽位改版前后对比（`tpl_progress_bar.html`）</h2>
+    <p>特意放了一个只有 8 秒的短章节「建议」，直观对比旧版硬均分 vs 新版 <code>min-width</code> + 三级状态胶囊 + 切章扫光。</p>
+  </div>
+  <div class="card">
+    <div class="pb-row">
+      <div class="pb-lbl"><strong>旧版（现行）</strong><span>短章节容易挤，状态区分弱，切章无反馈</span></div>
+      <div class="pb-old">
+        <div class="pb-old-fill" id="pbOldFill"></div>
+        <div class="pb-old-labels" id="pbOldLabels"></div>
+      </div>
+    </div>
+    <div class="pb-row">
+      <div class="pb-lbl"><strong>新版（推荐）</strong><span>短章节有保底宽度 · 当前章发光边框+底线 · 切章瞬时扫光</span></div>
+      <div class="pb-new" id="pbNew"></div>
+    </div>
+    <div class="play-bar">
+      <button id="pbToggle">暂停</button>
+      <button id="pbReset">从头播放</button>
+      <span id="pbTime">0.0s / 100.0s</span>
+    </div>
+  </div>
+
+  <!-- 第 4 项：全屏大屏化 -->
+  <div class="sec-head">
+    <span class="tag">第 4 项</span>
+    <h2>9:16 竖屏「全屏大屏化组件（含字幕下方区域）」对比</h2>
+    <p>左：现有把图表关在 410–1300px 小框里，上下黑边割裂。右：背景网格、延伸线与 2.5D 倾斜大屏铺满 <code>1080×1920</code>，主体文字仍避开顶栏和字幕，<strong>顶栏和字幕永远在最顶层</strong>。</p>
+  </div>
+  <div class="card">
+    <div class="phones">
+      <div class="phone-wrap">
+        <div class="phone-cap">旧版：收在中间小框里</div>
+        <div class="phone">
+          <div class="p-header"><b>390块缴职工社保</b><small>真合规，还是隐形大坑？</small></div>
+          <div class="stage-box-old">
+            <div class="chart-title">实际缴费 vs 挂证报价</div>
+            <div class="bars" style="margin-bottom:0; padding-bottom:14px;">
+              <div class="bar-col"><div class="bar-val">1850</div><div class="bar" style="height:105px;"></div></div>
+              <div class="bar-col"><div class="bar-val">1420</div><div class="bar" style="height:82px;"></div></div>
+              <div class="bar-col"><div class="bar-val">390</div><div class="bar hot" style="height:28px;"></div></div>
+            </div>
+          </div>
+          <div class="p-sub">看着只差 <em>390块</em></div>
+        </div>
+      </div>
+
+      <div class="phone-wrap">
+        <div class="phone-cap"><span>新版</span>：全屏大屏 + 聚光框 + 出处小字</div>
+        <div class="phone">
+          <div class="stage-full-new">
+            <div class="p-grid"></div>
+            <div class="chart-title" style="position:relative;z-index:2;font-size:15px;">真实合规成本 vs 挂证低价</div>
+            <div class="chart-sub" style="position:relative;z-index:2;">单位：元/月 · 含单位+个人社保最低基数</div>
+            <div class="bars">
+              <div class="spotlight"><span class="spotlight-tag">异常低价区</span></div>
+              <div class="bar-col"><div class="bar-val">1850</div><div class="bar dim" style="height:130px;"></div><div class="bar-lbl">深圳</div></div>
+              <div class="bar-col"><div class="bar-val">1620</div><div class="bar dim" style="height:112px;"></div><div class="bar-lbl">杭州</div></div>
+              <div class="bar-col"><div class="bar-val">780</div><div class="bar" style="height:56px;"></div><div class="bar-lbl">补贴后</div></div>
+              <div class="bar-col"><div class="bar-val">390</div><div class="bar hot" style="height:30px;"></div><div class="bar-lbl">挂证</div></div>
+            </div>
+            <div class="src-note">来源：各地人社局 2026 公开最低缴费基数测算</div>
+          </div>
+          <div class="p-header"><b>390块缴职工社保</b><small>真合规，还是隐形大坑？</small></div>
+          <div class="p-sub">看着只差 <em>390块</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 第 5 项：底图标准 + 两个高回报新组件 -->
+  <div class="sec-head">
+    <span class="tag">第 5 项</span>
+    <h2>底图新标准 + 参考视频两大高回报组件预览</h2>
+    <p>左：「人亮景暗 + 侧边轻品牌锚点 + 不切小窗直接贴毛玻璃词条卡」。右：「圆角细描边竖框 PiP + 右侧数据排行卡」。</p>
+  </div>
+  <div class="card">
+    <div class="phones">
+      <div class="phone-wrap">
+        <div class="phone-cap"><span>形态 A</span>：人亮景暗 + 侧边毛玻璃词条</div>
+        <div class="phone">
+          <div class="person-scene">
+            <div class="anchor-box">品牌光屏</div>
+            <div class="person-silhouette"><div class="p-head"></div><div class="p-body"></div></div>
+          </div>
+          <div class="glass-pills">
+            <div class="pill">① 居民收入/GDP</div>
+            <div class="pill">② 基尼指数</div>
+            <div class="pill">③ %中产阶级</div>
+          </div>
+          <div class="p-header"><b>为什么体感这么冷？</b><small>三个真正被忽略的指标</small></div>
+          <div class="p-sub">从来没当过 <em>主角词</em></div>
+        </div>
+      </div>
+
+      <div class="phone-wrap">
+        <div class="phone-cap"><span>形态 B</span>：圆角细描边竖框 PiP + 榜单卡</div>
+        <div class="phone">
+          <div class="p-grid"></div>
+          <div class="stage-full-new" style="transform:none;padding-top:102px;">
+            <div class="rank-card">
+              <div style="font-size:11px;font-weight:900;color:#fff;margin-bottom:8px;">新兴产业增速排行</div>
+              <div class="rank-row"><span>1. 3D 打印</span><b>▲54.0%</b></div>
+              <div class="rank-row"><span>2. 锂电池</span><b>▲40.8%</b></div>
+              <div class="rank-row"><span>3. 工业机器人</span><b>▲33.2%</b></div>
+              <div class="rank-row"><span>4. 集成电路</span><b>▲24.5%</b></div>
+            </div>
+            <div class="src-note">来源：国家统计局一季度公报</div>
+          </div>
+          <div class="pip-rect"><div class="h2"></div><div class="b2"></div></div>
+          <div class="p-header"><b>换一个引擎看增长</b><small>旧产业降温 vs 新产业领跑</small></div>
+          <div class="p-sub">真正发力的是 <em>这四条</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  document.getElementById("tLaochen").addEventListener("click", () => {
+    document.body.classList.remove("theme-jack");
+    document.getElementById("tLaochen").classList.add("active");
+    document.getElementById("tJack").classList.remove("active");
+  });
+  document.getElementById("tJack").addEventListener("click", () => {
+    document.body.classList.add("theme-jack");
+    document.getElementById("tJack").classList.add("active");
+    document.getElementById("tLaochen").classList.remove("active");
+  });
+
+  const chapters = [
+    { label: "套路", start: 0, end: 28 },
+    { label: "漏洞", start: 28, end: 58 },
+    { label: "后果", start: 58, end: 80 },
+    { label: "老板", start: 80, end: 92 },
+    { label: "建议", start: 92, end: 100 }
+  ];
+  const total = 100;
+  const oldLabels = document.getElementById("pbOldLabels");
+  const pbNew = document.getElementById("pbNew");
+
+  const oldEls = chapters.map(ch => {
+    const d = document.createElement("div");
+    d.className = "pb-old-item";
+    d.style.flex = String(ch.end - ch.start);
+    d.textContent = ch.label;
+    oldLabels.appendChild(d);
+    return d;
+  });
+
+  const newEls = chapters.map(ch => {
+    const d = document.createElement("div");
+    d.className = "pb-seg";
+    d.style.flex = String(ch.end - ch.start);
+    d.innerHTML = `<div class="pb-seg-fill"></div><div class="pb-seg-bar"></div><span class="pb-seg-txt">${ch.label}</span>`;
+    pbNew.appendChild(d);
+    return { el: d, fill: d.querySelector(".pb-seg-fill") };
+  });
+
+  let cur = 0, playing = true, lastIdx = -1, lastTs = performance.now();
+  const pbOldFill = document.getElementById("pbOldFill");
+  const pbTime = document.getElementById("pbTime");
+
+  document.getElementById("pbToggle").addEventListener("click", (e) => {
+    playing = !playing;
+    e.target.textContent = playing ? "暂停" : "播放";
+    lastTs = performance.now();
+  });
+  document.getElementById("pbReset").addEventListener("click", () => { cur = 0; lastIdx = -1; });
+
+  function tick(now) {
+    const dt = (now - lastTs) / 1000;
+    lastTs = now;
+    if (playing) {
+      cur += dt * 7.5; // 加速演示切章效果
+      if (cur > total) { cur = 0; lastIdx = -1; }
+    }
+    pbOldFill.style.width = (cur / total * 100).toFixed(2) + "%";
+    pbTime.textContent = `${cur.toFixed(1)}s / ${total.toFixed(1)}s`;
+
+    let activeIdx = chapters.findIndex(c => cur >= c.start && cur < c.end);
+    if (activeIdx === -1) activeIdx = chapters.length - 1;
+
+    chapters.forEach((ch, i) => {
+      oldEls[i].classList.toggle("active", i === activeIdx);
+      oldEls[i].classList.toggle("done", i < activeIdx);
+
+      const n = newEls[i];
+      n.el.classList.toggle("active", i === activeIdx);
+      n.el.classList.toggle("done", i < activeIdx);
+      if (i === activeIdx) {
+        const pct = Math.min(100, Math.max(0, (cur - ch.start) / (ch.end - ch.start) * 100));
+        n.fill.style.width = pct.toFixed(1) + "%";
+        if (lastIdx !== activeIdx) {
+          n.el.classList.remove("flash");
+          void n.el.offsetWidth;
+          n.el.classList.add("flash");
+        }
+      } else if (i > activeIdx) {
+        n.fill.style.width = "0%";
+      }
+    });
+    lastIdx = activeIdx;
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

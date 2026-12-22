@@ -556,7 +556,7 @@ def main():
         modes = [s.get("mode", "flash_relay") for s in subtitles]
         top_m, top_cnt = Counter(modes).most_common(1)[0]
         if top_cnt / len(modes) > 0.60:
-            print(f"⚠️  字幕样式单一警告：{top_m} 占 {top_cnt}/{len(modes)} 条（>60%），建议与 staggered（左一句右一句）/ flash_relay / kinetic_pop 等混排！")
+            print(f"⚠️  字幕样式单一警告：{top_m} 占 {top_cnt}/{len(modes)} 条（>60%），建议与 char_blur_focus / word_snap_scale / char_wave_color_shift / char_slam_drop 等混排！")
         run_len = 1
         for idx_m in range(1, len(modes)):
             run_len = run_len + 1 if modes[idx_m] == modes[idx_m - 1] else 1

@@ -251,6 +251,55 @@
   const MODES = {};
   function registerMode(name, fn) { MODES[name] = fn; }
 
+  // 公共辅助：把一段文本按 highlight/danger 切分并逐字渲染到回调（兼容多行、kwAnim、lightRanges）
+  function renderCharLine(ctx, ln, baseAt, opts, perCharFn) {
+    const { base, kw } = safeSizes(ln.text, !!(ln.highlight || ln.danger), ctx.tk);
+    const el = document.createElement("div");
+    el.className = "se-line";
+    el.style.textAlign = opts.align || "center";
+    el.style.fontSize = base + "px";
+    el.style.color = ctx.light ? ctx.tk.lightColor : ctx.tk.color;
+    el.style.textShadow = ctx.light ? ctx.tk.lightShadow : ctx.tk.shadow;
+    if (ctx.tk.stroke && !ctx.light) el.style.webkitTextStroke = ctx.tk.stroke;
+    const hlRaw = ln.highlight || ln.danger;
+    const hls = (Array.isArray(hlRaw) ? hlRaw : [hlRaw]).filter((h) => h && ln.text.includes(h));
+    const marks = hls.map((h) => ({ h, i: ln.text.indexOf(h) })).sort((a, b) => a.i - b.i);
+    const accKey = ln.accent || (ln.danger && !ln.highlight ? "danger" : "accent");
+    const kwAnim = ln.kwAnim || ctx.tk.defaultKwAnim;
+    const len = Math.max(1, ln.text.length);
+    const step = Number(ln.charStep || opts.charStep || Math.min(0.065, Math.max(0.036, 0.55 / len)));
+
+    const appendChars = (parent, str, offset, isKw) => {
+      [...str].forEach((ch, ci) => {
+        const idx = offset + ci;
+        const chAt = (Array.isArray(ln.charTimes) && ln.charTimes[idx] !== undefined)
+          ? Number(ln.charTimes[idx])
+          : baseAt + idx * step;
+        parent.appendChild(perCharFn({ ch, idx, chAt, isKw, step, len, accKey }));
+      });
+    };
+
+    let cur = 0;
+    for (const { h, i } of marks) {
+      if (i < cur) continue;
+      if (i > cur) appendChars(el, ln.text.slice(cur, i), cur, false);
+      const kwSpan = document.createElement("span");
+      kwSpan.className = "se-kw";
+      kwSpan.style.color = resolveAccent(accKey, ctx.light, ctx.tk);
+      kwSpan.style.fontSize = kw + "px";
+      appendChars(kwSpan, h, i, true);
+      const kwAt = (Array.isArray(ln.charTimes) && ln.charTimes[i] !== undefined)
+        ? Number(ln.charTimes[i])
+        : baseAt + i * step;
+      const fn = KW_ANIMS[kwAnim];
+      if (fn && opts.t >= kwAt) fn(kwSpan, clamp01((opts.t - kwAt) / 0.35), { ...ctx, accentKey: accKey });
+      el.appendChild(kwSpan);
+      cur = i + h.length;
+    }
+    if (cur < ln.text.length) appendChars(el, ln.text.slice(cur), cur, false);
+    return { el, len, step };
+  }
+
   registerMode("flash_relay", (ctx, cue, t, layer) => {
     layer.style.gap = "14px";
     layer.style.alignItems = "center";
@@ -260,29 +309,6 @@
       const { base, kw } = safeSizes(ln.text, !!(ln.highlight || ln.danger), ctx.tk);
       layer.appendChild(makeLine(ctx, ln, { size: base, kw, align: "center",
         anim: ln.anim || cue.anim || "pop", lt: t - at, kwDur: 0.28 }));
-    });
-  });
-  registerMode("kinetic_pop", (ctx, cue, t, layer) => {
-    layer.style.gap = "14px";
-    layer.style.alignItems = "center";
-    (cue.lines || []).forEach((ln, idx) => {
-      const at = ln.at ?? cue.start + idx * 0.4;
-      if (t < at) return;
-      const k = ln.text.length > 7 ? Math.min(86, ctx.tk.sizeKinetic) : ctx.tk.sizeKinetic;
-      layer.appendChild(makeLine(ctx, ln, { size: k, kw: Math.min(118, k + 10), align: "center",
-        anim: ln.anim || cue.anim || "slam", accent: ln.accent || "accent", lt: t - at, kwDur: 0.25 }));
-    });
-  });
-  registerMode("stack_clear", (ctx, cue, t, layer) => {
-    layer.style.gap = "14px";
-    layer.style.alignItems = "flex-start";
-    cue.lines.forEach((ln, idx) => {
-      const at = ln.at ?? cue.start + idx * 0.45;
-      if (t < at) return;
-      const { base, kw } = safeSizes(ln.text, !!(ln.highlight || ln.danger), ctx.tk);
-      const el = makeLine(ctx, ln, { size: base, kw, anim: ln.anim || cue.anim || "pop", lt: t - at });
-      el.style.paddingLeft = ["12px", "42px", "72px"][Math.min(idx, 2)];
-      layer.appendChild(el);
     });
   });
   registerMode("staggered", (ctx, cue, t, layer) => {
@@ -295,18 +321,6 @@
         anim: ln.anim || cue.anim || (idx === 1 ? "slam" : "pop"), lt: t - at, kwDur: 0.32 });
       el.style.maxWidth = "84%";
       el.style.alignSelf = idx === 0 ? "flex-start" : "flex-end";
-      layer.appendChild(el);
-    });
-  });
-  registerMode("clean_anchor", (ctx, cue, t, layer) => {
-    layer.style.gap = "12px";
-    layer.style.alignItems = "center";
-    (cue.lines || []).forEach((ln, idx) => {
-      const at = ln.at ?? cue.start + idx * 0.4;
-      if (t < at) return;
-      const el = makeLine(ctx, ln, { size: ctx.tk.sizeClean, kw: ctx.tk.sizeBase, align: "center",
-        anim: ln.anim || cue.anim || "blur_in", lt: t - at, kwDur: 0.28 });
-      el.style.fontWeight = "700";
       layer.appendChild(el);
     });
   });
@@ -338,53 +352,202 @@
       }
     }
   });
-  // 逐字快切打字机（固定字槽预排版对齐 + 关键词包进 se-kw 支持 kwAnim + 外层支持 anim）
-  registerMode("type_reveal", (ctx, cue, t, layer) => {
+  // 新增 1：逐字景深对焦（char_blur_focus · 默认推荐）
+  registerMode("char_blur_focus", (ctx, cue, t, layer) => {
     layer.style.gap = "14px";
     layer.style.alignItems = "center";
-    (cue.lines || []).forEach((ln, idx) => {
-      const at = ln.at ?? cue.start + idx * 0.45;
-      if (t < at) return;
-      const lt = Math.max(0, t - at);
-      const dur = Math.max(0.25, Math.min(0.75, ln.text.length * 0.045));
-      const chars = Math.min(ln.text.length, Math.max(1, Math.ceil((lt / dur) * ln.text.length)));
-      const { base, kw } = safeSizes(ln.text, !!(ln.highlight || ln.danger), ctx.tk);
-      const el = document.createElement("div");
-      el.className = "se-line";
-      el.style.textAlign = "center";
-      el.style.fontSize = base + "px";
-      el.style.color = ctx.light ? ctx.tk.lightColor : ctx.tk.color;
-      el.style.textShadow = ctx.light ? ctx.tk.lightShadow : ctx.tk.shadow;
-      if (ctx.tk.stroke && !ctx.light) el.style.webkitTextStroke = ctx.tk.stroke;
-      const hlRaw = ln.highlight || ln.danger;
-      const hls = (Array.isArray(hlRaw) ? hlRaw : [hlRaw]).filter((h) => h && ln.text.includes(h));
-      const marks = hls.map((h) => ({ h, i: ln.text.indexOf(h) })).sort((a, b) => a.i - b.i);
-      const accKey = ln.accent || (ln.danger && !ln.highlight ? "danger" : "accent");
-      const kwAnim = ln.kwAnim || ctx.tk.defaultKwAnim;
-      const appendChars = (parent, str, offset) => {
-        [...str].forEach((ch, ci) => {
-          const sp = document.createElement("span");
-          sp.textContent = ch;
-          sp.style.opacity = (offset + ci) < chars ? "1" : "0";
-          parent.appendChild(sp);
-        });
+    (cue.lines || []).forEach((ln, lineIdx) => {
+      const baseAt = ln.at ?? cue.start + lineIdx * 0.45;
+      if (t < baseAt) return;
+      const { el } = renderCharLine(ctx, ln, baseAt, { t, align: ln.align || "center" }, ({ ch, chAt }) => {
+        const sp = document.createElement("span");
+        sp.style.display = "inline-block";
+        sp.style.willChange = "transform,opacity,filter";
+        const lt = t - chAt;
+        if (lt < 0) sp.style.opacity = "0";
+        else {
+          const p = Ease.outCubic(lt / 0.24);
+          sp.style.opacity = p.toFixed(3);
+          sp.style.filter = `blur(${((1 - p) * 9).toFixed(1)}px)`;
+          sp.style.transform = `scale(${(1.16 - 0.16 * p).toFixed(3)})`;
+        }
+        sp.textContent = ch;
+        return sp;
+      });
+      layer.appendChild(el);
+    });
+  });
+  // 新增 2：逐字重落砸屏（char_slam_drop）
+  registerMode("char_slam_drop", (ctx, cue, t, layer) => {
+    layer.style.gap = "14px";
+    layer.style.alignItems = "center";
+    (cue.lines || []).forEach((ln, lineIdx) => {
+      const baseAt = ln.at ?? cue.start + lineIdx * 0.45;
+      if (t < baseAt) return;
+      const { el } = renderCharLine(ctx, ln, baseAt, { t, align: ln.align || "center" }, ({ ch, chAt }) => {
+        const sp = document.createElement("span");
+        sp.style.display = "inline-block";
+        sp.style.willChange = "transform,opacity";
+        const lt = t - chAt;
+        if (lt < 0) sp.style.opacity = "0";
+        else {
+          const p = Ease.outCubic(lt / 0.14);
+          sp.style.opacity = String(clamp01(lt / 0.04));
+          sp.style.transform = `scale(${(1.65 - 0.65 * p).toFixed(3)})`;
+        }
+        sp.textContent = ch;
+        return sp;
+      });
+      layer.appendChild(el);
+    });
+  });
+  // 新增 3：逐字打字机 + 闪烁光标（char_type_cursor）
+  registerMode("char_type_cursor", (ctx, cue, t, layer) => {
+    layer.style.gap = "14px";
+    layer.style.alignItems = "center";
+    (cue.lines || []).forEach((ln, lineIdx) => {
+      const baseAt = ln.at ?? cue.start + lineIdx * 0.45;
+      if (t < baseAt) return;
+      let lastShown = -1;
+      const { el, len, step } = renderCharLine(ctx, ln, baseAt, { t, align: ln.align || "center" }, ({ ch, idx, chAt }) => {
+        const sp = document.createElement("span");
+        sp.textContent = ch;
+        if (t >= chAt) {
+          sp.style.opacity = "1";
+          lastShown = idx;
+        } else {
+          sp.style.display = "none";
+        }
+        return sp;
+      });
+      const cur = document.createElement("span");
+      const col = resolveAccent(ln.accent || "accent", ctx.light, ctx.tk);
+      const done = lastShown >= len - 1;
+      const blinkOn = !done || Math.floor((t - (baseAt + len * step)) * 2.6) % 2 === 0;
+      cur.style.cssText = `display:inline-block;width:6px;height:0.92em;background:${col};margin-left:5px;vertical-align:-0.08em;border-radius:2px;opacity:${blinkOn ? "1" : "0.15"};`;
+      el.appendChild(cur);
+      layer.appendChild(el);
+    });
+  });
+  // 新增 4：逐字读音高光扫过（char_wave_color_shift）
+  registerMode("char_wave_color_shift", (ctx, cue, t, layer) => {
+    layer.style.gap = "14px";
+    layer.style.alignItems = "center";
+    (cue.lines || []).forEach((ln, lineIdx) => {
+      const baseAt = ln.at ?? cue.start + lineIdx * 0.45;
+      if (t < baseAt) return;
+      const hiCol = resolveAccent(ln.accent || "accent", ctx.light, ctx.tk);
+      const { el } = renderCharLine(ctx, ln, baseAt, { t, align: ln.align || "center" }, ({ ch, chAt, isKw }) => {
+        const sp = document.createElement("span");
+        sp.style.display = "inline-block";
+        sp.style.willChange = "transform,opacity";
+        const lt = t - chAt;
+        if (lt < 0) sp.style.opacity = "0";
+        else {
+          const flash = lt < 0.22 ? 1 - lt / 0.22 : 0;
+          sp.style.opacity = String(clamp01(lt / 0.06));
+          sp.style.transform = `translateY(${(-flash * 8).toFixed(1)}px) scale(${(1 + flash * 0.14).toFixed(3)})`;
+          if (flash > 0.25 && !isKw) sp.style.color = hiCol;
+        }
+        sp.textContent = ch;
+        return sp;
+      });
+      layer.appendChild(el);
+    });
+  });
+  // 新增 5：语义逐词快弹（word_snap_scale · 奶盐爆款风）
+  registerMode("word_snap_scale", (ctx, cue, t, layer) => {
+    layer.style.gap = "14px";
+    layer.style.alignItems = "center";
+    const buildWords = (str, hlRaw) => {
+      const hls = (Array.isArray(hlRaw) ? hlRaw : [hlRaw]).filter((h) => h && str.includes(h));
+      const marks = hls.map((h) => ({ h, i: str.indexOf(h) })).sort((a, b) => a.i - b.i);
+      const chunk = (sub, off) => {
+        const res = [];
+        let i = 0;
+        while (i < sub.length) {
+          const ch = sub[i];
+          if (/[，。？！、；：,.!?;:]/.test(ch)) {
+            if (res.length) res[res.length - 1].text += ch;
+            else res.push({ text: ch, start: off + i, isKw: false });
+            i += 1; continue;
+          }
+          const take = Math.min(sub.length - i, sub.length - i === 3 ? 3 : 2);
+          res.push({ text: sub.slice(i, i + take), start: off + i, isKw: false });
+          i += take;
+        }
+        return res;
       };
+      const out = [];
       let cur = 0;
       for (const { h, i } of marks) {
         if (i < cur) continue;
-        if (i > cur) appendChars(el, ln.text.slice(cur, i), cur);
-        const kwSpan = document.createElement("span");
-        kwSpan.className = "se-kw";
-        kwSpan.style.color = resolveAccent(accKey, ctx.light, ctx.tk);
-        kwSpan.style.fontSize = kw + "px";
-        appendChars(kwSpan, h, i);
-        const fn = KW_ANIMS[kwAnim];
-        if (fn && chars > i) fn(kwSpan, clamp01((lt - (i / ln.text.length) * dur) / 0.3), { ...ctx, accentKey: accKey });
-        el.appendChild(kwSpan);
+        if (i > cur) out.push(...chunk(str.slice(cur, i), cur));
+        out.push({ text: h, start: i, isKw: true });
         cur = i + h.length;
       }
-      if (cur < ln.text.length) appendChars(el, ln.text.slice(cur), cur);
-      if (ln.anim || cue.anim) (ANIMS[ln.anim || cue.anim] || ANIMS.pop)(el, lt);
+      if (cur < str.length) out.push(...chunk(str.slice(cur), cur));
+      return out;
+    };
+    if (Array.isArray(cue.words) && cue.words.length) {
+      const row = document.createElement("div");
+      row.style.cssText = "display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:8px 12px;";
+      cue.words.forEach((w, i) => {
+        const at = w.at ?? cue.start + i * 0.20;
+        if (t < at) return;
+        const lt = t - at;
+        const isHi = Boolean(w.accent);
+        const p = isHi ? Ease.outCubic(lt / 0.14) : Ease.outQuart(lt / 0.18);
+        const s = isHi ? (1.42 - 0.42 * p) : (0.86 + 0.14 * p);
+        const sp = document.createElement("span");
+        sp.className = "se-line";
+        sp.textContent = w.text;
+        sp.style.fontSize = (isHi ? ctx.tk.sizeKw : ctx.tk.sizeBase) + "px";
+        sp.style.color = isHi ? resolveAccent(w.accent, ctx.light, ctx.tk) : (ctx.light ? ctx.tk.lightColor : ctx.tk.color);
+        sp.style.textShadow = ctx.light ? ctx.tk.lightShadow : ctx.tk.shadow;
+        if (ctx.tk.stroke && !ctx.light) sp.style.webkitTextStroke = ctx.tk.stroke;
+        sp.style.opacity = String(clamp01(lt / 0.05));
+        sp.style.transform = `scale(${s.toFixed(3)})`;
+        row.appendChild(sp);
+      });
+      layer.appendChild(row);
+      return;
+    }
+    (cue.lines || []).forEach((ln, lineIdx) => {
+      const baseAt = ln.at ?? cue.start + lineIdx * 0.45;
+      if (t < baseAt) return;
+      const { base, kw } = safeSizes(ln.text, !!(ln.highlight || ln.danger), ctx.tk);
+      const el = document.createElement("div");
+      el.className = "se-line";
+      el.style.cssText = `display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 4px;font-size:${base}px;`;
+      el.style.color = ctx.light ? ctx.tk.lightColor : ctx.tk.color;
+      el.style.textShadow = ctx.light ? ctx.tk.lightShadow : ctx.tk.shadow;
+      if (ctx.tk.stroke && !ctx.light) el.style.webkitTextStroke = ctx.tk.stroke;
+      const accKey = ln.accent || (ln.danger && !ln.highlight ? "danger" : "accent");
+      const step = Number(ln.charStep || Math.min(0.065, Math.max(0.036, 0.55 / Math.max(1, ln.text.length))));
+      buildWords(ln.text, ln.highlight || ln.danger).forEach((w) => {
+        const at = (Array.isArray(ln.charTimes) && ln.charTimes[w.start] !== undefined)
+          ? Number(ln.charTimes[w.start])
+          : baseAt + w.start * step;
+        const lt = t - at;
+        const sp = document.createElement("span");
+        sp.className = w.isKw ? "se-kw" : "";
+        sp.style.display = "inline-block";
+        sp.style.willChange = "transform,opacity";
+        sp.textContent = w.text;
+        if (w.isKw) {
+          sp.style.color = resolveAccent(accKey, ctx.light, ctx.tk);
+          sp.style.fontSize = kw + "px";
+        }
+        if (lt < 0) sp.style.opacity = "0";
+        else {
+          const p = w.isKw ? Ease.outCubic(lt / 0.14) : Ease.outQuart(lt / 0.18);
+          const s = w.isKw ? (1.42 - 0.42 * p) : (0.86 + 0.14 * p);
+          sp.style.opacity = String(clamp01(lt / 0.05));
+          sp.style.transform = `scale(${s.toFixed(3)})`;
+        }
+        el.appendChild(sp);
+      });
       layer.appendChild(el);
     });
   });
@@ -550,7 +713,7 @@
       zone.innerHTML = "";
       const cue = list.find((c) => t >= c.start && t < c.end);
       if (!cue) return;
-      const fn = MODES[cue.mode || "flash_relay"] || MODES.flash_relay;
+      const fn = MODES[cue.mode || "char_blur_focus"] || MODES.char_blur_focus;
       const layer = document.createElement("div");
       layer.className = "se-layer";
       const remain = cue.end - t;

@@ -557,17 +557,6 @@
       "supportsCueFrames": true
     },
     {
-      "code": "A148",
-      "id": "A148-VGTopEyebrowHeadline",
-      "sourceLib": "VG-Pro",
-      "name": "上方挂件：眉标+主标题条（410-535px）",
-      "layerType": "pure_overlay",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "07-Stage-TopBottom-Cue",
-      "supportsCueFrames": true
-    },
-    {
       "code": "A149",
       "id": "A149-VGImpactHeadline",
       "sourceLib": "VG-Pro",
@@ -587,39 +576,6 @@
       "defaultTransparent": false,
       "supportsTransparent": true,
       "category": "06-B-Broll-And-Single",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A152",
-      "id": "A152-VGTopQuestionBanner",
-      "sourceLib": "VG-Pro",
-      "name": "上方挂件：痛点提问横幅（410-535px）",
-      "layerType": "pure_overlay",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "07-Stage-TopBottom-Cue",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A153",
-      "id": "A153-VGBottomCalloutBar",
-      "sourceLib": "VG-Pro",
-      "name": "下方挂件：标签+结论金句条（1155-1285px）",
-      "layerType": "pure_overlay",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "07-Stage-TopBottom-Cue",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A154",
-      "id": "A154-VGBottomMetricPill",
-      "sourceLib": "VG-Pro",
-      "name": "下方挂件：核心数字重锤条（1155-1285px）",
-      "layerType": "pure_overlay",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "07-Stage-TopBottom-Cue",
       "supportsCueFrames": true
     },
     {
