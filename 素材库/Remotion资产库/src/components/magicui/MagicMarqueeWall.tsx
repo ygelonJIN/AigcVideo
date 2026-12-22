@@ -132,7 +132,7 @@ export const MagicMarqueeWall: React.FC<MagicMarqueeWallProps> = ({
         >
           {eyebrow}
         </div>
-        <div style={{ fontSize: 54, fontWeight: 900, color: "#FFFFFF" }}>
+        <div style={{ fontSize: 54, fontWeight: 900, color: t.isDark ? "#FFFFFF" : t.ink }}>
           {heading}
         </div>
       </div>

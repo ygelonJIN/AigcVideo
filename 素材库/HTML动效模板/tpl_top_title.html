@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<title>tpl_top_title - 全局常驻两行顶栏（绑定 style_H / fast_jack Token）</title>
+<title>tpl_top_title - 全局常驻顶栏（支持 default / v4 / v4j 定稿版，绑定 style_H / fast_jack Token）</title>
 <link id="tokenLink" rel="stylesheet" href="./style_H/tokens.css" />
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -27,7 +27,8 @@
   }
   .line1 { font-size: var(--top-l1-size, 82px); color: var(--top-l1-color); }
   .line2 { font-size: var(--top-l2-size, 86px); color: var(--top-l2-color); }
-  /* V4 极简无框加粗立体刊头（y:76px 留足下方进度条空间） */
+
+  /* V4 旧版无框加粗立体刊头（保留向后兼容） */
   .v4-wrap {
     position: absolute; left: 40px; right: 40px; top: 76px;
     display: none; flex-direction: column; align-items: center; text-align: center;
@@ -54,7 +55,6 @@
     text-shadow: 0 4px 14px rgba(0, 0, 0, 0.82);
   }
   .v4-sub .warn { color: var(--h-coral, #FF6B35); font-weight: 900; }
-  /* Jack 皮肤 V4 适配 */
   .v4-wrap.is-jack .v4-tag {
     color: #4338ca; -webkit-text-stroke: 2.5px rgba(255, 255, 255, 0.92);
     text-shadow: 0 2px 8px rgba(255, 255, 255, 0.95);
@@ -68,6 +68,57 @@
     color: #1f2937; -webkit-text-stroke: 3.5px rgba(255, 255, 255, 0.92);
     text-shadow: 0 2px 10px rgba(255, 255, 255, 0.9);
   }
+
+  /* V4-J 定稿顶栏：顶深底柔遮光罩（含 06-3 全宽 22 根天际线静态底纹，无底横线） */
+  .v4j-banner {
+    position: absolute; top: 0; left: 0; right: 0; height: 292px;
+    padding: 142px 56px 0; overflow: hidden;
+    background:
+      linear-gradient(180deg,
+        rgba(4, 9, 22, 0.96) 0%,
+        rgba(9, 19, 42, 0.88) 56%,
+        rgba(16, 33, 68, 0.82) 100%);
+    display: none; flex-direction: column; align-items: center; text-align: center;
+    font-family: var(--sub-font, var(--top-font));
+  }
+  .v4j-eq {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 220px;
+    padding: 0 10px; gap: 8px;
+    display: flex; align-items: flex-end; justify-content: space-between;
+    pointer-events: none; z-index: 1;
+  }
+  .v4j-eq i {
+    display: block; flex: 1; border-radius: 6px 6px 0 0;
+    background: linear-gradient(180deg, rgba(255,225,105,0.46) 0%, rgba(255,225,105,0.14) 56%, rgba(255,225,105,0.02) 100%);
+  }
+  .v4j-banner.is-jack .v4j-eq i {
+    background: linear-gradient(180deg, rgba(91,61,245,0.30) 0%, rgba(124,92,255,0.11) 56%, rgba(91,61,245,0.02) 100%);
+  }
+  .v4j-title, .v4j-sub { position: relative; z-index: 4; }
+  .v4j-title {
+    font-size: 76px; font-weight: 900; line-height: 1.03; color: #FFFFFF; letter-spacing: 0.02em;
+    text-shadow: 0 3px 16px rgba(4, 10, 26, 0.55), 0 1px 3px rgba(4, 10, 26, 0.50);
+  }
+  .v4j-title .hl { color: var(--h-yellow, #FFE169); }
+  .v4j-sub {
+    margin-top: 12px; font-size: 31px; font-weight: 500; line-height: 1.12;
+    color: rgba(255, 253, 247, 0.90); letter-spacing: 0.04em;
+    text-shadow: 0 2px 10px rgba(4, 10, 26, 0.45);
+  }
+  .v4j-sub .warn { color: var(--h-coral, #FF6B35); font-weight: 700; }
+
+  /* Jack 纯正白紫 V4-J（零黄色，无底横线，无白色外光） */
+  .v4j-banner.is-jack {
+    background:
+      linear-gradient(180deg,
+        rgba(255, 255, 255, 0.96) 0%,
+        rgba(250, 249, 255, 0.88) 58%,
+        rgba(238, 234, 255, 0.80) 100%);
+  }
+  .v4j-banner.is-jack .v4j-title { color: #14161B; text-shadow: none; }
+  .v4j-banner.is-jack .v4j-title .hl { color: #5B3DF5; }
+  .v4j-banner.is-jack .v4j-sub { color: #334155; text-shadow: none; }
+  .v4j-banner.is-jack .v4j-sub .warn { color: #FF5C4D; }
 </style>
 </head>
 <body>
@@ -82,11 +133,17 @@
     <div class="v4-title" id="v4Title"></div>
     <div class="v4-sub" id="v4Sub"></div>
   </div>
+  <div class="v4j-banner" id="v4jWrap">
+    <div class="v4j-eq" id="v4jEq"></div>
+    <div class="v4j-title" id="v4jTitle"></div>
+    <div class="v4j-sub" id="v4jSub"></div>
+  </div>
 </div>
 <script>
 (function () {
   const raw = window.__TEMPLATE_CONFIG__ || { line1: "社保基数别瞎填", line2: "两张表一比就露馅" };
-  if (raw.tokenStyle === "jack") {
+  const isJack = raw.tokenStyle === "jack" || raw.theme === "jack";
+  if (isJack) {
     document.getElementById("tokenLink").href = "./fast_jack/tokens.css";
   }
   const l1 = document.getElementById("l1");
@@ -94,24 +151,38 @@
   const scrimTop = document.getElementById("scrimTop");
   if (raw.scrimTop !== true) scrimTop.style.display = "none";
 
-  if (raw.style === "v4") {
+  const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const renderRich = (txt, hl, cls) => {
+    let s = esc(txt);
+    if (hl) s = s.replace(esc(hl), `<span class="${cls}">${esc(hl)}</span>`);
+    return s;
+  };
+
+  if (raw.style === "v4j") {
+    document.getElementById("wrap").style.display = "none";
+    const v4j = document.getElementById("v4jWrap");
+    v4j.style.display = "flex";
+    if (isJack) v4j.classList.add("is-jack");
+    const eq = document.getElementById("v4jEq");
+    [34,66,44,84,28,58,92,48,72,36,88,52,68,30,78,42,60,32,74,46,62,26].forEach((h) => {
+      const el = document.createElement("i");
+      el.style.height = h + "%";
+      eq.appendChild(el);
+    });
+    document.getElementById("v4jTitle").innerHTML = renderRich(raw.title || raw.line1 || "", raw.titleHighlight || "", "hl");
+    document.getElementById("v4jSub").innerHTML = renderRich(raw.sub || raw.line2 || "", raw.subHighlight || "", "warn");
+  } else if (raw.style === "v4") {
     document.getElementById("wrap").style.display = "none";
     const v4 = document.getElementById("v4Wrap");
     v4.style.display = "flex";
-    if (raw.tokenStyle === "jack") v4.classList.add("is-jack");
-    const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    const renderRich = (txt, hl, cls) => {
-      let s = esc(txt);
-      if (hl) s = s.replace(esc(hl), `<span class="${cls}">${esc(hl)}</span>`);
-      return s;
-    };
+    if (isJack) v4.classList.add("is-jack");
     document.getElementById("v4Tag").textContent = raw.tag || "";
     document.getElementById("v4Title").innerHTML = renderRich(raw.title || raw.line1 || "", raw.titleHighlight || "", "hl");
     document.getElementById("v4Sub").innerHTML = renderRich(raw.sub || raw.line2 || "", raw.subHighlight || "", "warn");
   } else {
     l1.textContent = raw.line1 || "";
     l2.textContent = raw.line2 || "";
-    if (raw.theme) {
+    if (raw.theme && typeof raw.theme === "object") {
       if (raw.theme.fontFamily) document.getElementById("wrap").style.fontFamily = raw.theme.fontFamily;
       if (raw.theme.line1Color) l1.style.color = raw.theme.line1Color;
       if (raw.theme.line2Color) l2.style.color = raw.theme.line2Color;

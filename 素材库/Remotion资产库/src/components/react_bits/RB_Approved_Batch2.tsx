@@ -68,7 +68,7 @@ export const RB53StaggeredMenu: React.FC<z.infer<typeof RB53StaggeredMenuSchema>
               style={{
                 fontSize: 72,
                 fontWeight: 900,
-                color: "#FFFFFF",
+                color: (transparentBg || t.isDark) ? "#FFFFFF" : t.ink,
                 transform: `translateX(${interpolate(sp, [0, 1], [-120, 0])}px)`,
                 opacity: sp,
               }}
@@ -132,7 +132,7 @@ export const RB54ClickSparkBurst: React.FC<z.infer<typeof RB54ClickSparkBurstSch
           />
         );
       })}
-      <div style={{ fontSize: 136, fontWeight: 900, color: "#FFFFFF", transform: `scale(${pop})` }}>
+      <div style={{ fontSize: 136, fontWeight: 900, color: (transparentBg || t.isDark) ? "#FFFFFF" : t.ink, transform: `scale(${pop})` }}>
         {word}
       </div>
     </AbsoluteFill>

@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>开场圆窗背景优化 · 6 套方案对比｜老陈 &amp; Jack</title>
+<style>
+  :root {
+    --bg-page: #0b0f17;
+    --bg-panel: #131926;
+    --line: rgba(255, 255, 255, 0.09);
+    --text-main: #f3f4f6;
+    --text-sub: #94a3b8;
+    --lc-yellow: #FFE169;
+    --jk-purple: #5B3DF5;
+    --jk-purple-lt: #7C5CFF;
+    --phone-w: 296px;
+    --phone-h: 526.22px;
+    --phone-scale: 0.274074;
+  }
+  body.size-large {
+    --phone-w: 368px;
+    --phone-h: 654.22px;
+    --phone-scale: 0.3407407;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg-page); color: var(--text-main);
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, sans-serif;
+    padding: 20px 24px 96px; -webkit-font-smoothing: antialiased;
+  }
+
+  .toolbar {
+    position: sticky; top: 10px; z-index: 900;
+    max-width: 1480px; margin: 0 auto 22px;
+    background: rgba(19, 25, 38, 0.95);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,0.12); border-radius: 16px;
+    padding: 13px 18px; box-shadow: 0 20px 52px rgba(0,0,0,0.58);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand h1 { font-size: 16.5px; font-weight: 800; color: #fff; }
+  .brand p { font-size: 12px; color: var(--text-sub); margin-top: 2px; }
+  .ctrl-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  button.btn {
+    background: #1f2737; color: #e2e8f0; border: 1px solid rgba(255,255,255,0.12);
+    padding: 5px 11px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  button.btn:hover { background: #2c3850; color: #fff; }
+  button.btn.active { background: #2563eb; border-color: #60a5fa; color: #fff; }
+
+  .grid {
+    max-width: 1480px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(660px, 1fr)); gap: 22px;
+  }
+  @media (max-width: 740px) { .grid { grid-template-columns: 1fr; } }
+
+  .card {
+    background: var(--bg-panel); border: 1px solid var(--line);
+    border-radius: 18px; padding: 18px 20px 22px;
+  }
+  .card.is-picked {
+    border-color: var(--lc-yellow);
+    box-shadow: 0 0 0 1px rgba(255,225,105,0.38), 0 16px 40px rgba(0,0,0,0.48);
+  }
+  .card-head {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+    margin-bottom: 14px; padding-bottom: 11px; border-bottom: 1px solid var(--line);
+  }
+  .title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .badge {
+    font-size: 11.5px; font-weight: 900; padding: 2px 8px; border-radius: 6px;
+    background: rgba(255,225,105,0.16); color: #FFE169; border: 1px solid rgba(255,225,105,0.32);
+  }
+  .tag {
+    font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px;
+    background: rgba(91,61,245,0.22); color: #c4b5fd;
+  }
+  .card-head h2 { font-size: 16px; font-weight: 800; color: #fff; }
+  .card-head p { font-size: 12px; color: var(--text-sub); margin-top: 5px; line-height: 1.5; }
+  .pick-btn {
+    background: #1f2737; color: #e2e8f0; border: 1px solid rgba(255,255,255,0.16);
+    padding: 5px 12px; border-radius: 99px; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  .card.is-picked .pick-btn { background: var(--lc-yellow); color: #0e1b36; border-color: var(--lc-yellow); }
+
+  .pair { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  body.filter-laochen .p-jack { display: none; }
+  body.filter-jack .p-laochen { display: none; }
+
+  .phone-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .phone-cap { font-size: 11.5px; font-weight: 600; color: #cbd5e1; display: flex; align-items: center; gap: 6px; }
+  .dot-lc { width: 8px; height: 8px; border-radius: 99px; background: var(--lc-yellow); }
+  .dot-jk { width: 8px; height: 8px; border-radius: 99px; background: var(--jk-purple-lt); }
+
+  .phone-frame {
+    width: var(--phone-w); height: var(--phone-h);
+    border-radius: 18px; overflow: hidden; position: relative;
+    border: 1.5px solid rgba(255,255,255,0.16);
+    box-shadow: 0 14px 36px rgba(0,0,0,0.55); background: #000;
+  }
+  .canvas-1080 {
+    width: 1080px; height: 1920px;
+    transform: scale(var(--phone-scale)); transform-origin: top left;
+    position: relative; overflow: hidden;
+    font-family: "Lantinghei SC", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  }
+
+  /* 公共定稿：06-3 顶栏 + 进度条 */
+  .top-unit { position: absolute; top: 0; left: 0; right: 0; height: 336px; z-index: 30; }
+  .v4j-banner {
+    position: relative; width: 1080px; height: 292px; padding: 142px 56px 0;
+    display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden;
+    background: linear-gradient(180deg, rgba(4,9,22,0.96) 0%, rgba(10,21,46,0.90) 64%, rgba(16,33,68,0.85) 100%);
+  }
+  .is-jack .v4j-banner {
+    background: linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(246,244,255,0.93) 64%, rgba(236,232,255,0.88) 100%);
+  }
+  .eq-wrap {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 220px;
+    padding: 0 10px; gap: 8px; display: flex; align-items: flex-end; z-index: 1;
+  }
+  .eq-wrap i {
+    display: block; flex: 1; border-radius: 6px 6px 0 0;
+    background: linear-gradient(180deg, rgba(255,225,105,0.46) 0%, rgba(255,225,105,0.14) 56%, rgba(255,225,105,0.02) 100%);
+  }
+  .is-jack .eq-wrap i {
+    background: linear-gradient(180deg, rgba(91,61,245,0.30) 0%, rgba(124,92,255,0.11) 56%, rgba(91,61,245,0.02) 100%);
+  }
+  .v4j-title { position: relative; z-index: 4; font-size: 76px; font-weight: 900; line-height: 1.03; color: #FFF; white-space: nowrap; text-shadow: 0 4px 20px rgba(4,10,26,0.78); }
+  .v4j-title .hl { color: #FFE169; }
+  .v4j-sub { position: relative; z-index: 4; margin-top: 12px; font-size: 31px; font-weight: 500; color: rgba(255,253,247,0.94); letter-spacing: 0.04em; white-space: nowrap; }
+  .is-jack .v4j-title { color: #14161B; text-shadow: 0 2px 14px rgba(255,255,255,0.9); }
+  .is-jack .v4j-title .hl { color: #5B3DF5; }
+  .is-jack .v4j-sub { color: #334155; }
+
+  .liq-bar { position: relative; height: 44px; background: rgba(7,15,34,0.88); border-bottom: 1px solid rgba(255,225,105,0.32); }
+  .liq-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 12%; background: linear-gradient(90deg, rgba(255,225,105,0.24), rgba(255,225,105,0.46)); border-right: 2.5px solid #FFE169; }
+  .liq-lbls { position: absolute; inset: 0; padding: 0 56px; display: flex; align-items: center; }
+  .liq-lbl { flex: 1; font-size: 23px; font-weight: 700; text-align: center; color: rgba(255,253,247,0.62); border-right: 1px solid rgba(255,255,255,0.12); line-height: 44px; }
+  .liq-lbl:last-child { border-right: none; }
+  .liq-lbl.active { color: #FFE169; font-weight: 900; }
+  .is-jack .liq-bar { background: rgba(244,241,255,0.92); border-bottom-color: rgba(91,61,245,0.28); }
+  .is-jack .liq-fill { background: linear-gradient(90deg, rgba(91,61,245,0.14), rgba(91,61,245,0.28)); border-right-color: #5B3DF5; }
+  .is-jack .liq-lbl { color: rgba(20,22,27,0.60); border-right-color: rgba(91,61,245,0.14); paint-order: stroke fill; -webkit-text-stroke: 2px rgba(255,255,255,0.92); }
+  .is-jack .liq-lbl.active { color: #5B3DF5; font-weight: 900; }
+
+  /* 公共：居中 626px 圆窗人物 */
+  .hero-circle {
+    position: absolute; left: 227px; top: 536px; width: 626px; height: 626px;
+    border-radius: 999px; overflow: hidden; z-index: 16;
+    border: 8px solid rgba(255,225,105,0.88);
+    box-shadow: 0 28px 72px rgba(0,0,0,0.52), 0 0 0 1px rgba(255,255,255,0.22);
+  }
+  .is-jack .hero-circle {
+    border-color: rgba(91,61,245,0.86);
+    box-shadow: 0 26px 64px rgba(19,11,51,0.22), 0 0 0 1px rgba(255,255,255,0.9);
+  }
+  .hero-circle img { width: 100%; height: 100%; object-fit: cover; object-position: center 14%; }
+
+  /* 公共：字幕 + M2 名牌 */
+  .sub-area {
+    position: absolute; top: 1330px; left: 68px; right: 68px; height: 210px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; z-index: 25;
+  }
+  .sub-line {
+    font-size: 62px; font-weight: 900; line-height: 1.18; paint-order: stroke fill; color: #FFF;
+    -webkit-text-stroke: 3.5px rgba(14,27,54,0.88);
+    text-shadow: 2.5px 3.5px 0 rgba(14,27,54,0.92), 0 8px 18px rgba(8,16,36,0.38);
+  }
+  .sub-line .kw { color: #FFE169; font-size: 82px; }
+  .is-jack .sub-line { color: #14161B; -webkit-text-stroke: 3px rgba(255,255,255,0.94); text-shadow: none; }
+  .is-jack .sub-line .kw { color: #5B3DF5; }
+  .is-jack.dark-sub .sub-line { color: #FFF; -webkit-text-stroke: 3.5px rgba(19,11,51,0.86); text-shadow: 2.5px 3.5px 0 rgba(19,11,51,0.9); }
+  .is-jack.dark-sub .sub-line .kw { color: #C4B5FD; }
+
+  .np-outer { position: absolute; top: 1574px; left: 56px; right: 56px; display: flex; justify-content: center; z-index: 28; }
+  .np-m2 {
+    display: inline-flex; align-items: center; gap: 20px; padding: 8px 34px 16px; position: relative;
+    font-size: 30px; font-weight: 700; letter-spacing: 0.16em; color: #FFF; text-shadow: 0 2px 14px rgba(4,10,26,0.88);
+  }
+  .np-m2::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; border-radius: 99px;
+    background: linear-gradient(90deg, transparent, #FFE169 25%, #FFE169 75%, transparent);
+    box-shadow: 0 0 16px rgba(255,225,105,0.75);
+  }
+  .np-m2 .sep { width: 6px; height: 6px; transform: rotate(45deg); background: #FFE169; }
+  .is-jack .np-m2 { color: #14161B; text-shadow: none; }
+  .is-jack .np-m2::after { background: linear-gradient(90deg, transparent, #5B3DF5 25%, #7C5CFF 75%, transparent); box-shadow: none; }
+  .is-jack .np-m2 .sep { background: #7C5CFF; }
+  .is-jack.dark-sub .np-m2 { color: #FFF; text-shadow: 0 2px 14px rgba(19,11,51,0.88); }
+
+  /* ================= 6 套开场圆窗背景 ================= */
+  .bg-layer { position: absolute; inset: 0; overflow: hidden; z-index: 2; }
+
+  /* B1: 基础深蓝/白紫 + 同心雷达光环 + 十字测绘点 */
+  .b1 .bg-layer {
+    background:
+      radial-gradient(circle at 50% 44%, rgba(59,130,246,0.34) 0%, rgba(16,33,68,0.20) 40%, transparent 72%),
+      linear-gradient(160deg, #162B56 0%, #0E1D3B 58%, #091326 100%);
+  }
+  .is-jack.b1 .bg-layer {
+    background:
+      radial-gradient(circle at 50% 44%, rgba(91,61,245,0.18) 0%, rgba(124,92,255,0.08) 42%, transparent 74%),
+      linear-gradient(165deg, #F5F6FC 0%, #FFFFFF 100%);
+  }
+  .b1-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.06) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(255,255,255,0.06) 1.5px, transparent 1.5px);
+    background-size: 64px 64px;
+  }
+  .is-jack .b1-grid {
+    background-image: linear-gradient(rgba(91,61,245,0.06) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(91,61,245,0.06) 1.5px, transparent 1.5px);
+  }
+  .radar-ring {
+    position: absolute; left: 540px; top: 849px; transform: translate(-50%, -50%);
+    border-radius: 999px; border: 2px solid rgba(255,225,105,0.24);
+  }
+  .is-jack .radar-ring { border-color: rgba(91,61,245,0.20); }
+  .r1 { width: 730px; height: 730px; border-style: dashed; border-color: rgba(255,225,105,0.34); }
+  .r2 { width: 880px; height: 880px; }
+  .r3 { width: 1080px; height: 1080px; opacity: 0.55; }
+  .is-jack .r1 { border-color: rgba(91,61,245,0.30); }
+
+  /* B2: 杂志级超大淡色关键词水印 */
+  .b2 .bg-layer {
+    background: linear-gradient(160deg, #162B56 0%, #0E1D3B 58%, #091326 100%);
+  }
+  .is-jack.b2 .bg-layer {
+    background: linear-gradient(165deg, #F6F4FF 0%, #FFFFFF 100%);
+  }
+  .ghost-words {
+    position: absolute; inset: 360px -40px 260px -40px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    pointer-events: none; overflow: hidden;
+  }
+  .ghost-words div {
+    font-size: 210px; font-weight: 900; line-height: 0.92; letter-spacing: 0.04em;
+    white-space: nowrap; text-align: center;
+    color: rgba(255,255,255,0.065);
+  }
+  .ghost-words div.stroke {
+    color: transparent; -webkit-text-stroke: 3px rgba(255,225,105,0.16);
+  }
+  .is-jack .ghost-words div { color: rgba(91,61,245,0.065); }
+  .is-jack .ghost-words div.stroke { color: transparent; -webkit-text-stroke: 3px rgba(91,61,245,0.16); }
+
+  /* B3: 虚化原场景景深底（颜色光影 100% 连续，最不突兀！） */
+  .blur-bg-img {
+    position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px);
+    object-fit: cover; object-position: center 20%;
+    filter: blur(34px) saturate(1.15) brightness(0.62);
+    transform: scale(1.08);
+  }
+  .is-jack .blur-bg-img { filter: blur(34px) saturate(1.12) brightness(0.66); }
+  .blur-tint {
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 44%, rgba(19,37,74,0.10) 0%, rgba(9,19,42,0.58) 100%);
+  }
+  .is-jack .blur-tint {
+    background: radial-gradient(circle at 50% 44%, rgba(91,61,245,0.16) 0%, rgba(19,11,51,0.56) 100%);
+  }
+  .blur-grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.055) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(255,255,255,0.055) 1.5px, transparent 1.5px);
+    background-size: 64px 64px;
+  }
+
+  /* B4: 圆窗四周悬浮 3 枚精简钩子小标签（信息最抓人） */
+  .b4 .bg-layer {
+    background:
+      radial-gradient(circle at 50% 44%, rgba(59,130,246,0.30) 0%, transparent 62%),
+      linear-gradient(160deg, #162B56 0%, #0E1D3B 58%, #091326 100%);
+  }
+  .is-jack.b4 .bg-layer {
+    background:
+      radial-gradient(circle at 50% 44%, rgba(91,61,245,0.16) 0%, transparent 62%),
+      linear-gradient(165deg, #F5F6FC 0%, #FFFFFF 100%);
+  }
+  .float-chip {
+    position: absolute; z-index: 20;
+    padding: 16px 30px; border-radius: 999px;
+    font-size: 32px; font-weight: 800; letter-spacing: 0.04em; white-space: nowrap;
+    background: rgba(11,22,48,0.88); color: #FFE169;
+    border: 2px solid rgba(255,225,105,0.58);
+    box-shadow: 0 18px 42px rgba(0,0,0,0.42);
+  }
+  .is-jack .float-chip {
+    background: rgba(255,255,255,0.96); color: #5B3DF5;
+    border-color: rgba(91,61,245,0.42);
+    box-shadow: 0 16px 38px rgba(19,11,51,0.16);
+  }
+  .fc-1 { left: 48px; top: 470px; transform: rotate(-4deg); }
+  .fc-2 { right: 48px; top: 530px; transform: rotate(3.5deg); color: #FFF; border-color: rgba(255,255,255,0.40); }
+  .is-jack .fc-2 { color: #14161B; border-color: rgba(91,61,245,0.28); }
+  .fc-3 { left: 50%; top: 1126px; transform: translateX(-50%); background: #FF6B35; color: #FFF; border-color: #FF6B35; }
+  .is-jack .fc-3 { background: #5B3DF5; color: #FFF; border-color: #5B3DF5; }
+
+  /* B5: 放射聚光射线（发布会聚焦感） */
+  .b5 .bg-layer {
+    background: linear-gradient(160deg, #13254A 0%, #0A152C 100%);
+  }
+  .is-jack.b5 .bg-layer {
+    background: linear-gradient(165deg, #F6F4FF 0%, #FFFFFF 100%);
+  }
+  .rays {
+    position: absolute; left: 540px; top: 849px; width: 2400px; height: 2400px;
+    transform: translate(-50%, -50%);
+    background: repeating-conic-gradient(
+      from 0deg,
+      rgba(255,225,105,0.11) 0deg 10deg,
+      transparent 10deg 30deg
+    );
+    -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,1) 18%, rgba(0,0,0,0.45) 45%, transparent 72%);
+    mask-image: radial-gradient(circle, rgba(0,0,0,1) 18%, rgba(0,0,0,0.45) 45%, transparent 72%);
+  }
+  .is-jack .rays {
+    background: repeating-conic-gradient(
+      from 0deg,
+      rgba(91,61,245,0.095) 0deg 10deg,
+      transparent 10deg 30deg
+    );
+  }
+
+  /* B6: 斜向透视微格 + 柔光虚化光斑 */
+  .b6 .bg-layer {
+    background:
+      radial-gradient(circle at 14% 28%, rgba(59,130,246,0.42) 0%, transparent 46%),
+      radial-gradient(circle at 86% 62%, rgba(255,225,105,0.22) 0%, transparent 44%),
+      radial-gradient(circle at 22% 82%, rgba(255,107,53,0.16) 0%, transparent 42%),
+      linear-gradient(160deg, #162B56 0%, #0E1D3B 58%, #091326 100%);
+  }
+  .is-jack.b6 .bg-layer {
+    background:
+      radial-gradient(circle at 14% 28%, rgba(91,61,245,0.22) 0%, transparent 48%),
+      radial-gradient(circle at 86% 62%, rgba(124,92,255,0.22) 0%, transparent 46%),
+      radial-gradient(circle at 22% 82%, rgba(196,181,253,0.34) 0%, transparent 46%),
+      linear-gradient(165deg, #F6F5FC 0%, #FFFFFF 100%);
+  }
+  .diag-grid {
+    position: absolute; inset: -300px;
+    transform: rotate(-14deg);
+    background-image: linear-gradient(rgba(255,255,255,0.08) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(255,255,255,0.08) 1.5px, transparent 1.5px);
+    background-size: 72px 72px;
+  }
+  .is-jack .diag-grid {
+    background-image: linear-gradient(rgba(91,61,245,0.075) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(91,61,245,0.075) 1.5px, transparent 1.5px);
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="brand">
+    <h1>开场圆窗背景优化 · 6 套方案（解决圆窗周围太空 / 太突兀）</h1>
+    <p>已全部套上定稿：<code>06-3</code> 顶栏 + <code>M2</code> 底部柔光名牌 + <code>626px</code> 居中圆窗，左右对照老陈与 Jack。</p>
+  </div>
+  <div class="ctrl-group">
+    <button class="btn active" id="vAll" onclick="setView('all')">并排看</button>
+    <button class="btn" id="vLC" onclick="setView('laochen')">只看老陈</button>
+    <button class="btn" id="vJK" onclick="setView('jack')">只看Jack</button>
+    <button class="btn" id="btnSz" onclick="toggleSize()">放大预览</button>
+  </div>
+</div>
+
+<div class="grid" id="gridRoot"></div>
+
+<script>
+const EQ_H = [34,66,44,84,28,58,92,48,72,36,88,52,68,30,78,42,60,32,74,46,62,26];
+const SKINS = {
+  laochen: {
+    cls: "p-laochen", name: "老陈 · 脚本18",
+    img: "../../人物底图/老陈01/01_场景底图/暖木书房_米白亚麻西装_脚本18.png",
+    titleHl: "390块", titlePost: "缴职工社保", sub: "真合规，还是隐形大坑？",
+    chaps: ["套路","漏洞","后果","老板","建议"],
+    npA: "商业合规", npB: "深度拆解",
+    subHtml: '一个月<span class="kw">三百九</span>缴职工社保',
+    ghost: ["商业合规", "风险拆解", "深度算账"],
+    chips: ["¥390/月", "无考勤", "虚构参保？"]
+  },
+  jack: {
+    cls: "p-jack is-jack", name: "Jack · 脚本16",
+    img: "../../人物底图/jack01/01_场景底图/暖木长廊_浅卡其工装夹克.png",
+    titleHl: "触海", titlePost: "外贸全流程", sub: "找客、查提单、触达、建站一站跑通",
+    chaps: ["找客","提单","触达","建站","成交"],
+    npA: "AI外贸获客", npB: "实战拆解",
+    subHtml: '8000万家企业直接筛<span class="kw">决策人</span>',
+    ghost: ["AI 获客", "外贸实战", "海关提单"],
+    chips: ["8000万企业", "100亿+提单", "全自动触达"]
+  }
+};
+
+const VARIANTS = [
+  { id:"b1", code:"B1", tag:"精密聚焦", title:"同心雷达光环 + 网格背光", desc:"围绕圆窗扩散 3 圈精密同心圆环（内圈虚线）+ 中心微光，把视线牢牢锁在人物脸上，干净又高级。" },
+  { id:"b2", code:"B2", tag:"杂志封面", title:"超大低透关键词水印", desc:"用 6% 透明实心字 + 描边空心字铺满圆窗后方留白，极具商业杂志/深度研报辨识度，绝不抢主角。" },
+  { id:"b3", code:"B3", tag:"最不突兀", title:"虚化原场景景深底（推荐）", desc:"底层直接用当期人物真实画面做柔焦高斯模糊 + 轻压暗 + 极淡网格，色彩光影 100% 连续，像电影转场！" },
+  { id:"b4", code:"B4", tag:"信息抓人", title:"圆窗四周悬浮 3 枚钩子小标签", desc:"在左右与圆窗下方挂 3 枚极简微倾斜关键词胶囊，既填满空白，又在第一秒就把核心看点塞给观众。" },
+  { id:"b5", code:"B5", tag:"发布会感", title:"中心放射柔光射线", desc:"以圆窗为圆心向外辐射柔和宽幅光束，舞台聚焦感极强，画面立刻从“空板”变成“演播室”。" },
+  { id:"b6", code:"B6", tag:"现代 SaaS", title:"斜向透视微格 + 柔光虚化光斑", desc:"把生硬的横竖方格倾转 14° 并叠加三处柔和彩光球，立体度和层次感比纯网格强一个档次。" }
+];
+
+function bgInner(vid, s) {
+  if (vid === "b1") return `<div class="b1-grid"></div><div class="radar-ring r1"></div><div class="radar-ring r2"></div><div class="radar-ring r3"></div>`;
+  if (vid === "b2") return `<div class="ghost-words"><div>${s.ghost[0]}</div><div class="stroke">${s.ghost[1]}</div><div>${s.ghost[2]}</div></div>`;
+  if (vid === "b3") return `<img class="blur-bg-img" src="${s.img}" alt=""/><div class="blur-tint"></div><div class="blur-grid"></div>`;
+  if (vid === "b4") return `<div class="b1-grid"></div>`;
+  if (vid === "b5") return `<div class="rays"></div>`;
+  if (vid === "b6") return `<div class="diag-grid"></div>`;
+  return "";
+}
+
+function extraFloat(vid, s) {
+  if (vid !== "b4") return "";
+  return `<div class="float-chip fc-1">${s.chips[0]}</div><div class="float-chip fc-2">${s.chips[1]}</div><div class="float-chip fc-3">${s.chips[2]}</div>`;
+}
+
+function phoneHtml(v, key) {
+  const s = SKINS[key];
+  const darkSub = v.id === "b3" && key === "jack" ? "dark-sub" : "";
+  const eq = EQ_H.map(h => `<i style="height:${h}%"></i>`).join("");
+  return `<div class="phone-item ${s.cls.split(" ")[0]}">
+    <div class="phone-cap"><span class="${key==="jack"?"dot-jk":"dot-lc"}"></span>${s.name}</div>
+    <div class="phone-frame">
+      <div class="canvas-1080 ${key==="jack"?"is-jack":""} ${v.id} ${darkSub}">
+        <div class="bg-layer">${bgInner(v.id, s)}</div>
+        <div class="hero-circle"><img src="${s.img}" alt="${s.name}"/></div>
+        ${extraFloat(v.id, s)}
+        <div class="top-unit">
+          <div class="v4j-banner">
+            <div class="eq-wrap">${eq}</div>
+            <div class="v4j-title"><span class="hl">${s.titleHl}</span>${s.titlePost}</div>
+            <div class="v4j-sub">${s.sub}</div>
+          </div>
+          <div class="liq-bar"><div class="liq-fill"></div><div class="liq-lbls">${s.chaps.map((c,i)=>`<div class="liq-lbl ${i===0?"active":""}">${c}</div>`).join("")}</div></div>
+        </div>
+        <div class="sub-area"><div class="sub-line">${s.subHtml}</div></div>
+        <div class="np-outer"><div class="np-m2"><span>${s.npA}</span><span class="sep"></span><span>${s.npB}</span></div></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+document.getElementById("gridRoot").innerHTML = VARIANTS.map(v => `
+  <section class="card" id="c-${v.id}">
+    <div class="card-head">
+      <div>
+        <div class="title-row"><span class="badge">${v.code}</span><span class="tag">${v.tag}</span><h2>${v.title}</h2></div>
+        <p>${v.desc}</p>
+      </div>
+      <button class="pick-btn" onclick="togglePick('${v.id}')">☆ 标记候选</button>
+    </div>
+    <div class="pair">${phoneHtml(v,"laochen")}${phoneHtml(v,"jack")}</div>
+  </section>`).join("");
+
+function setView(v) {
+  document.body.classList.remove("filter-laochen","filter-jack");
+  ["vAll","vLC","vJK"].forEach(id => document.getElementById(id).classList.remove("active"));
+  if (v === "laochen") { document.body.classList.add("filter-laochen"); document.getElementById("vLC").classList.add("active"); }
+  else if (v === "jack") { document.body.classList.add("filter-jack"); document.getElementById("vJK").classList.add("active"); }
+  else document.getElementById("vAll").classList.add("active");
+}
+function toggleSize() {
+  const on = document.body.classList.toggle("size-large");
+  const b = document.getElementById("btnSz");
+  b.classList.toggle("active", on);
+  b.textContent = on ? "恢复紧凑" : "放大预览";
+}
+function togglePick(id) {
+  const el = document.getElementById(`c-${id}`);
+  const on = el.classList.toggle("is-picked");
+  el.querySelector(".pick-btn").textContent = on ? "★ 已选候选" : "☆ 标记候选";
+}
+</script>
+</body>
+</html>

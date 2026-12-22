@@ -152,8 +152,8 @@ export const THEMES: Record<ThemeId, ThemeTokens> = {
     id: "jack",
     name: "Jack 白紫",
     source: "素材库/HTML动效模板/fast_jack/tokens.css",
-    bgCanvas: "#130B33", // --jf-purple-900
-    bgFull: "linear-gradient(160deg, #130B33 0%, #0C0722 100%)",
+    bgCanvas: "#FFFFFF", // 纯正白紫浅底（与 fast_jack / _backdrop_jack_v2.png 100% 统一）
+    bgFull: "linear-gradient(165deg, #F5F6FC 0%, #FFFFFF 100%)",
     surface: "#FFFFFF", // --jf-surface
     surfaceSub: "#F8F9FC", // --jf-gray-50
     surfaceDark: "#130B33", // --jf-surface-dark

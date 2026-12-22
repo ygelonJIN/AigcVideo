@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<title>tpl_progress_bar - 样式 C 多段比例进度条（顶栏一体）</title>
+<title>tpl_progress_bar - 06-3 Live 顶栏（可选）+ V4 液态进度条 + M2 底部柔光地平线名牌（双皮肤 lightRanges 自动变色）</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
@@ -11,98 +11,330 @@
     font-family: "Lantinghei SC", "PingFang SC", -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-  .pb-c-zone {
-    position: absolute;
-    top: 302px; left: 52px; right: 52px;
-    display: flex; gap: 10px; align-items: flex-start;
+
+  /* 顶部组合体（showHeader=true 时启用：06-3 Live 全宽天际线 + 进度条，顶部 -140px 无缝出血，无回弹顺滑落位） */
+  .header-unit {
+    position: absolute; top: 0; left: 0; right: 0;
+    will-change: transform, opacity;
   }
-  .pb-c-seg { display: flex; flex-direction: column; gap: 8px; }
-  .pb-c-bar {
-    height: 11px; border-radius: 99px;
-    background: rgba(255, 253, 247, 0.24);
-    overflow: hidden;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.42);
-  }
-  .pb-c-fill {
-    height: 100%; width: 0%;
-    background: #FFE169;
-    border-radius: 99px;
-  }
-  .pb-c-lbl {
-    font-size: 27px; font-weight: 900;
-    color: rgba(255, 253, 247, 0.62);
-    text-align: center; white-space: nowrap;
-    paint-order: stroke fill;
-    -webkit-text-stroke: 2.5px rgba(8, 16, 34, 0.82);
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.80);
-  }
-  .pb-c-seg.active .pb-c-lbl,
-  .pb-c-seg.done .pb-c-lbl {
-    color: #FFE169;
-    font-weight: 900;
+  .header-unit.has-header {
+    top: -140px; height: 476px;
   }
 
-  /* Jack 皮肤（纯正白紫） */
-  .is-jack .pb-c-bar {
-    background: rgba(91, 61, 245, 0.18);
-    box-shadow: 0 2px 6px rgba(91, 61, 245, 0.10);
+  .v4j-banner {
+    display: none;
+    position: relative; width: 1080px; height: 432px;
+    padding: 282px 56px 0;
+    flex-direction: column; align-items: center; text-align: center;
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(4,9,22,0.98) 0%, rgba(4,9,22,0.96) 33%, rgba(10,21,46,0.90) 74%, rgba(16,33,68,0.85) 100%);
   }
-  .is-jack .pb-c-fill { background: #5B3DF5; }
-  .is-jack .pb-c-lbl {
-    color: rgba(20, 22, 27, 0.50);
-    -webkit-text-stroke: 2.5px rgba(255, 255, 255, 0.92);
-    text-shadow: 0 1px 6px rgba(255, 255, 255, 0.90);
+  .header-unit.has-header .v4j-banner { display: flex; }
+  .is-jack .v4j-banner {
+    background: linear-gradient(180deg, rgba(255,255,255,0.99) 0%, rgba(255,255,255,0.98) 33%, rgba(246,244,255,0.93) 74%, rgba(236,232,255,0.88) 100%);
   }
-  .is-jack .pb-c-seg.active .pb-c-lbl,
-  .is-jack .pb-c-seg.done .pb-c-lbl {
-    color: #5B3DF5;
+
+  .full-eq-wrap {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 248px;
+    padding: 0 10px; gap: 8px;
+    display: flex; align-items: flex-end; justify-content: space-between;
+    pointer-events: none; z-index: 1;
   }
+  .full-eq-wrap i {
+    display: block; flex: 1; height: 100%; border-radius: 6px 6px 0 0;
+    transform-origin: bottom center; will-change: transform;
+    background: linear-gradient(180deg, rgba(255,225,105,0.48) 0%, rgba(255,225,105,0.16) 56%, rgba(255,225,105,0.02) 100%);
+  }
+  .full-eq-wrap i.hi { background: linear-gradient(180deg, rgba(255,225,105,0.58) 0%, rgba(255,225,105,0.20) 56%, rgba(255,225,105,0.03) 100%); }
+  .full-eq-wrap i.soft { opacity: 0.58; }
+  .is-jack .full-eq-wrap i { background: linear-gradient(180deg, rgba(91,61,245,0.30) 0%, rgba(124,92,255,0.11) 56%, rgba(91,61,245,0.02) 100%); }
+  .is-jack .full-eq-wrap i.hi { background: linear-gradient(180deg, rgba(91,61,245,0.42) 0%, rgba(124,92,255,0.16) 56%, rgba(91,61,245,0.02) 100%); }
+
+  .v4j-content { position: relative; z-index: 4; display: flex; flex-direction: column; align-items: center; }
+  .v4j-title {
+    font-size: 76px; font-weight: 900; line-height: 1.03; letter-spacing: 0.02em;
+    color: #FFFFFF; white-space: nowrap;
+    text-shadow: 0 4px 20px rgba(4,10,26,0.78), 0 1px 4px rgba(4,10,26,0.72);
+  }
+  .v4j-title .hl { color: #FFE169; }
+  .v4j-sub {
+    margin-top: 12px; font-size: 31px; font-weight: 500; line-height: 1.12;
+    color: rgba(255,253,247,0.94); letter-spacing: 0.04em; white-space: nowrap;
+    text-shadow: 0 3px 14px rgba(4,10,26,0.68);
+  }
+  .v4j-sub .warn { color: #FF6B35; font-weight: 700; }
+  .is-jack .v4j-title { color: #14161B; text-shadow: 0 2px 14px rgba(255,255,255,0.90); }
+  .is-jack .v4j-title .hl { color: #5B3DF5; }
+  .is-jack .v4j-sub { color: #334155; text-shadow: 0 1px 10px rgba(255,255,255,0.90); }
+  .is-jack .v4j-sub .warn { color: #FF5C4D; }
+
+  /* V4 液态一体连续直角章节底带（紧贴 V4-J 顶栏底边 y:292px） */
+  .liquid-strip {
+    position: absolute; top: 292px; left: 0; right: 0; height: 44px;
+    background: rgba(7, 15, 34, 0.88);
+    border-bottom: 1px solid rgba(255, 225, 105, 0.32);
+    box-shadow: 0 12px 28px rgba(4, 10, 26, 0.34);
+    overflow: hidden;
+    will-change: transform, opacity;
+  }
+  .header-unit.has-header .liquid-strip { position: relative; top: auto; }
+  .liquid-fill {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 1080px;
+    background: linear-gradient(90deg, rgba(255, 225, 105, 0.24), rgba(255, 225, 105, 0.46));
+    transform-origin: left center;
+    transform: scaleX(0);
+    will-change: transform;
+  }
+  .liquid-head {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 2.5px;
+    background: #FFE169;
+    box-shadow: 0 0 10px rgba(255, 225, 105, 0.70);
+    transform: translate3d(0px, 0, 0);
+    will-change: transform;
+  }
+  .liquid-labels {
+    position: absolute; inset: 0; padding: 0 56px;
+    display: flex; align-items: center;
+  }
+  .liq-lbl {
+    font-size: 23px; font-weight: 700; text-align: center;
+    color: rgba(255, 253, 247, 0.62);
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+    line-height: 44px;
+    white-space: nowrap;
+  }
+  .liq-lbl:last-child { border-right: none; }
+  .liq-lbl.active { color: #FFE169; font-weight: 900; }
+  .liq-lbl.done { color: #FFFFFF; }
+
+  /* Jack 进度条（纯正白紫，零黄色） */
+  .is-jack .liquid-strip {
+    background: rgba(244, 241, 255, 0.92);
+    border-bottom-color: rgba(91, 61, 245, 0.28);
+    box-shadow: 0 10px 24px rgba(19, 11, 51, 0.08);
+  }
+  .is-jack .liquid-fill {
+    background: linear-gradient(90deg, rgba(91, 61, 245, 0.14), rgba(91, 61, 245, 0.28));
+  }
+  .is-jack .liquid-head {
+    background: #5B3DF5;
+    box-shadow: 0 0 8px rgba(91, 61, 245, 0.55);
+  }
+  .is-jack .liq-lbl {
+    font-weight: 800;
+    color: rgba(20, 22, 27, 0.60);
+    border-right-color: rgba(91, 61, 245, 0.14);
+    paint-order: stroke fill;
+    -webkit-text-stroke: 2px rgba(255, 255, 255, 0.92);
+  }
+  .is-jack .liq-lbl.active { color: #5B3DF5; font-weight: 900; }
+  .is-jack .liq-lbl.done { color: #14161B; }
+
+  /* M2 底部柔光地平线名牌（原地纯渐显 + 老陈/Jack 双皮肤 lightRanges 自动变色） */
+  .bottom-nameplate {
+    position: absolute; top: 1574px; left: 56px; right: 56px;
+    display: none; align-items: center; justify-content: center;
+    white-space: nowrap;
+    will-change: opacity;
+  }
+  .np-m2 {
+    display: inline-flex; align-items: center; justify-content: center; gap: 20px;
+    padding: 8px 34px 16px; position: relative; white-space: nowrap;
+    font-size: 30px; font-weight: 700; letter-spacing: 0.16em;
+    color: #FFFFFF;
+    text-shadow: 0 2px 14px rgba(4, 10, 26, 0.88);
+  }
+  .np-m2::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; border-radius: 99px;
+    background: linear-gradient(90deg, transparent, #FFE169 25%, #FFE169 75%, transparent);
+    box-shadow: 0 0 16px rgba(255, 225, 105, 0.75);
+  }
+  .np-dot {
+    width: 6px; height: 6px; transform: rotate(45deg);
+    background: #FFE169; flex-shrink: 0;
+  }
+
+  /* Jack 深底默认 */
+  .is-jack.bottom-nameplate .np-m2 {
+    color: #FFFFFF;
+    text-shadow: 0 2px 14px rgba(19, 11, 51, 0.85);
+  }
+  .is-jack.bottom-nameplate .np-m2::after {
+    background: linear-gradient(90deg, transparent, #5B3DF5 25%, #7C5CFF 75%, transparent);
+    box-shadow: 0 0 14px rgba(91, 61, 245, 0.55);
+  }
+  .is-jack.bottom-nameplate .np-dot { background: #7C5CFF; }
+
+  /* 老陈 浅底（lightRanges） */
+  .is-light.bottom-nameplate .np-m2 {
+    color: #0E1B36;
+    text-shadow: none;
+  }
+  .is-light.bottom-nameplate .np-m2::after {
+    background: linear-gradient(90deg, transparent, #FF6B35 25%, #D97706 75%, transparent);
+    box-shadow: none;
+  }
+  .is-light.bottom-nameplate .np-dot { background: #FF6B35; }
+
+  /* Jack 浅底（lightRanges） */
+  .is-jack.is-light.bottom-nameplate .np-m2 {
+    color: #14161B;
+    text-shadow: none;
+  }
+  .is-jack.is-light.bottom-nameplate .np-m2::after {
+    background: linear-gradient(90deg, transparent, #5B3DF5 25%, #7C5CFF 75%, transparent);
+    box-shadow: none;
+  }
+  .is-jack.is-light.bottom-nameplate .np-dot { background: #7C5CFF; }
 </style>
 </head>
 <body>
-<div class="pb-c-zone" id="pbZone"></div>
+  <div class="header-unit" id="headerUnit">
+    <div class="v4j-banner" id="v4jBanner">
+      <div class="full-eq-wrap" id="eqWrap"></div>
+      <div class="v4j-content">
+        <div class="v4j-title" id="v4jTitle"></div>
+        <div class="v4j-sub" id="v4jSub"></div>
+      </div>
+    </div>
+    <div class="liquid-strip" id="pbStrip">
+      <div class="liquid-fill" id="liqFill"></div>
+      <div class="liquid-head" id="liqHead"></div>
+      <div class="liquid-labels" id="liqLabels"></div>
+    </div>
+  </div>
+  <div class="bottom-nameplate" id="npUnit">
+    <div class="np-m2" id="npText"></div>
+  </div>
 <script>
 (function () {
   const raw = window.__TEMPLATE_CONFIG__ || {
     theme: "laochen",
-    chapters: [
-      { label: "套路", start: 0, end: 28.4 },
-      { label: "漏洞", start: 28.4, end: 59.6 },
-      { label: "后果", start: 59.6, end: 86.0 },
-      { label: "老板", start: 86.0, end: 106.0 },
-      { label: "建议", start: 106.0, end: 117.07 }
-    ]
+    showHeader: false,
+    fadeIn: true,
+    nameplate: "",
+    lightRanges: [],
+    chapters: []
   };
-  const zone = document.getElementById("pbZone");
-  if (raw.theme === "jack") zone.classList.add("is-jack");
-  if (raw.top !== undefined) zone.style.top = Number(raw.top) + "px";
+  const isJack = raw.theme === "jack";
+  const showHeader = Boolean(raw.showHeader && (raw.title || raw.line1));
+  const headerUnit = document.getElementById("headerUnit");
+  const strip = document.getElementById("pbStrip");
+  const npUnit = document.getElementById("npUnit");
+  if (isJack) {
+    headerUnit.classList.add("is-jack");
+    npUnit.classList.add("is-jack");
+  }
+  if (showHeader) headerUnit.classList.add("has-header");
+  if (raw.top !== undefined && !showHeader) strip.style.top = Number(raw.top) + "px";
 
+  const esc = (s) => String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const renderRich = (txt, hl, cls) => {
+    let s = esc(txt);
+    if (hl) s = s.replace(esc(hl), `<span class="${cls}">${esc(hl)}</span>`);
+    return s;
+  };
+
+  // 初始化 06-3 Live 全宽 22 根天际线柱纹（确定性时间函数，起伏速度 0.68）
+  const eqWrap = document.getElementById("eqWrap");
+  const eqEls = [], eqMeta = [];
+  if (showHeader) {
+    document.getElementById("v4jTitle").innerHTML = renderRich(raw.title || raw.line1 || "", raw.titleHighlight || "", "hl");
+    document.getElementById("v4jSub").innerHTML = renderRich(raw.sub || raw.line2 || "", raw.subHighlight || "", "warn");
+    for (let i = 0; i < 22; i++) {
+      const s = (i + 1) * 12.9898;
+      const r1 = Math.abs(Math.sin(s * 1.13) * 43758.5453) % 1;
+      const r2 = Math.abs(Math.sin(s * 2.71) * 19283.1731) % 1;
+      const r3 = Math.abs(Math.sin(s * 4.37) * 28471.9123) % 1;
+      const el = document.createElement("i");
+      if (r1 > 0.72) el.className = "hi";
+      else if (r2 < 0.25) el.className = "soft";
+      eqWrap.appendChild(el);
+      eqEls.push(el);
+      eqMeta.push({
+        f1: 0.75 + r1 * 1.55, f2: 1.65 + r2 * 2.10, f3: 0.38 + r3 * 0.62,
+        p1: r1 * Math.PI * 2, p2: r2 * Math.PI * 2, p3: r3 * Math.PI * 2
+      });
+    }
+  }
+
+  const eqSpeed = Number(raw.eqSpeed || 0.68);
+  const fadeIn = Boolean(raw.fadeIn);
+  const dropDur = Number(raw.dropDur || 0.42);
+  const npFadeDelay = Number(raw.npFadeDelay !== undefined ? raw.npFadeDelay : (showHeader ? 0.16 : 0.0));
+  const npFadeDur = Number(raw.npFadeDur || 0.56);
+
+  // M2 底部柔光地平线名牌
+  const npRaw = raw.nameplate || "";
+  if (npRaw) {
+    const parts = Array.isArray(npRaw)
+      ? npRaw.map(s => String(s || "").trim()).filter(Boolean)
+      : String(npRaw).split(/\s*[·|•]\s*/).filter(Boolean);
+    document.getElementById("npText").innerHTML = parts
+      .map(s => `<span>${esc(s)}</span>`)
+      .join('<span class="np-dot"></span>');
+    npUnit.style.display = "flex";
+  }
+
+  const lightRanges = (raw.lightRanges || []).map(r => [Number(r.start || 0), Number(r.end || 0)]);
   const chapters = (raw.chapters || []).map(c => ({
     label: String(c.label || ""),
     start: Number(c.start || 0),
     end: Number(c.end || 0)
   }));
+  const maxEnd = chapters.reduce((m, c) => Math.max(m, c.end), 0);
+  const total = Math.max(0.01, Number(raw.total || maxEnd || 1));
 
-  const segEls = chapters.map(ch => {
-    const seg = document.createElement("div");
-    seg.className = "pb-c-seg";
-    seg.style.flex = String(Math.max(0.5, ch.end - ch.start));
-    seg.innerHTML = `<div class="pb-c-lbl"></div><div class="pb-c-bar"><div class="pb-c-fill"></div></div>`;
-    seg.querySelector(".pb-c-lbl").textContent = ch.label;
-    zone.appendChild(seg);
-    return { seg, fill: seg.querySelector(".pb-c-fill"), ch };
+  const lblWrap = document.getElementById("liqLabels");
+  const items = chapters.map(ch => {
+    const el = document.createElement("div");
+    el.className = "liq-lbl";
+    el.style.flex = String(Math.max(0.5, ch.end - ch.start));
+    el.textContent = ch.label;
+    lblWrap.appendChild(el);
+    return { ch, el };
   });
 
+  const fill = document.getElementById("liqFill");
+  const head = document.getElementById("liqHead");
+  const clamp01 = x => Math.min(1, Math.max(0, x));
+  const easeOutCubic = x => 1 - Math.pow(1 - clamp01(x), 3);
+
   window.renderAt = function (t) {
-    const cur = Number(t || 0);
-    for (const item of segEls) {
-      const { seg, fill, ch } = item;
-      const done = cur >= ch.end;
-      const active = cur >= ch.start && cur < ch.end;
-      const pct = done ? 100 : active ? ((cur - ch.start) / Math.max(0.01, ch.end - ch.start)) * 100 : 0;
-      seg.classList.toggle("done", done);
-      seg.classList.toggle("active", active);
-      fill.style.width = `${Math.min(100, Math.max(0, pct)).toFixed(2)}%`;
+    const cur = Math.max(0, Number(t || 0));
+
+    // 顶栏+进度条：无回弹顺滑落位（0.42s），顶部 -140px 无缝出血
+    if (showHeader) {
+      const y = fadeIn ? (-336 + 336 * easeOutCubic(cur / dropDur)) : 0;
+      headerUnit.style.transform = `translate3d(0, ${y.toFixed(3)}px, 0)`;
+      headerUnit.style.opacity = "1";
+      const te = cur * eqSpeed;
+      for (let i = 0; i < eqEls.length; i++) {
+        const m = eqMeta[i];
+        const v = 0.5 + 0.28 * Math.sin(te * m.f1 + m.p1) + 0.17 * Math.sin(te * m.f2 + m.p2) + 0.08 * Math.cos(te * m.f3 + m.p3);
+        eqEls[i].style.transform = `scaleY(${Math.max(0.10, Math.min(0.98, Math.pow(Math.max(0, v), 1.12))).toFixed(4)})`;
+      }
+    } else {
+      const p = fadeIn ? easeOutCubic(cur / dropDur) : 1;
+      headerUnit.style.opacity = p.toFixed(5);
+      headerUnit.style.transform = fadeIn ? `translate3d(0, ${((1 - p) * -10).toFixed(3)}px, 0)` : "none";
+    }
+
+    // M2 名牌：原地纯渐显（零位移零回弹）+ 双皮肤 lightRanges 自动变色
+    const npOp = fadeIn ? clamp01((cur - npFadeDelay) / npFadeDur) : 1;
+    npUnit.style.opacity = npOp.toFixed(4);
+    npUnit.style.transform = "none";
+    const inLight = lightRanges.some(([a, b]) => cur >= a && cur < b);
+    npUnit.classList.toggle("is-light", inLight);
+
+    // 亚像素连续推进
+    const ratio = clamp01(cur / total);
+    fill.style.transform = `scaleX(${ratio.toFixed(6)})`;
+    head.style.transform = `translate3d(${(ratio * 1080 - 1.25).toFixed(4)}px, 0, 0)`;
+
+    for (const it of items) {
+      it.el.classList.toggle("active", cur >= it.ch.start && cur < it.ch.end);
+      it.el.classList.toggle("done", cur >= it.ch.end);
     }
   };
   window.renderAt(0);

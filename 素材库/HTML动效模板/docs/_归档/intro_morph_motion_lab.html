@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>开场动效实验室｜全屏→圆窗联动入场（16 款高级审美版 · 老陈×Jack）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0a0e16;
+    color: #f1f5f9;
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, sans-serif;
+    padding: 22px 24px 72px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .toolbar {
+    position: sticky; top: 12px; z-index: 99;
+    max-width: 1520px; margin: 0 auto 26px;
+    padding: 14px 20px; border-radius: 14px;
+    background: rgba(15, 22, 36, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(14px);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+  }
+  .toolbar h1 { font-size: 16.5px; font-weight: 800; color: #fff; }
+  .toolbar p { font-size: 12px; color: #94a3b8; margin-top: 2px; }
+  .ctrl-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .btn {
+    padding: 7px 14px; border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.06);
+    color: #e2e8f0; font-size: 12px; font-weight: 700; cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn:hover { background: rgba(255,255,255,0.14); }
+  .btn.primary { background: #2D5BFF; border-color: #60A5FA; color: #fff; }
+  .btn.active { background: #5B3DF5; border-color: #A78BFA; color: #fff; }
+  .scrub-wrap { display: flex; align-items: center; gap: 10px; min-width: 240px; }
+  .scrub-wrap input[type="range"] { width: 170px; accent-color: #FFE169; cursor: pointer; }
+  .time-readout { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px; color: #FFE169; width: 46px; text-align: right; }
+
+  .section { max-width: 1520px; margin: 0 auto 44px; }
+  .section-head {
+    display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    margin-bottom: 18px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.10);
+  }
+  .section-head h2 { font-size: 16.5px; font-weight: 800; }
+  .section-head.lc h2 { color: #FFE169; }
+  .section-head.jk h2 { color: #C4B5FD; }
+  .section-head span { font-size: 12px; color: #94a3b8; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 24px;
+  }
+  .card { display: flex; flex-direction: column; gap: 10px; }
+  .phone {
+    width: 100%; aspect-ratio: 9 / 16;
+    border-radius: 18px; overflow: hidden; position: relative;
+    border: 1.5px solid rgba(255,255,255,0.16);
+    box-shadow: 0 18px 46px rgba(0,0,0,0.55);
+    background: #0a152c;
+  }
+  .canvas {
+    width: 1080px; height: 1920px;
+    position: absolute; top: 0; left: 0;
+    transform-origin: top left;
+    overflow: hidden;
+    font-family: "Lantinghei SC", "PingFang SC", sans-serif;
+  }
+  .replay-one {
+    position: absolute; top: 10px; right: 10px; z-index: 40;
+    width: 28px; height: 28px; border-radius: 99px;
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(10,16,30,0.72); color: #fff;
+    font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .replay-one:hover { background: #2D5BFF; }
+
+  .meta {
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 11px; padding: 10px 12px;
+  }
+  .meta-t { font-size: 13px; font-weight: 800; color: #fff; display: flex; justify-content: space-between; align-items: center; }
+  .meta-t .id { font-family: ui-monospace, monospace; font-size: 11px; color: #FFE169; opacity: 0.9; }
+  .meta-t .id.jk { color: #C4B5FD; }
+  .meta-d { font-size: 11.5px; color: #94a3b8; line-height: 1.5; margin-top: 4px; }
+
+  /* 画布内底色与公共 UI */
+  .bg-lc {
+    position: absolute; inset: 0;
+    background: linear-gradient(165deg, #15284F 0%, #0E1D3A 56%, #09142B 100%);
+  }
+  .bg-lc-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.065) 1.5px, transparent 1.5px),
+      linear-gradient(90deg, rgba(255,255,255,0.065) 1.5px, transparent 1.5px),
+      linear-gradient(rgba(255,225,105,0.045) 2px, transparent 2px),
+      linear-gradient(90deg, rgba(255,225,105,0.045) 2px, transparent 2px);
+    background-size: 56px 56px, 56px 56px, 224px 224px, 224px 224px;
+  }
+  .bg-jk {
+    position: absolute; inset: 0;
+    background: linear-gradient(168deg, #F6F7FC 0%, #FFFFFF 100%);
+  }
+  .bg-jk-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(91,61,245,0.065) 1.5px, transparent 1.5px),
+      linear-gradient(90deg, rgba(91,61,245,0.065) 1.5px, transparent 1.5px),
+      linear-gradient(rgba(91,61,245,0.04) 2px, transparent 2px),
+      linear-gradient(90deg, rgba(91,61,245,0.04) 2px, transparent 2px);
+    background-size: 56px 56px, 56px 56px, 224px 224px, 224px 224px;
+  }
+
+  .art-layer { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+  .art-layer svg { width: 1080px; height: 1920px; display: block; }
+
+  /* 核心：全屏 → 居中圆窗变形容器 */
+  .person-morph {
+    position: absolute; z-index: 15; overflow: hidden;
+    left: 0; top: 0; width: 1080px; height: 1920px; border-radius: 0;
+    box-shadow: 0 28px 70px rgba(0,0,0,0);
+    will-change: left, top, width, height, border-radius;
+  }
+  .person-morph img {
+    width: 100%; height: 100%; object-fit: cover; object-position: center 14%; display: block;
+  }
+  .person-border {
+    position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    border: 0px solid rgba(255,225,105,0.92);
+  }
+  .is-jack .person-border { border-color: rgba(91,61,245,0.88); }
+
+  /* 顶部 V4-J 06-3 顶栏 + 进度条 */
+  .top-unit { position: absolute; top: 0; left: 0; right: 0; height: 336px; z-index: 30; }
+  .v4j-banner {
+    position: relative; width: 1080px; height: 292px; padding: 142px 56px 0;
+    display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden;
+    background: linear-gradient(180deg, rgba(4,9,22,0.96) 0%, rgba(10,21,46,0.90) 64%, rgba(16,33,68,0.85) 100%);
+  }
+  .is-jack .v4j-banner {
+    background: linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(246,244,255,0.93) 64%, rgba(236,232,255,0.88) 100%);
+  }
+  .eq-wrap { position: absolute; left: 0; right: 0; bottom: 0; height: 220px; padding: 0 10px; gap: 8px; display: flex; align-items: flex-end; z-index: 1; }
+  .eq-wrap i { display: block; flex: 1; border-radius: 6px 6px 0 0; background: linear-gradient(180deg, rgba(255,225,105,0.40) 0%, rgba(255,225,105,0.12) 56%, rgba(255,225,105,0.02) 100%); }
+  .is-jack .eq-wrap i { background: linear-gradient(180deg, rgba(91,61,245,0.26) 0%, rgba(124,92,255,0.10) 56%, rgba(91,61,245,0.02) 100%); }
+  .v4j-title { position: relative; z-index: 4; font-size: 76px; font-weight: 900; line-height: 1.03; color: #FFF; white-space: nowrap; text-shadow: 0 4px 20px rgba(4,10,26,0.78); }
+  .v4j-title .hl { color: #FFE169; }
+  .v4j-sub { position: relative; z-index: 4; margin-top: 12px; font-size: 31px; font-weight: 500; color: rgba(255,253,247,0.94); letter-spacing: 0.04em; white-space: nowrap; }
+  .is-jack .v4j-title { color: #14161B; text-shadow: 0 2px 14px rgba(255,255,255,0.9); }
+  .is-jack .v4j-title .hl { color: #5B3DF5; }
+  .is-jack .v4j-sub { color: #334155; }
+  .liq-bar { position: relative; height: 44px; background: rgba(7,15,34,0.88); border-bottom: 1px solid rgba(255,225,105,0.32); }
+  .liq-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 12%; background: linear-gradient(90deg, rgba(255,225,105,0.24), rgba(255,225,105,0.46)); border-right: 2.5px solid #FFE169; }
+  .liq-lbls { position: absolute; inset: 0; padding: 0 56px; display: flex; align-items: center; }
+  .liq-lbl { flex: 1; font-size: 23px; font-weight: 700; text-align: center; color: rgba(255,253,247,0.62); border-right: 1px solid rgba(255,255,255,0.12); line-height: 44px; }
+  .liq-lbl:last-child { border-right: none; }
+  .liq-lbl.active { color: #FFE169; font-weight: 900; }
+  .is-jack .liq-bar { background: rgba(244,241,255,0.92); border-bottom-color: rgba(91,61,245,0.28); }
+  .is-jack .liq-fill { background: linear-gradient(90deg, rgba(91,61,245,0.14), rgba(91,61,245,0.28)); border-right-color: #5B3DF5; }
+  .is-jack .liq-lbl { color: rgba(20,22,27,0.60); border-right-color: rgba(91,61,245,0.14); }
+  .is-jack .liq-lbl.active { color: #5B3DF5; font-weight: 900; }
+
+  .sub-area {
+    position: absolute; top: 1330px; left: 68px; right: 68px; height: 210px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; z-index: 25;
+  }
+  .sub-line { font-size: 62px; font-weight: 900; line-height: 1.18; paint-order: stroke fill; color: #FFF; -webkit-text-stroke: 3.5px rgba(14,27,54,0.88); text-shadow: 2.5px 3.5px 0 rgba(14,27,54,0.92); }
+  .sub-line .kw { color: #FFE169; font-size: 82px; }
+  .is-jack .sub-line { color: #14161B; -webkit-text-stroke: 3px rgba(255,255,255,0.94); text-shadow: none; }
+  .is-jack .sub-line .kw { color: #5B3DF5; }
+
+  .np-outer { position: absolute; top: 1574px; left: 56px; right: 56px; display: flex; justify-content: center; z-index: 28; }
+  .np-m2 { display: inline-flex; align-items: center; gap: 20px; padding: 8px 34px 16px; position: relative; font-size: 30px; font-weight: 700; letter-spacing: 0.16em; color: #FFF; text-shadow: 0 2px 14px rgba(4,10,26,0.88); }
+  .np-m2::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; border-radius: 99px; background: linear-gradient(90deg, transparent, #FFE169 25%, #FFE169 75%, transparent); }
+  .np-m2 .sep { width: 6px; height: 6px; transform: rotate(45deg); background: #FFE169; }
+  .is-jack .np-m2 { color: #14161B; text-shadow: none; }
+  .is-jack .np-m2::after { background: linear-gradient(90deg, transparent, #5B3DF5 25%, #7C5CFF 75%, transparent); }
+  .is-jack .np-m2 .sep { background: #7C5CFF; }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div>
+    <h1>开场「全屏 → 居中圆窗」联动动效实验室（16 款 · 杂志/编辑级审美，去 AI 霓虹）</h1>
+    <p>实测开场时间轴：<code>0.00s</code> 全屏直出 + 顶栏落位 → <code>0.06s</code> 切进圆形蒙版 → <code>0.12s</code> 人物落位定格 → <code>0.16–0.90s</code> M2 名牌渐显与背景图形同步展开。</p>
+  </div>
+  <div class="ctrl-row">
+    <button class="btn primary" id="btnReplay">↻ 重播全部</button>
+    <button class="btn" id="btnPlayPause">⏸ 暂停</button>
+    <button class="btn active" id="btnLoop">循环：开</button>
+    <div class="scrub-wrap">
+      <input type="range" id="scrubber" min="0" max="2.0" step="0.01" value="0" />
+      <span class="time-readout" id="timeReadout">0.00s</span>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-head lc">
+    <h2>一、老陈 · 8 款商业财经编辑风（深钴蓝 + 奶油白 + 奶油黄 + 珊瑚橙）</h2>
+    <span>参考《经济学人》/ FT / 财新 / 央视财经演播室 · 去掉霓虹光环、3D 地板和廉价闪烁</span>
+  </div>
+  <div class="grid" id="gridLC"></div>
+</div>
+
+<div class="section">
+  <div class="section-head jk">
+    <h2>二、Jack · 8 款现代工具/SaaS 风（纯正白紫，零黄色）</h2>
+    <span>参考 Stripe / Linear / Vercel / Apple Keynote · 干净、精密、呼吸感强、有明确秩序</span>
+  </div>
+  <div class="grid" id="gridJK"></div>
+</div>
+
+<script>
+const EQ_H = [34,66,44,84,28,58,92,48,72,36,88,52,68,30,78,42,60,32,74,46,62,26];
+const IMG_LC = "../../人物底图/老陈01/01_场景底图/暖木书房_米白亚麻西装_脚本18.png";
+const IMG_JK = "../../人物底图/jack01/01_场景底图/暖木长廊_浅卡其工装夹克.png";
+
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const seg = (t, t0, t1) => clamp((t - t0) / Math.max(0.0001, t1 - t0));
+const easeOutCubic = x => 1 - Math.pow(1 - x, 3);
+const easeOutQuint = x => 1 - Math.pow(1 - x, 5);
+const easeInOutCubic = x => x < 0.5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2;
+const lerp = (a, b, x) => a + (b - a) * x;
+
+function setDraw(el, progress) {
+  if (!el) return;
+  const len = el.getTotalLength ? el.getTotalLength() : 1600;
+  el.style.strokeDasharray = `${len}`;
+  el.style.strokeDashoffset = `${len * (1 - progress)}`;
+}
+
+// ============================================================
+// 16 款配置清单：每一款都有独立的 SVG 与逐帧联动动效函数
+// ============================================================
+const VARIANTS = [
+  // ---------- 老陈 8 款 ----------
+  {
+    id: "LC-01", theme: "lc", name: "双趋势线手绘拉出",
+    desc: "原版 L5-A 正统升级：缩圆窗瞬间，两条利落折线由左至右一笔绘制完成，末尾轻落风险标点。",
+    html: `<svg viewBox="0 0 1080 1920" fill="none">
+      <defs>
+        <linearGradient id="lc1g" x1="0" y1="620" x2="0" y2="1460" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#FFE169" stop-opacity="0.16"/><stop offset="1" stop-color="#09142B" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path class="l1-fill" d="M0 1160 L150 1050 L310 1090 L470 910 L650 960 L820 750 L980 790 L1080 650 L1080 1460 L0 1460 Z" fill="url(#lc1g)"/>
+      <path class="l1-main" d="M0 1160 L150 1050 L310 1090 L470 910 L650 960 L820 750 L980 790 L1080 650" stroke="#FFE169" stroke-width="5" stroke-linecap="square"/>
+      <path class="l1-sub" d="M0 1255 L180 1185 L360 1210 L540 1045 L720 1090 L900 920 L1080 860" stroke="#60A5FA" stroke-width="3.5" stroke-opacity="0.82"/>
+      <circle class="l1-d1" cx="150" cy="1050" r="10" fill="#0E1D3A" stroke="#FFE169" stroke-width="4"/>
+      <circle class="l1-d2" cx="980" cy="790" r="10" fill="#FFE169" stroke="#0E1D3A" stroke-width="4"/>
+      <circle class="l1-d3" cx="900" cy="920" r="10" fill="#FF6B35" stroke="#FFF" stroke-width="2.5"/>
+    </svg>`,
+    update(root, t) {
+      const p1 = easeOutCubic(seg(t, 0.56, 1.38));
+      const p2 = easeOutCubic(seg(t, 0.68, 1.48));
+      setDraw(root.querySelector(".l1-main"), p1);
+      setDraw(root.querySelector(".l1-sub"), p2);
+      root.querySelector(".l1-fill").style.opacity = easeOutCubic(seg(t, 0.9, 1.55));
+      [".l1-d1", ".l1-d2", ".l1-d3"].forEach((s, i) => {
+        const el = root.querySelector(s);
+        const k = easeOutQuint(seg(t, 0.85 + i * 0.22, 1.25 + i * 0.22));
+        el.style.opacity = k;
+        el.style.transformOrigin = `${el.getAttribute("cx")}px ${el.getAttribute("cy")}px`;
+        el.style.transform = `scale(${lerp(0.2, 1, k)})`;
+      });
+    }
+  },
+  {
+    id: "LC-02", theme: "lc", name: "杂志黄金比例分割线",
+    desc: "FT / 财新排版语言：四条极细奶油黄/白辅助线自画布边缘向圆窗切线精密延伸锁定。",
+    html: `<svg viewBox="0 0 1080 1920" fill="none">
+      <line class="l2-t" x1="227" y1="0" x2="227" y2="1920" stroke="rgba(255,225,105,0.42)" stroke-width="2"/>
+      <line class="l2-r" x1="853" y1="0" x2="853" y2="1920" stroke="rgba(255,225,105,0.42)" stroke-width="2"/>
+      <line class="l2-h1" x1="0" y1="536" x2="1080" y2="536" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+      <line class="l2-h2" x1="0" y1="1162" x2="1080" y2="1162" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+      <g class="l2-x" stroke="#FFE169" stroke-width="3">
+        <path d="M213 536 h28 M227 522 v28"/><path d="M839 536 h28 M853 522 v28"/>
+        <path d="M213 1162 h28 M227 1148 v28"/><path d="M839 1162 h28 M853 1148 v28"/>
+      </g>
+    </svg>`,
+    update(root, t) {
+      const p = easeOutQuint(seg(t, 0.62, 1.35));
+      [".l2-t", ".l2-r", ".l2-h1", ".l2-h2"].forEach(s => setDraw(root.querySelector(s), p));
+      root.querySelector(".l2-x").style.opacity = easeOutCubic(seg(t, 1.10, 1.42));
+    }
+  },
+  {
+    id: "LC-03", theme: "lc", name: "双侧财经刻度标尺",
+    desc: "左右边缘滑出克制的财务账本刻度标尺（无多余杂字），中轴细线向两侧展开稳住重心。",
+    html: `<svg viewBox="0 0 1080 1920" fill="none">
+      <line class="l3-mid" x1="540" y1="849" x2="1080" y2="849" stroke="#FFE169" stroke-width="3"/>
+      <line class="l3-mid2" x1="540" y1="849" x2="0" y2="849" stroke="#FFE169" stroke-width="3"/>
+      <g class="l3-left" stroke="rgba(255,253,247,0.34)" stroke-width="2.5"></g>
+      <g class="l3-right" stroke="rgba(255,253,247,0.34)" stroke-width="2.5"></g>
+    </svg>`,
+    init(root) {
+      let l = "", r = "";
+      for (let i = 0; i < 15; i++) {
+        const y = 440 + i * 56;
+        const w = i % 3 === 0 ? 52 : 26;
+        const col = i === 7 ? ' stroke="#FFE169" stroke-width="4"' : "";
+        l += `<line x1="0" y1="${y}" x2="${w}" y2="${y}"${col}/>`;
+        r += `<line x1="1080" y1="${y}" x2="${1080 - w}" y2="${y}"${col}/>`;
+      }
+      root.querySelector(".l3-left").innerHTML = l;
+      root.querySelector(".l3-right").innerHTML = r;
+    },
+    update(root, t) {
+      const p = easeOutQuint(seg(t, 0.58, 1.28));
+      setDraw(root.querySelector(".l3-mid"), p);
+      setDraw(root.querySelector(".l3-mid2"), p);
+      root.querySelector(".l3-left").style.transform = `translateX(${lerp(-70, 0, p)}px)`;
+      root.querySelector(".l3-right").style.transform = `translateX(${lerp(70, 0, p)}px)`;
+    }
+  },
+  {
+    id: "LC-04", theme: "lc", name: "双层深蓝折页幕",
+    desc: "实体印刷杂志质感：两层微弱色差的深钴蓝斜切面滑入叠压，配一道利落奶油黄切边。",
+    html: `<svg viewBox="0 0 1080 1920" fill="none">
+      <polygon class="l4-p1" points="0,1080 1080,680 1080,1920 0,1920" fill="rgba(22,43,86,0.90)"/>
+      <polygon class="l4-p2" points="0,1210 1080,910 1080,1920 0,1920" fill="rgba(10,21,44,0.88)"/>
+      <line class="l4-edge" x1="0" y1="1080" x2="1080" y2="680" stroke="#FFE169" stroke-width="5"/>
+      <line class="l4-edge2" x1="0" y1="1210" x2="1080" y2="910" stroke="rgba(96,165,250,0.65)" stroke-width="2.5"/>
+    </svg>`,
+    update(root, t) {
+      const p1 = easeOutQuint(seg(t, 0.52, 1.18));
+      const p2 = easeOutQuint(seg(t, 0.64, 1.32));
+      root.querySelector(".l4-p1").style.transform = `translateY(${lerp(360, 0, p1)}px)`;
+      root.querySelector(".l4-p2").style.transform = `translateY(${lerp(420, 0, p2)}px)`;
+      setDraw(root.querySelector(".l4-edge"), easeOutCubic(seg(t, 0.66, 1.28)));
+      setDraw(root.querySelector(".l4-edge2"), easeOutCubic(seg(t, 0.78, 1.38)));
+    }
+  },
+  {
+    id: "LC-05", theme: "lc", name: "双细线圆弧闭合",
+    desc: "极致克制：无发光无闪烁，圆窗落位时外圈两条建筑级细圆弧顺/逆时针描边 360° 精准咬合。",
+    html: `<svg viewBox="0 0 1080 1920" fill="none">
+      <circle class="l5-a" cx="540" cy="849" r="348" stroke="#FFE169" stroke-width="3.5" transform="rotate(-90 540 849)"/>
+      <circle class="l5-b" cx="540" cy="849" r="392" stroke="rgba(255,253,247,0.28)" stroke-width="2" transform="rotate(90 540 849)"/>
+      <circle class="l5-c" cx="540" cy="849" r="446" stroke="rgba(96,165,250,0.22)" stroke-width="1.5" stroke-dasharray="10 14"/>
+    </svg>`,
+    update(root, t) {
+      setDraw(root.querySelector(".l5-a"), easeInOutCubic(seg(t, 0.62, 1.38)));
+      setDraw(root.querySelector(".l5-b"), easeInOutCubic(seg(t, 0.72, 1.48)));
+      root.querySelector(".l5-c").style.opacity = easeOutCubic(seg(t, 0.85, 1.45));
+    }
+  },
+  {
+    id: "LC-06", theme: "lc", name: "影棚斜向硬光带",
+    desc: "模拟真实财经演播室窗光打在深钴蓝墙面上的硬边光影，随人物缩入从容扫过定格。",
+    html: `<svg viewBox="0 0 1080 1920" fill="none">
+      <g class="l6-g">
+        <polygon points="-240,0 160,0 -420,1920 -820,1920" fill="rgba(96,165,250,0.10)"/>
+        <polygon points="220,0 440,0 -140,1920 -360,1920" fill="rgba(255,255,255,0.055)"/>
+        <polygon points="620,0 710,0 130,1920 40,1920" fill="rgba(255,225,105,0.075)"/>
+      </g>
+    </svg>`,
+    update(root, t) {
+      const p = easeOutQuint(seg(t, 0.48, 1.42));
+      const g = root.querySelector(".l6-g");
+      g.style.transform = `translateX(${lerp(-280, 260, p)}px)`;
+      g.style.opacity = easeOutCubic(seg(t, 0.48, 0.92));
+    }
+  },
+  {
+    id: "LC-07", theme: "lc", name: "商业复盘时间轴",
+    desc: "中心横轴随圆窗定格向两侧拉开，依次落位 4 个克制节点，天然契合案例拆解叙事。",
+    html: `<svg viewBox="0 0 1080 1920" fill="none">
+      <line class="l7-h" x1="68" y1="849" x2="1012" y2="849" stroke="rgba(255,253,247,0.45)" stroke-width="2.5"/>
+      <line class="l7-h2" x1="68" y1="849" x2="1012" y2="849" stroke="#FFE169" stroke-width="4"/>
+      <g class="l7-n">
+        <circle cx="96" cy="849" r="9" fill="#FFE169"/>
+        <circle cx="176" cy="849" r="7" fill="#0E1D3A" stroke="#FFE169" stroke-width="3"/>
+        <circle cx="904" cy="849" r="7" fill="#0E1D3A" stroke="#FFE169" stroke-width="3"/>
+        <circle cx="984" cy="849" r="9" fill="#FF6B35" stroke="#FFF" stroke-width="2"/>
+      </g>
+    </svg>`,
+    update(root, t) {
+      setDraw(root.querySelector(".l7-h"), easeOutCubic(seg(t, 0.56, 1.15)));
+      setDraw(root.querySelector(".l7-h2"), easeOutQuint(seg(t, 0.72, 1.42)));
+      root.querySelector(".l7-n").style.opacity = easeOutCubic(seg(t, 1.05, 1.38));
+    }
+  },
+  {
+    id: "LC-08", theme: "lc", name: "立面细线阶梯草图",
+    desc: "圆窗左右升起极细不等高建筑标线（非实体粗柱，不与顶栏冲突），隐喻“逐层拆解结构”。",
+    html: `<svg viewBox="0 0 1080 1920" fill="none"><g class="l8-bars"></g></svg>`,
+    init(root) {
+      const xs = [68, 108, 148, 188, 892, 932, 972, 1012];
+      const hs = [240, 420, 310, 560, 520, 360, 470, 260];
+      root.querySelector(".l8-bars").innerHTML = xs.map((x, i) => {
+        const col = i === 3 || i === 4 ? "#FFE169" : "rgba(255,253,247,0.34)";
+        return `<line class="l8-l" data-i="${i}" x1="${x}" y1="1260" x2="${x}" y2="${1260 - hs[i]}" stroke="${col}" stroke-width="${i === 3 || i === 4 ? 3.5 : 2}"/>` +
+               `<circle class="l8-d" data-i="${i}" cx="${x}" cy="${1260 - hs[i]}" r="5" fill="${col}"/>`;
+      }).join("");
+    },
+    update(root, t) {
+      root.querySelectorAll(".l8-l").forEach(el => {
+        const i = Number(el.dataset.i);
+        setDraw(el, easeOutQuint(seg(t, 0.62 + i * 0.05, 1.18 + i * 0.05)));
+      });
+      root.querySelectorAll(".l8-d").forEach(el => {
+        const i = Number(el.dataset.i);
+        el.style.opacity = easeOutCubic(seg(t, 0.95 + i * 0.05, 1.2 + i * 0.05));
+      });
+    }
+  },
+
+  // ---------- Jack 8 款 ----------
+  {
+    id: "JK-01", theme: "jk", name: "偏心双轨丝滑绘制",
+    desc: "原版 B1-C 正统动效版：线宽增强至 3.5px，随人物缩入从起点一笔描边闭合，端点轻弹落位。",
+    html: `<svg viewBox="0 0 1080 1920" fill="none">
+      <ellipse class="j1-a" cx="540" cy="849" rx="505" ry="265" transform="rotate(-18 540 849)" stroke="#5B3DF5" stroke-opacity="0.62" stroke-width="3.5"/>
+      <ellipse class="j1-b" cx="540" cy="849" rx="480" ry="230" transform="rotate(24 540 849)" stroke="#7C5CFF" stroke-opacity="0.52" stroke-width="3"/>
+      <circle class="j1-c" cx="540" cy="849" r="372" stroke="rgba(91,61,245,0.28)" stroke-width="2"/>
+      <circle class="j1-d1" cx="152" cy="968" r="11" fill="#5B3DF5"/>
+      <circle class="j1-d2" cx="916" cy="702" r="10" fill="#FFFFFF" stroke="#5B3DF5" stroke-width="5"/>
+      <circle class="j1-d3" cx="888" cy="1010" r="9" fill="#7C5CFF"/>
+    </svg>`,
+    update(root, t) {
+      setDraw(root.querySelector(".j1-a"), easeInOutCubic(seg(t, 0.56, 1.38)));
+      setDraw(root.querySelector(".j1-b"), easeInOutCubic(seg(t, 0.68, 1.50)));
+      root.querySelector(".j1-c").style.opacity = easeOutCubic(seg(t, 0.72, 1.32));
+      [".j1-d1", ".j1-d2", ".j1-d3"].forEach((s, i) => {
+        const el = root.querySelector(s);
+        const k = easeOutQuint(seg(t, 1.0 + i * 0.14, 1.36 + i * 0.14));
+        el.style.opacity = k;
+        el.style.transformOrigin = `${el.getAttribute("cx")}px ${el.getAttribute("cy")}px`;
+        el.style.transform = `scale(${lerp(0.2, 1, k)})`;
+      });
+    }
+  },
+  {
+    id: "JK-02", theme: "jk", name: "Stripe 纯净斜切色块",
+    desc: "大厂发布会克制感：纯白底左右优雅滑入两块低饱和雾紫几何斜切面，利落干净零杂音。",
+    html: `<svg viewBox="0 0 1080 1920" fill="none">
+      <polygon class="j2-a" points="-80,320 560,320 180,1020 -80,1020" fill="#EEEAFF"/>
+      <polygon class="j2-b" points="1160,820 580,1480 1160,1480" fill="#E3DCFF"/>
+      <line class="j2-l" x1="560" y1="320" x2="180" y2="1020" stroke="#5B3DF5" stroke-width="4" stroke-opacity="0.72"/>
+    </svg>`,
+    update(root, t) {
+      const p1 = easeOutQuint(seg(t, 0.50, 1.18));
+      const p2 = easeOutQuint(seg(t, 0.62, 1.30));
+      root.querySelector(".j2-a").style.transform = `translateX(${lerp(-240, 0, p1)}px)`;
+      root.querySelector(".j2-b").style.transform = `translateX(${lerp(240, 0, p2)}px)`;
+      setDraw(root.querySelector(".j2-l"), easeOutCubic(seg(t, 0.66, 1.28)));
+    }
+  },
+  {
+    id: "JK-03", theme: "jk", name: "Linear 极细工程取景框",
+    desc: "随圆窗收缩，四根精密紫线从圆窗切线向外精准延伸成整屏参考框，工具感与高级感兼备。",
+    html: `<svg viewBox="0 0 1080 1920" fill="none">
+      <line class="j3-a" x1="227" y1="336" x2="227" y2="1920" stroke="rgba(91,61,245,0.28)" stroke-width="2"/>
+      <line class="j3-b" x1="853" y1="336" x2="853" y2="1920" stroke="rgba(91,61,245,0.28)" stroke-width="2"/>
+      <line class="j3-c" x1="0" y1="536" x2="1080" y2="536" stroke="rgba(91,61,245,0.28)" stroke-width="2"/>
+      <line class="j3-d" x1="0" y1="1162" x2="1080" y2="1162" stroke="rgba(91,61,245,0.28)" stroke-width="2"/>
+      <rect class="j3-r" x="227" y="536" width="626" height="626" stroke="#5B3DF5" stroke-width="3" stroke-opacity="0.45"/>
+    </svg>`,
+    update(root, t) {
+      const p = easeOutQuint(seg(t, 0.62, 1.32));
+      [".j3-a", ".j3-b", ".j3-c", ".j3-d"].forEach(s => setDraw(root.querySelector(s), p));
+      root.querySelector(".j3-r").style.opacity = easeOutCubic(seg(t, 0.85, 1.38));
+    }
+  },
+  {
+    id: "JK-04", theme: "jk", name: "跨洋双弧航迹",
+    desc: "去掉繁琐地球线，只留 2 条极其舒展的大曲率紫色航线真实生长穿过圆窗后方，轻盈点题出海。",
+    html: `<svg viewBox="0 0 1080 1920" fill="none">
+      <path class="j4-a" d="M-20 1120 Q520 420 1100 620" stroke="#5B3DF5" stroke-width="4" stroke-opacity="0.72"/>
+      <path class="j4-b" d="M-20 1240 Q580 760 1100 980" stroke="#7C5CFF" stroke-width="3" stroke-opacity="0.58"/>
+      <circle class="j4-d1" cx="132" cy="966" r="10" fill="#5B3DF5"/>
+      <circle class="j4-d2" cx="944" cy="598" r="10" fill="#FFFFFF" stroke="#5B3DF5" stroke-width="4.5"/>
+    </svg>`,
+    update(root, t) {
+      setDraw(root.querySelector(".j4-a"), easeInOutCubic(seg(t, 0.56, 1.34)));
+      setDraw(root.querySelector(".j4-b"), easeInOutCubic(seg(t, 0.72, 1.48)));
+      root.querySelector(".j4-d1").style.opacity = easeOutCubic(seg(t, 0.75, 1.05));
+      root.querySelector(".j4-d2").style.opacity = easeOutCubic(seg(t, 1.18, 1.45));
+    }
+  },
+  {
+    id: "JK-05", theme: "jk", name: "Apple 极简同心雾环",
+    desc: "零线条干扰：人物缩入圆窗后，背后柔和撑开 3 层低饱和实色浅紫同心圆盘，干净耐看有体积。",
+    html: `<svg viewBox="0 0 1080 1920" fill="none">
+      <circle class="j5-c3" cx="540" cy="849" r="560" fill="rgba(91,61,245,0.055)"/>
+      <circle class="j5-c2" cx="540" cy="849" r="465" fill="rgba(91,61,245,0.08)"/>
+      <circle class="j5-c1" cx="540" cy="849" r="380" fill="rgba(91,61,245,0.12)"/>
+    </svg>`,
+    update(root, t) {
+      [".j5-c1", ".j5-c2", ".j5-c3"].forEach((s, i) => {
+        const el = root.querySelector(s);
+        const k = easeOutQuint(seg(t, 0.62 + i * 0.11, 1.28 + i * 0.11));
+        el.style.transformOrigin = "540px 849px";
+        el.style.transform = `scale(${lerp(0.55, 1, k)})`;
+        el.style.opacity = k;
+      });
+    }
+  },
+  {
+    id: "JK-06", theme: "jk", name: "精密 L 形取景角",
+    desc: "极简效率工具视觉：四个干净利落的紫色直角取景框从外向内滑步锁定圆窗，节奏非常脆。",
+    html: `<svg viewBox="0 0 1080 1920" fill="none" stroke="#5B3DF5" stroke-width="5" stroke-linecap="square">
+      <path class="j6-tl" d="M168 548 V482 H234"/>
+      <path class="j6-tr" d="M846 482 H912 V548"/>
+      <path class="j6-bl" d="M168 1150 V1216 H234"/>
+      <path class="j6-br" d="M846 1216 H912 V1150"/>
+    </svg>`,
+    update(root, t) {
+      const k = easeOutQuint(seg(t, 0.68, 1.28));
+      const d = lerp(64, 0, k);
+      root.querySelector(".j6-tl").style.transform = `translate(${-d}px, ${-d}px)`;
+      root.querySelector(".j6-tr").style.transform = `translate(${d}px, ${-d}px)`;
+      root.querySelector(".j6-bl").style.transform = `translate(${-d}px, ${d}px)`;
+      root.querySelector(".j6-br").style.transform = `translate(${d}px, ${d}px)`;
+      [".j6-tl", ".j6-tr", ".j6-bl", ".j6-br"].forEach(s => root.querySelector(s).style.opacity = k);
+    }
+  },
+  {
+    id: "JK-07", theme: "jk", name: "径向显影网格波纹",
+    desc: "让网格本身活起来！圆窗缩小时，整张紫色网格以圆心为原点向外丝滑展开显影，配合水平基线。",
+    html: `<svg viewBox="0 0 1080 1920" fill="none">
+      <line class="j7-h" x1="88" y1="849" x2="992" y2="849" stroke="#5B3DF5" stroke-width="3" stroke-opacity="0.55"/>
+      <circle class="j7-r" cx="540" cy="849" r="356" stroke="#7C5CFF" stroke-width="2.5" stroke-opacity="0.5"/>
+    </svg>`,
+    update(root, t) {
+      const k = easeOutQuint(seg(t, 0.48, 1.38));
+      const grid = root.querySelector(".bg-jk-grid");
+      const rad = lerp(0, 1200, k);
+      grid.style.webkitMaskImage = `radial-gradient(circle at 540px 849px, #000 ${rad * 0.72}px, transparent ${rad}px)`;
+      grid.style.maskImage = `radial-gradient(circle at 540px 849px, #000 ${rad * 0.72}px, transparent ${rad}px)`;
+      setDraw(root.querySelector(".j7-h"), easeOutCubic(seg(t, 0.65, 1.30)));
+      setDraw(root.querySelector(".j7-r"), easeOutCubic(seg(t, 0.70, 1.35)));
+    }
+  },
+  {
+    id: "JK-08", theme: "jk", name: "斜向极简胶囊条带",
+    desc: "Stripe / Raycast 现代产品感：3 道大圆角浅紫斜向条带从两侧丝滑滑入停稳，干净清爽零压迫。",
+    html: `<svg viewBox="0 0 1080 1920" fill="none">
+      <g transform="rotate(-18 540 849)">
+        <rect class="j8-1" x="-160" y="540" width="540" height="68" rx="34" fill="rgba(91,61,245,0.14)"/>
+        <rect class="j8-2" x="720" y="690" width="520" height="52" rx="26" fill="rgba(124,92,255,0.18)"/>
+        <rect class="j8-3" x="-120" y="1060" width="600" height="44" rx="22" fill="rgba(91,61,245,0.11)"/>
+      </g>
+    </svg>`,
+    update(root, t) {
+      const k1 = easeOutQuint(seg(t, 0.56, 1.18));
+      const k2 = easeOutQuint(seg(t, 0.66, 1.28));
+      const k3 = easeOutQuint(seg(t, 0.76, 1.38));
+      root.querySelector(".j8-1").style.transform = `translateX(${lerp(-420, 0, k1)}px)`;
+      root.querySelector(".j8-2").style.transform = `translateX(${lerp(420, 0, k2)}px)`;
+      root.querySelector(".j8-3").style.transform = `translateX(${lerp(-460, 0, k3)}px)`;
+    }
+  }
+];
+
+function buildCard(v) {
+  const isJk = v.theme === "jk";
+  const eqHtml = EQ_H.map(h => `<i style="height:${h}%"></i>`).join("");
+  const card = document.createElement("div");
+  card.className = "card";
+  card.innerHTML = `
+    <div class="phone" data-id="${v.id}">
+      <button class="replay-one" title="重播这一款">↻</button>
+      <div class="canvas ${isJk ? "is-jack" : ""}">
+        <div class="${isJk ? "bg-jk" : "bg-lc"}"></div>
+        <div class="${isJk ? "bg-jk-grid" : "bg-lc-grid"}"></div>
+        <div class="art-layer">${v.html}</div>
+        <div class="person-morph">
+          <img src="${isJk ? IMG_JK : IMG_LC}" alt="${isJk ? "Jack" : "老陈"}"/>
+          <div class="person-border"></div>
+        </div>
+        <div class="top-unit">
+          <div class="v4j-banner">
+            <div class="eq-wrap">${eqHtml}</div>
+            <div class="v4j-title">${isJk ? '<span class="hl">触海</span>外贸全流程' : '<span class="hl">390块</span>缴职工社保'}</div>
+            <div class="v4j-sub">${isJk ? '找客、查提单、触达、建站一站跑通' : '真合规，还是隐形大坑？'}</div>
+          </div>
+          <div class="liq-bar">
+            <div class="liq-fill"></div>
+            <div class="liq-lbls">
+              ${(isJk ? ["找客","提单","触达","建站","成交"] : ["套路","漏洞","后果","老板","建议"]).map((l,i)=>`<div class="liq-lbl${i===0?' active':''}">${l}</div>`).join("")}
+            </div>
+          </div>
+        </div>
+        <div class="sub-area"><div class="sub-line">${isJk ? '8000万家企业直接筛<span class="kw">决策人</span>' : '一个月<span class="kw">三百九</span>缴职工社保'}</div></div>
+        <div class="np-outer"><div class="np-m2"><span>${isJk ? "AI外贸获客" : "商业合规"}</span><span class="sep"></span><span>${isJk ? "实战拆解" : "深度拆解"}</span></div></div>
+      </div>
+    </div>
+    <div class="meta">
+      <div class="meta-t"><span>${v.name}</span><span class="id ${isJk ? "jk" : ""}">${v.id}</span></div>
+      <div class="meta-d">${v.desc}</div>
+    </div>
+  `;
+  if (v.init) v.init(card.querySelector(".canvas"));
+  card.querySelector(".replay-one").addEventListener("click", () => {
+    singleOffsets[v.id] = globalTime;
+  });
+  return card;
+}
+
+const gridLC = document.getElementById("gridLC");
+const gridJK = document.getElementById("gridJK");
+const refs = [];
+const singleOffsets = {};
+
+VARIANTS.forEach(v => {
+  const card = buildCard(v);
+  (v.theme === "lc" ? gridLC : gridJK).appendChild(card);
+  refs.push({ v, phone: card.querySelector(".phone"), canvas: card.querySelector(".canvas") });
+});
+
+function fitCanvases() {
+  refs.forEach(({ phone, canvas }) => {
+    const s = phone.clientWidth / 1080;
+    canvas.style.transform = `scale(${s})`;
+  });
+}
+window.addEventListener("resize", fitCanvases);
+fitCanvases();
+
+function renderAt(t) {
+  refs.forEach(({ v, canvas }) => {
+    const localT = singleOffsets[v.id] !== undefined ? Math.min(2.0, Math.max(0, globalTime - singleOffsets[v.id])) : t;
+    // 1. 实测时间轴：0.00s 全屏 → 0.06s 切圆形蒙版 → 0.12s 位置大小落位定格
+    const m = easeOutCubic(seg(localT, 0.06, 0.12));
+    const pm = canvas.querySelector(".person-morph");
+    pm.style.left = `${lerp(0, 227, m)}px`;
+    pm.style.top = `${lerp(0, 536, m)}px`;
+    pm.style.width = `${lerp(1080, 626, m)}px`;
+    pm.style.height = `${lerp(1920, 626, m)}px`;
+    pm.style.borderRadius = `${lerp(0, 999, m)}px`;
+    pm.style.boxShadow = `0 28px 70px rgba(0, 0, 0, ${lerp(0, v.theme === "lc" ? 0.56 : 0.22, m)})`;
+    canvas.querySelector(".person-border").style.borderWidth = `${lerp(0, 8, m)}px`;
+
+    // 2. 顶部 V4-J 06-3 顶栏 0.00–0.42s 无回弹顺滑落位
+    const hd = easeOutCubic(seg(localT, 0, 0.42));
+    canvas.querySelector(".top-unit").style.transform = `translate3d(0, ${lerp(-340, 0, hd)}px, 0)`;
+
+    // 3. 名牌 M2 0.16–0.72s 原地纯渐显
+    canvas.querySelector(".np-outer").style.opacity = easeOutCubic(seg(localT, 0.16, 0.72));
+
+    // 4. 各款专属背景图形随 0.06s/0.12s 露出后立即绘制生长
+    v.update(canvas, localT + 0.44);
+  });
+}
+
+let globalTime = 0;
+let playing = true;
+let looping = true;
+let lastTs = performance.now();
+const DURATION = 2.0;
+
+const scrubber = document.getElementById("scrubber");
+const timeReadout = document.getElementById("timeReadout");
+const btnPlayPause = document.getElementById("btnPlayPause");
+const btnReplay = document.getElementById("btnReplay");
+const btnLoop = document.getElementById("btnLoop");
+
+function resetAll() {
+  globalTime = 0;
+  for (const k in singleOffsets) delete singleOffsets[k];
+  scrubber.value = "0";
+  timeReadout.textContent = "0.00s";
+  renderAt(0);
+}
+
+btnReplay.addEventListener("click", () => {
+  resetAll();
+  playing = true;
+  btnPlayPause.textContent = "⏸ 暂停";
+});
+btnPlayPause.addEventListener("click", () => {
+  playing = !playing;
+  btnPlayPause.textContent = playing ? "⏸ 暂停" : "▶ 继续";
+});
+btnLoop.addEventListener("click", () => {
+  looping = !looping;
+  btnLoop.textContent = looping ? "循环：开" : "循环：关";
+  btnLoop.classList.toggle("active", looping);
+});
+scrubber.addEventListener("input", () => {
+  playing = false;
+  btnPlayPause.textContent = "▶ 继续";
+  for (const k in singleOffsets) delete singleOffsets[k];
+  globalTime = parseFloat(scrubber.value);
+  timeReadout.textContent = `${globalTime.toFixed(2)}s`;
+  renderAt(globalTime);
+});
+
+function tick(ts) {
+  const dt = Math.min(0.05, (ts - lastTs) / 1000);
+  lastTs = ts;
+  if (playing) {
+    globalTime += dt;
+    if (globalTime > DURATION) {
+      if (looping) {
+        globalTime = 0;
+        for (const k in singleOffsets) delete singleOffsets[k];
+      } else {
+        globalTime = DURATION;
+        playing = false;
+        btnPlayPause.textContent = "▶ 继续";
+      }
+    }
+    scrubber.value = globalTime.toFixed(2);
+    timeReadout.textContent = `${globalTime.toFixed(2)}s`;
+  }
+  renderAt(globalTime);
+  requestAnimationFrame(tick);
+}
+renderAt(0);
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

@@ -570,11 +570,11 @@ def main():
             for k in ("remotionLayers", "brollTracks") for x in cfg.get(k, [])
             if int(x.get("clip", 1)) == _c["index"]
         } | {
-            max(_cs, min(_ce, to_abs(x, plan)["end"]))
+            max(_cs, min(_ce, to_abs(x, plan).get("end", _ce)))
             for k in ("remotionLayers", "brollTracks") for x in cfg.get(k, [])
             if int(x.get("clip", 1)) == _c["index"]
         })
-        _occ = [(to_abs(x, plan)["start"], to_abs(x, plan)["end"])
+        _occ = [(to_abs(x, plan)["start"], to_abs(x, plan).get("end", _ce))
                 for k in ("remotionLayers", "brollTracks") for x in cfg.get(k, [])
                 if int(x.get("clip", 1)) == _c["index"]]
         for _i in range(len(_pts) - 1):
@@ -595,7 +595,7 @@ def main():
         "full_stage":      {"scale": 1.0},
         "split_left":      {"box": [32, 410, 500, 950],   "align": "left"},
         "split_right":     {"box": [548, 410, 500, 950],  "align": "right"},
-        "full_top":        {"box": [32, 420, 1016, 740],  "align": "center"},
+        "full_top":        {"box": [32, 420, 1016, 740],  "align": "center"},  # 仅兼容旧配置，新项目一律用 full_stage
         "corner_bl":       {"box": [32, 740, 540, 430],   "align": "left"},
         "corner_br":       {"box": [508, 740, 540, 430],  "align": "right"},
         # 以下为旧脚本兼容保留
@@ -662,6 +662,24 @@ def main():
     for key in ("urlLabel", "topTitle", "lightRanges", "theme"):
         if key in cfg:
             resolved[key] = cfg[key]
+    # Jack 浅底防隐身：未显式配 lightRanges 时，自动合并所有 backdrop: true 时段（含无封面开场 JK-01 首段）
+    if cfg.get("theme") == "jack" and not cfg.get("lightRanges"):
+        _auto_lr = sorted(
+            (float(x.get("start", 0.0)), float(x.get("end", body_end)))
+            for x in resolved.get("remotionLayers", [])
+            if x.get("backdrop")
+        )
+        if (not cfg.get("intro")) and _auto_lr and _auto_lr[0][0] > 0.05:
+            _auto_lr.insert(0, (0.0, _auto_lr[0][0]))
+        _merged_lr = []
+        for _s, _e in _auto_lr:
+            if _merged_lr and _s <= _merged_lr[-1][1] + 0.05:
+                _merged_lr[-1][1] = max(_merged_lr[-1][1], _e)
+            else:
+                _merged_lr.append([_s, _e])
+        if _merged_lr:
+            cfg["lightRanges"] = [{"start": round(_s, 3), "end": round(_e, 3)} for _s, _e in _merged_lr]
+            resolved["lightRanges"] = cfg["lightRanges"]
 
     # 校验：已退库组件拦截 + 单组件/多组件安全区提醒
     if resolved.get("remotionLayers"):
@@ -671,6 +689,13 @@ def main():
             bad_ids = [ly["compositionId"] for ly in resolved["remotionLayers"] if ly.get("compositionId") not in approved_ids]
             if bad_ids:
                 print(f"⚠️  选角警告：以下组件已从 registry.json 退库或未入库，请更换：{', '.join(bad_ids)}")
+        sorted_ly = sorted(resolved["remotionLayers"], key=lambda x: float(x.get("start", 0.0)))
+        for prev_ly, next_ly in zip(sorted_ly, sorted_ly[1:]):
+            p_end = float(prev_ly.get("end", 0.0))
+            n_st = float(next_ly.get("start", 0.0))
+            gap = n_st - p_end
+            if 0.005 < gap < 0.12:
+                print(f"⚠️  微缝警告：{prev_ly.get('compositionId')} ({p_end:.3f}s) 与 {next_ly.get('compositionId')} ({n_st:.3f}s) 间存在 {gap:.3f}s 空隙（易闪现 1–2 帧全屏人物；单镜末卡请省略 end）")
         for ly in resolved["remotionLayers"]:
             cid_check = ly.get("compositionId", "")
             pr_check = ly.get("props") or {}
@@ -756,10 +781,36 @@ def main():
                     ch_st = float(ch.get("start", 0.0))
                     ch_ed = float(ch.get("end", pb_dur))
                 pb_chapters.append({"label": ch.get("label", ""), "start": max(0.0, ch_st), "end": max(0.0, ch_ed)})
+            pb_light = []
+            for lr in cfg.get("lightRanges", []):
+                if "clip" in lr:
+                    lr_abs = to_abs(lr, plan)
+                    ls = float(lr_abs.get("start", pb_lead)) - pb_lead
+                    le = float(lr_abs.get("end", pb_dur + pb_lead)) - pb_lead
+                else:
+                    ls = float(lr.get("start", 0.0)) - pb_lead
+                    le = float(lr.get("end", 0.0)) - pb_lead
+                if le > ls:
+                    pb_light.append({"start": round(max(0.0, ls), 3), "end": round(le, 3)})
+            top_hdr = cfg.get("topHeader") if isinstance(cfg.get("topHeader"), dict) else None
             pb_payload = {
                 "theme": cfg.get("theme", "laochen"),
+                "total": round(pb_dur, 3),
+                "fadeIn": bool(cfg.get("progressFadeIn", True)),
+                "nameplate": cfg.get("nameplate", ""),
+                "lightRanges": pb_light,
                 "chapters": pb_chapters,
             }
+            if top_hdr:
+                pb_payload["showHeader"] = True
+                pb_payload["title"] = str(top_hdr.get("title", ""))
+                pb_payload["titleHighlight"] = str(top_hdr.get("titleHighlight", ""))
+                pb_payload["sub"] = str(top_hdr.get("sub", ""))
+                pb_payload["subHighlight"] = str(top_hdr.get("subHighlight", ""))
+                if "eqSpeed" in top_hdr:
+                    pb_payload["eqSpeed"] = float(top_hdr["eqSpeed"])
+                if "dropDur" in top_hdr:
+                    pb_payload["dropDur"] = float(top_hdr["dropDur"])
             pb_tpl = TPL_ROOT / "tpl_progress_bar.html"
             pb_mtime = int(pb_tpl.stat().st_mtime) if pb_tpl.exists() else 0
             pb_sig = hashlib.md5((json.dumps(pb_payload, sort_keys=True, ensure_ascii=False) + f"_{pb_dur:.3f}_{fps}_{pb_mtime}").encode()).hexdigest()[:10]
@@ -777,7 +828,7 @@ def main():
         intro_f = resolve_file((cfg.get("intro") or {})["mov"], proj) if (cfg.get("intro") or {}).get("mov") else None
         top_f = resolve_file(cfg["topTitle"], proj) if cfg.get("topTitle") else None
         outro_f = resolve_file(outro["mov"], proj) if outro and outro.get("mov") else None
-        if top_f and top_f.exists() and (intro_f or outro_f or subtitles):
+        if ((top_f and top_f.exists()) or top_hdr) and (intro_f or outro_f or subtitles):
             has_intro = bool(intro_f and intro_f.exists())
             has_outro = bool(outro_f and outro_f.exists())
             has_pb = bool(pb_mov and pb_mov.exists())
@@ -888,11 +939,14 @@ def main():
                     sc = float(ly.get("scale", 1.0))
                     is_hollow = ly_render["props"].get("hollowMode") is True
                     has_box = ("box" in ly) and (not is_hollow)
-                    has_dim_broll = bool(ly.get("dimBroll")) and (not is_hollow)
-                    has_backdrop = bool(ly.get("backdrop")) and (not is_hollow) and (not has_dim_broll)
+                    has_dim_main = bool(ly.get("dimMainVideo")) and (not is_hollow)
+                    has_dim_broll = bool(ly.get("dimBroll")) and (not is_hollow) and (not has_dim_main)
+                    has_backdrop = bool(ly.get("backdrop")) and (not is_hollow) and (not has_dim_broll) and (not has_dim_main)
                     need_fs_bg = ((ly_render["props"].get("transparentBg") is False) and (has_box or abs(sc - 1.0) > 1e-3)) or has_backdrop
-                    if need_fs_bg or has_dim_broll:
+                    if need_fs_bg or has_dim_broll or has_dim_main:
                         ly_render["props"]["transparentBg"] = True
+                    dim_bright = float(ly.get("dimBrightness", 0.70))
+                    dim_blur = float(ly.get("dimBlur", 6.0))
                     cid = ly["compositionId"]
                     st = float(ly.get("start", ly.get("at", 0.0)))
                     ed = float(ly.get("end", st + 3.5))
@@ -901,11 +955,15 @@ def main():
                         ly_render["props"]["durationInFrames"] = int(round(slot_dur * fps)) + 11
                     raw_mov = render_remotion_layer(ly_render, cache_dir, bundle_dir, args.skip_render)
                     events = _resolve_layer_sfx_events(sfx_map, ly, fps=fps)
+                    _bd_theme = ly_render["props"].get("theme", "laochen")
                     sig_obj = {
                         "raw": raw_mov.name, "slot_dur": slot_dur, "box": ly.get("box"),
                         "sc": sc, "x": ly.get("x"), "y": ly.get("y"), "cy": ly.get("centerY"),
                         "align": ly.get("align", "center"), "fs_bg": need_fs_bg,
-                        "theme": ly_render["props"].get("theme", "laochen"),
+                        "dim_main": has_dim_main, "dim_b": round(dim_bright, 3), "dim_bl": round(dim_blur, 2),
+                        "st": round(st, 3), "ed": round(ed, 3),
+                        "theme": _bd_theme,
+                        "bd_ver": "jack_grid_v3" if (_bd_theme == "jack" and need_fs_bg) else ("laochen_grid_v2" if need_fs_bg else "none"),
                         "events": events,
                     }
                     h = hashlib.md5(json.dumps(sig_obj, sort_keys=True).encode("utf-8")).hexdigest()[:10]
@@ -933,7 +991,44 @@ def main():
                             ox = int(ly.get("x", (W - sw) // 2))
                             oy = int(ly["centerY"] - sh // 2) if "centerY" in ly else int(ly.get("y", (H - sh) // 2))
                         th_name = ly_render["props"].get("theme", "laochen")
-                        if has_dim_broll:
+                        if has_dim_main:
+                            dm_sig = hashlib.md5(f"{st:.3f}|{ed:.3f}|{dim_bright:.3f}|{dim_blur:.2f}|{len(plan)}".encode("utf-8")).hexdigest()[:8]
+                            dm_mp4 = card_cache_dir / f"_dimmain_{dm_sig}.mp4"
+                            if not dm_mp4.exists():
+                                dm_in, dm_parts, dm_lbls = [], [], []
+                                idx_dm = 0
+                                for clp in plan:
+                                    c_st = float(clp["start"])
+                                    c_dur = float(clp["dur"])
+                                    c_ed = c_st + c_dur
+                                    ov_st = max(st, c_st)
+                                    ov_ed = min(ed, c_ed)
+                                    if ov_ed - ov_st <= 0.02:
+                                        continue
+                                    spd = float(clp.get("speed", 1.0))
+                                    t0 = float(clp["trim"][0])
+                                    s_in = t0 + (ov_st - c_st) * spd
+                                    s_dur = (ov_ed - ov_st) * spd
+                                    dm_in += ["-ss", f"{s_in:.3f}", "-t", f"{s_dur + 0.05:.3f}", "-i", str(clp["path"])]
+                                    spd_f = f"setpts=(PTS-STARTPTS)/{spd:.5f}," if abs(spd - 1.0) > 1e-3 else "setpts=PTS-STARTPTS,"
+                                    dm_parts.append(
+                                        f"[{idx_dm}:v]{spd_f}scale={W}:{H}:force_original_aspect_ratio=increase,"
+                                        f"crop={W}:{H},fps={fps},trim=0:{(ov_ed - ov_st):.3f},setpts=PTS-STARTPTS,format=rgb24[dm{idx_dm}]"
+                                    )
+                                    dm_lbls.append(f"[dm{idx_dm}]")
+                                    idx_dm += 1
+                                if dm_lbls:
+                                    blur_f = f",gblur=sigma={dim_blur:.2f}" if dim_blur > 0.05 else ""
+                                    lut_f = f"lutrgb=r='val*{dim_bright:.3f}':g='val*{dim_bright:.3f}':b='val*{dim_bright:.3f}'"
+                                    cat_f = f"{''.join(dm_lbls)}concat=n={len(dm_lbls)}:v=1:a=0,{lut_f}{blur_f},format=yuv420p[dmout]" if len(dm_lbls) > 1 else f"{dm_lbls[0]}{lut_f}{blur_f},format=yuv420p[dmout]"
+                                    run(["ffmpeg", "-y", *dm_in, "-filter_complex", ";".join(dm_parts + [cat_f]),
+                                         "-map", "[dmout]", "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "16",
+                                         "-r", str(fps), "-pix_fmt", "yuv420p", str(dm_mp4)])
+                            if dm_mp4.exists():
+                                c_in = ["-i", str(dm_mp4), "-i", str(raw_mov)]
+                            else:
+                                c_in = ["-f", "lavfi", "-i", f"color=c=0x081022@0.45:s={W}x{H}:r={fps}:d={slot_dur + 0.100:.3f},format=rgba", "-i", str(raw_mov)]
+                        elif has_dim_broll:
                             dim_op = float(ly.get("dimOpacity", 0.65 if th_name == "jack" else 0.45))
                             dim_col = f"white@{dim_op:.2f}" if th_name == "jack" else f"0x081022@{dim_op:.2f}"
                             c_in = ["-f", "lavfi", "-i", f"color=c={dim_col}:s={W}x{H}:r={fps}:d={slot_dur + 0.100:.3f},format=rgba", "-i", str(raw_mov)]
@@ -943,20 +1038,22 @@ def main():
                                 from playwright.sync_api import sync_playwright
                                 is_j = (th_name == "jack")
                                 bg_css = (
-                                    "radial-gradient(circle at 80% 16%, rgba(91,61,245,0.16), transparent 48%),"
-                                    "radial-gradient(circle at 18% 84%, rgba(124,92,255,0.11), transparent 46%),"
-                                    "linear-gradient(165deg, #F5F6FC 0%, #FFFFFF 100%)"
+                                    "radial-gradient(circle at 80% 16%, rgba(91,61,245,0.24), transparent 48%),"
+                                    "radial-gradient(circle at 18% 84%, rgba(124,92,255,0.18), transparent 46%),"
+                                    "linear-gradient(165deg, #ECE9FF 0%, #F7F6FF 48%, #FFFFFF 100%)"
                                 ) if is_j else (
                                     "radial-gradient(circle at 80% 16%, rgba(59,130,246,0.32), transparent 46%),"
                                     "radial-gradient(circle at 18% 84%, rgba(59,130,246,0.24), transparent 46%),"
                                     "radial-gradient(circle at 22% 78%, rgba(255,225,105,0.08), transparent 40%),"
                                     "linear-gradient(160deg, #162B56 0%, #0E1D3B 55%, #0A152C 100%)"
                                 )
-                                grid_c = "rgba(91,61,245,0.085)" if is_j else "rgba(255,255,255,0.085)"
-                                major_c = "rgba(91,61,245,0.060)" if is_j else "rgba(255,225,105,0.055)"
+                                grid_c = "rgba(91,61,245,0.24)" if is_j else "rgba(255,255,255,0.085)"
+                                major_c = "rgba(91,61,245,0.20)" if is_j else "rgba(255,225,105,0.055)"
+                                g_w = "2px" if is_j else "1.5px"
+                                m_w = "2.5px" if is_j else "2px"
                                 bd_html = f"""<!DOCTYPE html><html><body style="margin:0;width:1080px;height:1920px;overflow:hidden;position:relative;background:{bg_css};">
-                                <div style="position:absolute;inset:0;background-image:linear-gradient({grid_c} 1.5px,transparent 1.5px),linear-gradient(90deg,{grid_c} 1.5px,transparent 1.5px);background-size:56px 56px;"></div>
-                                <div style="position:absolute;inset:0;background-image:linear-gradient({major_c} 2px,transparent 2px),linear-gradient(90deg,{major_c} 2px,transparent 2px);background-size:224px 224px;"></div>
+                                <div style="position:absolute;inset:0;background-image:linear-gradient({grid_c} {g_w},transparent {g_w}),linear-gradient(90deg,{grid_c} {g_w},transparent {g_w});background-size:56px 56px;"></div>
+                                <div style="position:absolute;inset:0;background-image:linear-gradient({major_c} {m_w},transparent {m_w}),linear-gradient(90deg,{major_c} {m_w},transparent {m_w});background-size:224px 224px;"></div>
                                 </body></html>"""
                                 with sync_playwright() as _p:
                                     _b = _p.chromium.launch(channel="chrome")
@@ -1168,6 +1265,165 @@ def main():
             master_audio_st = float(cfg.get("masterAudioStart", float(plan[0]["start"]) if plan else 0.0))
             if not (master_audio_p and master_audio_p.exists()) and plan:
                 master_audio_p = build_master_voice_from_clips(plan, aud_dir / "master_voice_auto.wav")
+            open_sfx_list = []
+            open_sfx_mode = cfg.get("openSfx", "c3" if isinstance(cfg.get("topHeader"), dict) else None)
+            if open_sfx_mode == "c3":
+                sfx_dir = SFX_DIR
+                for fn, vol in (("音效03_压暗重音Hit.wav", 0.88), ("音效10_快门定格Shutter.wav", 0.72)):
+                    sp = sfx_dir / fn
+                    if sp.exists():
+                        open_sfx_list.append((sp, vol))
+            transition_items = []
+            complex_pool = [
+                "TR03-PillarSweep",
+                "CT01-BroadcastLouvers",
+                "CT02-SwissGridMosaic",
+                "CT03-DiagonalRibbonWall",
+                "CT07-CornerCheckeredMatte",
+            ]
+            tr_default_frames = {
+                "TR03-PillarSweep": 20,
+                "CT01-BroadcastLouvers": 22,
+                "CT02-SwissGridMosaic": 24,
+                "CT03-DiagonalRibbonWall": 24,
+                "CT07-CornerCheckeredMatte": 26,
+            }
+            # 自动探测开场后的首个切点（不写死 4s：取 progressChapters / remotionLayers / brollTracks 最早 > 1.0s 的起点）
+            _first_cands = [
+                float(x.get("start", 0.0))
+                for x in (
+                    list(cfg.get("progressChapters", []))
+                    + list(resolved.get("remotionLayers", []))
+                    + list(broll_items)
+                )
+                if float(x.get("start", 0.0)) > 1.0
+            ]
+            first_cut_pt = round(min(_first_cands), 3) if _first_cands else None
+
+            # 自动计算非全屏真人的场景区间，用于开场/结尾圆窗背景及转场切点探测
+            other_scene_ranges = [
+                (float(ly.get("start", 0.0)), float(ly.get("end", 0.0)))
+                for ly in resolved.get("remotionLayers", [])
+                if (
+                    not bool(ly.get("dimMainVideo"))
+                    and (
+                        bool(ly.get("backdrop"))
+                        or (
+                            ly.get("props", {}).get("transparentBg") is False
+                            and not ly.get("props", {}).get("hollowMode")
+                        )
+                    )
+                )
+            ] + [
+                (float(b.get("start", 0.0)), float(b.get("end", 0.0)))
+                for b in broll_items
+            ]
+
+            # 首尾圆窗动态背景轨（LC-01 / JK-01）：
+            #   - 开场：未启用旧 1.05s 封面时，铺 0.00s → first_cut_pt
+            #   - 结尾：未启用旧 A3 片尾且未设 outroBg: false 时，铺 last_cut_pt → body_end（与开场同款）
+            def _render_round_bg(seg_start, seg_dur, label):
+                ibg_tpl = TPL_ROOT / "engine" / "tpl_intro_bg.html"
+                if not ibg_tpl.exists() or seg_dur <= 0.5:
+                    return None
+                th_ibg = cfg.get("theme", "laochen")
+                d_r = round(seg_dur, 3)
+                ibg_cache = fx_dir / "_draft_card_cache"
+                ibg_cache.mkdir(parents=True, exist_ok=True)
+                ibg_sig = hashlib.md5(
+                    f"{th_ibg}:{d_r}:{ibg_tpl.stat().st_mtime_ns}".encode("utf-8")
+                ).hexdigest()[:10]
+                ibg_mp4 = ibg_cache / f"_intro_bg_{th_ibg}_{ibg_sig}.mp4"
+                if not ibg_mp4.exists():
+                    ibg_cfg = ibg_cache / f"_intro_bg_{ibg_sig}.json"
+                    ibg_cfg.write_text(
+                        json.dumps({"theme": th_ibg, "duration": d_r}, ensure_ascii=False),
+                        encoding="utf-8",
+                    )
+                    print(f"渲染{label}动态背景（{'JK-01' if th_ibg == 'jack' else 'LC-01'}）：{ibg_mp4.name}（{d_r:.2f}s）")
+                    run([
+                        "python3", str(RENDER), str(ibg_tpl), str(ibg_mp4),
+                        "--duration", f"{d_r:.3f}", "--fps", str(fps),
+                        "--config", str(ibg_cfg),
+                    ])
+                if ibg_mp4.exists():
+                    return {"path": ibg_mp4, "start": round(seg_start, 3), "dur": d_r}
+                return None
+
+            bg_items = []
+            if (not cfg.get("intro")) and first_cut_pt and (first_cut_pt > 0.5):
+                _ibg = _render_round_bg(0.0, first_cut_pt, "开场")
+                if _ibg:
+                    bg_items.append(_ibg)
+
+            _last_scene_ends = [ed for _, ed in other_scene_ranges if ed < body_end - 0.5]
+            last_cut_pt = round(max(_last_scene_ends), 3) if _last_scene_ends else None
+            if (
+                (not cfg.get("outro"))
+                and (cfg.get("outroBg", True) is not False)
+                and last_cut_pt is not None
+                and (body_end - last_cut_pt > 0.5)
+                and ((not first_cut_pt) or (last_cut_pt >= first_cut_pt))
+            ):
+                _obg = _render_round_bg(last_cut_pt, body_end - last_cut_pt, "结尾")
+                if _obg:
+                    bg_items.append(_obg)
+
+            raw_tr = cfg.get("transitions", "auto")
+            if raw_tr is False or raw_tr == []:
+                tr_defs = []
+            elif raw_tr == "auto" or raw_tr is None:
+                # 仅在以下切点投放 Complex-Transitions（已彻底移除 Simple-Transitions）：
+                #   1) 开场之后的第一个切点（自动探测，不写死 4s，绝不遗漏）
+                #   2) 全屏人物 → 其他场景（全屏 HTML/Remotion 或 B-roll，含半屏 B-roll 卡）
+
+                def _is_speaker_at(t: float) -> bool:
+                    return not any(st <= t < ed for st, ed in other_scene_ranges)
+
+                cand_pts = [st for st, _ in other_scene_ranges]
+                if first_cut_pt is not None:
+                    cand_pts.append(first_cut_pt)
+                end_guard = float(outro["_at"]) if outro else body_end
+                merged_pts = []
+                for pt in sorted(cand_pts):
+                    if pt <= 1.0 or pt >= end_guard - 1.0:
+                        continue
+                    is_first = first_cut_pt is not None and abs(pt - first_cut_pt) <= 0.05
+                    is_speaker_to_other = _is_speaker_at(pt - 0.15) and (not _is_speaker_at(pt + 0.15))
+                    if not (is_first or is_speaker_to_other):
+                        continue
+                    if not merged_pts or pt - merged_pts[-1] >= 0.8:
+                        merged_pts.append(round(pt, 3))
+                tr_defs = [
+                    {"at": pt, "compositionId": complex_pool[i % len(complex_pool)]}
+                    for i, pt in enumerate(merged_pts)
+                ]
+            else:
+                tr_defs = list(raw_tr)
+            if tr_defs:
+                tr_cache_dir = fx_dir / "_remotion_cache"
+                tr_bundle_dir = ensure_remotion_bundle(REMOTION_ROOT / ".remotion_bundle")
+                for tr in tr_defs:
+                    cid = tr.get("compositionId")
+                    if not cid:
+                        continue
+                    tr_abs = to_abs(tr, plan) if "clip" in tr else tr
+                    at_sec = float(tr_abs.get("at", tr_abs.get("start", 0.0)))
+                    tr_frames = int(tr.get("durationInFrames") or tr_default_frames.get(cid, 24))
+                    tr_dur = tr_frames / float(fps)
+                    tr_st = max(0.0, round((at_sec - tr_dur * 0.5) * float(fps)) / float(fps))
+                    tr_props = {
+                        "theme": cfg.get("theme", "laochen"),
+                        "transparentBg": True,
+                        "showPreviewBg": False,
+                    }
+                    tr_mov = render_remotion_layer(
+                        {"compositionId": cid, "props": tr_props},
+                        tr_cache_dir,
+                        tr_bundle_dir,
+                        args.skip_render,
+                    )
+                    transition_items.append({"path": tr_mov, "start": tr_st, "dur": tr_dur, "compositionId": cid})
             export_jianying_draft(
                 proj.name,
                 plan,
@@ -1184,6 +1440,10 @@ def main():
                 total_dur=total,
                 master_audio_path=master_audio_p if (master_audio_p and master_audio_p.exists()) else None,
                 master_audio_start=master_audio_st,
+                open_sfx_paths=open_sfx_list or None,
+                open_sfx_start=float(cfg.get("openSfxStart", 0.0)),
+                transition_items=transition_items or None,
+                bg_items=bg_items or None,
             )
         print(f"DONE (剪映散件导出完成) → {fx_dir}")
         return
@@ -1228,6 +1488,9 @@ def main():
             pb_cfg_f = fx_dir / f"_progress_config{tag}.json"
             pb_cfg_f.write_text(json.dumps({
                 "theme": cfg.get("theme", "jack"),
+                "total": round(total, 3),
+                "fadeIn": bool(cfg.get("progressFadeIn", True)),
+                "nameplate": cfg.get("nameplate", ""),
                 "chapters": [{"label": c.get("label", ""), "start": float(c.get("start", 0.0)), "end": float(c.get("end", total))} for c in cfg["progressChapters"]],
             }, ensure_ascii=False), encoding="utf-8")
             pb_tpl = TPL_ROOT / "tpl_progress_bar.html"

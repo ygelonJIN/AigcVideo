@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>终稿音效挑选｜真实 WAV 音效库 &amp; 叠层组合（已锁 06-3 + 速度0.68 + 大弹 + M2名牌）</title>
+<style>
+  :root {
+    --bg-page: #0b0f17;
+    --bg-panel: #131926;
+    --line: rgba(255, 255, 255, 0.09);
+    --text-main: #f3f4f6;
+    --text-sub: #94a3b8;
+    --lc-yellow: #FFE169;
+    --jk-purple: #5B3DF5;
+    --jk-purple-lt: #7C5CFF;
+    --phone-w: 286px;
+    --phone-h: 508.44px;
+    --phone-scale: 0.2648148;
+  }
+  body.size-large {
+    --phone-w: 360px;
+    --phone-h: 640px;
+    --phone-scale: 0.3333333;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg-page);
+    color: var(--text-main);
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, sans-serif;
+    padding: 20px 24px 96px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .toolbar {
+    position: sticky; top: 10px; z-index: 900;
+    max-width: 1480px; margin: 0 auto 20px;
+    background: rgba(19, 25, 38, 0.95);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    padding: 14px 18px;
+    box-shadow: 0 20px 52px rgba(0, 0, 0, 0.60);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .toolbar-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 10px; }
+  .brand h1 { font-size: 16.5px; font-weight: 800; color: #fff; }
+  .brand p { font-size: 12px; color: var(--text-sub); margin-top: 2px; }
+  .ctrl-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .locked-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 11.5px; font-weight: 700; color: #fde68a;
+    background: rgba(255, 225, 105, 0.12);
+    border: 1px solid rgba(255, 225, 105, 0.30);
+    padding: 4px 10px; border-radius: 99px;
+  }
+  button.btn {
+    background: #1f2737; color: #e2e8f0;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 5px 11px; border-radius: 8px;
+    font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+  button.btn:hover { background: #2c3850; color: #fff; }
+  button.btn.active { background: #2563eb; border-color: #60a5fa; color: #fff; }
+  button.btn.btn-play {
+    background: linear-gradient(135deg, #5B3DF5, #7C5CFF);
+    border-color: #a78bfa; color: #fff; font-weight: 800; padding: 6px 16px;
+  }
+
+  .sub-head {
+    max-width: 1480px; margin: 14px auto 10px;
+    font-size: 13px; font-weight: 800; color: #FFE169;
+  }
+  .sub-head span { font-size: 11.5px; font-weight: 500; color: var(--text-sub); margin-left: 8px; }
+
+  .sfx-grid {
+    max-width: 1480px; margin: 0 auto 14px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: 10px;
+  }
+  .sfx-card {
+    background: var(--bg-panel); border: 1.5px solid var(--line);
+    border-radius: 13px; padding: 12px 14px; cursor: pointer;
+    transition: border-color 0.15s, transform 0.15s, background 0.15s;
+  }
+  .sfx-card:hover { border-color: rgba(255, 225, 105, 0.55); transform: translateY(-2px); }
+  .sfx-card.is-active {
+    background: rgba(255, 225, 105, 0.08); border-color: var(--lc-yellow);
+    box-shadow: 0 0 0 1px rgba(255, 225, 105, 0.35);
+  }
+  .sfx-card .code {
+    display: inline-block; font-size: 10.5px; font-weight: 900;
+    padding: 2px 7px; border-radius: 5px;
+    background: rgba(45, 212, 191, 0.18); color: #5eead4; margin-bottom: 5px;
+  }
+  .sfx-card.combo .code { background: rgba(91, 61, 245, 0.28); color: #c4b5fd; }
+  .sfx-card.is-active .code { background: var(--lc-yellow); color: #0e1b36; }
+  .sfx-card b { display: block; font-size: 13.5px; color: #fff; margin-bottom: 3px; }
+  .sfx-card p { font-size: 11px; color: var(--text-sub); line-height: 1.4; }
+
+  .stage-card {
+    max-width: 1480px; margin: 16px auto 0;
+    background: var(--bg-panel); border: 1px solid var(--line);
+    border-radius: 18px; padding: 18px 22px 22px;
+  }
+  .phones-grid { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+  .skin-group { display: flex; gap: 12px; padding: 11px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.06); }
+  .skin-group.lc-group { background: rgba(19,37,74,0.28); border-color: rgba(255,225,105,0.11); }
+  .skin-group.jk-group { background: rgba(91,61,245,0.08); border-color: rgba(124,92,255,0.18); }
+  body.filter-laochen .jk-group { display: none; }
+  body.filter-jack .lc-group { display: none; }
+
+  .phone-item { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+  .phone-cap { font-size: 11.5px; font-weight: 600; color: #cbd5e1; display: flex; align-items: center; gap: 6px; }
+  .dot-lc { width: 8px; height: 8px; border-radius: 99px; background: var(--lc-yellow); }
+  .dot-jk { width: 8px; height: 8px; border-radius: 99px; background: var(--jk-purple-lt); }
+
+  .phone-frame {
+    width: var(--phone-w); height: var(--phone-h);
+    border-radius: 18px; overflow: hidden; position: relative;
+    border: 1.5px solid rgba(255,255,255,0.16);
+    box-shadow: 0 14px 36px rgba(0,0,0,0.55); background: #000;
+  }
+  .canvas-1080 {
+    width: 1080px; height: 1920px;
+    transform: scale(var(--phone-scale)); transform-origin: top left;
+    position: relative; overflow: hidden;
+    font-family: "Lantinghei SC", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  }
+  .bg-person { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; object-position: center top; }
+  .bg-html-laochen {
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 80% 16%, rgba(59,130,246,0.32), transparent 46%), radial-gradient(circle at 18% 84%, rgba(59,130,246,0.24), transparent 46%), linear-gradient(160deg, #162B56 0%, #0E1D3B 55%, #0A152C 100%);
+  }
+  .bg-html-laochen::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.075) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(255,255,255,0.075) 1.5px, transparent 1.5px);
+    background-size: 56px 56px;
+  }
+  .bg-html-jack {
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 80% 16%, rgba(91,61,245,0.16), transparent 48%), radial-gradient(circle at 18% 84%, rgba(124,92,255,0.11), transparent 46%), linear-gradient(165deg, #F5F6FC 0%, #FFFFFF 100%);
+  }
+  .bg-html-jack::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(91,61,245,0.075) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(91,61,245,0.075) 1.5px, transparent 1.5px);
+    background-size: 56px 56px;
+  }
+  .mock-stage { position: absolute; left: 52px; right: 52px; top: 430px; z-index: 10; }
+  .mock-card-lc { background: #FFFDF7; border-radius: 16px; padding: 46px 48px; color: #0E1B36; box-shadow: 0 36px 84px rgba(4,10,26,0.58); }
+  .mock-pill-lc { display: inline-block; background: #FF6B35; color: #FFF; font-size: 26px; font-weight: 800; padding: 8px 18px; border-radius: 6px; margin-bottom: 24px; }
+  .mock-h3-lc { font-size: 50px; font-weight: 900; line-height: 1.25; margin-bottom: 28px; }
+  .mock-grid-lc { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .mock-fact-lc { background: #E9EEF6; border-radius: 12px; padding: 28px 26px; }
+  .mock-fact-lc .num { font-size: 64px; font-weight: 900; color: #13254A; font-family: "DIN Alternate", sans-serif; }
+  .mock-fact-lc.warn .num { color: #FF6B35; }
+  .mock-fact-lc .lbl { font-size: 28px; font-weight: 700; color: #4A5E82; margin-top: 8px; }
+  .mock-note-lc { margin-top: 26px; background: #13254A; color: #FFE169; padding: 24px 30px; border-radius: 12px; font-size: 31px; font-weight: 800; }
+  .mock-card-jk { background: #FFF; border-radius: 16px; padding: 46px 48px; color: #0F172A; border: 1px solid #E4E7F0; box-shadow: 0 2px 6px rgba(15,23,42,0.06), 0 22px 48px rgba(19,11,51,0.14); }
+  .mock-pill-jk { display: inline-block; background: #F4F1FF; color: #5B3DF5; border: 1px solid rgba(91,61,245,0.22); font-size: 26px; font-weight: 800; padding: 8px 18px; border-radius: 99px; margin-bottom: 24px; }
+  .mock-h3-jk { font-size: 50px; font-weight: 900; line-height: 1.25; margin-bottom: 28px; }
+  .mock-grid-jk { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .mock-fact-jk { background: #F8F9FC; border: 1px solid #E4E7F0; border-radius: 12px; padding: 28px 26px; }
+  .mock-fact-jk .num { font-size: 64px; font-weight: 900; color: #5B3DF5; font-family: "DIN Alternate", sans-serif; }
+  .mock-fact-jk .lbl { font-size: 28px; font-weight: 700; color: #334155; margin-top: 8px; }
+  .mock-note-jk { margin-top: 26px; background: #5B3DF5; color: #FFF; padding: 24px 30px; border-radius: 12px; font-size: 31px; font-weight: 800; }
+  .pip-mini { position: absolute; right: 48px; top: 1056px; width: 224px; height: 224px; border-radius: 999px; overflow: hidden; border: 6px solid rgba(255,255,255,0.92); box-shadow: 0 18px 42px rgba(0,0,0,0.42); z-index: 18; }
+  .pip-mini img { width: 100%; height: 100%; object-fit: cover; object-position: center 12%; }
+  .mock-sub { position: absolute; top: 1330px; left: 68px; right: 68px; height: 210px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; z-index: 25; }
+  .mock-sub-line { font-size: 58px; font-weight: 900; line-height: 1.15; paint-order: stroke fill; }
+  .mock-sub.lc .mock-sub-line { color: #FFF; -webkit-text-stroke: 3px rgba(14,27,54,0.85); text-shadow: 2.5px 3.5px 0 rgba(14,27,54,0.90), 0 8px 18px rgba(8,16,36,0.35); }
+  .mock-sub.lc .kw { color: #FFE169; font-size: 76px; }
+  .mock-sub.lc .dn { color: #FF6B35; font-size: 74px; }
+  .mock-sub.jk-person .mock-sub-line { color: #FFF; -webkit-text-stroke: 3px rgba(19,11,51,0.82); text-shadow: 2.5px 3.5px 0 rgba(19,11,51,0.88), 0 8px 18px rgba(12,7,34,0.32); }
+  .mock-sub.jk-person .kw { color: #A78BFA; font-size: 76px; }
+  .mock-sub.jk-html .mock-sub-line { color: #14161B; -webkit-text-stroke: 3px rgba(255,255,255,0.92); }
+  .mock-sub.jk-html .kw { color: #5B3DF5; font-size: 76px; }
+  .mock-sub-line.r2 { align-self: flex-end; }
+
+  .header-unit { position: absolute; top: -140px; left: 0; right: 0; height: 476px; z-index: 30; pointer-events: none; will-change: transform; }
+  .v4j-banner {
+    position: relative; width: 1080px; height: 432px; padding: 282px 56px 0;
+    display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden;
+    background: linear-gradient(180deg, rgba(4, 9, 22, 0.98) 0%, rgba(4, 9, 22, 0.96) 33%, rgba(10, 21, 46, 0.90) 74%, rgba(16, 33, 68, 0.85) 100%);
+  }
+  .is-jack .v4j-banner { background: linear-gradient(180deg, rgba(255, 255, 255, 0.99) 0%, rgba(255, 255, 255, 0.98) 33%, rgba(246, 244, 255, 0.93) 74%, rgba(236, 232, 255, 0.88) 100%); }
+  .full-eq-wrap { position: absolute; left: 0; right: 0; bottom: 0; height: 248px; padding: 0 10px; gap: 8px; display: flex; align-items: flex-end; justify-content: space-between; pointer-events: none; z-index: 1; }
+  .full-eq-wrap i { display: block; flex: 1; border-radius: 6px 6px 0 0; transform-origin: bottom center; transform: scaleY(0.5); will-change: transform; background: linear-gradient(180deg, rgba(255, 225, 105, 0.44) 0%, rgba(255, 225, 105, 0.14) 56%, rgba(255, 225, 105, 0.02) 100%); }
+  .full-eq-wrap i.hi { background: linear-gradient(180deg, rgba(255, 225, 105, 0.56) 0%, rgba(255, 225, 105, 0.19) 56%, rgba(255, 225, 105, 0.03) 100%); }
+  .full-eq-wrap i.soft { opacity: 0.58; }
+  .is-jack .full-eq-wrap i { background: linear-gradient(180deg, rgba(91, 61, 245, 0.30) 0%, rgba(124, 92, 255, 0.11) 56%, rgba(91, 61, 245, 0.02) 100%); }
+  .is-jack .full-eq-wrap i.hi { background: linear-gradient(180deg, rgba(91, 61, 245, 0.42) 0%, rgba(124, 92, 255, 0.16) 56%, rgba(91, 61, 245, 0.02) 100%); }
+  .v4j-content { position: relative; z-index: 4; display: flex; flex-direction: column; align-items: center; }
+  .v4j-title { font-size: 76px; font-weight: 900; line-height: 1.03; letter-spacing: 0.02em; color: #FFFFFF; white-space: nowrap; text-shadow: 0 4px 20px rgba(4, 10, 26, 0.78), 0 1px 4px rgba(4, 10, 26, 0.72); }
+  .v4j-title .hl { color: #FFE169; }
+  .v4j-sub { margin-top: 12px; font-size: 31px; font-weight: 500; line-height: 1.12; color: rgba(255, 253, 247, 0.94); letter-spacing: 0.04em; white-space: nowrap; text-shadow: 0 3px 14px rgba(4, 10, 26, 0.68); }
+  .is-jack .v4j-title { color: #14161B; text-shadow: 0 2px 14px rgba(255, 255, 255, 0.90); }
+  .is-jack .v4j-title .hl { color: #5B3DF5; }
+  .is-jack .v4j-sub { color: #334155; text-shadow: 0 1px 10px rgba(255, 255, 255, 0.90); }
+
+  .liq-bar { position: relative; width: 1080px; height: 44px; overflow: hidden; background: rgba(7, 15, 34, 0.88); border-bottom: 1px solid rgba(255, 225, 105, 0.32); box-shadow: 0 12px 28px rgba(4, 10, 26, 0.34); }
+  .liq-fill { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, rgba(255, 225, 105, 0.24), rgba(255, 225, 105, 0.46)); border-right: 2.5px solid #FFE169; }
+  .liq-lbls { position: absolute; inset: 0; padding: 0 56px; display: flex; align-items: center; }
+  .liq-lbl { flex: 1; font-size: 23px; font-weight: 700; text-align: center; color: rgba(255, 253, 247, 0.62); border-right: 1px solid rgba(255, 255, 255, 0.12); line-height: 44px; white-space: nowrap; }
+  .liq-lbl:last-child { border-right: none; }
+  .liq-lbl.active { color: #FFE169; font-weight: 900; }
+  .liq-lbl.done { color: #FFFFFF; }
+  .is-jack .liq-bar { background: rgba(244, 241, 255, 0.92); border-bottom-color: rgba(91, 61, 245, 0.28); box-shadow: 0 10px 24px rgba(19, 11, 51, 0.08); }
+  .is-jack .liq-fill { background: linear-gradient(90deg, rgba(91, 61, 245, 0.14), rgba(91, 61, 245, 0.28)); border-right-color: #5B3DF5; }
+  .is-jack .liq-lbl { font-weight: 800; color: rgba(20, 22, 27, 0.60); border-right-color: rgba(91, 61, 245, 0.14); paint-order: stroke fill; -webkit-text-stroke: 2px rgba(255, 255, 255, 0.92); }
+  .is-jack .liq-lbl.active { color: #5B3DF5; font-weight: 900; }
+  .is-jack .liq-lbl.done { color: #14161B; }
+
+  .np-outer { position: absolute; top: 1574px; left: 56px; right: 56px; display: flex; justify-content: center; align-items: center; z-index: 32; will-change: opacity; }
+  .np-m2 { display: inline-flex; align-items: center; justify-content: center; gap: 20px; padding: 8px 34px 16px; position: relative; white-space: nowrap; font-size: 30px; font-weight: 700; letter-spacing: 0.16em; color: #FFFFFF; text-shadow: 0 2px 14px rgba(4, 10, 26, 0.88); }
+  .np-m2::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; border-radius: 99px; background: linear-gradient(90deg, transparent, #FFE169 25%, #FFE169 75%, transparent); box-shadow: 0 0 16px rgba(255, 225, 105, 0.75); }
+  .np-m2 .np-sep { width: 6px; height: 6px; transform: rotate(45deg); background: #FFE169; flex-shrink: 0; }
+  .is-jack .np-m2::after { background: linear-gradient(90deg, transparent, #5B3DF5 25%, #7C5CFF 75%, transparent); box-shadow: 0 0 14px rgba(91, 61, 245, 0.55); }
+  .is-jack .np-m2 .np-sep { background: #7C5CFF; }
+  .is-jack.is-html-bg .np-m2 { color: #14161B; text-shadow: none; }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="toolbar-row">
+    <div class="brand">
+      <h1>终稿音效挑选｜真实 WAV 音效库 + 叠层组合（已不用合成器）</h1>
+      <p>全部直连你素材库里现成的真实 WAV 音效；点任意卡片直接同步重播「大弹」。</p>
+    </div>
+    <div class="ctrl-group">
+      <span class="locked-badge">✓ 06-3 全宽天际线</span>
+      <span class="locked-badge">✓ 速度 0.68</span>
+      <span class="locked-badge">✓ 大弹 +88px</span>
+      <span class="locked-badge">✓ 名牌 M2</span>
+      <button class="btn btn-play" onclick="replayAll(true)">↻ 重播</button>
+      <button class="btn active" id="viewAll" onclick="setView('all')">并排</button>
+      <button class="btn" id="viewLC" onclick="setView('laochen')">老陈</button>
+      <button class="btn" id="viewJK" onclick="setView('jack')">Jack</button>
+      <button class="btn" id="btnSize" onclick="toggleSize()">放大</button>
+    </div>
+  </div>
+</div>
+
+<div class="sub-head">A. 真实 WAV 叠层组合 <span>（推荐重点听！多层同时砸开，抓耳度远超单声）</span></div>
+<div class="sfx-grid" id="comboGrid"></div>
+
+<div class="sub-head">B. 真实 WAV 单体音效 <span>（素材库里你之前没试过的都在这了）</span></div>
+<div class="sfx-grid" id="singleGrid"></div>
+
+<div class="stage-card">
+  <div class="phones-grid" id="phonesRoot"></div>
+</div>
+
+<script>
+const LC_IMG = "../../人物底图/老陈01/01_场景底图/暖木书房_米白亚麻西装_脚本18.png";
+const JK_IMG = "../../人物底图/jack01/01_场景底图/暖木长廊_浅卡其工装夹克.png";
+const SFX_BASE = "../engine/sfx/";
+
+const W = {
+  impact:  SFX_BASE + "音效01_首秒炸场重低音Impact.wav",
+  hit:     SFX_BASE + "音效03_压暗重音Hit.wav",
+  boom:    SFX_BASE + "音效06_圆脸切入重低音Boom.wav",
+  stamp:   SFX_BASE + "音效08_印章重砸Stamp.wav",
+  shutter: SFX_BASE + "音效10_快门定格Shutter.wav",
+  rise:    SFX_BASE + "音效11_数据上升Rise.wav",
+  unlock:  SFX_BASE + "音效13_金属解锁Unlock.wav",
+  liquid:  SFX_BASE + "音效15_液体注满Liquid.wav",
+  spark:   SFX_BASE + "音效22_星火爆发Spark.wav",
+  chord:   SFX_BASE + "音效23_科技和弦Chord.wav",
+  intro:   SFX_BASE + "开场_先停一下_定稿带音效.wav"
+};
+
+const COMBOS = [
+  { id: "c1", code: "C1", name: "Impact + Chord", desc: "炸场重低音 + 科技和弦同时轰开", layers: [[W.impact,0,0.90],[W.chord,0,0.65]] },
+  { id: "c2", code: "C2", name: "Impact + Spark", desc: "炸场重低音 + 星火爆发炸裂感", layers: [[W.impact,0,0.90],[W.spark,20,0.75]] },
+  { id: "c3", code: "C3", name: "Hit + Shutter",  desc: "压暗重音 + 快门清脆定格",       layers: [[W.hit,0,0.88],[W.shutter,0,0.72]] },
+  { id: "c4", code: "C4", name: "Stamp + Chord",  desc: "印章重砸 + 科技和弦落锤",       layers: [[W.stamp,0,0.92],[W.chord,15,0.60]] },
+  { id: "c5", code: "C5", name: "Boom + Spark",   desc: "厚重低音 + 星火亮点散开",       layers: [[W.boom,0,0.90],[W.spark,30,0.70]] },
+  { id: "c6", code: "C6", name: "Rise → Impact",  desc: "先短蓄力上扬，再炸场砸落",      layers: [[W.rise,-240,0.55],[W.impact,0,0.95]] }
+];
+
+const SINGLES = [
+  { id: "w_chord",   code: "W1", name: "科技和弦 Chord",    desc: "音效23_科技和弦Chord.wav",          layers: [[W.chord,0,0.92]] },
+  { id: "w_spark",   code: "W2", name: "星火爆发 Spark",    desc: "音效22_星火爆发Spark.wav",          layers: [[W.spark,0,0.92]] },
+  { id: "w_hit",     code: "W3", name: "压暗重音 Hit",      desc: "音效03_压暗重音Hit.wav",            layers: [[W.hit,0,0.95]] },
+  { id: "w_shutter", code: "W4", name: "快门定格 Shutter",  desc: "音效10_快门定格Shutter.wav",        layers: [[W.shutter,0,0.92]] },
+  { id: "w_liquid",  code: "W5", name: "液体注满 Liquid",   desc: "音效15_液体注满Liquid.wav",         layers: [[W.liquid,0,0.90]] },
+  { id: "w_intro",   code: "W6", name: "老陈开场定稿参考",  desc: "开场_先停一下_定稿带音效.wav",       layers: [[W.intro,0,0.85]] }
+];
+
+const ALL_SFX = [...COMBOS, ...SINGLES];
+let currentSfx = "c1";
+
+const DATA = {
+  laochen: {
+    name: "老陈 · 脚本18", npMain: "商业合规", npSub: "深度拆解",
+    titleHl: "390块", titlePost: "缴职工社保", sub: "真合规，还是隐形大坑？",
+    sub1: "一个月三百九缴职工社保", sub1Hl: "三百九", sub2: "它卖的是一条套利链路", sub2Dn: "套利链路",
+    chaps: ["套路", "漏洞", "后果", "老板", "建议"], activeIdx: 1, pct: 33
+  },
+  jack: {
+    name: "Jack · 脚本16", npMain: "AI外贸获客", npSub: "实战拆解",
+    titleHl: "触海", titlePost: "外贸全流程", sub: "找客、查提单、触达、建站一站跑通",
+    sub1: "8000万家企业、3亿联系人", sub1Hl: "8000万家企业", sub2: "按行业直接筛出决策人", sub2Hl: "决策人",
+    chaps: ["找客", "提单", "触达", "建站", "成交"], activeIdx: 1, pct: 35
+  }
+};
+
+function makeBarMeta(count, seedOffset) {
+  const arr = [];
+  for (let i = 0; i < count; i++) {
+    const s = (i + 1 + seedOffset) * 12.9898;
+    const r1 = Math.abs(Math.sin(s * 1.13) * 43758.5453) % 1;
+    const r2 = Math.abs(Math.sin(s * 2.71) * 19283.1731) % 1;
+    const r3 = Math.abs(Math.sin(s * 4.37) * 28471.9123) % 1;
+    arr.push({ f1:0.75+r1*1.55, f2:1.65+r2*2.10, f3:0.38+r3*0.62, p1:r1*Math.PI*2, p2:r2*Math.PI*2, p3:r3*Math.PI*2, cls:r1>0.72?"hi":(r2<0.25?"soft":"") });
+  }
+  return arr;
+}
+const eqInstances = [];
+
+function liqBar(d) {
+  return `<div class="liq-bar"><div class="liq-fill" style="width:${d.pct}%"></div><div class="liq-lbls">${d.chaps.map((c,i)=>`<div class="liq-lbl ${i===d.activeIdx?"active":i<d.activeIdx?"done":""}">${c}</div>`).join("")}</div></div>`;
+}
+function mockStageHTML(skin) {
+  if (skin === "laochen") return `<div class="mock-stage"><div class="mock-card-lc"><div class="mock-pill-lc">套利链路拆解</div><div class="mock-h3-lc">你以为缴的是职工社保<br/>其实缺了最关键的一环</div><div class="mock-grid-lc"><div class="mock-fact-lc"><div class="num">¥390</div><div class="lbl">每月对外宣传价</div></div><div class="mock-fact-lc warn"><div class="num">0 次</div><div class="lbl">真实考勤与打卡</div></div></div><div class="mock-note-lc">核心红线：劳动关系认干活，不认材料</div></div></div><div class="pip-mini"><img src="${LC_IMG}" alt="老陈"/></div>`;
+  return `<div class="mock-stage"><div class="mock-card-jk"><div class="mock-pill-jk">AI 外贸工作流</div><div class="mock-h3-jk">一个人 + 自动化员工<br/>覆盖全天找客与跟进</div><div class="mock-grid-jk"><div class="mock-fact-jk"><div class="num">8000万</div><div class="lbl">全球企业库直查</div></div><div class="mock-fact-jk"><div class="num">100亿+</div><div class="lbl">海关提单真成交</div></div></div><div class="mock-note-jk">邮件 + WhatsApp 自动触达，不用守电脑</div></div></div><div class="pip-mini"><img src="${JK_IMG}" alt="Jack"/></div>`;
+}
+function mockSubHTML(skin, mode) {
+  const d = DATA[skin];
+  if (skin === "laochen") return `<div class="mock-sub lc"><div class="mock-sub-line">${d.sub1.replace(d.sub1Hl,`<span class="kw">${d.sub1Hl}</span>`)}</div><div class="mock-sub-line r2">${d.sub2.replace(d.sub2Dn,`<span class="dn">${d.sub2Dn}</span>`)}</div></div>`;
+  return `<div class="mock-sub ${mode==="html"?"jk-html":"jk-person"}"><div class="mock-sub-line">${d.sub1.replace(d.sub1Hl,`<span class="kw">${d.sub1Hl}</span>`)}</div><div class="mock-sub-line r2">${d.sub2.replace(d.sub2Hl,`<span class="kw">${d.sub2Hl}</span>`)}</div></div>`;
+}
+function phoneHTML(skin, mode, seedIdx) {
+  const d = DATA[skin], isJack = skin === "jack";
+  const meta = makeBarMeta(22, seedIdx * 7);
+  const barsHtml = meta.map(m => `<i class="${m.cls}" style="height:100%;"></i>`).join("");
+  const bg = mode === "person" ? `<img class="bg-person" src="${isJack?JK_IMG:LC_IMG}" alt="${d.name}"/>` : `<div class="bg-html-${skin}"></div>${mockStageHTML(skin)}`;
+  return `<div class="phone-item"><div class="phone-cap"><span class="${isJack?"dot-jk":"dot-lc"}"></span>${d.name} · ${mode==="person"?"全屏人物":"全屏 HTML"}</div><div class="phone-frame"><div class="canvas-1080 ${isJack?"is-jack":""} ${mode==="html"?"is-html-bg":""}">${bg}<div class="header-unit"><div class="v4j-banner"><div class="full-eq-wrap">${barsHtml}</div><div class="v4j-content"><div class="v4j-title"><span class="hl">${d.titleHl}</span>${d.titlePost}</div><div class="v4j-sub">${d.sub}</div></div></div>${liqBar(d)}</div><div class="np-outer"><div class="np-m2"><span>${d.npMain}</span><span class="np-sep"></span><span>${d.npSub}</span></div></div>${mockSubHTML(skin, mode)}</div></div></div>`;
+}
+
+function cardHtml(s, isCombo) {
+  return `<div class="sfx-card ${isCombo?"combo":""} ${s.id===currentSfx?"is-active":""}" id="sfxc-${s.id}" onclick="pickSfx('${s.id}')">
+    <span class="code">${s.code}</span><b>${s.name}</b><p>${s.desc}</p>
+  </div>`;
+}
+function renderAll() {
+  document.getElementById("comboGrid").innerHTML = COMBOS.map(s => cardHtml(s, true)).join("");
+  document.getElementById("singleGrid").innerHTML = SINGLES.map(s => cardHtml(s, false)).join("");
+  document.getElementById("phonesRoot").innerHTML =
+    `<div class="skin-group lc-group">${phoneHTML("laochen","person",0)}${phoneHTML("laochen","html",1)}</div>
+     <div class="skin-group jk-group">${phoneHTML("jack","person",2)}${phoneHTML("jack","html",3)}</div>`;
+  eqInstances.length = 0;
+  document.querySelectorAll(".full-eq-wrap").forEach((wrap, idx) => {
+    const els = Array.from(wrap.querySelectorAll("i"));
+    eqInstances.push({ els, meta: makeBarMeta(els.length, idx * 7) });
+  });
+}
+
+let eqStart = performance.now();
+function eqLoop(now) {
+  const t = ((now - eqStart) / 1000) * 0.68;
+  for (const inst of eqInstances) {
+    const { els, meta } = inst;
+    for (let i = 0; i < els.length; i++) {
+      const m = meta[i];
+      const v = 0.5 + 0.28 * Math.sin(t * m.f1 + m.p1) + 0.17 * Math.sin(t * m.f2 + m.p2) + 0.08 * Math.cos(t * m.f3 + m.p3);
+      els[i].style.transform = `scaleY(${Math.max(0.10, Math.min(0.98, Math.pow(Math.max(0, v), 1.12))).toFixed(3)})`;
+    }
+  }
+  requestAnimationFrame(eqLoop);
+}
+
+const BIG_SPRING = {
+  dur: 1280, hitMs: 390,
+  frames: [
+    { transform: "translate3d(0, -336px, 0)", offset: 0 },
+    { transform: "translate3d(0, 88px, 0)",   offset: 0.33 },
+    { transform: "translate3d(0, -38px, 0)",  offset: 0.54 },
+    { transform: "translate3d(0, 17px, 0)",   offset: 0.73 },
+    { transform: "translate3d(0, -6px, 0)",   offset: 0.88 },
+    { transform: "translate3d(0, 0px, 0)",    offset: 1 }
+  ]
+};
+
+function playLayers(sfxId, hitMs) {
+  const item = ALL_SFX.find(x => x.id === sfxId);
+  if (!item) return;
+  for (const [url, offsetMs, vol] of item.layers) {
+    const delay = Math.max(0, hitMs - 40 + offsetMs);
+    setTimeout(() => {
+      try {
+        const a = new Audio(url);
+        a.volume = vol;
+        a.play().catch(() => {});
+      } catch (e) {}
+    }, delay);
+  }
+}
+
+function replayAll(withSound = true) {
+  document.querySelectorAll(".header-unit").forEach(el => {
+    el.getAnimations().forEach(a => a.cancel());
+    el.animate(BIG_SPRING.frames, { duration: BIG_SPRING.dur, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "both" });
+  });
+  document.querySelectorAll(".np-outer").forEach(el => {
+    el.getAnimations().forEach(a => a.cancel());
+    el.animate([{ opacity: 0, offset: 0 }, { opacity: 0, offset: 0.22 }, { opacity: 1, offset: 1 }], { duration: 680, easing: "ease-out", fill: "both" });
+  });
+  if (withSound) playLayers(currentSfx, BIG_SPRING.hitMs);
+}
+
+function pickSfx(id) {
+  currentSfx = id;
+  document.querySelectorAll(".sfx-card").forEach(c => c.classList.remove("is-active"));
+  document.getElementById(`sfxc-${id}`).classList.add("is-active");
+  replayAll(true);
+}
+function setView(v) {
+  document.body.classList.remove("filter-laochen","filter-jack");
+  ["viewAll","viewLC","viewJK"].forEach(id=>document.getElementById(id).classList.remove("active"));
+  if (v==="laochen") { document.body.classList.add("filter-laochen"); document.getElementById("viewLC").classList.add("active"); }
+  else if (v==="jack") { document.body.classList.add("filter-jack"); document.getElementById("viewJK").classList.add("active"); }
+  else document.getElementById("viewAll").classList.add("active");
+}
+function toggleSize() {
+  const on = document.body.classList.toggle("size-large");
+  const btn = document.getElementById("btnSize");
+  btn.classList.toggle("active", on);
+  btn.textContent = on ? "恢复紧凑" : "放大";
+}
+
+renderAll();
+requestAnimationFrame(eqLoop);
+requestAnimationFrame(() => setTimeout(() => replayAll(false), 180));
+</script>
+</body>
+</html>

@@ -123,7 +123,7 @@ export const PXFloatingHeader: React.FC<{
         style={{
           fontSize: 56,
           fontWeight: 900,
-          color: "#FFFFFF",
+          color: t.isDark ? "#FFFFFF" : t.ink,
           letterSpacing: -0.5,
           lineHeight: 1.15,
           textShadow: FLOATING_TEXT_SHADOW,

@@ -67,6 +67,32 @@ import {
   FTP130_ChapterToRecording,
   FTP130_ChapterToRecordingSchema,
 } from "../components/fredtalk_pro/FTPro_Approved_Batch3";
+import {
+  WDNestedDealBubbles,
+  WDNestedDealBubblesSchema,
+  WDDualClassEquityPie,
+  WDDualClassEquityPieSchema,
+  WDCapitalHubNetwork,
+  WDCapitalHubNetworkSchema,
+  WDDebtEquitySplitMatrix,
+  WDDebtEquitySplitMatrixSchema,
+} from "../components/warner_deal/WD_Approved_Batch1";
+import {
+  MDMultiRowWaffleStack3D,
+  MDMultiRowWaffleStack3DSchema,
+  MDGrowthBarTrend3D,
+  MDGrowthBarTrend3DSchema,
+  MDThreeColWaffleBoard,
+  MDThreeColWaffleBoardSchema,
+} from "../components/medtech/MD_Approved_Batch1";
+import {
+  EDPaperTwoColFill,
+  EDPaperTwoColFillSchema,
+  EDScaleConvertCard,
+  EDScaleConvertCardSchema,
+  EDCalendarFlipTimeline,
+  EDCalendarFlipTimelineSchema,
+} from "../components/editorial_paper/ED_EditorialBatch1";
 
 /**
  * 2.5D 与镜头分类审核目录（供 Remotion Studio localhost:3300 手动全量审核）。
@@ -84,6 +110,13 @@ export const Review25DFolder: React.FC = () => (
       <SfxComposition id="A118-VGNonlinearCostCurve3D" component={VGNonlinearCostCurve3D} schema={VGNonlinearCostCurve3DSchema} defaultProps={VGNonlinearCostCurve3DSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
       <SfxComposition id="A144-FTCamFocusFloatInput" component={FTP34_CamFocusFloatInput} schema={FTP34_CamFocusFloatInputSchema} defaultProps={FTP34_CamFocusFloatInputSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
       <SfxComposition id="A145-FTCamWorkToBrushGroup" component={FTP35_CamWorkToBrushGroup} schema={FTP35_CamWorkToBrushGroupSchema} defaultProps={FTP35_CamWorkToBrushGroupSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A155-WDNestedDealBubbles" component={WDNestedDealBubbles} schema={WDNestedDealBubblesSchema} defaultProps={WDNestedDealBubblesSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A156-WDDualClassEquityPie" component={WDDualClassEquityPie} schema={WDDualClassEquityPieSchema} defaultProps={WDDualClassEquityPieSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A157-WDCapitalHubNetwork" component={WDCapitalHubNetwork} schema={WDCapitalHubNetworkSchema} defaultProps={WDCapitalHubNetworkSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A158-WDDebtEquitySplitMatrix" component={WDDebtEquitySplitMatrix} schema={WDDebtEquitySplitMatrixSchema} defaultProps={WDDebtEquitySplitMatrixSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A159-MDMultiRowWaffleStack3D" component={MDMultiRowWaffleStack3D} schema={MDMultiRowWaffleStack3DSchema} defaultProps={MDMultiRowWaffleStack3DSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A160-MDGrowthBarTrend3D" component={MDGrowthBarTrend3D} schema={MDGrowthBarTrend3DSchema} defaultProps={MDGrowthBarTrend3DSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A161-MDThreeColWaffleBoard" component={MDThreeColWaffleBoard} schema={MDThreeColWaffleBoardSchema} defaultProps={MDThreeColWaffleBoardSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
     </Folder>
     <Folder name="02-Preset-TiltReveal">
       <SfxComposition id="A61-GSMagnifyChartPeak" component={GS26MagnifyChartPeak} schema={GS26MagnifyChartPeakSchema} defaultProps={{ ...GS26MagnifyChartPeakSchema.parse({}), camera: {"motion": "tilt_reveal", "focus": {"x": 120, "y": -80, "scale": 1.35}} }} durationInFrames={105} fps={30} width={1080} height={1920} />
@@ -134,6 +167,9 @@ export const Review25DFolder: React.FC = () => (
       <SfxComposition id="A152-VGTopQuestionBanner" component={VGTopQuestionBanner} schema={VGTopQuestionBannerSchema} defaultProps={VGTopQuestionBannerSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
       <SfxComposition id="A153-VGBottomCalloutBar" component={VGBottomCalloutBar} schema={VGBottomCalloutBarSchema} defaultProps={VGBottomCalloutBarSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
       <SfxComposition id="A154-VGBottomMetricPill" component={VGBottomMetricPill} schema={VGBottomMetricPillSchema} defaultProps={VGBottomMetricPillSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A162-EDPaperTwoColFill" component={EDPaperTwoColFill} schema={EDPaperTwoColFillSchema} defaultProps={EDPaperTwoColFillSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A163-EDScaleConvertCard" component={EDScaleConvertCard} schema={EDScaleConvertCardSchema} defaultProps={EDScaleConvertCardSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
+      <SfxComposition id="A164-EDCalendarFlipTimeline" component={EDCalendarFlipTimeline} schema={EDCalendarFlipTimelineSchema} defaultProps={EDCalendarFlipTimelineSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
     </Folder>
     <Folder name="06-Broll-And-Image">
       <SfxComposition id="A104-VGImageLoupeZoom" component={VG04ImageLoupeZoom} schema={VG04ImageLoupeZoomSchema} defaultProps={VG04ImageLoupeZoomSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />

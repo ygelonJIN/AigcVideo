@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, initial-scale=1.0" />
+<title>开场圆窗动态背景（LC-01 / JK-01）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #0A152C;
+  }
+  .canvas {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+  }
+
+  /* 100% 统一网格底：细格 56px / 1.5px / 0.085，主格 224px / 2px / 0.055 */
+  .bg-lc {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 80% 16%, rgba(59,130,246,0.32), transparent 46%),
+      radial-gradient(circle at 18% 84%, rgba(59,130,246,0.24), transparent 46%),
+      linear-gradient(160deg, #162B56 0%, #0E1D3B 55%, #0A152C 100%);
+  }
+  .bg-lc::before {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.085) 1.5px, transparent 1.5px),
+      linear-gradient(90deg, rgba(255,255,255,0.085) 1.5px, transparent 1.5px);
+    background-size: 56px 56px;
+  }
+  .bg-lc::after {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,225,105,0.055) 2px, transparent 2px),
+      linear-gradient(90deg, rgba(255,225,105,0.055) 2px, transparent 2px);
+    background-size: 224px 224px;
+  }
+
+  .bg-jk {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 80% 16%, rgba(91,61,245,0.24), transparent 48%),
+      radial-gradient(circle at 18% 84%, rgba(124,92,255,0.18), transparent 46%),
+      linear-gradient(165deg, #ECE9FF 0%, #F7F6FF 48%, #FFFFFF 100%);
+  }
+  .bg-jk::before {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(91,61,245,0.24) 2px, transparent 2px),
+      linear-gradient(90deg, rgba(91,61,245,0.24) 2px, transparent 2px);
+    background-size: 56px 56px;
+  }
+  .bg-jk::after {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(91,61,245,0.20) 2.5px, transparent 2.5px),
+      linear-gradient(90deg, rgba(91,61,245,0.20) 2.5px, transparent 2.5px);
+    background-size: 224px 224px;
+  }
+
+  svg.layer {
+    position: absolute;
+    inset: 0;
+    width: 1080px;
+    height: 1920px;
+    display: none;
+  }
+</style>
+</head>
+<body>
+<div class="canvas" id="root">
+  <div id="bgLayer" class="bg-lc"></div>
+
+  <!-- LC-01：老陈 双趋势线手绘拉出（L5-A 正统升级） -->
+  <svg id="svgLC" class="layer" viewBox="0 0 1080 1920" fill="none">
+    <defs>
+      <linearGradient id="lc1g" x1="0" y1="620" x2="0" y2="1460" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#FFE169" stop-opacity="0.20"/>
+        <stop offset="1" stop-color="#0A152C" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="lc2g" x1="0" y1="820" x2="0" y2="1480" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#60A5FA" stop-opacity="0.16"/>
+        <stop offset="1" stop-color="#0A152C" stop-opacity="0"/>
+      </linearGradient>
+      <filter id="gy">
+        <feGaussianBlur stdDeviation="5" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+    <path class="l1-fill" d="M0 1160 L150 1050 L310 1090 L470 910 L650 960 L820 750 L980 790 L1080 650 L1080 1460 L0 1460 Z" fill="url(#lc1g)"/>
+    <path class="l2-fill" d="M0 1255 L180 1185 L360 1210 L540 1045 L720 1090 L900 920 L1080 860 L1080 1480 L0 1480 Z" fill="url(#lc2g)"/>
+    <path class="l1-main" d="M0 1160 L150 1050 L310 1090 L470 910 L650 960 L820 750 L980 790 L1080 650" stroke="#FFE169" stroke-width="5" stroke-linecap="square" filter="url(#gy)"/>
+    <path class="l1-sub" d="M0 1255 L180 1185 L360 1210 L540 1045 L720 1090 L900 920 L1080 860" stroke="#60A5FA" stroke-width="3.5" stroke-opacity="0.82"/>
+    <g filter="url(#gy)">
+      <circle class="l1-d1" cx="150" cy="1050" r="10" fill="#0E1D3A" stroke="#FFE169" stroke-width="4"/>
+      <circle class="l1-d2" cx="820" cy="750" r="11" fill="#FFE169" stroke="#0E1D3A" stroke-width="4"/>
+      <circle class="l1-d3" cx="980" cy="790" r="9.5" fill="#0E1D3A" stroke="#FFE169" stroke-width="3.5"/>
+      <circle class="l1-d4" cx="900" cy="920" r="10" fill="#FF6B35" stroke="#FFF" stroke-width="2.5"/>
+    </g>
+  </svg>
+
+  <!-- JK-01：Jack 偏心双轨丝滑绘制（B1-C 正统动效版） -->
+  <svg id="svgJK" class="layer" viewBox="0 0 1080 1920" fill="none">
+    <ellipse class="j1-a" cx="540" cy="849" rx="505" ry="265" transform="rotate(-18 540 849)" stroke="#5B3DF5" stroke-opacity="0.62" stroke-width="3.5"/>
+    <ellipse class="j1-b" cx="540" cy="849" rx="480" ry="230" transform="rotate(24 540 849)" stroke="#7C5CFF" stroke-opacity="0.52" stroke-width="3"/>
+    <circle class="j1-c" cx="540" cy="849" r="372" stroke="rgba(91,61,245,0.28)" stroke-width="2"/>
+    <circle class="j1-d1" cx="152" cy="968" r="11" fill="#5B3DF5"/>
+    <circle class="j1-d2" cx="916" cy="702" r="10" fill="#FFFFFF" stroke="#5B3DF5" stroke-width="5"/>
+    <circle class="j1-d3" cx="888" cy="1010" r="9" fill="#7C5CFF"/>
+  </svg>
+</div>
+
+<script>
+const CFG = window.__CFG__ || { theme: "laochen", duration: 4.75 };
+const isJack = CFG.theme === "jack";
+
+const bgLayer = document.getElementById("bgLayer");
+const svgLC = document.getElementById("svgLC");
+const svgJK = document.getElementById("svgJK");
+bgLayer.className = isJack ? "bg-jk" : "bg-lc";
+document.body.style.background = isJack ? "#FFFFFF" : "#0A152C";
+svgLC.style.display = isJack ? "none" : "block";
+svgJK.style.display = isJack ? "block" : "none";
+
+const clamp01 = x => Math.max(0, Math.min(1, x));
+const seg = (t, a, b) => clamp01((t - a) / (b - a));
+const easeOutCubic = x => 1 - Math.pow(1 - x, 3);
+const easeOutQuint = x => 1 - Math.pow(1 - x, 5);
+const easeInOutCubic = x => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const lerp = (a, b, x) => a + (b - a) * x;
+
+function setDraw(el, progress) {
+  if (!el) return;
+  const len = el.getTotalLength ? el.getTotalLength() : 1600;
+  el.style.strokeDasharray = `${len}`;
+  el.style.strokeDashoffset = `${len * (1 - progress)}`;
+}
+
+window.renderAt = function (t) {
+  if (!isJack) {
+    // LC-01：0.08s 开始随圆窗收束拉出双趋势线，0.95s 绘制到位，之后极轻微呼吸
+    const p1 = easeOutCubic(seg(t, 0.08, 0.92));
+    const p2 = easeOutCubic(seg(t, 0.20, 1.04));
+    setDraw(svgLC.querySelector(".l1-main"), p1);
+    setDraw(svgLC.querySelector(".l1-sub"), p2);
+    const fillOp = easeOutCubic(seg(t, 0.42, 1.15));
+    svgLC.querySelector(".l1-fill").style.opacity = fillOp;
+    svgLC.querySelector(".l2-fill").style.opacity = fillOp;
+
+    const pulse = 1 + 0.06 * Math.sin(Math.max(0, t - 1.1) * 2.2);
+    [".l1-d1", ".l1-d2", ".l1-d3", ".l1-d4"].forEach((s, i) => {
+      const el = svgLC.querySelector(s);
+      const k = easeOutQuint(seg(t, 0.36 + i * 0.14, 0.76 + i * 0.14));
+      el.style.opacity = k;
+      el.style.transformOrigin = `${el.getAttribute("cx")}px ${el.getAttribute("cy")}px`;
+      const sc = k < 1 ? lerp(0.2, 1, k) : (i === 1 ? pulse : 1);
+      el.style.transform = `scale(${sc})`;
+    });
+  } else {
+    // JK-01：0.08s 开始随圆窗收束丝滑描边偏心双轨，1.02s 闭合，端点轻弹落位
+    setDraw(svgJK.querySelector(".j1-a"), easeInOutCubic(seg(t, 0.08, 0.90)));
+    setDraw(svgJK.querySelector(".j1-b"), easeInOutCubic(seg(t, 0.20, 1.02)));
+    svgJK.querySelector(".j1-c").style.opacity = easeOutCubic(seg(t, 0.22, 0.85));
+
+    const drift = Math.sin(Math.max(0, t - 1.0) * 1.8) * 3;
+    [".j1-d1", ".j1-d2", ".j1-d3"].forEach((s, i) => {
+      const el = svgJK.querySelector(s);
+      const k = easeOutQuint(seg(t, 0.50 + i * 0.12, 0.88 + i * 0.12));
+      el.style.opacity = k;
+      el.style.transformOrigin = `${el.getAttribute("cx")}px ${el.getAttribute("cy")}px`;
+      el.style.transform = `scale(${lerp(0.2, 1, k)}) translateY(${i === 1 ? drift : -drift * 0.5}px)`;
+    });
+  }
+};
+
+window.renderAt(0);
+</script>
+</body>
+</html>

@@ -62,12 +62,12 @@ export const RB67FerrofluidCore: React.FC<z.infer<typeof RB67FerrofluidCoreSchem
         }}
       >
         <div style={{ transform: `rotate(${-frame * 1.2}deg)`, textAlign: "center" }}>
-          <div style={{ fontFamily: FONT_MONO, fontSize: 152, fontWeight: 900, color: "#FFFFFF", lineHeight: 1 }}>
+          <div style={{ fontFamily: FONT_MONO, fontSize: 152, fontWeight: 900, color: (transparentBg || t.isDark) ? "#FFFFFF" : t.ink, lineHeight: 1 }}>
             {coreNum}
           </div>
         </div>
       </div>
-      <div style={{ marginTop: 48, fontSize: 48, fontWeight: 900, color: "#FFFFFF", textShadow: "0 4px 18px rgba(0,0,0,0.85)" }}>{label}</div>
+      <div style={{ marginTop: 48, fontSize: 48, fontWeight: 900, color: (transparentBg || t.isDark) ? "#FFFFFF" : t.ink, textShadow: (transparentBg || t.isDark) ? "0 4px 18px rgba(0,0,0,0.85)" : "none" }}>{label}</div>
     </AbsoluteFill>
   );
 };

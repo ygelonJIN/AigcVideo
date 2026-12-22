@@ -100,8 +100,8 @@ export const OVHeader: React.FC<{
         style={{
           fontSize: 52,
           fontWeight: 900,
-          color: "#FFFFFF",
-          textShadow: OV_TEXT_SHADOW,
+          color: t.isDark ? "#FFFFFF" : t.ink,
+          textShadow: t.isDark ? OV_TEXT_SHADOW : "none",
           maxWidth: 900,
           lineHeight: 1.18,
         }}

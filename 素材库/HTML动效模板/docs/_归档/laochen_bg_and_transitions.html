@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>老陈专属开场背景（L1–L6）&amp; 整页转场动效演示</title>
+<style>
+  :root {
+    --bg-page: #0b0f17;
+    --bg-panel: #131926;
+    --line: rgba(255,255,255,0.09);
+    --text-main: #f3f4f6;
+    --text-sub: #94a3b8;
+    --lc-yellow: #FFE169;
+    --lc-coral: #FF6B35;
+    --phone-w: 280px;
+    --phone-h: 497.78px;
+    --phone-scale: 0.259259;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg-page); color: var(--text-main);
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, sans-serif;
+    padding: 20px 24px 96px; -webkit-font-smoothing: antialiased;
+  }
+
+  .header {
+    max-width: 1480px; margin: 0 auto 22px;
+    background: rgba(19,25,38,0.95); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px; padding: 14px 20px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .header h1 { font-size: 16.5px; font-weight: 800; color: #fff; }
+  .header p { font-size: 12px; color: var(--text-sub); margin-top: 3px; }
+  .locked {
+    font-size: 11.5px; font-weight: 700; color: #c4b5fd;
+    background: rgba(91,61,245,0.22); border: 1px solid rgba(124,92,255,0.38);
+    padding: 5px 12px; border-radius: 99px;
+  }
+
+  .sec-title {
+    max-width: 1480px; margin: 24px auto 12px;
+    font-size: 15px; font-weight: 800; color: #FFE169;
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  }
+  .sec-title span { font-size: 12px; font-weight: 500; color: var(--text-sub); }
+
+  /* 老陈 6 套背景网格 */
+  .bg-grid {
+    max-width: 1480px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px;
+  }
+  .bg-card {
+    background: var(--bg-panel); border: 1.5px solid var(--line);
+    border-radius: 16px; padding: 14px 16px 18px;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+  }
+  .bg-card.is-picked { border-color: var(--lc-yellow); box-shadow: 0 0 0 1px rgba(255,225,105,0.38); }
+  .bg-meta { width: 100%; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .bg-meta b { font-size: 14px; color: #fff; }
+  .bg-meta p { font-size: 11.5px; color: var(--text-sub); margin-top: 3px; line-height: 1.45; }
+  .code {
+    display: inline-block; font-size: 10.5px; font-weight: 900; padding: 2px 7px; border-radius: 5px;
+    background: rgba(255,225,105,0.16); color: #FFE169; margin-right: 6px;
+  }
+  .pick-btn {
+    background: #1f2737; color: #e2e8f0; border: 1px solid rgba(255,255,255,0.15);
+    padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  .bg-card.is-picked .pick-btn { background: var(--lc-yellow); color: #0e1b36; border-color: var(--lc-yellow); }
+
+  .phone-frame {
+    width: var(--phone-w); height: var(--phone-h);
+    border-radius: 18px; overflow: hidden; position: relative;
+    border: 1.5px solid rgba(255,255,255,0.16);
+    box-shadow: 0 14px 36px rgba(0,0,0,0.55); background: #000;
+  }
+  .canvas-1080 {
+    width: 1080px; height: 1920px;
+    transform: scale(var(--phone-scale)); transform-origin: top left;
+    position: relative; overflow: hidden;
+    font-family: "Lantinghei SC", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  }
+
+  /* 公共定稿顶栏/圆窗/名牌/字幕 */
+  .top-unit { position: absolute; top: 0; left: 0; right: 0; height: 336px; z-index: 30; }
+  .v4j-banner {
+    position: relative; width: 1080px; height: 292px; padding: 142px 56px 0;
+    display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden;
+    background: linear-gradient(180deg, rgba(4,9,22,0.96) 0%, rgba(10,21,46,0.90) 64%, rgba(16,33,68,0.85) 100%);
+  }
+  .eq-wrap { position: absolute; left: 0; right: 0; bottom: 0; height: 220px; padding: 0 10px; gap: 8px; display: flex; align-items: flex-end; z-index: 1; }
+  .eq-wrap i { display: block; flex: 1; border-radius: 6px 6px 0 0; background: linear-gradient(180deg, rgba(255,225,105,0.46) 0%, rgba(255,225,105,0.14) 56%, rgba(255,225,105,0.02) 100%); }
+  .v4j-title { position: relative; z-index: 4; font-size: 76px; font-weight: 900; line-height: 1.03; color: #FFF; white-space: nowrap; text-shadow: 0 4px 20px rgba(4,10,26,0.78); }
+  .v4j-title .hl { color: #FFE169; }
+  .v4j-sub { position: relative; z-index: 4; margin-top: 12px; font-size: 31px; font-weight: 500; color: rgba(255,253,247,0.94); letter-spacing: 0.04em; white-space: nowrap; }
+  .liq-bar { position: relative; height: 44px; background: rgba(7,15,34,0.88); border-bottom: 1px solid rgba(255,225,105,0.32); }
+  .liq-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 12%; background: linear-gradient(90deg, rgba(255,225,105,0.24), rgba(255,225,105,0.46)); border-right: 2.5px solid #FFE169; }
+  .liq-lbls { position: absolute; inset: 0; padding: 0 56px; display: flex; align-items: center; }
+  .liq-lbl { flex: 1; font-size: 23px; font-weight: 700; text-align: center; color: rgba(255,253,247,0.62); border-right: 1px solid rgba(255,255,255,0.12); line-height: 44px; }
+  .liq-lbl:last-child { border-right: none; }
+  .liq-lbl.active { color: #FFE169; font-weight: 900; }
+
+  .hero-circle {
+    position: absolute; left: 227px; top: 536px; width: 626px; height: 626px;
+    border-radius: 999px; overflow: hidden; z-index: 16;
+    border: 8px solid rgba(255,225,105,0.88);
+    box-shadow: 0 28px 72px rgba(0,0,0,0.52);
+  }
+  .hero-circle img { width: 100%; height: 100%; object-fit: cover; object-position: center 14%; }
+  .sub-area { position: absolute; top: 1330px; left: 68px; right: 68px; height: 210px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; z-index: 25; }
+  .sub-line { font-size: 62px; font-weight: 900; line-height: 1.18; paint-order: stroke fill; color: #FFF; -webkit-text-stroke: 3.5px rgba(14,27,54,0.88); text-shadow: 2.5px 3.5px 0 rgba(14,27,54,0.92); }
+  .sub-line .kw { color: #FFE169; font-size: 82px; }
+  .np-outer { position: absolute; top: 1574px; left: 56px; right: 56px; display: flex; justify-content: center; z-index: 28; }
+  .np-m2 { display: inline-flex; align-items: center; gap: 20px; padding: 8px 34px 16px; position: relative; font-size: 30px; font-weight: 700; letter-spacing: 0.16em; color: #FFF; text-shadow: 0 2px 14px rgba(4,10,26,0.88); }
+  .np-m2::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; border-radius: 99px; background: linear-gradient(90deg, transparent, #FFE169 25%, #FFE169 75%, transparent); box-shadow: 0 0 16px rgba(255,225,105,0.75); }
+  .np-m2 .sep { width: 6px; height: 6px; transform: rotate(45deg); background: #FFE169; }
+
+  .bg-layer { position: absolute; inset: 0; overflow: hidden; z-index: 2; }
+
+  /* L1: 金融账本细纹 + 柔和双金角标 */
+  .l1 .bg-layer {
+    background:
+      radial-gradient(circle at 50% 44%, rgba(30,64,175,0.42) 0%, rgba(12,26,58,0.22) 48%, transparent 78%),
+      linear-gradient(160deg, #162B56 0%, #0C1A38 58%, #071022 100%);
+  }
+  .l1-lines {
+    position: absolute; inset: 340px 44px 360px 44px;
+    background-image: repeating-linear-gradient(180deg, rgba(255,225,105,0.085) 0 1.5px, transparent 1.5px 46px);
+  }
+  .l1-frame {
+    position: absolute; left: 44px; right: 44px; top: 376px; bottom: 376px;
+    border: 1.5px solid rgba(255,225,105,0.26);
+  }
+  .l1-frame::before, .l1-frame::after {
+    content: ""; position: absolute; width: 46px; height: 46px; border: 4px solid #FFE169;
+  }
+  .l1-frame::before { top: -2px; left: -2px; border-right: none; border-bottom: none; }
+  .l1-frame::after { bottom: -2px; right: -2px; border-left: none; border-top: none; }
+
+  /* L2: 建筑经纬双环 + 刻度罗盘（权威审计风） */
+  .l2 .bg-layer {
+    background:
+      radial-gradient(circle at 50% 44%, rgba(59,130,246,0.34) 0%, transparent 62%),
+      linear-gradient(165deg, #13254A 0%, #0A152C 100%);
+  }
+  .l2-axis-v { position: absolute; left: 539px; top: 336px; bottom: 260px; width: 2px; background: linear-gradient(180deg, transparent, rgba(255,225,105,0.28) 25%, rgba(255,225,105,0.28) 75%, transparent); }
+  .l2-axis-h { position: absolute; top: 848px; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(255,225,105,0.28) 20%, rgba(255,225,105,0.28) 80%, transparent); }
+  .l2-dial {
+    position: absolute; left: 540px; top: 849px; width: 820px; height: 820px;
+    transform: translate(-50%, -50%); border-radius: 999px;
+    border: 14px dashed rgba(255,225,105,0.16);
+  }
+  .l2-ring {
+    position: absolute; left: 540px; top: 849px; width: 960px; height: 960px;
+    transform: translate(-50%, -50%); border-radius: 999px;
+    border: 2px solid rgba(255,255,255,0.12);
+  }
+
+  /* L3: 暖木书房微虚焦 + 金边晕光（最贴合老陈真人色调） */
+  .l3-blur {
+    position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px);
+    object-fit: cover; object-position: center 22%;
+    filter: blur(28px) saturate(0.88) brightness(0.46);
+    transform: scale(1.06);
+  }
+  .l3-wash {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 50% 44%, rgba(255,225,105,0.16) 0%, transparent 45%),
+      linear-gradient(180deg, rgba(10,21,46,0.62) 0%, rgba(10,21,46,0.42) 50%, rgba(7,14,30,0.82) 100%);
+  }
+  .l3-ring {
+    position: absolute; left: 540px; top: 849px; width: 720px; height: 720px;
+    transform: translate(-50%, -50%); border-radius: 999px;
+    border: 2px solid rgba(255,225,105,0.34);
+  }
+
+  /* L4: 斜切报纸栏格 + 琥珀暗金光柱 */
+  .l4 .bg-layer {
+    background:
+      linear-gradient(135deg, rgba(19,37,74,0.96) 0%, rgba(10,21,46,0.96) 55%, rgba(20,38,76,0.96) 100%);
+  }
+  .l4-stripe {
+    position: absolute; inset: -200px;
+    background-image: repeating-linear-gradient(-45deg, rgba(255,225,105,0.065) 0 2px, transparent 2px 34px);
+  }
+  .l4-bar-l, .l4-bar-r {
+    position: absolute; top: 340px; bottom: 0; width: 12px;
+    background: linear-gradient(180deg, rgba(255,225,105,0.42), rgba(255,225,105,0.04));
+  }
+  .l4-bar-l { left: 48px; } .l4-bar-r { right: 48px; }
+
+  /* L5: 深海极光波峰（模拟财经走势图剪影） */
+  .l5 .bg-layer {
+    background:
+      radial-gradient(circle at 50% 44%, rgba(56,189,248,0.22) 0%, transparent 58%),
+      linear-gradient(180deg, #13254A 0%, #0A152C 100%);
+  }
+  .l5-svg { position: absolute; left: 0; right: 0; top: 520px; width: 1080px; height: 760px; opacity: 0.9; }
+
+  /* L6: 精装印章暗纹 + 柔金背晕（最像财经人物专访） */
+  .l6 .bg-layer {
+    background:
+      radial-gradient(circle at 50% 44%, rgba(255,225,105,0.26) 0%, rgba(255,107,53,0.08) 38%, transparent 70%),
+      linear-gradient(160deg, #152952 0%, #09142A 100%);
+  }
+  .l6-stamp {
+    position: absolute; left: 540px; top: 849px; width: 880px; height: 880px;
+    transform: translate(-50%, -50%) rotate(-12deg);
+    border-radius: 28px; border: 3px solid rgba(255,225,105,0.16);
+  }
+  .l6-stamp::after {
+    content: ""; position: absolute; inset: 34px;
+    border-radius: 20px; border: 2px solid rgba(255,225,105,0.11);
+  }
+
+  /* ================= 整页转场动效演示区 ================= */
+  .trans-grid {
+    max-width: 1480px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px;
+  }
+  .trans-card {
+    background: var(--bg-panel); border: 1.5px solid var(--line);
+    border-radius: 16px; padding: 14px 16px 18px;
+    display: flex; flex-direction: column; align-items: center; gap: 10px;
+  }
+  .trans-head { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .trans-head b { font-size: 14px; color: #fff; }
+  .trans-btn {
+    background: linear-gradient(135deg, #5B3DF5, #7C5CFF); color: #fff;
+    border: none; padding: 5px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .trans-btn:hover { filter: brightness(1.08); }
+  .trans-desc { width: 100%; font-size: 11.5px; color: var(--text-sub); line-height: 1.45; }
+
+  .scene { position: absolute; inset: 0; }
+  .scene-a { background: linear-gradient(160deg, #162B56, #0A152C); }
+  .scene-b {
+    background: linear-gradient(160deg, #0E1D3B, #071022);
+    opacity: 0; pointer-events: none; z-index: 20;
+  }
+  .card-b {
+    position: absolute; left: 64px; right: 64px; top: 480px;
+    background: #FFFDF7; color: #0E1B36; border-radius: 22px; padding: 58px 52px;
+    box-shadow: 0 36px 84px rgba(0,0,0,0.55);
+  }
+  .card-b .pill { display: inline-block; background: #FF6B35; color: #FFF; font-size: 30px; font-weight: 900; padding: 10px 22px; border-radius: 8px; margin-bottom: 28px; }
+  .card-b h3 { font-size: 64px; font-weight: 900; line-height: 1.24; margin-bottom: 24px; }
+  .card-b .num { font-size: 112px; font-weight: 900; color: #FF6B35; font-family: "DIN Alternate", sans-serif; }
+  .card-b p { font-size: 36px; font-weight: 700; color: #4A5E82; margin-top: 12px; }
+
+  .wipe-bar {
+    position: absolute; inset: 0; z-index: 40; pointer-events: none; opacity: 0;
+  }
+  .pillar-cols {
+    position: absolute; inset: 0; z-index: 40; pointer-events: none;
+    display: flex; gap: 0;
+  }
+  .pillar-cols i {
+    flex: 1; background: linear-gradient(180deg, #FFE169, #162B56);
+    transform: scaleY(0); transform-origin: bottom center;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <h1>老陈专属开场背景（L1–L6）&amp; 整页转场动效演示</h1>
+    <p>Jack 开场圆窗背景已定 <code>B1 同心雷达光环</code>；这里专门给老陈再挑 6 款沉稳高级的方案，并演示 4 种整页转场。</p>
+  </div>
+  <span class="locked">✓ Jack 已定：B1 同心雷达光环</span>
+</div>
+
+<div class="sec-title">A. 老陈专属开场圆窗背景（L1–L6） <span>（均已套好 06-3 顶栏 + M2 名牌 + 626px 圆窗）</span></div>
+<div class="bg-grid" id="bgGrid"></div>
+
+<div class="sec-title">B. 整页转场动效演示（点击「播放转场」查看从开场圆窗 → 第 2 镜卡片） <span>（日常 70% 硬切保持快节奏，大章节切换时加整页转场）</span></div>
+<div class="trans-grid" id="transGrid"></div>
+
+<script>
+const LC_IMG = "../../人物底图/老陈01/01_场景底图/暖木书房_米白亚麻西装_脚本18.png";
+const EQ_H = [34,66,44,84,28,58,92,48,72,36,88,52,68,30,78,42,60,32,74,46,62,26];
+
+function topUnitHtml() {
+  return `<div class="top-unit">
+    <div class="v4j-banner">
+      <div class="eq-wrap">${EQ_H.map(h=>`<i style="height:${h}%"></i>`).join("")}</div>
+      <div class="v4j-title"><span class="hl">390块</span>缴职工社保</div>
+      <div class="v4j-sub">真合规，还是隐形大坑？</div>
+    </div>
+    <div class="liq-bar"><div class="liq-fill"></div><div class="liq-lbls">
+      <div class="liq-lbl active">套路</div><div class="liq-lbl">漏洞</div><div class="liq-lbl">后果</div><div class="liq-lbl">老板</div><div class="liq-lbl">建议</div>
+    </div></div>
+  </div>`;
+}
+
+const LC_VARIANTS = [
+  { id:"l1", code:"L1", title:"财务账本横线 + 金角框", desc:"横线呼应“算真实风险账”，四角 L 型金标收束画面，最贴合共享CFO人设。", bg:()=>`<div class="l1-lines"></div><div class="l1-frame"></div>` },
+  { id:"l2", code:"L2", title:"审计刻度罗盘 + 十字轴", desc:"比 B1 多了虚线刻度大圆环和横纵细轴，像精密合规审计仪表，稳重有权威感。", bg:()=>`<div class="l2-axis-v"></div><div class="l2-axis-h"></div><div class="l2-dial"></div><div class="l2-ring"></div>` },
+  { id:"l3", code:"L3", title:"深压暗书房柔焦 + 金环", desc:"直接虚化老陈自己的暖木书房叠加深蓝暗调，光影 100% 连续，最不突兀！", bg:()=>`<img class="l3-blur" src="${LC_IMG}" alt=""/><div class="l3-wash"></div><div class="l3-ring"></div>` },
+  { id:"l4", code:"L4", title:"斜纹报刊底 + 双金竖边", desc:"低调 45° 斜线纹路 + 左右两条渐隐金边柱，财经专访节目感很强。", bg:()=>`<div class="l4-stripe"></div><div class="l4-bar-l"></div><div class="l4-bar-r"></div>` },
+  { id:"l5", code:"L5", title:"财经走势波峰剪影", desc:"背后两条柔和上升的折线/面积波峰，天然带有“商业/财经/数据分析”属性。", bg:()=>`<svg class="l5-svg" viewBox="0 0 1080 760" fill="none">
+    <path d="M0 560 L160 470 L320 510 L490 360 L660 400 L840 240 L1080 180 L1080 760 L0 760 Z" fill="url(#lg1)"/>
+    <path d="M0 560 L160 470 L320 510 L490 360 L660 400 L840 240 L1080 180" stroke="#FFE169" stroke-opacity="0.45" stroke-width="4"/>
+    <path d="M0 640 L190 580 L360 610 L540 470 L730 505 L910 380 L1080 330" stroke="#60A5FA" stroke-opacity="0.45" stroke-width="3" stroke-dasharray="10 10"/>
+    <defs><linearGradient id="lg1" x1="0" y1="180" x2="0" y2="760" gradientUnits="userSpaceOnUse"><stop stop-color="#FFE169" stop-opacity="0.18"/><stop offset="1" stop-color="#0A152C" stop-opacity="0"/></linearGradient></defs>
+  </svg>` },
+  { id:"l6", code:"L6", title:"暗纹双线印章 + 暖金晕", desc:"微微倾斜的双线圆角方框像一枚巨型合规印章衬在背后，克制又有记忆点。", bg:()=>`<div class="l6-stamp"></div>` }
+];
+
+document.getElementById("bgGrid").innerHTML = LC_VARIANTS.map(v => `
+  <section class="bg-card" id="bc-${v.id}">
+    <div class="bg-meta">
+      <div><b><span class="code">${v.code}</span>${v.title}</b><p>${v.desc}</p></div>
+      <button class="pick-btn" onclick="pickBg('${v.id}')">☆ 标记</button>
+    </div>
+    <div class="phone-frame">
+      <div class="canvas-1080 ${v.id}">
+        <div class="bg-layer">${v.bg()}</div>
+        <div class="hero-circle"><img src="${LC_IMG}" alt="老陈"/></div>
+        ${topUnitHtml()}
+        <div class="sub-area"><div class="sub-line">一个月<span class="kw">三百九</span>缴职工社保</div></div>
+        <div class="np-outer"><div class="np-m2"><span>商业合规</span><span class="sep"></span><span>深度拆解</span></div></div>
+      </div>
+    </div>
+  </section>`).join("");
+
+function pickBg(id) {
+  const el = document.getElementById(`bc-${id}`);
+  const on = el.classList.toggle("is-picked");
+  el.querySelector(".pick-btn").textContent = on ? "★ 已选" : "☆ 标记";
+}
+
+const TRANSITIONS = [
+  { id:"t1", name:"T1 · 斜切光幕擦除（推荐）", desc:"0.38s 一道品牌色斜光带横扫过整页，干净利落不拖沓，电视台质感最强。" },
+  { id:"t2", name:"T2 · 圆窗破圈放大", desc:"开场圆窗直接放大扩散变成下一镜画面，开场→第 2 镜无缝一体。" },
+  { id:"t3", name:"T3 · 06-3 柱帘快扫", desc:"与顶栏 06-3 天际线同语言！6 根宽柱依次升起遮挡后落下，揭开下一镜。" },
+  { id:"t4", name:"T4 · 柔和虚焦叠化", desc:"轻度模糊 + 透明度顺滑叠化，稳重不抢戏，非常适合老陈深度拆解。" }
+];
+
+document.getElementById("transGrid").innerHTML = TRANSITIONS.map(tr => `
+  <section class="trans-card">
+    <div class="trans-head"><b>${tr.name}</b><button class="trans-btn" onclick="playTrans('${tr.id}')">▶ 播放转场</button></div>
+    <p class="trans-desc">${tr.desc}</p>
+    <div class="phone-frame">
+      <div class="canvas-1080" id="tr-${tr.id}">
+        <div class="scene scene-a">
+          <div class="l2-dial"></div>
+          <div class="hero-circle"><img src="${LC_IMG}" alt="老陈"/></div>
+        </div>
+        <div class="scene scene-b">
+          <div class="card-b">
+            <span class="pill">套利链路拆解</span>
+            <h3>你以为缴的是职工社保<br/>其实缺了最关键一环</h3>
+            <div class="num">¥390</div>
+            <p>每月对外宣传价 · 真实考勤 0 次</p>
+          </div>
+        </div>
+        <div class="wipe-bar"></div>
+        <div class="pillar-cols"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        ${topUnitHtml()}
+        <div class="np-outer"><div class="np-m2"><span>商业合规</span><span class="sep"></span><span>深度拆解</span></div></div>
+      </div>
+    </div>
+  </section>`).join("");
+
+function playTrans(id) {
+  const root = document.getElementById(`tr-${id}`);
+  const a = root.querySelector(".scene-a");
+  const b = root.querySelector(".scene-b");
+  const wipe = root.querySelector(".wipe-bar");
+  const cols = Array.from(root.querySelectorAll(".pillar-cols i"));
+
+  [a, b, wipe, ...cols].forEach(el => el.getAnimations().forEach(an => an.cancel()));
+  a.style.opacity = "1"; a.style.filter = "none"; a.style.transform = "none";
+  b.style.opacity = "0"; b.style.filter = "none"; b.style.clipPath = "none"; b.style.transform = "none";
+  wipe.style.opacity = "0";
+  cols.forEach(c => c.style.transform = "scaleY(0)");
+
+  if (id === "t1") {
+    wipe.style.background = "linear-gradient(105deg, transparent 0%, #FFE169 35%, #162B56 60%, transparent 100%)";
+    wipe.animate([{ opacity: 1, transform: "translateX(-110%)" }, { opacity: 1, transform: "translateX(110%)" }], { duration: 480, easing: "cubic-bezier(0.22,1,0.36,1)" });
+    b.animate([{ opacity: 0, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, clipPath: "inset(0 0% 0 0)" }], { duration: 420, easing: "cubic-bezier(0.22,1,0.36,1)", fill: "forwards" });
+  } else if (id === "t2") {
+    b.animate([{ opacity: 1, clipPath: "circle(0% at 50% 44%)" }, { opacity: 1, clipPath: "circle(110% at 50% 44%)" }], { duration: 540, easing: "cubic-bezier(0.22,1,0.36,1)", fill: "forwards" });
+  } else if (id === "t3") {
+    cols.forEach((c, i) => {
+      c.animate(
+        [{ transform: "scaleY(0)", transformOrigin: "bottom" }, { transform: "scaleY(1)", transformOrigin: "bottom", offset: 0.48 }, { transform: "scaleY(1)", transformOrigin: "top", offset: 0.56 }, { transform: "scaleY(0)", transformOrigin: "top" }],
+        { duration: 640, delay: i * 42, easing: "ease-in-out" }
+      );
+    });
+    setTimeout(() => { b.style.opacity = "1"; }, 340);
+  } else if (id === "t4") {
+    a.animate([{ filter: "blur(0px)", opacity: 1 }, { filter: "blur(24px)", opacity: 0.2 }], { duration: 460, easing: "ease-in-out", fill: "forwards" });
+    b.animate([{ filter: "blur(20px)", opacity: 0, transform: "scale(1.04)" }, { filter: "blur(0px)", opacity: 1, transform: "scale(1)" }], { duration: 500, easing: "cubic-bezier(0.22,1,0.36,1)", fill: "forwards" });
+  }
+}
+</script>
+</body>
+</html>

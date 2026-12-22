@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>新开场分镜演示｜脚本18（全屏真人 → 缩居中圆窗 → 06-3大弹 + C3 + M2名牌 → 切正片）</title>
+<style>
+  :root {
+    --bg-page: #0b0f17;
+    --bg-panel: #131926;
+    --line: rgba(255, 255, 255, 0.10);
+    --text-main: #f3f4f6;
+    --text-sub: #94a3b8;
+    --lc-yellow: #FFE169;
+    --jk-purple: #5B3DF5;
+    --jk-purple-lt: #7C5CFF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg-page); color: var(--text-main);
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, sans-serif;
+    padding: 20px 24px 60px; -webkit-font-smoothing: antialiased;
+  }
+
+  .layout {
+    max-width: 1180px; margin: 0 auto;
+    display: grid; grid-template-columns: 420px 1fr; gap: 28px; align-items: start;
+  }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+
+  /* 左侧 9:16 手机播放器 */
+  .phone-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .phone-frame {
+    width: 396px; height: 704px;
+    border-radius: 24px; overflow: hidden; position: relative;
+    border: 2px solid rgba(255,255,255,0.18);
+    box-shadow: 0 24px 64px rgba(0,0,0,0.65); background: #000;
+  }
+  .canvas-1080 {
+    width: 1080px; height: 1920px;
+    transform: scale(0.3666667); transform-origin: top left;
+    position: relative; overflow: hidden;
+    font-family: "Lantinghei SC", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  }
+
+  /* 网格底背景（缩圆窗时露出） */
+  .stage-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 80% 18%, rgba(59,130,246,0.34), transparent 46%),
+      radial-gradient(circle at 18% 82%, rgba(59,130,246,0.22), transparent 46%),
+      linear-gradient(160deg, #162B56 0%, #0E1D3B 55%, #0A152C 100%);
+  }
+  .stage-bg::before {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.08) 1.5px, transparent 1.5px),
+      linear-gradient(90deg, rgba(255,255,255,0.08) 1.5px, transparent 1.5px);
+    background-size: 56px 56px;
+  }
+  .is-jack .stage-bg {
+    background:
+      radial-gradient(circle at 80% 16%, rgba(91,61,245,0.18), transparent 48%),
+      radial-gradient(circle at 18% 84%, rgba(124,92,255,0.12), transparent 46%),
+      linear-gradient(165deg, #F5F6FC 0%, #FFFFFF 100%);
+  }
+  .is-jack .stage-bg::before {
+    background-image:
+      linear-gradient(rgba(91,61,245,0.08) 1.5px, transparent 1.5px),
+      linear-gradient(90deg, rgba(91,61,245,0.08) 1.5px, transparent 1.5px);
+  }
+
+  /* 圆窗后的柔和光环 */
+  .pip-halo {
+    position: absolute; left: 540px; top: 820px; width: 620px; height: 620px;
+    transform: translate(-50%, -50%) scale(0.8);
+    border-radius: 999px; opacity: 0; pointer-events: none; z-index: 6;
+    background: radial-gradient(circle, rgba(255, 225, 105, 0.28) 0%, rgba(59, 130, 246, 0.16) 45%, transparent 72%);
+  }
+  .is-jack .pip-halo {
+    background: radial-gradient(circle, rgba(91, 61, 245, 0.22) 0%, rgba(124, 92, 255, 0.10) 48%, transparent 74%);
+  }
+
+  /* 主人物容器（全屏 -> 居中大圆窗 -> 右下角小窗） */
+  .person-morph {
+    position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+    overflow: hidden; z-index: 12;
+    transform-origin: center center;
+    will-change: left, top, width, height, border-radius;
+  }
+  .person-morph img {
+    width: 100%; height: 100%; object-fit: cover; object-position: center 14%;
+    display: block;
+  }
+  .person-ring {
+    position: absolute; inset: 0; pointer-events: none;
+    border: 0px solid rgba(255, 225, 105, 0.92);
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 0 rgba(255,255,255,0);
+  }
+  .is-jack .person-ring { border-color: rgba(91, 61, 245, 0.85); }
+
+  /* 第 2 镜 HTML 舞台卡片（切正片示例） */
+  .shot2-card {
+    position: absolute; left: 52px; right: 52px; top: 430px; z-index: 10;
+    opacity: 0; transform: translate3d(0, 60px, 0);
+  }
+  .card-lc {
+    background: #FFFDF7; border-radius: 16px; padding: 48px 48px; color: #0E1B36;
+    box-shadow: 0 36px 84px rgba(4,10,26,0.58);
+  }
+  .pill-lc { display: inline-block; background: #FF6B35; color: #FFF; font-size: 26px; font-weight: 800; padding: 8px 18px; border-radius: 6px; margin-bottom: 24px; }
+  .h3-lc { font-size: 52px; font-weight: 900; line-height: 1.24; margin-bottom: 28px; }
+  .grid-lc { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .fact-lc { background: #E9EEF6; border-radius: 12px; padding: 28px 26px; }
+  .fact-lc .num { font-size: 64px; font-weight: 900; color: #13254A; font-family: "DIN Alternate", sans-serif; }
+  .fact-lc.warn .num { color: #FF6B35; }
+  .fact-lc .lbl { font-size: 28px; font-weight: 700; color: #4A5E82; margin-top: 8px; }
+  .note-lc { margin-top: 26px; background: #13254A; color: #FFE169; padding: 24px 30px; border-radius: 12px; font-size: 31px; font-weight: 800; }
+
+  .card-jk {
+    background: #FFF; border-radius: 16px; padding: 48px 48px; color: #0F172A;
+    border: 1px solid #E4E7F0; box-shadow: 0 2px 6px rgba(15,23,42,0.06), 0 22px 48px rgba(19,11,51,0.14);
+  }
+  .pill-jk { display: inline-block; background: #F4F1FF; color: #5B3DF5; border: 1px solid rgba(91,61,245,0.22); font-size: 26px; font-weight: 800; padding: 8px 18px; border-radius: 99px; margin-bottom: 24px; }
+  .h3-jk { font-size: 52px; font-weight: 900; line-height: 1.24; margin-bottom: 28px; }
+  .grid-jk { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .fact-jk { background: #F8F9FC; border: 1px solid #E4E7F0; border-radius: 12px; padding: 28px 26px; }
+  .fact-jk .num { font-size: 64px; font-weight: 900; color: #5B3DF5; font-family: "DIN Alternate", sans-serif; }
+  .fact-jk .lbl { font-size: 28px; font-weight: 700; color: #334155; margin-top: 8px; }
+  .note-jk { margin-top: 26px; background: #5B3DF5; color: #FFF; padding: 24px 30px; border-radius: 12px; font-size: 31px; font-weight: 800; }
+
+  /* 顶栏 06-3 Live + 进度条（顶部 -140px 无缝出血） */
+  .header-unit {
+    position: absolute; top: -140px; left: 0; right: 0; height: 476px;
+    z-index: 30; pointer-events: none;
+    transform: translate3d(0, -336px, 0);
+    will-change: transform;
+  }
+  .v4j-banner {
+    position: relative; width: 1080px; height: 432px; padding: 282px 56px 0;
+    display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden;
+    background: linear-gradient(180deg, rgba(4,9,22,0.98) 0%, rgba(4,9,22,0.96) 33%, rgba(10,21,46,0.90) 74%, rgba(16,33,68,0.85) 100%);
+  }
+  .is-jack .v4j-banner {
+    background: linear-gradient(180deg, rgba(255,255,255,0.99) 0%, rgba(255,255,255,0.98) 33%, rgba(246,244,255,0.93) 74%, rgba(236,232,255,0.88) 100%);
+  }
+  .full-eq-wrap {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 248px;
+    padding: 0 10px; gap: 8px;
+    display: flex; align-items: flex-end; justify-content: space-between;
+    pointer-events: none; z-index: 1;
+  }
+  .full-eq-wrap i {
+    display: block; flex: 1; border-radius: 6px 6px 0 0;
+    transform-origin: bottom center; will-change: transform;
+    background: linear-gradient(180deg, rgba(255,225,105,0.44) 0%, rgba(255,225,105,0.14) 56%, rgba(255,225,105,0.02) 100%);
+  }
+  .full-eq-wrap i.hi { background: linear-gradient(180deg, rgba(255,225,105,0.56) 0%, rgba(255,225,105,0.19) 56%, rgba(255,225,105,0.03) 100%); }
+  .full-eq-wrap i.soft { opacity: 0.58; }
+  .is-jack .full-eq-wrap i { background: linear-gradient(180deg, rgba(91,61,245,0.30) 0%, rgba(124,92,255,0.11) 56%, rgba(91,61,245,0.02) 100%); }
+  .is-jack .full-eq-wrap i.hi { background: linear-gradient(180deg, rgba(91,61,245,0.42) 0%, rgba(124,92,255,0.16) 56%, rgba(91,61,245,0.02) 100%); }
+  .v4j-content { position: relative; z-index: 4; display: flex; flex-direction: column; align-items: center; }
+  .v4j-title { font-size: 76px; font-weight: 900; line-height: 1.03; letter-spacing: 0.02em; color: #FFF; white-space: nowrap; text-shadow: 0 4px 20px rgba(4,10,26,0.78); }
+  .v4j-title .hl { color: #FFE169; }
+  .v4j-sub { margin-top: 12px; font-size: 31px; font-weight: 500; line-height: 1.12; color: rgba(255,253,247,0.94); letter-spacing: 0.04em; white-space: nowrap; text-shadow: 0 3px 14px rgba(4,10,26,0.68); }
+  .is-jack .v4j-title { color: #14161B; text-shadow: 0 2px 14px rgba(255,255,255,0.90); }
+  .is-jack .v4j-title .hl { color: #5B3DF5; }
+  .is-jack .v4j-sub { color: #334155; text-shadow: 0 1px 10px rgba(255,255,255,0.90); }
+
+  .liq-bar {
+    position: relative; width: 1080px; height: 44px; overflow: hidden;
+    background: rgba(7,15,34,0.88); border-bottom: 1px solid rgba(255,225,105,0.32);
+    box-shadow: 0 12px 28px rgba(4,10,26,0.34);
+  }
+  .liq-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; background: linear-gradient(90deg, rgba(255,225,105,0.24), rgba(255,225,105,0.46)); border-right: 2.5px solid #FFE169; }
+  .liq-lbls { position: absolute; inset: 0; padding: 0 56px; display: flex; align-items: center; }
+  .liq-lbl { flex: 1; font-size: 23px; font-weight: 700; text-align: center; color: rgba(255,253,247,0.62); border-right: 1px solid rgba(255,255,255,0.12); line-height: 44px; white-space: nowrap; }
+  .liq-lbl:last-child { border-right: none; }
+  .liq-lbl.active { color: #FFE169; font-weight: 900; }
+  .is-jack .liq-bar { background: rgba(244,241,255,0.92); border-bottom-color: rgba(91,61,245,0.28); }
+  .is-jack .liq-fill { background: linear-gradient(90deg, rgba(91,61,245,0.14), rgba(91,61,245,0.28)); border-right-color: #5B3DF5; }
+  .is-jack .liq-lbl { font-weight: 800; color: rgba(20,22,27,0.60); border-right-color: rgba(91,61,245,0.14); paint-order: stroke fill; -webkit-text-stroke: 2px rgba(255,255,255,0.92); }
+  .is-jack .liq-lbl.active { color: #5B3DF5; font-weight: 900; }
+
+  /* M2 名牌（原地纯渐显 + 双皮肤 lightRanges 自动变色） */
+  .np-outer {
+    position: absolute; top: 1574px; left: 56px; right: 56px;
+    display: flex; justify-content: center; align-items: center;
+    z-index: 32; opacity: 0;
+  }
+  .np-m2 {
+    display: inline-flex; align-items: center; justify-content: center; gap: 20px;
+    padding: 8px 34px 16px; position: relative; white-space: nowrap;
+    font-size: 30px; font-weight: 700; letter-spacing: 0.16em;
+    color: #FFFFFF; text-shadow: 0 2px 14px rgba(4,10,26,0.88);
+  }
+  .np-m2::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; border-radius: 99px;
+    background: linear-gradient(90deg, transparent, #FFE169 25%, #FFE169 75%, transparent);
+    box-shadow: 0 0 16px rgba(255,225,105,0.75);
+  }
+  .np-m2 .np-sep { width: 6px; height: 6px; transform: rotate(45deg); background: #FFE169; flex-shrink: 0; }
+  .is-jack .np-m2::after {
+    background: linear-gradient(90deg, transparent, #5B3DF5 25%, #7C5CFF 75%, transparent);
+    box-shadow: 0 0 14px rgba(91,61,245,0.55);
+  }
+  .is-jack .np-m2 .np-sep { background: #7C5CFF; }
+  .is-light .np-m2 { color: #0E1B36; text-shadow: none; }
+  .is-jack.is-light .np-m2 { color: #14161B; text-shadow: none; }
+  .is-light:not(.is-jack) .np-m2::after { background: linear-gradient(90deg, transparent, #FF6B35 25%, #D97706 75%, transparent); box-shadow: none; }
+  .is-light:not(.is-jack) .np-m2 .np-sep { background: #FF6B35; }
+
+  /* 字幕区 */
+  .sub-area {
+    position: absolute; top: 1330px; left: 68px; right: 68px; height: 210px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; z-index: 28; pointer-events: none;
+  }
+  .sub-line {
+    font-size: 62px; font-weight: 900; line-height: 1.18;
+    paint-order: stroke fill; color: #FFFFFF;
+    -webkit-text-stroke: 3.5px rgba(14,27,54,0.88);
+    text-shadow: 2.5px 3.5px 0 rgba(14,27,54,0.92), 0 8px 18px rgba(8,16,36,0.38);
+  }
+  .sub-line .kw { color: #FFE169; font-size: 84px; }
+  .sub-line .dn { color: #FF6B35; font-size: 84px; }
+  .is-jack .sub-line { -webkit-text-stroke: 3.5px rgba(19,11,51,0.85); text-shadow: 2.5px 3.5px 0 rgba(19,11,51,0.90); }
+  .is-jack.is-light .sub-line { color: #14161B; -webkit-text-stroke: 3px rgba(255,255,255,0.92); text-shadow: none; }
+  .is-jack.is-light .sub-line .kw { color: #5B3DF5; }
+
+  /* 进度指示 */
+  .scrubber-wrap { width: 396px; display: flex; flex-direction: column; gap: 6px; }
+  .scrubber { width: 100%; accent-color: #7C5CFF; cursor: pointer; }
+  .time-row { display: flex; justify-content: space-between; font-size: 12px; color: #94a3b8; font-variant-numeric: tabular-nums; }
+
+  /* 右侧时间轴与控制面板 */
+  .panel {
+    background: var(--bg-panel); border: 1px solid var(--line);
+    border-radius: 18px; padding: 22px 24px;
+    display: flex; flex-direction: column; gap: 18px;
+  }
+  .panel h1 { font-size: 20px; font-weight: 800; color: #fff; }
+  .panel .lead { font-size: 13px; color: var(--text-sub); line-height: 1.6; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  button.btn {
+    background: #1f2737; color: #e2e8f0; border: 1px solid rgba(255,255,255,0.12);
+    padding: 7px 14px; border-radius: 9px; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  button.btn:hover { background: #2c3850; color: #fff; }
+  button.btn.active { background: #2563eb; border-color: #60a5fa; color: #fff; }
+  button.btn.play {
+    background: linear-gradient(135deg, #5B3DF5, #7C5CFF);
+    border-color: #a78bfa; color: #fff; padding: 8px 20px;
+    box-shadow: 0 4px 16px rgba(91,61,245,0.38);
+  }
+  .ctrl-label { font-size: 12px; color: #94a3b8; font-weight: 700; margin-right: 4px; }
+
+  .timeline { display: flex; flex-direction: column; gap: 9px; }
+  .tl-item {
+    display: grid; grid-template-columns: 112px 1fr; gap: 12px; align-items: start;
+    padding: 11px 13px; border-radius: 12px;
+    background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .tl-item.is-now {
+    background: rgba(255,225,105,0.09); border-color: rgba(255,225,105,0.55);
+  }
+  .tl-time { font-size: 12px; font-weight: 800; color: #FFE169; font-variant-numeric: tabular-nums; padding-top: 2px; }
+  .tl-item b { display: block; font-size: 13.5px; color: #fff; margin-bottom: 3px; }
+  .tl-item p { font-size: 12px; color: var(--text-sub); line-height: 1.5; }
+
+  .hook-box {
+    background: rgba(91,61,245,0.10); border: 1px solid rgba(124,92,255,0.28);
+    border-radius: 12px; padding: 14px 16px;
+  }
+  .hook-box h3 { font-size: 13.5px; color: #ddd6fe; margin-bottom: 6px; }
+  .hook-box p { font-size: 12px; color: #cbd5e1; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<div class="layout">
+  <div class="phone-wrap">
+    <div class="phone-frame">
+      <div class="canvas-1080" id="canvas">
+        <div class="stage-bg"></div>
+        <div class="pip-halo" id="pipHalo"></div>
+
+        <!-- 第 2 镜卡片 -->
+        <div class="shot2-card" id="shot2Card"></div>
+
+        <!-- 人物形态变化层（全屏 -> 居中大圆窗 -> 右下小窗） -->
+        <div class="person-morph" id="personMorph">
+          <img id="personImg" src="" alt="人物" />
+          <div class="person-ring" id="personRing"></div>
+        </div>
+
+        <!-- 06-3 顶栏 + 进度条 -->
+        <div class="header-unit" id="headerUnit">
+          <div class="v4j-banner">
+            <div class="full-eq-wrap" id="eqWrap"></div>
+            <div class="v4j-content">
+              <div class="v4j-title" id="v4jTitle"></div>
+              <div class="v4j-sub" id="v4jSub"></div>
+            </div>
+          </div>
+          <div class="liq-bar">
+            <div class="liq-fill" id="liqFill"></div>
+            <div class="liq-lbls" id="liqLbls"></div>
+          </div>
+        </div>
+
+        <!-- M2 底部柔光地平线名牌 -->
+        <div class="np-outer" id="npOuter">
+          <div class="np-m2"><span id="npA"></span><span class="np-sep"></span><span id="npB"></span></div>
+        </div>
+
+        <!-- 动态字幕 -->
+        <div class="sub-area"><div class="sub-line" id="subLine"></div></div>
+      </div>
+    </div>
+
+    <div class="scrubber-wrap">
+      <input type="range" min="0" max="5.4" step="0.01" value="0" class="scrubber" id="scrubber" />
+      <div class="time-row">
+        <span id="tCur">0.00s</span>
+        <span>总长 5.40s（第一句钩子 → 切正片第2镜）</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div>
+      <h1>新开场分镜演示 · 脚本18（可一键切 Jack）</h1>
+      <p class="lead">完全按你的思路做出来的动态时间轴：<strong>0.00s 直接全屏真人开口</strong> → <strong>缩成画面中央大圆窗</strong> → <strong>06-3 顶栏+进度条大弹下来（配 C3 音效）+ M2 名牌原地渐显</strong> → <strong>第一句说完无缝切进正片第 2 镜</strong>。</p>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn play" onclick="playFromStart()">▶ 从头播放（带 C3 音效）</button>
+      <button class="btn" id="btnPause" onclick="togglePause()">暂停</button>
+      <button class="btn active" id="skinLC" onclick="setSkin('laochen')">老陈 · 脚本18</button>
+      <button class="btn" id="skinJK" onclick="setSkin('jack')">Jack · 脚本16</button>
+    </div>
+
+    <div class="btn-row">
+      <span class="ctrl-label">缩窗启动时间：</span>
+      <button class="btn active" id="st05" onclick="setShrinkAt(0.5)">0.5s 立刻缩（已选）</button>
+      <button class="btn" id="st07" onclick="setShrinkAt(0.75)">0.75s</button>
+      <button class="btn" id="st10" onclick="setShrinkAt(1.0)">1.0s 再缩</button>
+    </div>
+
+    <div class="timeline" id="tlList">
+      <div class="tl-item" data-s="0" data-e="0.75">
+        <div class="tl-time">0.00 – <span class="js-sa">0.75</span>s</div>
+        <div><b>全屏真人直出开口（零黑屏、零废话）</b><p>直接放老陈/Jack 全屏眼神正对镜头，第一时间说第一句钩子前半句，留人率最高。</p></div>
+      </div>
+      <div class="tl-item" data-s="0.75" data-e="1.28">
+        <div class="tl-time"><span class="js-sa">0.75</span> – <span class="js-sb">1.28</span>s</div>
+        <div><b>丝滑缩成中央大圆窗</b><p>人物从 1080×1920 丝滑收束成画面正中 520px 大圆窗，露出主题网格背景与柔和光环。</p></div>
+      </div>
+      <div class="tl-item" data-s="1.10" data-e="2.38">
+        <div class="tl-time"><span class="js-ba">1.10</span> – <span class="js-bb">2.38</span>s</div>
+        <div><b>06-3 顶栏 + 进度条大弹 + C3 音效 + M2 名牌</b><p>顶栏+进度条无缝出血向下大弹 +88px，落位触发 Hit+Shutter 叠层音效；M2 名牌原地纯渐显。</p></div>
+      </div>
+      <div class="tl-item" data-s="3.15" data-e="5.40">
+        <div class="tl-time">3.15 – 5.40s</div>
+        <div><b>第一句话说完 → 无缝切正片第 2 镜</b><p>大圆窗顺滑退到右下角小窗避让，第 2 镜核心卡片从下方推入，正式进入讲解。</p></div>
+      </div>
+    </div>
+
+    <div class="hook-box">
+      <h3>关于“每个视频第一句话要不要定一下？”</h3>
+      <p>建议<strong>不要再固定同一句口号</strong>（比如以前的“先停一下”占掉 1.05s 但没信息量），而是定一个<strong>「钩子公式」（10–18 字，2.5–3.2s 说完）</strong>：<br>
+      • <strong>老陈公式</strong>：反常识价格/数字 + 反问（如脚本18：<em>“一个月三百九缴职工社保，真靠谱吗？”</em>）<br>
+      • <strong>Jack 公式</strong>：震撼结果/对比 + 悬念（如：<em>“一个人不用熬夜，就能跑通外贸全流程？”</em>）<br>
+      全片节奏统一，但每条视频第 0.00 秒都有新鲜信息钩住观众！</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const SFX_BASE = "../engine/sfx/";
+const SKINS = {
+  laochen: {
+    img: "../../人物底图/老陈01/01_场景底图/暖木书房_米白亚麻西装_脚本18.png",
+    titleHl: "390块", titlePost: "缴职工社保", sub: "真合规，还是隐形大坑？",
+    npA: "商业合规", npB: "深度拆解",
+    chaps: ["套路","漏洞","后果","老板","建议"],
+    sub1: '一个月<span class="kw">三百九</span>缴职工社保，',
+    sub2: '真<span class="dn">靠谱</span>吗？',
+    sub3: '最近我收到一份产品，叫<span class="kw">持证兼职参保</span>',
+    cardHtml: `<div class="card-lc"><div class="pill-lc">套利链路拆解</div><div class="h3-lc">你以为缴的是职工社保<br/>其实缺了最关键的一环</div><div class="grid-lc"><div class="fact-lc"><div class="num">¥390</div><div class="lbl">每月对外宣传价</div></div><div class="fact-lc warn"><div class="num">0 次</div><div class="lbl">真实考勤与打卡</div></div></div><div class="note-lc">核心红线：劳动关系认干活，不认材料</div></div>`,
+    shot2Light: false
+  },
+  jack: {
+    img: "../../人物底图/jack01/01_场景底图/暖木长廊_浅卡其工装夹克.png",
+    titleHl: "触海", titlePost: "外贸全流程", sub: "找客、查提单、触达、建站一站跑通",
+    npA: "AI外贸获客", npB: "实战拆解",
+    chaps: ["找客","提单","触达","建站","成交"],
+    sub1: '一个人不用熬夜，',
+    sub2: '能跑通<span class="kw">外贸全流程</span>吗？',
+    sub3: '8000万家企业，直接筛出<span class="kw">决策人</span>',
+    cardHtml: `<div class="card-jk"><div class="pill-jk">AI 外贸工作流</div><div class="h3-jk">一个人 + 自动化员工<br/>覆盖全天找客与跟进</div><div class="grid-jk"><div class="fact-jk"><div class="num">8000万</div><div class="lbl">全球企业库直查</div></div><div class="fact-jk"><div class="num">100亿+</div><div class="lbl">海关提单真成交</div></div></div><div class="note-jk">邮件 + WhatsApp 自动触达，不用守电脑</div></div>`,
+    shot2Light: true
+  }
+};
+
+let skinKey = "laochen";
+let shrinkAt = 0.5;
+const TOTAL = 5.40;
+let curT = 0;
+let playing = false;
+let lastNow = performance.now();
+let c3Played = false;
+
+const canvas = document.getElementById("canvas");
+const personMorph = document.getElementById("personMorph");
+const personRing = document.getElementById("personRing");
+const personImg = document.getElementById("personImg");
+const pipHalo = document.getElementById("pipHalo");
+const shot2Card = document.getElementById("shot2Card");
+const headerUnit = document.getElementById("headerUnit");
+const npOuter = document.getElementById("npOuter");
+const subLine = document.getElementById("subLine");
+const liqFill = document.getElementById("liqFill");
+const scrubber = document.getElementById("scrubber");
+const tCur = document.getElementById("tCur");
+
+// 22根天际线元数据
+const eqEls = [];
+const eqMeta = [];
+const eqWrap = document.getElementById("eqWrap");
+for (let i = 0; i < 22; i++) {
+  const s = (i + 1) * 12.9898;
+  const r1 = Math.abs(Math.sin(s * 1.13) * 43758.5453) % 1;
+  const r2 = Math.abs(Math.sin(s * 2.71) * 19283.1731) % 1;
+  const r3 = Math.abs(Math.sin(s * 4.37) * 28471.9123) % 1;
+  const el = document.createElement("i");
+  if (r1 > 0.72) el.className = "hi";
+  else if (r2 < 0.25) el.className = "soft";
+  eqWrap.appendChild(el);
+  eqEls.push(el);
+  eqMeta.push({ f1:0.75+r1*1.55, f2:1.65+r2*2.10, f3:0.38+r3*0.62, p1:r1*Math.PI*2, p2:r2*Math.PI*2, p3:r3*Math.PI*2 });
+}
+
+function applySkin() {
+  const s = SKINS[skinKey];
+  canvas.classList.toggle("is-jack", skinKey === "jack");
+  personImg.src = s.img;
+  document.getElementById("v4jTitle").innerHTML = `<span class="hl">${s.titleHl}</span>${s.titlePost}`;
+  document.getElementById("v4jSub").textContent = s.sub;
+  document.getElementById("npA").textContent = s.npA;
+  document.getElementById("npB").textContent = s.npB;
+  document.getElementById("liqLbls").innerHTML = s.chaps.map((c,i)=>`<div class="liq-lbl ${i===0?"active":""}">${c}</div>`).join("");
+  shot2Card.innerHTML = s.cardHtml;
+}
+
+const clamp01 = x => Math.min(1, Math.max(0, x));
+const lerp = (a, b, p) => a + (b - a) * p;
+const easeOutCubic = x => 1 - Math.pow(1 - clamp01(x), 3);
+const easeInOutCubic = x => {
+  const p = clamp01(x);
+  return p < 0.5 ? 4*p*p*p : 1 - Math.pow(-2*p+2, 3)/2;
+};
+
+// 分段关键帧插值（精准复刻大弹 +88px · 1.28s）
+function evalSpringY(dt) {
+  if (dt <= 0) return -336;
+  const p = Math.min(1, dt / 1.28);
+  const kfs = [
+    [0.00, -336], [0.33, 88], [0.54, -38], [0.73, 17], [0.88, -6], [1.00, 0]
+  ];
+  for (let i = 0; i < kfs.length - 1; i++) {
+    const [p0, v0] = kfs[i], [p1, v1] = kfs[i + 1];
+    if (p >= p0 && p <= p1) {
+      const local = (p - p0) / (p1 - p0);
+      return lerp(v0, v1, easeOutCubic(local));
+    }
+  }
+  return 0;
+}
+
+function playC3() {
+  try {
+    const a1 = new Audio(SFX_BASE + "音效03_压暗重音Hit.wav");
+    const a2 = new Audio(SFX_BASE + "音效10_快门定格Shutter.wav");
+    a1.volume = 0.88; a2.volume = 0.72;
+    a1.play().catch(()=>{}); a2.play().catch(()=>{});
+  } catch (e) {}
+}
+
+function renderAt(t) {
+  const s = SKINS[skinKey];
+  const shrinkDur = 0.52;
+  const shrinkEnd = shrinkAt + shrinkDur;
+  const bounceStart = shrinkAt + 0.35;
+  const c3At = bounceStart + 0.04;
+  const shot2Start = 3.15;
+  const shot2Dur = 0.52;
+
+  // 1) 人物形态：全屏 -> 居中大圆窗 -> 右下角小窗
+  const p1 = easeInOutCubic((t - shrinkAt) / shrinkDur);
+  const p2 = easeInOutCubic((t - shot2Start) / shot2Dur);
+
+  // 目标1：居中大圆窗 540×540（中心 x=540, y=820）
+  let left = lerp(0, 270, p1);
+  let top = lerp(0, 550, p1);
+  let w = lerp(1080, 540, p1);
+  let h = lerp(1920, 540, p1);
+  let rad = lerp(0, 270, p1);
+  let bw = lerp(0, 8, p1);
+
+  // 目标2：右下角小窗 228×228（left=804, top=1052）
+  if (p2 > 0) {
+    left = lerp(left, 804, p2);
+    top = lerp(top, 1052, p2);
+    w = lerp(w, 228, p2);
+    h = lerp(h, 228, p2);
+    rad = lerp(rad, 114, p2);
+    bw = lerp(bw, 6, p2);
+  }
+  personMorph.style.left = left.toFixed(2) + "px";
+  personMorph.style.top = top.toFixed(2) + "px";
+  personMorph.style.width = w.toFixed(2) + "px";
+  personMorph.style.height = h.toFixed(2) + "px";
+  personMorph.style.borderRadius = rad.toFixed(2) + "px";
+  personRing.style.borderWidth = bw.toFixed(2) + "px";
+
+  // 居中光环
+  const haloOp = p1 * (1 - p2);
+  pipHalo.style.opacity = haloOp.toFixed(3);
+  pipHalo.style.transform = `translate(-50%, -50%) scale(${(0.82 + p1 * 0.22).toFixed(3)})`;
+
+  // 2) 第 2 镜 HTML 卡片推入
+  shot2Card.style.opacity = p2.toFixed(3);
+  shot2Card.style.transform = `translate3d(0, ${((1 - p2) * 70).toFixed(2)}px, 0)`;
+
+  // 浅底自动切换（Jack 第 2 镜白紫 HTML）
+  const isLight = s.shot2Light && p2 > 0.35;
+  canvas.classList.toggle("is-light", isLight);
+
+  // 3) 06-3 顶栏 + 进度条无缝大弹
+  const hy = evalSpringY(t - bounceStart);
+  headerUnit.style.transform = `translate3d(0, ${hy.toFixed(2)}px, 0)`;
+
+  // 触发 C3 音效
+  if (playing && !c3Played && t >= c3At) {
+    c3Played = true;
+    playC3();
+  }
+
+  // 06-3 天际线柱纹实时起伏（速度 0.68）
+  const te = t * 0.68;
+  for (let i = 0; i < eqEls.length; i++) {
+    const m = eqMeta[i];
+    const v = 0.5 + 0.28 * Math.sin(te * m.f1 + m.p1) + 0.17 * Math.sin(te * m.f2 + m.p2) + 0.08 * Math.cos(te * m.f3 + m.p3);
+    eqEls[i].style.transform = `scaleY(${Math.max(0.10, Math.min(0.98, Math.pow(Math.max(0, v), 1.12))).toFixed(3)})`;
+  }
+
+  // 进度条慢推进示意
+  const pbRatio = clamp01((t - bounceStart) / 48) * 100;
+  liqFill.style.width = pbRatio.toFixed(2) + "%";
+
+  // 4) M2 名牌原地纯渐显（不位移不回弹）
+  const npOp = clamp01((t - (bounceStart + 0.18)) / 0.56);
+  npOuter.style.opacity = npOp.toFixed(3);
+
+  // 5) 字幕切换
+  if (t < 1.75) subLine.innerHTML = s.sub1;
+  else if (t < shot2Start) subLine.innerHTML = s.sub2;
+  else subLine.innerHTML = s.sub3;
+
+  // UI 同步
+  scrubber.value = t.toFixed(2);
+  tCur.textContent = t.toFixed(2) + "s";
+  document.querySelectorAll(".js-sa").forEach(el => el.textContent = shrinkAt.toFixed(2));
+  document.querySelectorAll(".js-sb").forEach(el => el.textContent = shrinkEnd.toFixed(2));
+  document.querySelectorAll(".js-ba").forEach(el => el.textContent = bounceStart.toFixed(2));
+  document.querySelectorAll(".js-bb").forEach(el => el.textContent = (bounceStart + 1.28).toFixed(2));
+
+  const items = document.querySelectorAll(".tl-item");
+  items[0].classList.toggle("is-now", t < shrinkAt);
+  items[1].classList.toggle("is-now", t >= shrinkAt && t < bounceStart);
+  items[2].classList.toggle("is-now", t >= bounceStart && t < shot2Start);
+  items[3].classList.toggle("is-now", t >= shot2Start);
+}
+
+function tick(now) {
+  const dt = (now - lastNow) / 1000;
+  lastNow = now;
+  if (playing) {
+    curT += dt;
+    if (curT >= TOTAL) { curT = TOTAL; playing = false; }
+  }
+  renderAt(curT);
+  requestAnimationFrame(tick);
+}
+
+function playFromStart() {
+  curT = 0; c3Played = false; playing = true; lastNow = performance.now();
+  document.getElementById("btnPause").textContent = "暂停";
+}
+function togglePause() {
+  playing = !playing; lastNow = performance.now();
+  document.getElementById("btnPause").textContent = playing ? "暂停" : "继续";
+}
+function setSkin(k) {
+  skinKey = k;
+  document.getElementById("skinLC").classList.toggle("active", k === "laochen");
+  document.getElementById("skinJK").classList.toggle("active", k === "jack");
+  applySkin(); playFromStart();
+}
+function setShrinkAt(val) {
+  shrinkAt = val;
+  ["st05","st07","st10"].forEach(id => document.getElementById(id).classList.remove("active"));
+  document.getElementById(val === 0.5 ? "st05" : val === 0.75 ? "st07" : "st10").classList.add("active");
+  playFromStart();
+}
+scrubber.addEventListener("input", () => {
+  playing = false;
+  curT = parseFloat(scrubber.value);
+  c3Played = true;
+  document.getElementById("btnPause").textContent = "继续";
+  renderAt(curT);
+});
+
+applySkin();
+renderAt(0);
+requestAnimationFrame(tick);
+setTimeout(playFromStart, 220);
+</script>
+</body>
+</html>

@@ -4,8 +4,14 @@
   "pace": "slow",
   "fps": 30,
   "autoTrim": false,
-  "backdropText": "COMPLIANCE · 社保合规",
-  "topTitle": "04_HTML动效/02_顶栏常驻标题_透明.png",
+  "topHeader": {
+    "title": "390块缴职工社保",
+    "titleHighlight": "390块",
+    "sub": "真合规，还是隐形大坑？",
+    "subHighlight": "",
+    "openSfx": "c3"
+  },
+  "nameplate": "商业合规 · 深度拆解",
   "progressChapters": [
     {
       "label": "套路",
@@ -33,12 +39,7 @@
       "end": 117.07
     }
   ],
-  "intro": {
-    "mov": "04_HTML动效/01_开场封面_透明.mov",
-    "dur": 1.05,
-    "lead": 1.05,
-    "sfx": "05_音频与字幕/开场_先停一下_老陈.wav"
-  },
+  "intro": null,
   "outro": {
     "mov": "04_HTML动效/04_片尾A3_透明.mov",
     "dur": 2.5,
@@ -48,6 +49,7 @@
     "file": "05_音频与字幕/BGM_通用底乐.wav",
     "volume": 0.36
   },
+  "transitions": "auto",
   "clips": [
     {
       "file": "02_AI分镜视频/HeyGen_脚本18_30fps.mp4",

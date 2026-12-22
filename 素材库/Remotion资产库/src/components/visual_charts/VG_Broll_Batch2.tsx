@@ -273,7 +273,7 @@ export const VGBrollFilmstripScroll: React.FC<z.infer<typeof VGBrollFilmstripScr
     return (
       <HollowCutoutStage t={t} maskId="a115-hollow-mask" holes={[{ x: 0, y: 560, width: 1080, height: 348, radius: 0 }]}>
         <div style={{ position: "absolute", left: 0, top: 486, width: "100%", display: "flex", flexDirection: "column", alignItems: "center", gap: 26 }}>
-          <div style={{ fontSize: 40, fontWeight: 900, color: "#FFFFFF", textShadow: VG_SHADOW }}>{title}</div>
+          <div style={{ fontSize: 40, fontWeight: 900, color: t.isDark ? "#FFFFFF" : t.ink, textShadow: t.isDark ? VG_SHADOW : "none" }}>{title}</div>
           <div style={{ width: "100%", height: 348, borderTop: `2px solid ${t.borderStrong}`, borderBottom: `2px solid ${t.borderStrong}`, position: "relative" }}>
             <div style={{ position: "absolute", bottom: 16, left: 48, display: "flex", gap: 24, transform: `translateX(${tx}px)` }}>
               {list.map((it, idx) => (
@@ -292,7 +292,7 @@ export const VGBrollFilmstripScroll: React.FC<z.infer<typeof VGBrollFilmstripScr
   return (
     <VGStage theme={theme} transparentBg={transparentBg}>
       <div style={{ width: "100%", display: "flex", flexDirection: "column", alignItems: "center", gap: 26 }}>
-        <div style={{ fontSize: 40, fontWeight: 900, color: "#FFFFFF", textShadow: VG_SHADOW }}>{title}</div>
+        <div style={{ fontSize: 40, fontWeight: 900, color: (transparentBg || t.isDark) ? "#FFFFFF" : t.ink, textShadow: (transparentBg || t.isDark) ? VG_SHADOW : "none" }}>{title}</div>
         <div style={{ width: "100%", overflow: "hidden", padding: "14px 0", backgroundColor: t.surfaceDark, borderTop: `2px solid ${t.borderStrong}`, borderBottom: `2px solid ${t.borderStrong}` }}>
           <div style={{ display: "flex", gap: 24, transform: `translateX(${tx}px)`, paddingLeft: 48 }}>
             {list.map((it, idx) => (

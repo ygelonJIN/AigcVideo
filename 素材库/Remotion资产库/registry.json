@@ -621,6 +621,116 @@
       "supportsTransparent": true,
       "category": "07-Stage-TopBottom-Cue",
       "supportsCueFrames": true
+    },
+    {
+      "code": "A155",
+      "id": "A155-WDNestedDealBubbles",
+      "sourceLib": "WarnerDeal-2.5D",
+      "name": "套娃收购体量对比球（2.5D Z轴分层轨道对比）",
+      "layerType": "full_stage",
+      "defaultTransparent": false,
+      "supportsTransparent": true,
+      "category": "02-Compare-Cost-Cue",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "A156",
+      "id": "A156-WDDualClassEquityPie",
+      "sourceLib": "WarnerDeal-3D",
+      "name": "AB股投票权拆分饼图（3D 挤压圆盘浮起扇区）",
+      "layerType": "full_stage",
+      "defaultTransparent": false,
+      "supportsTransparent": true,
+      "category": "03-Data-Charts-Cue",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "A157",
+      "id": "A157-WDCapitalHubNetwork",
+      "sourceLib": "WarnerDeal-2.5D",
+      "name": "资本杠杆星图/蛇吞象融资网（2.5D 倾斜指挥沙盘）",
+      "layerType": "full_stage",
+      "defaultTransparent": false,
+      "supportsTransparent": true,
+      "category": "01-Explain-Cue",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "A158",
+      "id": "A158-WDDebtEquitySplitMatrix",
+      "sourceLib": "WarnerDeal-2.5D",
+      "name": "债股融资拆解双栏矩阵（2.5D 倾斜双面板+担保印章）",
+      "layerType": "full_stage",
+      "defaultTransparent": false,
+      "supportsTransparent": true,
+      "category": "02-Compare-Cost-Cue",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "A159",
+      "id": "A159-MDMultiRowWaffleStack3D",
+      "sourceLib": "MedTech-3D",
+      "name": "三赛道 3D 倾斜点阵叠层板（20格 LED 渗透率对比）",
+      "layerType": "full_stage",
+      "defaultTransparent": false,
+      "supportsTransparent": true,
+      "category": "03-Data-Charts-Cue",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "A160",
+      "id": "A160-MDGrowthBarTrend3D",
+      "sourceLib": "MedTech-2.5D",
+      "name": "多期阶梯柱+折线双轴图（2.5D 玻璃展台+浮空曲线）",
+      "layerType": "full_stage",
+      "defaultTransparent": false,
+      "supportsTransparent": true,
+      "category": "03-Data-Charts-Cue",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "A161",
+      "id": "A161-MDThreeColWaffleBoard",
+      "sourceLib": "MedTech-3D",
+      "name": "三栏 10×10 LED 点阵市场格局展板（3D 倾斜单块大展板）",
+      "layerType": "full_stage",
+      "defaultTransparent": false,
+      "supportsTransparent": true,
+      "category": "03-Data-Charts-Cue",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "A162",
+      "id": "A162-EDPaperTwoColFill",
+      "sourceLib": "Editorial-Paper",
+      "name": "奶油撕边两栏「先空后填」对比卡（荧光笔划重点，透明叠压暗底）",
+      "layerType": "full_stage",
+      "defaultTransparent": true,
+      "supportsTransparent": true,
+      "category": "02-Compare-Cost-Cue",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "A163",
+      "id": "A163-EDScaleConvertCard",
+      "sourceLib": "Editorial-Paper",
+      "name": "刻度尺数据换算卡（大数字→箭头→撕边算式条，专治老陈算账）",
+      "layerType": "full_stage",
+      "defaultTransparent": true,
+      "supportsTransparent": true,
+      "category": "02-Compare-Cost-Cue",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "A164",
+      "id": "A164-EDCalendarFlipTimeline",
+      "sourceLib": "Editorial-Paper",
+      "name": "日历撕页时间线（翻页日期+事件卡+轨迹条，稽查/暴雷始末）",
+      "layerType": "full_stage",
+      "defaultTransparent": true,
+      "supportsTransparent": true,
+      "category": "05-Transition-Cue",
+      "supportsCueFrames": true
     }
   ],
   "pendingReview": []

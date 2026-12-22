@@ -236,7 +236,7 @@ export const MagicGlyphMatrixDecode: React.FC<z.infer<typeof MagicGlyphMatrixDec
           fontFamily: FONT_DISPLAY,
           fontSize: 56,
           fontWeight: 900,
-          color: "#FFFFFF",
+          color: t.isDark ? "#FFFFFF" : t.ink,
         }}
       >
         {chineseTitle}
@@ -313,7 +313,7 @@ export const MagicHeroVideoDialog: React.FC<z.infer<typeof MagicHeroVideoDialogS
             }}
           />
         </div>
-        <div style={{ marginTop: 42, fontSize: 40, fontWeight: 900, color: "#FFFFFF" }}>
+        <div style={{ marginTop: 42, fontSize: 40, fontWeight: 900, color: t.isDark ? "#FFFFFF" : t.ink }}>
           {title}
         </div>
         <div
@@ -475,7 +475,7 @@ export const MagicPulsatingCTARing: React.FC<z.infer<typeof MagicPulsatingCTARin
           {ctaText}
         </div>
       </div>
-      <div style={{ marginTop: 46, fontSize: 36, fontWeight: 900, color: "#FFFFFF", textShadow: "0 4px 18px rgba(0,0,0,0.85)" }}>{sub}</div>
+      <div style={{ marginTop: 46, fontSize: 36, fontWeight: 900, color: (transparentBg || t.isDark) ? "#FFFFFF" : t.ink, textShadow: (transparentBg || t.isDark) ? "0 4px 18px rgba(0,0,0,0.85)" : "none" }}>{sub}</div>
     </AbsoluteFill>
   );
 };

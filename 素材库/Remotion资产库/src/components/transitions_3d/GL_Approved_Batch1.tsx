@@ -400,7 +400,7 @@ export const GL23OglParticleWaveGrid: React.FC<z.infer<typeof GL23OglParticleWav
             })
           )}
         </svg>
-        <div style={{ fontFamily: FONT_MONO, fontSize: 104, fontWeight: 900, color: "#FFFFFF", lineHeight: 1 }}>{stat}</div>
+        <div style={{ fontFamily: FONT_MONO, fontSize: 104, fontWeight: 900, color: t.isDark ? "#FFFFFF" : t.ink, lineHeight: 1 }}>{stat}</div>
         <div style={{ fontSize: 32, fontWeight: 800, color: t.accentSecondary, marginTop: 18 }}>{caption}</div>
       </div>
     </AbsoluteFill>

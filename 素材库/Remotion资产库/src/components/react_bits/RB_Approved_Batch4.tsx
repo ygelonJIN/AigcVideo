@@ -85,7 +85,7 @@ export const RB93SloshGauge: React.FC<z.infer<typeof RB93SloshGaugeSchema>> = ({
           {curPct}%
         </div>
       </div>
-      <div style={{ marginTop: 38, fontSize: 48, fontWeight: 900, color: "#FFFFFF", textShadow: "0 4px 18px rgba(0,0,0,0.85)" }}>
+      <div style={{ marginTop: 38, fontSize: 48, fontWeight: 900, color: (transparentBg || t.isDark) ? "#FFFFFF" : t.ink, textShadow: (transparentBg || t.isDark) ? "0 4px 18px rgba(0,0,0,0.85)" : "none" }}>
         {label}
       </div>
     </AbsoluteFill>
@@ -222,7 +222,7 @@ export const RB115LatticeLoader: React.FC<z.infer<typeof RB115LatticeLoaderSchem
           );
         })}
       </div>
-      <div style={{ fontSize: 46, fontWeight: 900, color: "#FFFFFF", textShadow: "0 4px 18px rgba(0,0,0,0.85)" }}>{label}</div>
+      <div style={{ fontSize: 46, fontWeight: 900, color: (transparentBg || t.isDark) ? "#FFFFFF" : t.ink, textShadow: (transparentBg || t.isDark) ? "0 4px 18px rgba(0,0,0,0.85)" : "none" }}>{label}</div>
     </AbsoluteFill>
   );
 };

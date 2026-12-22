@@ -59,7 +59,7 @@ export const VGTitle: React.FC<{ title: string; badge?: string; t: ThemeTokens }
           {badge}
         </div>
       )}
-      <div style={{ fontSize: 44, fontWeight: 900, color: "#FFFFFF", textShadow: VG_SHADOW, textAlign: "center", maxWidth: 920 }}>
+      <div style={{ fontSize: 44, fontWeight: 900, color: t.isDark ? "#FFFFFF" : t.ink, textShadow: t.isDark ? VG_SHADOW : "none", textAlign: "center", maxWidth: 920 }}>
         {title}
       </div>
     </div>
@@ -152,7 +152,7 @@ export const HollowCutoutStage: React.FC<{
             ))}
           </mask>
           <linearGradient id={`${maskId}-bg`} x1="0%" y1="0%" x2="35%" y2="100%">
-            <stop offset="0%" stopColor={isJack ? t.bgCanvas : t.surface} />
+            <stop offset="0%" stopColor={isJack ? t.surfaceSub : t.surface} />
             <stop offset="100%" stopColor={t.bgCanvas} />
           </linearGradient>
           <radialGradient id={`${maskId}-glow-tr`} cx="80%" cy="16%" r="48%">
@@ -167,7 +167,7 @@ export const HollowCutoutStage: React.FC<{
             <path d="M 56 0 L 0 0 0 56" fill="none" stroke={gridMinor} strokeWidth="1.5" />
           </pattern>
           <pattern id={`${maskId}-grid-224`} width="224" height="224" patternUnits="userSpaceOnUse">
-            <path d="M 224 0 L 0 0 0 224" fill="none" stroke={t.accentSoft} strokeOpacity="0.22" strokeWidth="2" />
+            <path d="M 224 0 L 0 0 0 224" fill="none" stroke={isJack ? t.accent : t.highlight} strokeOpacity={isJack ? "0.055" : "0.055"} strokeWidth="2" />
           </pattern>
         </defs>
         <g mask={`url(#${maskId})`}>

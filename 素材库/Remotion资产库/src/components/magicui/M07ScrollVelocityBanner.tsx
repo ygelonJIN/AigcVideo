@@ -98,7 +98,7 @@ export const M07ScrollVelocityBanner: React.FC<M07ScrollVelocityBannerProps> = (
               fontFamily: FONT_MONO,
               fontSize: 112,
               fontWeight: 900,
-              color: "#FFFFFF",
+              color: t.isDark ? "#FFFFFF" : t.ink,
               letterSpacing: "0.04em",
             }}
           >
@@ -114,7 +114,7 @@ export const M07ScrollVelocityBanner: React.FC<M07ScrollVelocityBannerProps> = (
             transform: `translateX(${x3}px)`,
             fontSize: 128,
             fontWeight: 900,
-            color: "#FFFFFF",
+            color: t.isDark ? "#FFFFFF" : t.ink,
           }}
         >
           {lineBot.repeat(4)}

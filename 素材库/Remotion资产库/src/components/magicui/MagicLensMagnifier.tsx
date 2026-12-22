@@ -170,7 +170,7 @@ export const MagicLensMagnifier: React.FC<MagicLensMagnifierProps> = ({
         >
           OPTICAL LENS // ZOOM INSPECT
         </div>
-        <div style={{ fontSize: 50, fontWeight: 900, color: "#FFFFFF" }}>
+        <div style={{ fontSize: 50, fontWeight: 900, color: t.isDark ? "#FFFFFF" : t.ink }}>
           {heading}
         </div>
       </div>

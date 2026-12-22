@@ -10,7 +10,7 @@ import { PixiLottieFolder } from "./folders/PixiLottieFolder";
 import { OverlayStudioFolder } from "./folders/OverlayStudioFolder";
 import { VisualChartsFolder } from "./folders/VisualChartsFolder";
 import { ProCommercialFolder } from "./folders/ProCommercialFolder";
-import { FredTalkProFolder } from "./folders/FredTalkProFolder";
+import { FullTransitionsFolder } from "./folders/FullTransitionsFolder";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -18,6 +18,7 @@ export const RemotionRoot: React.FC = () => {
       <Folder name="00-25D-Review">
         <Review25DFolder />
       </Folder>
+      <FullTransitionsFolder />
       <ReactBitsFolder />
       <GsapSvgFolder />
       <Transitions3dFolder />
@@ -27,7 +28,6 @@ export const RemotionRoot: React.FC = () => {
       <OverlayStudioFolder />
       <VisualChartsFolder />
       <ProCommercialFolder />
-      <FredTalkProFolder />
     </>
   );
 };

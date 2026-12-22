@@ -60,8 +60,13 @@ def export_jianying_draft(
     total_dur: float = 0.0,
     master_audio_path: Optional[Path] = None,
     master_audio_start: float = 0.0,
+    open_sfx_paths: Optional[List] = None,
+    open_sfx_start: float = 0.0,
+    transition_items: Optional[List[Dict]] = None,
+    intro_bg_item: Optional[Dict] = None,
+    bg_items: Optional[List[Dict]] = None,
 ) -> Path:
-    """生成自包含剪映草稿（主视频轨 + B-roll轨 + 动效卡轨 + 小窗人物轨 + 顶层包装轨 + 原生PNG顶栏 + BGM）。"""
+    """生成自包含剪映草稿（可选首尾圆窗动态背景轨 + 主视频轨 + B-roll轨 + 动效卡轨 + 小窗人物轨 + 转场轨 + 顶层包装轨 + 原生PNG顶栏 + BGM）。"""
     _ensure_jy_skill()
     from jy_wrapper import JyProject, draft  # type: ignore
     from utils.formatters import get_default_drafts_root  # type: ignore
@@ -69,6 +74,25 @@ def export_jianying_draft(
     root = Path(get_default_drafts_root())
     draft_name = _next_free_draft_name(base_name, root)
     p = JyProject(draft_name, width=1080, height=1920, overwrite=True)
+
+    # 0. 首尾圆窗动态背景轨（位于 MainVideo 最底层：LC-01 / JK-01，供开场与结尾圆形蒙版透出）
+    all_bg_items: List[Dict] = []
+    if bg_items:
+        all_bg_items.extend(bg_items)
+    elif intro_bg_item:
+        all_bg_items.append(intro_bg_item)
+    for bi in all_bg_items:
+        if bi and bi.get("path") and Path(bi["path"]).exists():
+            staged_bg = p._stage_local_asset(str(bi["path"]))
+            bg_st = float(bi.get("start", 0.0))
+            bg_dur = float(bi.get("dur", 0.0))
+            if bg_dur > 0.04:
+                p._add_video_safe(
+                    staged_bg,
+                    start_time=f"{bg_st:.6f}s",
+                    duration=f"{bg_dur:.6f}s",
+                    track_name="Backdrop",
+                )
 
     # 1. 主视频轨（若首镜从 lead > 0.02s 开始，先垫一条等长纯黑静音垫片占住 0.000s，防剪映主轨磁吸把全片左移导致与辅轨错位！）
     lead_s = float(plan[0]["start"]) if plan else 0.0
@@ -202,12 +226,29 @@ def export_jianying_draft(
             ty = float(pip.get("transformY", 0.36))
             seg.clip_settings = draft.ClipSettings(scale_x=sc, scale_y=sc, transform_x=tx, transform_y=ty)
 
+    # 4.5 整页转场轨（位于 PipSpeaker 之上、TopPackaging 之下：干净切换画面/卡片/小窗，顶栏与字幕稳固常驻）
+    for tr in transition_items or []:
+        tr_path = Path(tr["path"])
+        if not tr_path.exists():
+            continue
+        st = round(max(0.0, float(tr["start"])) * 30.0) / 30.0
+        dur = round(float(tr["dur"]) * 30.0) / 30.0
+        if dur <= 0.03:
+            continue
+        staged_tr = p._stage_local_asset(str(tr_path))
+        p._add_video_safe(
+            staged_tr,
+            start_time=f"{st:.6f}s",
+            duration=f"{dur:.6f}s",
+            track_name="Transitions",
+        )
+
     # 5. 顶层包装 MOV（开场封面 + 动态花字字幕 + A3 片尾）
     if wrap_mov and wrap_mov.exists():
         staged_wrap = p._stage_local_asset(str(wrap_mov))
         p._add_video_safe(staged_wrap, start_time="0.000s", track_name="TopPackaging")
 
-    # 6. 顶栏常驻标题轨（0.00–1.05s 渐显 MOV 与“先停一下”同步，1.05s 起接原生 8-bit PNG 彻底消除渐变横纹）
+    # 6. 顶栏常驻标题轨（兼容旧项目静态 PNG；有 top_fade_mov 时前置 1.05s 渐显段）
     if top_fade_mov and top_fade_mov.exists() and top_title_path and top_title_path.exists() and top_title_dur > 1.1:
         staged_fade = p._stage_local_asset(str(top_fade_mov))
         p._add_video_safe(staged_fade, start_time="0.000s", duration="1.050s", track_name="TopTitle")
@@ -229,6 +270,21 @@ def export_jianying_draft(
             start_time=f"{float(master_audio_start):.6f}s",
             track_name="MasterAudio",
         )
+
+    # 6.5 开场 C3 叠层音效（Hit + Shutter，拷贝进草稿 materials/ 防沙盒权限报错）
+    for idx_sfx, item_sfx in enumerate(open_sfx_paths or []):
+        sfx_p, sfx_vol = (item_sfx[0], float(item_sfx[1])) if isinstance(item_sfx, (tuple, list)) else (item_sfx, 0.85)
+        sfx_p = Path(sfx_p)
+        if not sfx_p.exists():
+            continue
+        staged_sfx = p._stage_local_asset(str(sfx_p))
+        seg_sfx = p.add_audio_safe(
+            staged_sfx,
+            start_time=f"{float(open_sfx_start):.6f}s",
+            track_name=f"OpenSFX_{idx_sfx + 1}",
+        )
+        if seg_sfx is not None and hasattr(seg_sfx, "volume"):
+            seg_sfx.volume = sfx_vol
 
     # 7. 通用 BGM（自动循环铺满全片并加末尾 1.2s 淡出，再拷贝进草稿 materials/，防 BGM 半途停止及沙盒权限报错）
     if bgm_path and bgm_path.exists():

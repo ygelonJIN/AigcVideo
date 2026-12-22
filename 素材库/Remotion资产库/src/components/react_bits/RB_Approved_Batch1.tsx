@@ -108,8 +108,8 @@ export const RB02SplitFlapText: React.FC<z.infer<typeof RB02SplitFlapTextSchema>
           fontFamily: FONT_DISPLAY,
           fontSize: 42,
           fontWeight: 900,
-          color: "#FFFFFF",
-          textShadow: "0 4px 18px rgba(0,0,0,0.85)",
+          color: (transparentBg || t.isDark) ? "#FFFFFF" : t.ink,
+          textShadow: (transparentBg || t.isDark) ? "0 4px 18px rgba(0,0,0,0.85)" : "none",
         }}
       >
         {sub}
@@ -176,7 +176,7 @@ export const RB17MechanicalCounter: React.FC<z.infer<typeof RB17MechanicalCounte
           fontFamily: FONT_DISPLAY,
           fontSize: 42,
           fontWeight: 900,
-          color: "#FFFFFF",
+          color: (transparentBg || t.isDark) ? "#FFFFFF" : t.ink,
           textAlign: "center",
           padding: "0 72px",
         }}

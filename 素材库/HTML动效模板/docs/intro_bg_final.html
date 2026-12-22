@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>开场圆窗背景终稿｜老陈 &amp; Jack（100% 统一 56px/224px 网格参数）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0b0f17; color: #f3f4f6; font-family: "PingFang SC", "Hiragino Sans GB", sans-serif; padding: 26px; -webkit-font-smoothing: antialiased; }
+  .head { max-width: 960px; margin: 0 auto 24px; text-align: center; }
+  .head h1 { font-size: 19px; font-weight: 800; color: #fff; }
+  .head p { font-size: 12.5px; color: #94a3b8; margin-top: 6px; line-height: 1.5; }
+  .pair { max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 30px; justify-content: center; }
+  .item { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .cap { font-size: 13.5px; font-weight: 700; color: #e2e8f0; text-align: center; }
+  .cap span { display: block; font-size: 11px; font-weight: 500; color: #94a3b8; margin-top: 2px; }
+  .phone { width: 356px; height: 633px; border-radius: 22px; overflow: hidden; position: relative; border: 1.5px solid rgba(255,255,255,0.18); box-shadow: 0 22px 60px rgba(0,0,0,0.60); }
+  .canvas { width: 1080px; height: 1920px; transform: scale(0.3296296); transform-origin: top left; position: relative; overflow: hidden; font-family: "Lantinghei SC", "PingFang SC", sans-serif; }
+
+  /* 100% 统一网格底：细格 56px / 1.5px / 0.085，主格 224px / 2px / 0.055 */
+  .bg-lc {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 80% 16%, rgba(59,130,246,0.32), transparent 46%),
+      radial-gradient(circle at 18% 84%, rgba(59,130,246,0.24), transparent 46%),
+      linear-gradient(160deg, #162B56 0%, #0E1D3B 55%, #0A152C 100%);
+  }
+  .bg-lc::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.085) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(255,255,255,0.085) 1.5px, transparent 1.5px);
+    background-size: 56px 56px;
+  }
+  .bg-lc::after {
+    content: ""; position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,225,105,0.055) 2px, transparent 2px), linear-gradient(90deg, rgba(255,225,105,0.055) 2px, transparent 2px);
+    background-size: 224px 224px;
+  }
+  .bg-jk {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 80% 16%, rgba(91,61,245,0.16), transparent 48%),
+      radial-gradient(circle at 18% 84%, rgba(124,92,255,0.11), transparent 46%),
+      linear-gradient(165deg, #F5F6FC 0%, #FFFFFF 100%);
+  }
+  .bg-jk::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(91,61,245,0.085) 1.5px, transparent 1.5px), linear-gradient(90deg, rgba(91,61,245,0.085) 1.5px, transparent 1.5px);
+    background-size: 56px 56px;
+  }
+  .bg-jk::after {
+    content: ""; position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(91,61,245,0.055) 2px, transparent 2px), linear-gradient(90deg, rgba(91,61,245,0.055) 2px, transparent 2px);
+    background-size: 224px 224px;
+  }
+  .svg-full { position: absolute; inset: 0; width: 1080px; height: 1920px; z-index: 3; }
+
+  .top-unit { position: absolute; top: 0; left: 0; right: 0; height: 336px; z-index: 30; }
+  .v4j-banner { position: relative; width: 1080px; height: 292px; padding: 142px 56px 0; display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden; background: linear-gradient(180deg, rgba(4,9,22,0.96) 0%, rgba(10,21,46,0.90) 64%, rgba(16,33,68,0.85) 100%); }
+  .is-jack .v4j-banner { background: linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(246,244,255,0.93) 64%, rgba(236,232,255,0.88) 100%); }
+  .eq-wrap { position: absolute; left: 0; right: 0; bottom: 0; height: 220px; padding: 0 10px; gap: 8px; display: flex; align-items: flex-end; z-index: 1; }
+  .eq-wrap i { display: block; flex: 1; border-radius: 6px 6px 0 0; background: linear-gradient(180deg, rgba(255,225,105,0.46) 0%, rgba(255,225,105,0.14) 56%, rgba(255,225,105,0.02) 100%); }
+  .is-jack .eq-wrap i { background: linear-gradient(180deg, rgba(91,61,245,0.30) 0%, rgba(124,92,255,0.11) 56%, rgba(91,61,245,0.02) 100%); }
+  .v4j-title { position: relative; z-index: 4; font-size: 76px; font-weight: 900; line-height: 1.03; color: #FFF; white-space: nowrap; text-shadow: 0 4px 20px rgba(4,10,26,0.78); }
+  .v4j-title .hl { color: #FFE169; }
+  .v4j-sub { position: relative; z-index: 4; margin-top: 12px; font-size: 31px; font-weight: 500; color: rgba(255,253,247,0.94); letter-spacing: 0.04em; white-space: nowrap; }
+  .is-jack .v4j-title { color: #14161B; text-shadow: 0 2px 14px rgba(255,255,255,0.9); }
+  .is-jack .v4j-title .hl { color: #5B3DF5; }
+  .is-jack .v4j-sub { color: #334155; }
+  .liq-bar { position: relative; height: 44px; background: rgba(7,15,34,0.88); border-bottom: 1px solid rgba(255,225,105,0.32); }
+  .liq-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 12%; background: linear-gradient(90deg, rgba(255,225,105,0.24), rgba(255,225,105,0.46)); border-right: 2.5px solid #FFE169; }
+  .liq-lbls { position: absolute; inset: 0; padding: 0 56px; display: flex; align-items: center; }
+  .liq-lbl { flex: 1; font-size: 23px; font-weight: 700; text-align: center; color: rgba(255,253,247,0.62); border-right: 1px solid rgba(255,255,255,0.12); line-height: 44px; }
+  .liq-lbl:last-child { border-right: none; }
+  .liq-lbl.active { color: #FFE169; font-weight: 900; }
+  .is-jack .liq-bar { background: rgba(244,241,255,0.92); border-bottom-color: rgba(91,61,245,0.28); }
+  .is-jack .liq-fill { background: linear-gradient(90deg, rgba(91,61,245,0.14), rgba(91,61,245,0.28)); border-right-color: #5B3DF5; }
+  .is-jack .liq-lbl { color: rgba(20,22,27,0.60); border-right-color: rgba(91,61,245,0.14); paint-order: stroke fill; -webkit-text-stroke: 2px rgba(255,255,255,0.92); }
+  .is-jack .liq-lbl.active { color: #5B3DF5; font-weight: 900; }
+
+  .hero-circle { position: absolute; left: 227px; top: 536px; width: 626px; height: 626px; border-radius: 999px; overflow: hidden; z-index: 16; border: 8px solid rgba(255,225,105,0.90); box-shadow: 0 30px 76px rgba(0,0,0,0.56); }
+  .is-jack .hero-circle { border-color: rgba(91,61,245,0.88); box-shadow: 0 26px 68px rgba(19,11,51,0.22); }
+  .hero-circle img { width: 100%; height: 100%; object-fit: cover; object-position: center 14%; }
+  .sub-area { position: absolute; top: 1330px; left: 68px; right: 68px; height: 210px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; z-index: 25; }
+  .sub-line { font-size: 62px; font-weight: 900; line-height: 1.18; paint-order: stroke fill; color: #FFF; -webkit-text-stroke: 3.5px rgba(14,27,54,0.88); text-shadow: 2.5px 3.5px 0 rgba(14,27,54,0.92); }
+  .sub-line .kw { color: #FFE169; font-size: 82px; }
+  .is-jack .sub-line { color: #14161B; -webkit-text-stroke: 3px rgba(255,255,255,0.94); text-shadow: none; }
+  .is-jack .sub-line .kw { color: #5B3DF5; }
+  .np-outer { position: absolute; top: 1574px; left: 56px; right: 56px; display: flex; justify-content: center; z-index: 28; }
+  .np-m2 { display: inline-flex; align-items: center; gap: 20px; padding: 8px 34px 16px; position: relative; font-size: 30px; font-weight: 700; letter-spacing: 0.16em; color: #FFF; text-shadow: 0 2px 14px rgba(4,10,26,0.88); }
+  .np-m2::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; border-radius: 99px; background: linear-gradient(90deg, transparent, #FFE169 25%, #FFE169 75%, transparent); box-shadow: 0 0 16px rgba(255,225,105,0.75); }
+  .np-m2 .sep { width: 6px; height: 6px; transform: rotate(45deg); background: #FFE169; }
+  .is-jack .np-m2 { color: #14161B; text-shadow: none; }
+  .is-jack .np-m2::after { background: linear-gradient(90deg, transparent, #5B3DF5 25%, #7C5CFF 75%, transparent); box-shadow: none; }
+  .is-jack .np-m2 .sep { background: #7C5CFF; }
+</style>
+</head>
+<body>
+  <div class="head">
+    <h1>开场圆窗背景｜双皮肤网格参数已 100% 统一</h1>
+    <p>老陈与 Jack 完全一致：细格 <code>56px / 1.5px / 0.085</code>，主格 <code>224px / 2px / 0.055</code>，仅随皮肤切换颜色。</p>
+  </div>
+  <div class="pair">
+    <div class="item">
+      <div class="cap">老陈 · 统一网格底 + L5-A 发光双线<span>（无定位框、无柱状图、无杂乱装饰）</span></div>
+      <div class="phone"><div class="canvas">
+        <div class="bg-lc"></div>
+        <svg class="svg-full" viewBox="0 0 1080 1920" fill="none">
+          <defs>
+            <linearGradient id="la1" x1="0" y1="620" x2="0" y2="1460" gradientUnits="userSpaceOnUse"><stop stop-color="#FFE169" stop-opacity="0.24"/><stop offset="1" stop-color="#0A152C" stop-opacity="0"/></linearGradient>
+            <linearGradient id="la2" x1="0" y1="820" x2="0" y2="1480" gradientUnits="userSpaceOnUse"><stop stop-color="#60A5FA" stop-opacity="0.20"/><stop offset="1" stop-color="#0A152C" stop-opacity="0"/></linearGradient>
+            <filter id="gy"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <path d="M0 1160 L150 1050 L310 1090 L470 910 L650 960 L820 750 L980 790 L1080 650 L1080 1460 L0 1460 Z" fill="url(#la1)"/>
+          <path d="M0 1160 L150 1050 L310 1090 L470 910 L650 960 L820 750 L980 790 L1080 650" stroke="#FFE169" stroke-opacity="0.78" stroke-width="4.5" filter="url(#gy)"/>
+          <path d="M0 1250 L180 1180 L360 1210 L540 1040 L720 1090 L900 920 L1080 860 L1080 1480 L0 1480 Z" fill="url(#la2)"/>
+          <path d="M0 1250 L180 1180 L360 1210 L540 1040 L720 1090 L900 920 L1080 860" stroke="#60A5FA" stroke-opacity="0.72" stroke-width="3.5" stroke-dasharray="10 10"/>
+          <g filter="url(#gy)">
+            <circle cx="150" cy="1050" r="10" fill="#0E1D3B" stroke="#FFE169" stroke-width="4"/>
+            <circle cx="820" cy="750" r="12" fill="#FFE169" stroke="#0E1D3B" stroke-width="4"/>
+            <circle cx="980" cy="790" r="9" fill="#0E1D3B" stroke="#FFE169" stroke-width="3.5"/>
+            <circle cx="180" cy="1180" r="8" fill="#60A5FA"/>
+            <circle cx="900" cy="920" r="9" fill="#FF6B35" stroke="#FFF" stroke-width="2.5"/>
+          </g>
+        </svg>
+        <div class="hero-circle"><img src="../../人物底图/老陈01/01_场景底图/暖木书房_米白亚麻西装_脚本18.png" alt="老陈"/></div>
+        <div class="top-unit"><div class="v4j-banner"><div class="eq-wrap" id="eqLC"></div><div class="v4j-title"><span class="hl">390块</span>缴职工社保</div><div class="v4j-sub">真合规，还是隐形大坑？</div></div><div class="liq-bar"><div class="liq-fill"></div><div class="liq-lbls"><div class="liq-lbl active">套路</div><div class="liq-lbl">漏洞</div><div class="liq-lbl">后果</div><div class="liq-lbl">老板</div><div class="liq-lbl">建议</div></div></div></div>
+        <div class="sub-area"><div class="sub-line">一个月<span class="kw">三百九</span>缴职工社保</div></div>
+        <div class="np-outer"><div class="np-m2"><span>商业合规</span><span class="sep"></span><span>深度拆解</span></div></div>
+      </div></div>
+    </div>
+
+    <div class="item">
+      <div class="cap">Jack · 统一网格底 + B1-C 偏心透视轨道<span>（网格密度/线宽/透明度与老陈完全一致）</span></div>
+      <div class="phone"><div class="canvas is-jack">
+        <div class="bg-jk"></div>
+        <svg class="svg-full" viewBox="0 0 1080 1920" fill="none">
+          <ellipse cx="540" cy="849" rx="500" ry="260" transform="rotate(-18 540 849)" stroke="rgba(91,61,245,0.28)" stroke-width="2.5"/>
+          <ellipse cx="540" cy="849" rx="480" ry="230" transform="rotate(24 540 849)" stroke="rgba(124,92,255,0.24)" stroke-width="2" stroke-dasharray="10 8"/>
+          <circle cx="540" cy="849" r="370" stroke="rgba(91,61,245,0.24)" stroke-width="2"/>
+          <circle cx="152" cy="968" r="10" fill="#5B3DF5"/>
+          <circle cx="916" cy="702" r="9" fill="#FFFFFF" stroke="#5B3DF5" stroke-width="4.5"/>
+          <circle cx="888" cy="1010" r="8" fill="#7C5CFF"/>
+        </svg>
+        <div class="hero-circle"><img src="../../人物底图/jack01/01_场景底图/暖木长廊_浅卡其工装夹克.png" alt="Jack"/></div>
+        <div class="top-unit"><div class="v4j-banner"><div class="eq-wrap" id="eqJK"></div><div class="v4j-title"><span class="hl">触海</span>外贸全流程</div><div class="v4j-sub">找客、查提单、触达、建站一站跑通</div></div><div class="liq-bar"><div class="liq-fill"></div><div class="liq-lbls"><div class="liq-lbl active">找客</div><div class="liq-lbl">提单</div><div class="liq-lbl">触达</div><div class="liq-lbl">建站</div><div class="liq-lbl">成交</div></div></div></div>
+        <div class="sub-area"><div class="sub-line">8000万家企业直接筛<span class="kw">决策人</span></div></div>
+        <div class="np-outer"><div class="np-m2"><span>AI外贸获客</span><span class="sep"></span><span>实战拆解</span></div></div>
+      </div></div>
+    </div>
+  </div>
+<script>
+const EQ_H = [34,66,44,84,28,58,92,48,72,36,88,52,68,30,78,42,60,32,74,46,62,26];
+["eqLC","eqJK"].forEach(id => { document.getElementById(id).innerHTML = EQ_H.map(h => `<i style="height:${h}%"></i>`).join(""); });
+</script>
+</body>
+</html>

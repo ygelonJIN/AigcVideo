@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>开场圆窗背景精进版｜老陈 L5（3档）&amp; Jack B1（3档）</title>
+<style>
+  :root {
+    --bg-page: #0b0f17;
+    --bg-panel: #131926;
+    --line: rgba(255,255,255,0.09);
+    --text-main: #f3f4f6;
+    --text-sub: #94a3b8;
+    --lc-yellow: #FFE169;
+    --jk-purple: #5B3DF5;
+    --phone-w: 296px;
+    --phone-h: 526.22px;
+    --phone-scale: 0.274074;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg-page); color: var(--text-main);
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, sans-serif;
+    padding: 20px 24px 96px; -webkit-font-smoothing: antialiased;
+  }
+  .header {
+    max-width: 1480px; margin: 0 auto 22px;
+    background: rgba(19,25,38,0.95); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px; padding: 14px 20px;
+  }
+  .header h1 { font-size: 16.5px; font-weight: 800; color: #fff; }
+  .header p { font-size: 12px; color: var(--text-sub); margin-top: 3px; }
+  .sec {
+    max-width: 1480px; margin: 24px auto 12px;
+    font-size: 15px; font-weight: 800; color: #FFE169;
+  }
+  .sec.jk { color: #c4b5fd; }
+  .sec span { font-size: 12px; font-weight: 500; color: var(--text-sub); margin-left: 8px; }
+  .grid {
+    max-width: 1480px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 20px;
+  }
+  .card {
+    background: var(--bg-panel); border: 1.5px solid var(--line);
+    border-radius: 16px; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 12px;
+  }
+  .card-head { width: 100%; }
+  .card-head b { font-size: 14.5px; color: #fff; }
+  .card-head p { font-size: 11.5px; color: var(--text-sub); margin-top: 4px; line-height: 1.48; }
+  .badge { display: inline-block; font-size: 10.5px; font-weight: 900; padding: 2px 7px; border-radius: 5px; background: rgba(255,225,105,0.16); color: #FFE169; margin-right: 6px; }
+  .badge.jk { background: rgba(91,61,245,0.28); color: #c4b5fd; }
+
+  .phone-frame {
+    width: var(--phone-w); height: var(--phone-h); border-radius: 18px; overflow: hidden;
+    position: relative; border: 1.5px solid rgba(255,255,255,0.16); box-shadow: 0 14px 36px rgba(0,0,0,0.55);
+  }
+  .canvas-1080 {
+    width: 1080px; height: 1920px; transform: scale(var(--phone-scale)); transform-origin: top left;
+    position: relative; overflow: hidden; font-family: "Lantinghei SC", "PingFang SC", sans-serif;
+  }
+
+  /* 公共顶栏/圆窗/名牌/字幕 */
+  .top-unit { position: absolute; top: 0; left: 0; right: 0; height: 336px; z-index: 30; }
+  .v4j-banner {
+    position: relative; width: 1080px; height: 292px; padding: 142px 56px 0;
+    display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden;
+    background: linear-gradient(180deg, rgba(4,9,22,0.96) 0%, rgba(10,21,46,0.90) 64%, rgba(16,33,68,0.85) 100%);
+  }
+  .is-jack .v4j-banner { background: linear-gradient(180deg, rgba(255,255,255,0.98) 0%, rgba(246,244,255,0.93) 64%, rgba(236,232,255,0.88) 100%); }
+  .eq-wrap { position: absolute; left: 0; right: 0; bottom: 0; height: 220px; padding: 0 10px; gap: 8px; display: flex; align-items: flex-end; z-index: 1; }
+  .eq-wrap i { display: block; flex: 1; border-radius: 6px 6px 0 0; background: linear-gradient(180deg, rgba(255,225,105,0.46) 0%, rgba(255,225,105,0.14) 56%, rgba(255,225,105,0.02) 100%); }
+  .is-jack .eq-wrap i { background: linear-gradient(180deg, rgba(91,61,245,0.30) 0%, rgba(124,92,255,0.11) 56%, rgba(91,61,245,0.02) 100%); }
+  .v4j-title { position: relative; z-index: 4; font-size: 76px; font-weight: 900; line-height: 1.03; color: #FFF; white-space: nowrap; text-shadow: 0 4px 20px rgba(4,10,26,0.78); }
+  .v4j-title .hl { color: #FFE169; }
+  .v4j-sub { position: relative; z-index: 4; margin-top: 12px; font-size: 31px; font-weight: 500; color: rgba(255,253,247,0.94); letter-spacing: 0.04em; white-space: nowrap; }
+  .is-jack .v4j-title { color: #14161B; text-shadow: 0 2px 14px rgba(255,255,255,0.9); }
+  .is-jack .v4j-title .hl { color: #5B3DF5; }
+  .is-jack .v4j-sub { color: #334155; }
+  .liq-bar { position: relative; height: 44px; background: rgba(7,15,34,0.88); border-bottom: 1px solid rgba(255,225,105,0.32); }
+  .liq-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 12%; background: linear-gradient(90deg, rgba(255,225,105,0.24), rgba(255,225,105,0.46)); border-right: 2.5px solid #FFE169; }
+  .liq-lbls { position: absolute; inset: 0; padding: 0 56px; display: flex; align-items: center; }
+  .liq-lbl { flex: 1; font-size: 23px; font-weight: 700; text-align: center; color: rgba(255,253,247,0.62); border-right: 1px solid rgba(255,255,255,0.12); line-height: 44px; }
+  .liq-lbl:last-child { border-right: none; }
+  .liq-lbl.active { color: #FFE169; font-weight: 900; }
+  .is-jack .liq-bar { background: rgba(244,241,255,0.92); border-bottom-color: rgba(91,61,245,0.28); }
+  .is-jack .liq-fill { background: linear-gradient(90deg, rgba(91,61,245,0.14), rgba(91,61,245,0.28)); border-right-color: #5B3DF5; }
+  .is-jack .liq-lbl { color: rgba(20,22,27,0.60); border-right-color: rgba(91,61,245,0.14); paint-order: stroke fill; -webkit-text-stroke: 2px rgba(255,255,255,0.92); }
+  .is-jack .liq-lbl.active { color: #5B3DF5; font-weight: 900; }
+
+  .hero-circle {
+    position: absolute; left: 227px; top: 536px; width: 626px; height: 626px;
+    border-radius: 999px; overflow: hidden; z-index: 16;
+    border: 8px solid rgba(255,225,105,0.90);
+    box-shadow: 0 30px 76px rgba(0,0,0,0.56);
+  }
+  .is-jack .hero-circle {
+    border-color: rgba(91,61,245,0.88);
+    box-shadow: 0 26px 68px rgba(19,11,51,0.22);
+  }
+  .hero-circle img { width: 100%; height: 100%; object-fit: cover; object-position: center 14%; }
+  .sub-area { position: absolute; top: 1330px; left: 68px; right: 68px; height: 210px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; z-index: 25; }
+  .sub-line { font-size: 62px; font-weight: 900; line-height: 1.18; paint-order: stroke fill; color: #FFF; -webkit-text-stroke: 3.5px rgba(14,27,54,0.88); text-shadow: 2.5px 3.5px 0 rgba(14,27,54,0.92); }
+  .sub-line .kw { color: #FFE169; font-size: 82px; }
+  .is-jack .sub-line { color: #14161B; -webkit-text-stroke: 3px rgba(255,255,255,0.94); text-shadow: none; }
+  .is-jack .sub-line .kw { color: #5B3DF5; }
+  .np-outer { position: absolute; top: 1574px; left: 56px; right: 56px; display: flex; justify-content: center; z-index: 28; }
+  .np-m2 { display: inline-flex; align-items: center; gap: 20px; padding: 8px 34px 16px; position: relative; font-size: 30px; font-weight: 700; letter-spacing: 0.16em; color: #FFF; text-shadow: 0 2px 14px rgba(4,10,26,0.88); }
+  .np-m2::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; border-radius: 99px; background: linear-gradient(90deg, transparent, #FFE169 25%, #FFE169 75%, transparent); box-shadow: 0 0 16px rgba(255,225,105,0.75); }
+  .np-m2 .sep { width: 6px; height: 6px; transform: rotate(45deg); background: #FFE169; }
+  .is-jack .np-m2 { color: #14161B; text-shadow: none; }
+  .is-jack .np-m2::after { background: linear-gradient(90deg, transparent, #5B3DF5 25%, #7C5CFF 75%, transparent); box-shadow: none; }
+  .is-jack .np-m2 .sep { background: #7C5CFF; }
+
+  .bg { position: absolute; inset: 0; overflow: hidden; z-index: 2; }
+  .lc-base {
+    background:
+      radial-gradient(circle at 50% 44%, rgba(45,91,255,0.34) 0%, rgba(12,26,58,0.22) 48%, transparent 76%),
+      radial-gradient(circle at 86% 24%, rgba(255,225,105,0.12) 0%, transparent 40%),
+      linear-gradient(165deg, #162B56 0%, #0C1A38 58%, #071022 100%);
+  }
+  .jk-base {
+    background:
+      radial-gradient(circle at 50% 44%, rgba(91,61,245,0.18) 0%, rgba(124,92,255,0.08) 44%, transparent 76%),
+      radial-gradient(circle at 85% 22%, rgba(167,139,250,0.16) 0%, transparent 42%),
+      linear-gradient(165deg, #F6F5FC 0%, #FFFFFF 100%);
+  }
+  .svg-full { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>开场圆窗背景精进版｜老陈 `L5` 3 档 &amp; Jack `B1` 3 档</h1>
+  <p>在原基础上精进了：精密坐标轴 + 发光关键节点 + 双层面积渐变 + 微弱景深网格 + 高级弧度细节。挑定老陈 1 个、Jack 1 个，我们就固化成官方底图！</p>
+</div>
+
+<div class="sec">A. 老陈 `L5` 财经走势波峰精进版 <span>（深钴海蓝 + 奶油黄 + 珊瑚橙点缀，权威研报质感）</span></div>
+<div class="grid" id="lcGrid"></div>
+
+<div class="sec jk">B. Jack `B1` 同心雷达光环精进版 <span>（纯正白紫 · 零黄色，精密 SaaS 仪表质感）</span></div>
+<div class="grid" id="jkGrid"></div>
+
+<script>
+const LC_IMG = "../../人物底图/老陈01/01_场景底图/暖木书房_米白亚麻西装_脚本18.png";
+const JK_IMG = "../../人物底图/jack01/01_场景底图/暖木长廊_浅卡其工装夹克.png";
+const EQ_H = [34,66,44,84,28,58,92,48,72,36,88,52,68,30,78,42,60,32,74,46,62,26];
+
+function topUnit(isJack) {
+  const chaps = isJack ? ["找客","提单","触达","建站","成交"] : ["套路","漏洞","后果","老板","建议"];
+  const title = isJack ? `<span class="hl">触海</span>外贸全流程` : `<span class="hl">390块</span>缴职工社保`;
+  const sub = isJack ? "找客、查提单、触达、建站一站跑通" : "真合规，还是隐形大坑？";
+  return `<div class="top-unit">
+    <div class="v4j-banner">
+      <div class="eq-wrap">${EQ_H.map(h=>`<i style="height:${h}%"></i>`).join("")}</div>
+      <div class="v4j-title">${title}</div><div class="v4j-sub">${sub}</div>
+    </div>
+    <div class="liq-bar"><div class="liq-fill"></div><div class="liq-lbls">${chaps.map((c,i)=>`<div class="liq-lbl ${i===0?"active":""}">${c}</div>`).join("")}</div></div>
+  </div>`;
+}
+
+const LC_LIST = [
+  { code:"L5-A", title:"精致双曲线 + 发光节点 + 刻度底网", desc:"在原本平滑走势图上加入：渐隐水平参考线、双色发光节点圆圈、微妙的面积渐变与微柱状成交量底座。", svg: () => `
+    <svg class="svg-full" viewBox="0 0 1080 1920" fill="none">
+      <defs>
+        <linearGradient id="l5a1" x1="0" y1="620" x2="0" y2="1460" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#FFE169" stop-opacity="0.24"/><stop offset="1" stop-color="#0A152C" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="l5a2" x1="0" y1="820" x2="0" y2="1480" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#60A5FA" stop-opacity="0.20"/><stop offset="1" stop-color="#0A152C" stop-opacity="0"/>
+        </linearGradient>
+        <filter id="glowY"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <g stroke="rgba(255,255,255,0.065)" stroke-width="1.5">
+        <line x1="0" y1="520" x2="1080" y2="520"/><line x1="0" y1="680" x2="1080" y2="680"/>
+        <line x1="0" y1="840" x2="1080" y2="840"/><line x1="0" y1="1000" x2="1080" y2="1000"/>
+        <line x1="0" y1="1160" x2="1080" y2="1160"/><line x1="0" y1="1320" x2="1080" y2="1320"/>
+        <line x1="180" y1="360" x2="180" y2="1500"/><line x1="360" y1="360" x2="360" y2="1500"/>
+        <line x1="540" y1="360" x2="540" y2="1500"/><line x1="720" y1="360" x2="720" y2="1500"/>
+        <line x1="900" y1="360" x2="900" y2="1500"/>
+      </g>
+      <g fill="rgba(255,225,105,0.10)">
+        ${Array.from({length:24}).map((_,i)=>`<rect x="${20+i*44}" y="${1320-[24,38,28,56,42,74,58,92,66,48,84,110,72,96,128,88,62,104,136,118,94,142,160,130][i]}" width="24" height="${[24,38,28,56,42,74,58,92,66,48,84,110,72,96,128,88,62,104,136,118,94,142,160,130][i]}" rx="3"/>`).join("")}
+      </g>
+      <path d="M0 1160 L150 1050 L310 1090 L470 910 L650 960 L820 750 L980 790 L1080 650 L1080 1460 L0 1460 Z" fill="url(#l5a1)"/>
+      <path d="M0 1160 L150 1050 L310 1090 L470 910 L650 960 L820 750 L980 790 L1080 650" stroke="#FFE169" stroke-opacity="0.72" stroke-width="4" filter="url(#glowY)"/>
+      <path d="M0 1250 L180 1180 L360 1210 L540 1040 L720 1090 L900 920 L1080 860 L1080 1480 L0 1480 Z" fill="url(#l5a2)"/>
+      <path d="M0 1250 L180 1180 L360 1210 L540 1040 L720 1090 L900 920 L1080 860" stroke="#60A5FA" stroke-opacity="0.65" stroke-width="3" stroke-dasharray="10 10"/>
+      <g filter="url(#glowY)">
+        <circle cx="150" cy="1050" r="9" fill="#0E1D3B" stroke="#FFE169" stroke-width="4"/>
+        <circle cx="820" cy="750" r="11" fill="#FFE169" stroke="#0E1D3B" stroke-width="4"/>
+        <circle cx="980" cy="790" r="8" fill="#0E1D3B" stroke="#FFE169" stroke-width="3.5"/>
+        <circle cx="180" cy="1180" r="7" fill="#60A5FA"/>
+        <circle cx="900" cy="920" r="8" fill="#FF6B35" stroke="#FFF" stroke-width="2.5"/>
+      </g>
+    </svg>` },
+  { code:"L5-B", title:"丝滑贝塞尔等高波 + 极简金环", desc:"改用极其优雅的贝塞尔平滑波浪叠加 3 层半透明海蓝/琥珀波面，圆窗外加一道细金定位环，最高级耐看。", svg: () => `
+    <svg class="svg-full" viewBox="0 0 1080 1920" fill="none">
+      <defs>
+        <linearGradient id="lb1" x1="0" y1="680" x2="0" y2="1520" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#FFE169" stop-opacity="0.22"/><stop offset="1" stop-color="#071022" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="lb2" x1="0" y1="780" x2="0" y2="1520" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#2D5BFF" stop-opacity="0.28"/><stop offset="1" stop-color="#071022" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <circle cx="540" cy="849" r="356" stroke="#FFE169" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="14 10"/>
+      <circle cx="540" cy="849" r="415" stroke="rgba(255,255,255,0.10)" stroke-width="1.5"/>
+      <path d="M0 1040 C200 940, 340 1160, 560 980 C760 820, 900 900, 1080 710 L1080 1540 L0 1540 Z" fill="url(#lb1)"/>
+      <path d="M0 1040 C200 940, 340 1160, 560 980 C760 820, 900 900, 1080 710" stroke="#FFE169" stroke-opacity="0.62" stroke-width="3.5"/>
+      <path d="M0 1180 C220 1080, 420 1280, 620 1120 C800 980, 930 1040, 1080 900 L1080 1560 L0 1560 Z" fill="url(#lb2)"/>
+      <path d="M0 1180 C220 1080, 420 1280, 620 1120 C800 980, 930 1040, 1080 900" stroke="#60A5FA" stroke-opacity="0.58" stroke-width="3"/>
+      <path d="M0 900 C240 1020, 440 780, 680 860 C860 920, 980 740, 1080 620" stroke="rgba(255,255,255,0.16)" stroke-width="2" stroke-dasharray="6 10"/>
+    </svg>` },
+  { code:"L5-C", title:"投行研报 K 线暗纹 + 双趋势线", desc:"隐约可见极克制的金融 K 线柱影与两条趋势折线，背景极具“专业 CFO 帮你算账避坑”的权威说服力。", svg: () => `
+    <svg class="svg-full" viewBox="0 0 1080 1920" fill="none">
+      <g stroke="rgba(255,255,255,0.05)" stroke-width="1.5">
+        ${Array.from({length:9}).map((_,i)=>`<line x1="0" y1="${460+i*110}" x2="1080" y2="${460+i*110}"/>`).join("")}
+      </g>
+      ${[
+        [68,1080,1150,1040,1180,0],[136,1020,1095,990,1125,1],[204,960,1060,930,1090,0],
+        [272,1000,1090,960,1130,1],[340,910,990,870,1020,0],[820,860,940,820,980,0],
+        [888,780,875,740,910,1],[956,700,820,660,850,0],[1024,640,740,600,780,0]
+      ].map(([x,t,b,wt,wb,isWarn]) => `
+        <line x1="${x}" y1="${wt}" x2="${x}" y2="${wb}" stroke="${isWarn?"rgba(255,107,53,0.42)":"rgba(255,225,105,0.40)"}" stroke-width="3"/>
+        <rect x="${x-14}" y="${t}" width="28" height="${b-t}" rx="4" fill="${isWarn?"rgba(255,107,53,0.18)":"rgba(255,225,105,0.18)"}" stroke="${isWarn?"rgba(255,107,53,0.48)":"rgba(255,225,105,0.45)"}" stroke-width="2"/>
+      `).join("")}
+      <path d="M0 1180 L140 1070 L280 1010 L420 960 L660 880 L820 840 L960 720 L1080 620" stroke="#FFE169" stroke-opacity="0.72" stroke-width="4"/>
+      <path d="M0 1290 L220 1210 L460 1150 L740 1030 L1080 860" stroke="#60A5FA" stroke-opacity="0.52" stroke-width="3" stroke-dasharray="10 10"/>
+    </svg>` }
+];
+
+const JK_LIST = [
+  { code:"B1-A", title:"精密刻度雷达 + 轨道光点", desc:"在原 B1 同心圆环基础上增加：外圈 360° 精密罗盘刻度、2 颗紫光轨道节点与柔和径向紫晕。", svg: () => `
+    <svg class="svg-full" viewBox="0 0 1080 1920" fill="none">
+      <defs>
+        <pattern id="jg1" width="56" height="56" patternUnits="userSpaceOnUse">
+          <path d="M56 0H0V56" stroke="rgba(91,61,245,0.085)" stroke-width="1.5"/>
+        </pattern>
+      </defs>
+      <rect width="1080" height="1920" fill="url(#jg1)"/>
+      <circle cx="540" cy="849" r="365" stroke="rgba(91,61,245,0.34)" stroke-width="2.5" stroke-dasharray="10 8"/>
+      <circle cx="540" cy="849" r="445" stroke="rgba(91,61,245,0.20)" stroke-width="2"/>
+      <circle cx="540" cy="849" r="525" stroke="rgba(124,92,255,0.16)" stroke-width="1.5"/>
+      <circle cx="540" cy="849" r="490" stroke="rgba(91,61,245,0.22)" stroke-width="14" stroke-dasharray="2 30"/>
+      <circle cx="175" cy="849" r="10" fill="#5B3DF5"/>
+      <circle cx="905" cy="849" r="7" fill="#7C5CFF"/>
+      <circle cx="854" cy="534" r="11" fill="#FFFFFF" stroke="#5B3DF5" stroke-width="5"/>
+      <circle cx="226" cy="1164" r="9" fill="#FFFFFF" stroke="#7C5CFF" stroke-width="4"/>
+    </svg>` },
+  { code:"B1-B", title:"双向雷达扫描扇形 + 十字锚", desc:"极克制的 2 道淡紫雷达扫描扇面 + 精准十字细标尺，SaaS 全球获客科技感瞬间拉满。", svg: () => `
+    <svg class="svg-full" viewBox="0 0 1080 1920" fill="none">
+      <defs>
+        <pattern id="jg2" width="64" height="64" patternUnits="userSpaceOnUse">
+          <path d="M64 0H0V64" stroke="rgba(91,61,245,0.065)" stroke-width="1.5"/>
+        </pattern>
+        <linearGradient id="sw1" x1="540" y1="849" x2="980" y2="520" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#5B3DF5" stop-opacity="0.22"/><stop offset="1" stop-color="#5B3DF5" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="sw2" x1="540" y1="849" x2="120" y2="1180" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#7C5CFF" stop-opacity="0.18"/><stop offset="1" stop-color="#7C5CFF" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <rect width="1080" height="1920" fill="url(#jg2)"/>
+      <path d="M540 849 L1060 520 A600 600 0 0 1 1080 790 Z" fill="url(#sw1)"/>
+      <path d="M540 849 L20 1180 A600 600 0 0 1 0 910 Z" fill="url(#sw2)"/>
+      <line x1="540" y1="360" x2="540" y2="1380" stroke="rgba(91,61,245,0.16)" stroke-width="1.5"/>
+      <line x1="40" y1="849" x2="1040" y2="849" stroke="rgba(91,61,245,0.16)" stroke-width="1.5"/>
+      <circle cx="540" cy="849" r="372" stroke="rgba(91,61,245,0.34)" stroke-width="2.5"/>
+      <circle cx="540" cy="849" r="468" stroke="rgba(91,61,245,0.20)" stroke-width="2" stroke-dasharray="14 10"/>
+      <circle cx="540" cy="849" r="560" stroke="rgba(124,92,255,0.12)" stroke-width="1.5"/>
+    </svg>` },
+  { code:"B1-C", title:"偏心透视轨道 + 极简星点网", desc:"三道不同角度倾斜的椭圆形紫线轨道环绕圆窗，像全球网络数据节点，灵动不呆板。", svg: () => `
+    <svg class="svg-full" viewBox="0 0 1080 1920" fill="none">
+      <defs>
+        <pattern id="dots" width="44" height="44" patternUnits="userSpaceOnUse">
+          <circle cx="22" cy="22" r="2.2" fill="rgba(91,61,245,0.14)"/>
+        </pattern>
+      </defs>
+      <rect width="1080" height="1920" fill="url(#dots)"/>
+      <ellipse cx="540" cy="849" rx="500" ry="260" transform="rotate(-18 540 849)" stroke="rgba(91,61,245,0.28)" stroke-width="2.5"/>
+      <ellipse cx="540" cy="849" rx="480" ry="230" transform="rotate(24 540 849)" stroke="rgba(124,92,255,0.24)" stroke-width="2" stroke-dasharray="10 8"/>
+      <circle cx="540" cy="849" r="370" stroke="rgba(91,61,245,0.24)" stroke-width="2"/>
+      <circle cx="152" cy="968" r="10" fill="#5B3DF5"/>
+      <circle cx="916" cy="702" r="9" fill="#FFFFFF" stroke="#5B3DF5" stroke-width="4.5"/>
+      <circle cx="888" cy="1010" r="8" fill="#7C5CFF"/>
+    </svg>` }
+];
+
+function renderList(elId, list, isJack) {
+  const img = isJack ? JK_IMG : LC_IMG;
+  const sub = isJack ? '8000万家企业直接筛<span class="kw">决策人</span>' : '一个月<span class="kw">三百九</span>缴职工社保';
+  const npA = isJack ? "AI外贸获客" : "商业合规";
+  const npB = isJack ? "实战拆解" : "深度拆解";
+  document.getElementById(elId).innerHTML = list.map(v => `
+    <div class="card">
+      <div class="card-head">
+        <b><span class="badge ${isJack?"jk":""}">${v.code}</span>${v.title}</b>
+        <p>${v.desc}</p>
+      </div>
+      <div class="phone-frame">
+        <div class="canvas-1080 ${isJack?"is-jack":""}">
+          <div class="bg ${isJack?"jk-base":"lc-base"}">${v.svg()}</div>
+          <div class="hero-circle"><img src="${img}" alt=""/></div>
+          ${topUnit(isJack)}
+          <div class="sub-area"><div class="sub-line">${sub}</div></div>
+          <div class="np-outer"><div class="np-m2"><span>${npA}</span><span class="sep"></span><span>${npB}</span></div></div>
+        </div>
+      </div>
+    </div>`).join("");
+}
+renderList("lcGrid", LC_LIST, false);
+renderList("jkGrid", JK_LIST, true);
+</script>
+</body>
+</html>

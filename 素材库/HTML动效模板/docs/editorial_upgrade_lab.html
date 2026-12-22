@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>外观升级预览实验室 · 进度条 + 压暗真人底 + 新纸质组件</title>
+<style>
+  :root {
+    --bg: #0b1020;
+    --panel: #131b33;
+    --border: rgba(255,255,255,0.12);
+    --ink: #f8fafc;
+    --muted: #94a3b8;
+    --yellow: #FFE169;
+    --coral: #FF6B35;
+    --cobalt: #2D5BFF;
+    --purple: #5B3DF5;
+    --purple-light: #7C5CFF;
+    --serif: "Songti SC", "STSong", "Noto Serif SC", serif;
+    --sans: "Lantinghei SC", "PingFang SC", -apple-system, sans-serif;
+    --mono: "DIN Alternate", "Avenir Next", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    padding: 32px 28px 64px;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1260px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px;
+    border-bottom: 1px solid var(--border); padding-bottom: 20px;
+  }
+  h1 { font-family: var(--serif); font-size: 32px; font-weight: 900; letter-spacing: 0.02em; }
+  h1 span { color: var(--yellow); }
+  .sub { color: var(--muted); font-size: 14px; margin-top: 6px; }
+  .controls {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+    background: var(--panel); padding: 12px 16px; border-radius: 12px; border: 1px solid var(--border);
+  }
+  button {
+    cursor: pointer; border: 1px solid var(--border); background: #1e293b; color: #fff;
+    padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; transition: all .15s;
+  }
+  button:hover { background: #334155; }
+  button.active { background: var(--yellow); color: #0e1b36; border-color: var(--yellow); }
+  button.active.jack { background: var(--purple); color: #fff; border-color: var(--purple); }
+  label { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+  input[type="range"] { accent-color: var(--yellow); width: 150px; }
+  .section {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+    padding: 24px; display: flex; flex-direction: column; gap: 20px;
+  }
+  .section-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+  .section-head h2 { font-size: 20px; font-weight: 900; }
+  .section-head span { font-size: 13px; color: var(--muted); }
+
+  /* ======== 进度条预览卡 ======== */
+  .pb-grid { display: flex; flex-direction: column; gap: 18px; }
+  .pb-card {
+    background: #070d1d; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px 18px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .pb-card-meta { display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+  .pb-card-meta strong { color: var(--yellow); font-size: 14px; }
+  .pb-card-meta em { color: var(--muted); font-style: normal; }
+  .is-jack .pb-card-meta strong { color: #a78bfa; }
+
+  /* 模拟 1080px 宽的顶部条（自适应缩放） */
+  .strip-shell {
+    position: relative; width: 100%; border-radius: 4px; overflow: hidden;
+    background: rgba(7, 15, 34, 0.92);
+    border-bottom: 1px solid rgba(255, 225, 105, 0.32);
+    height: 46px;
+  }
+  .is-jack .strip-shell {
+    background: #f4f1ff;
+    border-bottom-color: rgba(91, 61, 245, 0.28);
+  }
+  .strip-fill {
+    position: absolute; left: 0; top: 0; bottom: 0;
+    background: linear-gradient(90deg, rgba(255,225,105,0.22), rgba(255,225,105,0.46));
+  }
+  .is-jack .strip-fill {
+    background: linear-gradient(90deg, rgba(91,61,245,0.14), rgba(91,61,245,0.30));
+  }
+  .strip-head {
+    position: absolute; top: 0; bottom: 0; width: 2.5px; background: #FFE169;
+    box-shadow: 0 0 10px rgba(255,225,105,0.75);
+  }
+  .is-jack .strip-head { background: var(--purple); box-shadow: 0 0 10px rgba(91,61,245,0.55); }
+  .strip-labels {
+    position: absolute; inset: 0; display: flex; align-items: center; padding: 0 16px;
+  }
+  .seg {
+    flex: 1; text-align: center; font-size: 14px; font-weight: 700;
+    color: rgba(255,253,247,0.55); border-right: 1px solid rgba(255,255,255,0.12);
+    height: 100%; display: flex; align-items: center; justify-content: center; gap: 6px;
+    position: relative; z-index: 2; transition: all .18s;
+  }
+  .seg:last-child { border-right: none; }
+  .seg.done { color: #fff; }
+  .seg.active { color: #FFE169; font-weight: 900; }
+  .is-jack .seg { color: #64748b; border-right-color: rgba(91,61,245,0.16); }
+  .is-jack .seg.done { color: #0f172a; }
+  .is-jack .seg.active { color: var(--purple); }
+
+  /* 方案 A：胶囊高亮 + 加粗发光游标 */
+  .plan-a .strip-head {
+    width: 5px; border-radius: 3px;
+    box-shadow: 0 0 16px rgba(255,225,105,0.95), 0 0 4px #fff;
+  }
+  .is-jack .plan-a .strip-head {
+    box-shadow: 0 0 14px rgba(91,61,245,0.85), 0 0 4px #fff;
+  }
+  .plan-a .seg.active::before {
+    content: ""; position: absolute; inset: 5px 8px; border-radius: 999px;
+    background: rgba(255,225,105,0.20); border: 1.5px solid rgba(255,225,105,0.82);
+    z-index: -1;
+  }
+  .is-jack .plan-a .seg.active::before {
+    background: rgba(91,61,245,0.14); border-color: rgba(91,61,245,0.75);
+  }
+
+  /* 方案 B：按真实时长比例 + 02/04 序号 */
+  .plan-b .idx-badge {
+    font-family: var(--mono); font-size: 11px; padding: 1px 6px; border-radius: 4px;
+    background: #FFE169; color: #0e1b36; font-weight: 900;
+  }
+  .is-jack .plan-b .idx-badge { background: var(--purple); color: #fff; }
+  .plan-b .strip-labels { padding: 0; }
+  .plan-b .seg.active {
+    background: rgba(255,225,105,0.16);
+    box-shadow: inset 0 -3px 0 #FFE169;
+  }
+  .is-jack .plan-b .seg.active {
+    background: rgba(91,61,245,0.10);
+    box-shadow: inset 0 -3px 0 var(--purple);
+  }
+
+  /* 方案 C：顶栏副标题随章节动态切换 + 轻扫光 */
+  .plan-c-banner {
+    background: linear-gradient(180deg, rgba(4,9,22,0.98) 0%, rgba(16,33,68,0.92) 100%);
+    padding: 14px 20px 10px; border-radius: 8px 8px 0 0;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .is-jack .plan-c-banner {
+    background: linear-gradient(180deg, #fff 0%, #f1edff 100%);
+  }
+  .plan-c-title { font-size: 20px; font-weight: 900; color: #fff; }
+  .plan-c-title b { color: var(--yellow); }
+  .is-jack .plan-c-title { color: #14161b; }
+  .is-jack .plan-c-title b { color: var(--purple); }
+  .plan-c-pill {
+    font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 999px;
+    background: rgba(255,225,105,0.18); border: 1px solid rgba(255,225,105,0.65); color: var(--yellow);
+    transition: all .25s;
+  }
+  .is-jack .plan-c-pill {
+    background: rgba(91,61,245,0.12); border-color: rgba(91,61,245,0.45); color: var(--purple);
+  }
+  .plan-c .strip-shell { border-radius: 0 0 8px 8px; height: 40px; }
+  .plan-c .strip-fill::after {
+    content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: 90px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.38), transparent);
+  }
+
+  /* ======== 9:16 压暗真人对比 ======== */
+  .phones { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
+  .phone-wrap { display: flex; flex-direction: column; gap: 10px; }
+  .phone-label { font-size: 14px; font-weight: 800; display: flex; justify-content: space-between; }
+  .phone-label span { font-size: 12px; color: var(--muted); font-weight: 500; }
+  .phone {
+    position: relative; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden;
+    border: 2px solid rgba(255,255,255,0.16); background: #0a152c;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  }
+  .phone img.bg {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 22%;
+    transition: filter .1s linear;
+  }
+  .phone .dim-tint {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(10,21,44,0.35) 0%, rgba(10,21,44,0.65) 55%, rgba(10,21,44,0.82) 100%);
+    pointer-events: none;
+  }
+  .phone .top-bar {
+    position: absolute; top: 0; left: 0; right: 0; padding: 34px 14px 8px;
+    background: linear-gradient(180deg, rgba(4,9,22,0.92), rgba(16,33,68,0.75));
+    text-align: center; font-size: 13px; font-weight: 900; border-bottom: 1px solid rgba(255,225,105,0.35);
+    z-index: 5;
+  }
+  .phone .top-bar b { color: var(--yellow); }
+  .phone .stage {
+    position: absolute; left: 16px; right: 16px; top: 24%; z-index: 4;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .phone .sub-line {
+    position: absolute; left: 16px; right: 16px; bottom: 20%; text-align: center;
+    font-size: 17px; font-weight: 900; color: #fff; z-index: 5;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.95), 0 0 2px #000;
+  }
+  .phone .sub-line b { color: var(--yellow); font-size: 21px; }
+
+  /* 迷你奶油撕边卡 */
+  .mini-paper-row { display: flex; gap: 10px; }
+  .mini-paper {
+    flex: 1; background: #FFFDF7; color: #0E1B36; padding: 0 10px 18px;
+    clip-path: polygon(0 0, 100% 0, 100% 94%, 92% 99%, 83% 93%, 75% 99%, 66% 93%, 58% 99%, 50% 93%, 41% 99%, 33% 93%, 25% 99%, 16% 93%, 8% 99%, 0 94%);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.45);
+  }
+  .mini-paper.l { transform: rotate(-1.5deg); }
+  .mini-paper.r { transform: rotate(1.3deg); }
+  .mini-paper .bar { height: 4px; margin: 0 -10px; background: var(--cobalt); }
+  .mini-paper.r .bar { background: var(--coral); }
+  .mini-paper .hd { font-size: 11px; font-weight: 900; color: var(--cobalt); padding: 8px 0 6px; border-bottom: 1px solid rgba(0,0,0,0.12); }
+  .mini-paper.r .hd { color: var(--coral); }
+  .mini-paper .bd { font-family: var(--serif); font-size: 13px; font-weight: 900; padding: 12px 0 6px; text-align: center; line-height: 1.45; }
+  .mini-paper mark { background: var(--yellow); color: #0E1B36; padding: 1px 4px; border-radius: 2px; }
+  .mini-paper.r mark { background: rgba(255,107,53,0.28); }
+
+  /* 粗宋体冲击 */
+  .serif-slam {
+    padding: 18px 8px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .serif-slam .ey { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: rgba(255,255,255,0.85); font-weight: 700; letter-spacing: 0.08em; }
+  .serif-slam .ey::before { content: ""; width: 3px; height: 12px; background: var(--yellow); }
+  .serif-slam .big { font-family: var(--serif); font-size: 32px; font-weight: 900; line-height: 1.22; text-shadow: 0 4px 20px rgba(0,0,0,0.75); }
+  .serif-slam .big span { color: var(--yellow); }
+  .serif-slam .rule { width: 56px; height: 3px; background: var(--yellow); margin-top: 6px; }
+  .serif-slam .note { font-size: 13px; color: rgba(255,255,255,0.88); font-weight: 700; }
+
+  /* Remotion 组件速览 */
+  .comp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .comp-card {
+    background: #070d1d; border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .comp-card code { color: var(--yellow); font-family: var(--mono); font-size: 14px; font-weight: 700; }
+  .comp-card p { font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <header>
+    <div>
+      <h1>外观升级预览实验室 · <span>进度条 + 压暗真人底 + 新纸质组件</span></h1>
+      <div class="sub">无头像游标 · 无免责角标 · 无左右夹字 · 聚焦解决「全屏真人弱」和「全屏 HTML 课件感」</div>
+    </div>
+    <div class="controls">
+      <button id="btnPlay" class="active">暂停</button>
+      <label>进度 <input id="scrub" type="range" min="0" max="100" value="38" /><span id="pct" style="font-family:var(--mono);width:36px;">38%</span></label>
+      <button id="btnLaochen" class="active">老陈深钴蓝</button>
+      <button id="btnJack">Jack 白紫</button>
+    </div>
+  </header>
+
+  <!-- 1. 顶部进度条升级方案 -->
+  <section class="section">
+    <div class="section-head">
+      <h2>1. 顶部进度条（不用小头，4 版实时对比）</h2>
+      <span>拖动上方进度滑块或切换皮肤，看各方案高亮清晰度</span>
+    </div>
+    <div class="pb-grid" id="pbGrid">
+      <div class="pb-card">
+        <div class="pb-card-meta"><strong>现状版（tpl_progress_bar.html）</strong><em>等宽 + 2.5px 细线 + 仅文字变黄</em></div>
+        <div class="strip-shell" data-plan="base"></div>
+      </div>
+      <div class="pb-card plan-a">
+        <div class="pb-card-meta"><strong>方案 A · 胶囊高亮 + 5px 发光游标</strong><em>当前段有描边胶囊底，余光一扫即知讲到哪</em></div>
+        <div class="strip-shell" data-plan="a"></div>
+      </div>
+      <div class="pb-card plan-b">
+        <div class="pb-card-meta"><strong>方案 B · 按真实时长比例分段 + 序号徽章 + 底边粗指示线</strong><em>短段落窄、干货主段落宽，进度感更真实</em></div>
+        <div class="strip-shell" data-plan="b"></div>
+      </div>
+      <div class="pb-card plan-c">
+        <div class="pb-card-meta"><strong>方案 C · 顶栏实时显示当前章节胶囊 + 进度条轻扫光</strong><em>信息层级最清楚，零额外高度</em></div>
+        <div>
+          <div class="plan-c-banner">
+            <div class="plan-c-title">代账只报税，<b>谁帮你看经营？</b></div>
+            <div class="plan-c-pill" id="planCPill">02 / 04 · 三个死角</div>
+          </div>
+          <div class="strip-shell" data-plan="c"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 全屏真人压暗当底效果 -->
+  <section class="section">
+    <div class="section-head">
+      <h2>2. 「全屏真人压暗当底」实时调参对比（9:16 竖屏）</h2>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <label>压暗亮度 <input id="dimSlider" type="range" min="20" max="85" value="42" /><span id="dimVal" style="font-family:var(--mono);width:34px;">42%</span></label>
+        <label>模糊度 <input id="blurSlider" type="range" min="0" max="10" value="2" /><span id="blurVal" style="font-family:var(--mono);width:32px;">2px</span></label>
+      </div>
+    </div>
+    <div class="phones">
+      <div class="phone-wrap">
+        <div class="phone-label">现状：纯全屏真人干讲 <span>信息密度低，容易划走</span></div>
+        <div class="phone">
+          <img class="bg" src="../../人物底图/老陈01/01_场景底图/暖木书房_米白亚麻西装_标准构图.png" alt="老陈" />
+          <div class="top-bar">代账只报税，<b>谁帮你看经营？</b></div>
+          <div class="sub-line">它每一句都是真的，<b>唯独没说</b>这件事</div>
+        </div>
+      </div>
+
+      <div class="phone-wrap">
+        <div class="phone-label">改法 ①：压暗真人 + 透明纸质对比卡（A162） <span>人还在动 + 重点极清</span></div>
+        <div class="phone">
+          <img class="bg dim-target" src="../../人物底图/老陈01/01_场景底图/暖木书房_米白亚麻西装_标准构图.png" alt="老陈" />
+          <div class="dim-tint"></div>
+          <div class="top-bar">代账只报税，<b>谁帮你看经营？</b></div>
+          <div class="stage">
+            <div style="font-family:var(--serif);font-size:20px;font-weight:900;text-shadow:0 2px 10px rgba(0,0,0,.7);">同样一份合同，<span style="color:var(--yellow);">差在哪里？</span></div>
+            <div class="mini-paper-row">
+              <div class="mini-paper l">
+                <div class="bar"></div>
+                <div class="hd">01 表面材料</div>
+                <div class="bd">合同备案齐全<br><mark>查得到记录</mark></div>
+              </div>
+              <div class="mini-paper r">
+                <div class="bar"></div>
+                <div class="hd">02 实际经营</div>
+                <div class="bd">人没到岗干活<br><mark>一比对就穿帮</mark></div>
+              </div>
+            </div>
+          </div>
+          <div class="sub-line">监管认的是<b>真实业务</b>，不是一摞材料</div>
+        </div>
+      </div>
+
+      <div class="phone-wrap">
+        <div class="phone-label">改法 ②：压暗真人 + 粗宋体大字重锤 <span>情绪金句 / 转折位</span></div>
+        <div class="phone">
+          <img class="bg dim-target" src="../../人物底图/老陈01/01_场景底图/暖木书房_米白亚麻西装_标准构图.png" alt="老陈" />
+          <div class="dim-tint"></div>
+          <div class="top-bar">代账只报税，<b>谁帮你看经营？</b></div>
+          <div class="stage" style="top:31%;">
+            <div class="serif-slam">
+              <div class="ey">反常识真相</div>
+              <div class="big">让运动员<br><span>给自己发合格证</span></div>
+              <div class="rule"></div>
+              <div class="note">形式越齐全，出事越难自证</div>
+            </div>
+          </div>
+          <div class="sub-line">这道防线就跟<b>形同虚设</b>一样</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Remotion Studio 新组件审核清单 -->
+  <section class="section">
+    <div class="section-head">
+      <h2>3. 3 款全新 Remotion 组件（已移入正式分类目录）</h2>
+      <span>已通过 <code>npm run typecheck</code> 与 <code>npm run lint:colors</code>（0 处写死色值）</span>
+    </div>
+    <div class="comp-grid">
+      <div class="comp-card">
+        <code>A162-EDPaperTwoColFill</code>
+        <p>奶油撕边两栏「先空后填」对比卡：先出空白占位骨架，触发 <code>cueFrames</code> 后填入正文 + 荧光笔刷。默认透明底（已入 <code>02-Compare-Cost-Cue</code>）。</p>
+      </div>
+      <div class="comp-card">
+        <code>A163-EDScaleConvertCard</code>
+        <p>刻度尺数据换算卡：SVG 刻度尺拉出 → 大数字换算箭头 → 底部撕边纸条算式 + 荧光笔高亮结果，专治老陈算账（已入 <code>02-Compare-Cost-Cue</code>）。</p>
+      </div>
+      <div class="comp-card">
+        <code>A164-EDCalendarFlipTimeline</code>
+        <p>日历撕页时间线：左侧桌历随 <code>cueFrames</code> 翻页，右侧联动事件卡 + 底部节点轨迹，专讲稽查/暴雷始末（已入 <code>05-Transition-Cue</code>）。</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  const CHAPTERS = [
+    { label: "怎么暴雷", weight: 16 },
+    { label: "三个死角", weight: 32 },
+    { label: "算笔细账", weight: 28 },
+    { label: "避坑清单", weight: 24 },
+  ];
+
+  let progress = 38;
+  let playing = true;
+  let theme = "laochen";
+
+  const app = document.getElementById("app");
+  const scrub = document.getElementById("scrub");
+  const pct = document.getElementById("pct");
+  const btnPlay = document.getElementById("btnPlay");
+  const btnLaochen = document.getElementById("btnLaochen");
+  const btnJack = document.getElementById("btnJack");
+  const dimSlider = document.getElementById("dimSlider");
+  const blurSlider = document.getElementById("blurSlider");
+  const dimVal = document.getElementById("dimVal");
+  const blurVal = document.getElementById("blurVal");
+  const planCPill = document.getElementById("planCPill");
+
+  function renderStrips() {
+    document.querySelectorAll(".strip-shell").forEach((el) => {
+      const plan = el.dataset.plan;
+      const isProportional = plan === "b";
+      let acc = 0;
+      let activeIdx = 0;
+      const ranges = CHAPTERS.map((ch, i) => {
+        const w = isProportional ? ch.weight : 100 / CHAPTERS.length;
+        const start = acc;
+        const end = acc + w;
+        if (progress >= start && (progress < end || i === CHAPTERS.length - 1)) activeIdx = i;
+        acc = end;
+        return { ...ch, w, start, end };
+      });
+
+      const segHtml = ranges.map((r, i) => {
+        const cls = i < activeIdx ? "done" : i === activeIdx ? "active" : "";
+        const badge = plan === "b" && i === activeIdx ? `<span class="idx-badge">0${i + 1}/0${CHAPTERS.length}</span>` : "";
+        return `<div class="seg ${cls}" style="flex:${r.w}">${badge}${r.label}</div>`;
+      }).join("");
+
+      el.innerHTML = `
+        <div class="strip-fill" style="width:${progress}%"></div>
+        <div class="strip-head" style="left:${progress}%"></div>
+        <div class="strip-labels">${segHtml}</div>
+      `;
+
+      if (plan === "c") {
+        planCPill.textContent = `0${activeIdx + 1} / 0${CHAPTERS.length} · ${CHAPTERS[activeIdx].label}`;
+      }
+    });
+    pct.textContent = `${Math.round(progress)}%`;
+    scrub.value = progress;
+  }
+
+  function applyDim() {
+    const b = dimSlider.value;
+    const bl = blurSlider.value;
+    dimVal.textContent = `${b}%`;
+    blurVal.textContent = `${bl}px`;
+    document.querySelectorAll(".dim-target").forEach((img) => {
+      img.style.filter = `brightness(${b / 100}) blur(${bl}px)`;
+    });
+  }
+
+  btnPlay.onclick = () => {
+    playing = !playing;
+    btnPlay.textContent = playing ? "暂停" : "播放";
+    btnPlay.classList.toggle("active", playing);
+  };
+  scrub.oninput = (e) => {
+    progress = Number(e.target.value);
+    renderStrips();
+  };
+  btnLaochen.onclick = () => {
+    theme = "laochen";
+    app.classList.remove("is-jack");
+    btnLaochen.classList.add("active");
+    btnJack.classList.remove("active", "jack");
+    renderStrips();
+  };
+  btnJack.onclick = () => {
+    theme = "jack";
+    app.classList.add("is-jack");
+    btnJack.classList.add("active", "jack");
+    btnLaochen.classList.remove("active");
+    renderStrips();
+  };
+  dimSlider.oninput = applyDim;
+  blurSlider.oninput = applyDim;
+
+  setInterval(() => {
+    if (!playing) return;
+    progress = (progress + 0.35) % 100;
+    renderStrips();
+  }, 50);
+
+  renderStrips();
+  applyDim();
+</script>
+</body>
+</html>

@@ -83,7 +83,7 @@ export const GL38PolaroidSnapshot: React.FC<z.infer<typeof GL38PolaroidSnapshotS
           }}
         >
           <div style={{ fontFamily: FONT_MONO, fontSize: 108, fontWeight: 900, color: t.accent }}>{stat}</div>
-          <div style={{ fontSize: 32, fontWeight: 900, color: "#FFFFFF", marginTop: 12 }}>{caption}</div>
+          <div style={{ fontSize: 32, fontWeight: 900, color: t.isDark ? "#FFFFFF" : t.ink, marginTop: 12 }}>{caption}</div>
           <div style={{ position: "absolute", inset: 0, backgroundColor: "#FFFFFF", opacity: flash }} />
         </div>
         <div style={{ marginTop: 28, fontSize: 34, fontWeight: 900, color: t.stamp, textAlign: "center" }}>
