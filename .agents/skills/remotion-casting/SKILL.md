@@ -29,7 +29,7 @@ description: 为企业服务口播视频（剪映流 jingpin / 本地流 fast）
      --exclude "<本片已用过的编号如 A93,A132>" \
      --limit 5
    ```
-   - 分类清单：`01-Explain-Cue`（讲解拆解）、`02-Compare-Cost-Cue`（对比算账）、`03-Data-Charts-Cue`（数据图表）、`04-Devices-UI-Cue`（设备界面）、`05-Transition-Cue`（转场流程）、`06-B-Broll-And-Single`（单对象/B-roll容器/固定件，需放图或单卡时去掉 `--cue-only`）、`07-Stage-TopBottom-Cue`（居中组件上下透明挂件：`A148`/`A152` 放上方、`A153`/`A154` 放下方，可同屏叠在居中卡上）。
+   - 分类清单：`01-Explain-Cue`（讲解拆解）、`02-Compare-Cost-Cue`（对比算账）、`03-Data-Charts-Cue`（数据图表）、`04-Devices-UI-Cue`（设备界面）、`05-Transition-Cue`（转场流程）、`06-B-Broll-And-Single`（单对象/B-roll容器/固定件，需放图或单卡时去掉 `--cue-only`）。
 3. **强制前 3 名 PK（写清用与不用的理由）**
    - 对脚本返回的 **前 3 名候选组件**，必须逐个核对 `intent` 与 `avoid`（禁用红线），写明“为什么用 / 为什么不用”。
    - 严禁选入情绪走向相反的组件（如纯警示句禁用结尾绿色打勾或正向升涨组件）；同一条视频里同一讲解类组件默认只用一次。
@@ -48,7 +48,7 @@ description: 为企业服务口播视频（剪映流 jingpin / 本地流 fast）
      - **已先给真实图片/视频**：AI 读素材后可填 `imageUrl`/`videoUrl`；**16:9 后台界面/表格等高信息密度全貌截图默认选 `A112`（完整圆角容器）或 `A106`（完整图+右上角角标），严禁盲目放大裁掉侧边栏或用圆镜遮挡关键内容**。仅当需要聚焦局部细节且读图核实过坐标时，才启用 `A104` / `A105`：
        - **先停稳再放大（`cueFrames` 必设）**：`A105` 必须设 `"cueFrames": [30]`～`[45]`（先让全貌停稳 `1.0–1.5s` 再平滑拉近，严禁第 0 秒直接放大）；`A104` 设 `"cueFrames": [24, 75]`（先停 `0.8s` 再扫过目标）。
        - **坐标严禁估算（按公式精确换算）**：读图测出目标中心在原图中的归一化比例 `(rx, ry)`（`0.0–1.0`）：`A104`（框 `936×560`）填 `startX/endX = round(rx * 936)`、`startY/endY = round(ry * 560)`；`A105`（中心缩放 `936×580`）填 `panX = round((0.5 - rx) * 936)`、`panY = round((0.5 - ry) * 580)`。
-     - **先走纯绿占位进剪映再换（图片未到位）**：严禁盲选 `A104` / `A105`，改选 **`A106`、`A111`、`A112`**（圆角横屏卡，配 `hollowMode: true` 与 `brollTracks` 纯绿占位，可按需同屏叠加 `07-Stage-TopBottom-Cue` 的 `A148`/`A152` 上挂件和 `A153`/`A154` 下挂件，小窗时段 `align` 避让小窗一侧）。
+     - **先走纯绿占位进剪映再换（图片未到位）**：严禁盲选 `A104` / `A105`，改选 **`A106`、`A111`、`A112`**（圆角横屏卡，配 `hollowMode: true` 与 `brollTracks` 纯绿占位，小窗时段 `align` 避让小窗一侧）。
      - **转折重锤与法规证据**：重点转折/金句可穿插 **`A149-VGImpactHeadline`**（1.5–2.5s 全屏大字冲击，可透明叠压暗实拍）、法规/条款原文拆解优先 **`A151-VGDocHighlightZoom`**。
    - **防命令行参数超限（`Argument list too long`）**：放进 `remotionLayers` 的高分辨率 PNG 原图须先转成 `1280px` 宽 `q=90` 的 `_card.jpg` 副本再填入 `imageUrl`。
    - **带小窗时段严禁裸图叠全屏真人 + 穿插真人呼吸位**：切出 `PipSpeaker` 小窗的时段，截图必须装进 `transparentBg: false` 全屏实底组件（不可用裸 `brollTracks` 挡住底层半截真人）；长串组件演示时，每 `3–4` 镜必须穿插一次 `1.5s+` 无图片的真人全屏画面。

@@ -198,20 +198,15 @@ def build_clip_cues(clip_cfg: dict, info: dict, clip_index: int, has_card: bool 
 
     cues = []
     if mode == "auto" and has_card:
-        mode = "clean_anchor"
+        mode = "char_blur_focus"
 
-    if mode in ("clean_anchor", "flash_relay", "kinetic_pop"):
+    if mode in ("char_blur_focus", "char_slam_drop", "char_type_cursor", "char_wave_color_shift", "word_snap_scale", "flash_relay"):
         for k, (ln, st, ed, _) in enumerate(items):
             cues.append({"mode": mode, "start": st, "end": end_of(k), "lines": [ln]})
-    elif mode == "stack_clear":
-        for g in range(0, len(items), 3):
-            grp = items[g:g + 3]
-            cues.append({"mode": "stack_clear", "start": grp[0][1], "end": end_of(g + len(grp) - 1),
-                         "lines": [x[0] for x in grp]})
-    else:   # auto：智能调度 10 模式 + 9 入场 + 4 关键词特效（裸字优先，绝不单调）
+    else:   # auto：智能调度逐字/逐词主力模式（>=70%），穿插少量整行点缀
         k = 0
         line_anims = ["pop", "slam", "wipe", "blur_in", "stamp_drop", "tracking_snap"]
-        single_modes = ["char_wave", "type_reveal", "kinetic_pop", "flash_relay"]
+        single_modes = ["char_blur_focus", "word_snap_scale", "char_wave_color_shift", "char_wave", "char_type_cursor"]
         kw_anims = ["wave_underline_svg", "", "kw_slam", "kinetic_shadow_layer", "marker", ""]
         ai = clip_index * 2
         last_mode = ""
@@ -220,14 +215,14 @@ def build_clip_cues(clip_cfg: dict, info: dict, clip_index: int, has_card: bool 
             clean_n = _clean_len(raw)
             is_punch = (raw[-1:] in "？！?!" or ln.get("accent") == "danger") and clean_n <= 7
 
-            # 1. 短痛点 / 反问爆点 -> 轮换 kinetic_pop / stamp_drop / slam
-            if is_punch or mode == "kinetic_pop":
-                if last_mode != "kinetic_pop":
-                    cues.append({"mode": "kinetic_pop", "anim": "stamp_drop", "start": st, "end": end_of(k), "lines": [ln]})
-                    last_mode = "kinetic_pop"
+            # 1. 短痛点 / 反问爆点 -> 逐字重落砸屏 char_slam_drop / 常规闪接 flash_relay
+            if is_punch:
+                if last_mode != "char_slam_drop":
+                    cues.append({"mode": "char_slam_drop", "start": st, "end": end_of(k), "lines": [ln]})
+                    last_mode = "char_slam_drop"
                 else:
                     cues.append({"mode": "flash_relay", "anim": "stamp_drop", "start": st, "end": end_of(k), "lines": [ln]})
-                    last_mode = "stamp_drop"
+                    last_mode = "flash_relay"
                 ai += 1
                 k += 1
                 continue
@@ -243,13 +238,13 @@ def build_clip_cues(clip_cfg: dict, info: dict, clip_index: int, has_card: bool 
                 k += 3
                 continue
 
-            # 3. 带高亮的金句单行（轮换 char_wave / type_reveal / kinetic_pop / flash_relay + 丰富入场动画）
-            if ln.get("highlight") and (ai % 2 == 1) and last_mode not in ("char_wave", "type_reveal", "kinetic_pop"):
+            # 3. 带高亮的金句单行（主力轮换 5 款逐字/逐词模式）
+            if ln.get("highlight") and (ai % 2 == 1) and last_mode not in single_modes:
                 pick = single_modes[ai % len(single_modes)]
                 anim = line_anims[ai % len(line_anims)]
                 ka = kw_anims[ai % len(kw_anims)]
                 ln_copy = dict(ln)
-                if ka and pick == "flash_relay":
+                if ka and pick == "char_blur_focus":
                     ln_copy["kwAnim"] = ka
                 ai += 1
                 cues.append({"mode": pick, "anim": anim, "start": st, "end": end_of(k), "lines": [ln_copy]})
@@ -257,7 +252,7 @@ def build_clip_cues(clip_cfg: dict, info: dict, clip_index: int, has_card: bool 
                 k += 1
                 continue
 
-            # 4. 两句一组 -> staggered / stack_clear（全部带上轮换入场动画 + 关键词特效）
+            # 4. 两句一组 -> 轮换 char_blur_focus / word_snap_scale / staggered
             if k + 1 < len(items) and not (items[k + 1][3][-1:] in "？！?!" and _clean_len(items[k + 1][3]) <= 7):
                 anim = line_anims[ai % len(line_anims)]
                 ka = kw_anims[ai % len(kw_anims)]
@@ -266,9 +261,12 @@ def build_clip_cues(clip_cfg: dict, info: dict, clip_index: int, has_card: bool 
                     for l in lns:
                         if l.get("highlight"):
                             l["kwAnim"] = ka
-                if ai % 3 == 2 and last_mode != "stack_clear":
-                    cues.append({"mode": "stack_clear", "anim": anim, "start": st, "end": end_of(k + 1), "lines": lns})
-                    last_mode = "stack_clear"
+                if ai % 3 == 0:
+                    cues.append({"mode": "char_blur_focus", "start": st, "end": end_of(k + 1), "lines": lns})
+                    last_mode = "char_blur_focus"
+                elif ai % 3 == 1:
+                    cues.append({"mode": "word_snap_scale", "start": st, "end": end_of(k + 1), "lines": lns})
+                    last_mode = "word_snap_scale"
                 else:
                     cues.append({"mode": "staggered", "anim": anim, "start": st, "end": end_of(k + 1), "lines": lns})
                     last_mode = f"staggered_{anim}"
