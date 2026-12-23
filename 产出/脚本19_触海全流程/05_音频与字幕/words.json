@@ -1,0 +1,2054 @@
+{
+  "source": "/Volumes/TUF ESD-T1A Media/aigc企业/产出/脚本19_触海全流程/05_音频与字幕/master_voice_auto.wav",
+  "model": "ggml-large-v3-turbo.bin",
+  "lang": "zh",
+  "offset": 5.67,
+  "dtw": true,
+  "count": 292,
+  "words": [
+    {
+      "w": "外",
+      "start": 5.76,
+      "end": 5.76,
+      "p": 0.995,
+      "estimated": false
+    },
+    {
+      "w": "贸",
+      "start": 5.82,
+      "end": 6.03,
+      "p": 0.885,
+      "estimated": false
+    },
+    {
+      "w": "货",
+      "start": 6.03,
+      "end": 6.3,
+      "p": 0.643,
+      "estimated": false
+    },
+    {
+      "w": "客",
+      "start": 6.3,
+      "end": 6.39,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "一",
+      "start": 6.39,
+      "end": 6.54,
+      "p": 0.4,
+      "estimated": true
+    },
+    {
+      "w": "个",
+      "start": 6.54,
+      "end": 6.69,
+      "p": 0.4,
+      "estimated": true
+    },
+    {
+      "w": "平",
+      "start": 6.69,
+      "end": 6.84,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "台",
+      "start": 6.84,
+      "end": 6.99,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "能",
+      "start": 6.99,
+      "end": 7.14,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "跑",
+      "start": 7.14,
+      "end": 7.29,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "完",
+      "start": 7.29,
+      "end": 7.43,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "多",
+      "start": 7.46,
+      "end": 7.595,
+      "p": 1.0,
+      "estimated": true
+    },
+    {
+      "w": "少",
+      "start": 7.595,
+      "end": 7.73,
+      "p": 1.0,
+      "estimated": true
+    },
+    {
+      "w": "步",
+      "start": 7.75,
+      "end": 7.91,
+      "p": 0.998,
+      "estimated": false
+    },
+    {
+      "w": "6",
+      "start": 8.06,
+      "end": 8.39,
+      "p": 0.991,
+      "estimated": true
+    },
+    {
+      "w": "0",
+      "start": 8.39,
+      "end": 8.72,
+      "p": 0.991,
+      "estimated": true
+    },
+    {
+      "w": "秒",
+      "start": 8.73,
+      "end": 8.86,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "走",
+      "start": 8.87,
+      "end": 8.98,
+      "p": 0.898,
+      "estimated": false
+    },
+    {
+      "w": "一",
+      "start": 9.0,
+      "end": 9.13,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "遍",
+      "start": 9.13,
+      "end": 9.55,
+      "p": 0.996,
+      "estimated": false
+    },
+    {
+      "w": "第",
+      "start": 9.7,
+      "end": 9.74,
+      "p": 0.992,
+      "estimated": true
+    },
+    {
+      "w": "一",
+      "start": 9.74,
+      "end": 9.78,
+      "p": 0.992,
+      "estimated": true
+    },
+    {
+      "w": "步",
+      "start": 9.78,
+      "end": 9.89,
+      "p": 0.995,
+      "estimated": false
+    },
+    {
+      "w": "找",
+      "start": 9.89,
+      "end": 10.0,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "客",
+      "start": 10.0,
+      "end": 10.1,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "户",
+      "start": 10.11,
+      "end": 10.47,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "8",
+      "start": 10.62,
+      "end": 10.64,
+      "p": 0.819,
+      "estimated": false
+    },
+    {
+      "w": "0",
+      "start": 10.64,
+      "end": 10.813,
+      "p": 0.945,
+      "estimated": true
+    },
+    {
+      "w": "0",
+      "start": 10.813,
+      "end": 10.987,
+      "p": 0.945,
+      "estimated": true
+    },
+    {
+      "w": "0",
+      "start": 10.987,
+      "end": 11.16,
+      "p": 0.945,
+      "estimated": true
+    },
+    {
+      "w": "万",
+      "start": 11.16,
+      "end": 11.21,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "家",
+      "start": 11.21,
+      "end": 11.24,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "企",
+      "start": 11.27,
+      "end": 11.42,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "业",
+      "start": 11.42,
+      "end": 11.63,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "3",
+      "start": 11.63,
+      "end": 11.85,
+      "p": 0.48,
+      "estimated": false
+    },
+    {
+      "w": "亿",
+      "start": 11.85,
+      "end": 12.06,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "联",
+      "start": 12.06,
+      "end": 12.27,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "系",
+      "start": 12.27,
+      "end": 12.34,
+      "p": 0.993,
+      "estimated": false
+    },
+    {
+      "w": "人",
+      "start": 12.34,
+      "end": 12.45,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "按",
+      "start": 12.56,
+      "end": 12.56,
+      "p": 0.997,
+      "estimated": false
+    },
+    {
+      "w": "行",
+      "start": 12.6,
+      "end": 12.67,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "业",
+      "start": 12.67,
+      "end": 13.0,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "直",
+      "start": 13.01,
+      "end": 13.115,
+      "p": 1.0,
+      "estimated": true
+    },
+    {
+      "w": "接",
+      "start": 13.115,
+      "end": 13.22,
+      "p": 1.0,
+      "estimated": true
+    },
+    {
+      "w": "筛",
+      "start": 13.24,
+      "end": 13.61,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "六",
+      "start": 13.7,
+      "end": 13.7,
+      "p": 0.761,
+      "estimated": false
+    },
+    {
+      "w": "大",
+      "start": 13.76,
+      "end": 13.79,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "引",
+      "start": 13.79,
+      "end": 13.88,
+      "p": 0.993,
+      "estimated": false
+    },
+    {
+      "w": "擎",
+      "start": 13.88,
+      "end": 14.15,
+      "p": 0.996,
+      "estimated": false
+    },
+    {
+      "w": "聚",
+      "start": 14.15,
+      "end": 14.42,
+      "p": 0.965,
+      "estimated": false
+    },
+    {
+      "w": "合",
+      "start": 14.42,
+      "end": 14.51,
+      "p": 0.984,
+      "estimated": false
+    },
+    {
+      "w": "搜",
+      "start": 14.51,
+      "end": 14.81,
+      "p": 0.991,
+      "estimated": false
+    },
+    {
+      "w": "地",
+      "start": 14.91,
+      "end": 14.91,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "图",
+      "start": 14.96,
+      "end": 15.2,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "直",
+      "start": 15.23,
+      "end": 15.325,
+      "p": 0.998,
+      "estimated": true
+    },
+    {
+      "w": "接",
+      "start": 15.325,
+      "end": 15.42,
+      "p": 0.998,
+      "estimated": true
+    },
+    {
+      "w": "圈",
+      "start": 15.42,
+      "end": 15.74,
+      "p": 0.996,
+      "estimated": false
+    },
+    {
+      "w": "本",
+      "start": 15.74,
+      "end": 15.83,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "地",
+      "start": 15.87,
+      "end": 15.94,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "商",
+      "start": 15.94,
+      "end": 16.04,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "户",
+      "start": 16.04,
+      "end": 16.39,
+      "p": 0.996,
+      "estimated": false
+    },
+    {
+      "w": "名",
+      "start": 16.51,
+      "end": 16.51,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "单",
+      "start": 16.54,
+      "end": 16.63,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "一",
+      "start": 16.63,
+      "end": 16.75,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "键",
+      "start": 16.75,
+      "end": 17.11,
+      "p": 0.963,
+      "estimated": false
+    },
+    {
+      "w": "导",
+      "start": 17.11,
+      "end": 17.46,
+      "p": 0.79,
+      "estimated": false
+    },
+    {
+      "w": "出",
+      "start": 17.48,
+      "end": 17.63,
+      "p": 0.998,
+      "estimated": false
+    },
+    {
+      "w": "第",
+      "start": 17.78,
+      "end": 17.855,
+      "p": 0.994,
+      "estimated": true
+    },
+    {
+      "w": "二",
+      "start": 17.855,
+      "end": 17.93,
+      "p": 0.994,
+      "estimated": true
+    },
+    {
+      "w": "步",
+      "start": 17.93,
+      "end": 18.08,
+      "p": 0.991,
+      "estimated": false
+    },
+    {
+      "w": "查",
+      "start": 18.08,
+      "end": 18.23,
+      "p": 0.996,
+      "estimated": false
+    },
+    {
+      "w": "真",
+      "start": 18.23,
+      "end": 18.38,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "假",
+      "start": 18.38,
+      "end": 18.55,
+      "p": 0.971,
+      "estimated": false
+    },
+    {
+      "w": "1",
+      "start": 18.7,
+      "end": 18.87,
+      "p": 0.99,
+      "estimated": true
+    },
+    {
+      "w": "0",
+      "start": 18.87,
+      "end": 19.04,
+      "p": 0.99,
+      "estimated": true
+    },
+    {
+      "w": "0",
+      "start": 19.04,
+      "end": 19.21,
+      "p": 0.99,
+      "estimated": true
+    },
+    {
+      "w": "亿",
+      "start": 19.21,
+      "end": 19.42,
+      "p": 0.871,
+      "estimated": false
+    },
+    {
+      "w": "条",
+      "start": 19.42,
+      "end": 19.49,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "海",
+      "start": 19.49,
+      "end": 19.56,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "关",
+      "start": 19.56,
+      "end": 19.62,
+      "p": 0.993,
+      "estimated": false
+    },
+    {
+      "w": "财",
+      "start": 19.64,
+      "end": 19.84,
+      "p": 0.628,
+      "estimated": false
+    },
+    {
+      "w": "单",
+      "start": 19.84,
+      "end": 19.95,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "买",
+      "start": 20.1,
+      "end": 20.29,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "卖",
+      "start": 20.29,
+      "end": 20.63,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "双",
+      "start": 20.63,
+      "end": 20.97,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "方",
+      "start": 20.97,
+      "end": 21.08,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "和",
+      "start": 21.08,
+      "end": 21.19,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "重",
+      "start": 21.19,
+      "end": 21.3,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "量",
+      "start": 21.3,
+      "end": 21.41,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "全",
+      "start": 21.41,
+      "end": 21.52,
+      "p": 0.992,
+      "estimated": false
+    },
+    {
+      "w": "有",
+      "start": 21.52,
+      "end": 21.69,
+      "p": 0.995,
+      "estimated": false
+    },
+    {
+      "w": "看",
+      "start": 21.77,
+      "end": 21.77,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "清",
+      "start": 21.84,
+      "end": 21.85,
+      "p": 0.996,
+      "estimated": false
+    },
+    {
+      "w": "各",
+      "start": 21.85,
+      "end": 21.93,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "区",
+      "start": 21.93,
+      "end": 22.17,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "域",
+      "start": 22.17,
+      "end": 22.41,
+      "p": 0.992,
+      "estimated": false
+    },
+    {
+      "w": "采",
+      "start": 22.41,
+      "end": 22.64,
+      "p": 0.998,
+      "estimated": false
+    },
+    {
+      "w": "购",
+      "start": 22.65,
+      "end": 22.89,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "占",
+      "start": 22.89,
+      "end": 23.13,
+      "p": 0.985,
+      "estimated": false
+    },
+    {
+      "w": "比",
+      "start": 23.13,
+      "end": 23.16,
+      "p": 0.993,
+      "estimated": false
+    },
+    {
+      "w": "和",
+      "start": 23.24,
+      "end": 23.29,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "节",
+      "start": 23.29,
+      "end": 23.37,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "奏",
+      "start": 23.37,
+      "end": 23.65,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "海",
+      "start": 23.75,
+      "end": 23.75,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "外",
+      "start": 23.8,
+      "end": 23.85,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "决",
+      "start": 23.85,
+      "end": 24.16,
+      "p": 0.996,
+      "estimated": false
+    },
+    {
+      "w": "策",
+      "start": 24.16,
+      "end": 24.46,
+      "p": 0.998,
+      "estimated": false
+    },
+    {
+      "w": "人",
+      "start": 24.47,
+      "end": 24.57,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "也",
+      "start": 24.57,
+      "end": 24.67,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "能",
+      "start": 24.67,
+      "end": 24.77,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "一",
+      "start": 24.77,
+      "end": 24.87,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "键",
+      "start": 24.87,
+      "end": 25.12,
+      "p": 0.997,
+      "estimated": false
+    },
+    {
+      "w": "解",
+      "start": 25.2,
+      "end": 25.28,
+      "p": 0.855,
+      "estimated": false
+    },
+    {
+      "w": "锁",
+      "start": 25.28,
+      "end": 25.68,
+      "p": 0.998,
+      "estimated": false
+    },
+    {
+      "w": "第",
+      "start": 25.84,
+      "end": 25.915,
+      "p": 0.999,
+      "estimated": true
+    },
+    {
+      "w": "三",
+      "start": 25.915,
+      "end": 25.99,
+      "p": 0.999,
+      "estimated": true
+    },
+    {
+      "w": "步",
+      "start": 25.99,
+      "end": 26.14,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "发",
+      "start": 26.14,
+      "end": 26.29,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "出",
+      "start": 26.29,
+      "end": 26.45,
+      "p": 0.999,
+      "estimated": true
+    },
+    {
+      "w": "去",
+      "start": 26.45,
+      "end": 26.61,
+      "p": 0.999,
+      "estimated": true
+    },
+    {
+      "w": "智",
+      "start": 26.76,
+      "end": 26.95,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "能",
+      "start": 26.95,
+      "end": 27.06,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "开",
+      "start": 27.06,
+      "end": 27.16,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "发",
+      "start": 27.17,
+      "end": 27.28,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "信",
+      "start": 27.28,
+      "end": 27.38,
+      "p": 0.988,
+      "estimated": false
+    },
+    {
+      "w": "九",
+      "start": 27.41,
+      "end": 27.5,
+      "p": 0.606,
+      "estimated": false
+    },
+    {
+      "w": "种",
+      "start": 27.5,
+      "end": 27.61,
+      "p": 0.998,
+      "estimated": false
+    },
+    {
+      "w": "语",
+      "start": 27.61,
+      "end": 27.95,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "言",
+      "start": 27.95,
+      "end": 28.08,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "自",
+      "start": 28.22,
+      "end": 28.22,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "动",
+      "start": 28.28,
+      "end": 28.31,
+      "p": 0.996,
+      "estimated": false
+    },
+    {
+      "w": "避",
+      "start": 28.31,
+      "end": 28.59,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "开",
+      "start": 28.59,
+      "end": 28.68,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "反",
+      "start": 28.68,
+      "end": 28.77,
+      "p": 0.962,
+      "estimated": false
+    },
+    {
+      "w": "垃",
+      "start": 28.77,
+      "end": 29.05,
+      "p": 0.958,
+      "estimated": false
+    },
+    {
+      "w": "圾",
+      "start": 29.05,
+      "end": 29.33,
+      "p": 0.995,
+      "estimated": false
+    },
+    {
+      "w": "词",
+      "start": 29.33,
+      "end": 29.71,
+      "p": 0.971,
+      "estimated": false
+    },
+    {
+      "w": "邮",
+      "start": 29.86,
+      "end": 29.95,
+      "p": 0.863,
+      "estimated": false
+    },
+    {
+      "w": "箱",
+      "start": 29.95,
+      "end": 30.19,
+      "p": 0.997,
+      "estimated": false
+    },
+    {
+      "w": "先",
+      "start": 30.19,
+      "end": 30.26,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "分",
+      "start": 30.27,
+      "end": 30.35,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "级",
+      "start": 30.35,
+      "end": 30.59,
+      "p": 0.928,
+      "estimated": false
+    },
+    {
+      "w": "审",
+      "start": 30.59,
+      "end": 30.83,
+      "p": 0.989,
+      "estimated": false
+    },
+    {
+      "w": "团",
+      "start": 30.83,
+      "end": 31.07,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "再",
+      "start": 31.07,
+      "end": 31.15,
+      "p": 0.995,
+      "estimated": false
+    },
+    {
+      "w": "群",
+      "start": 31.15,
+      "end": 31.39,
+      "p": 0.991,
+      "estimated": false
+    },
+    {
+      "w": "发",
+      "start": 31.39,
+      "end": 31.51,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "海",
+      "start": 31.66,
+      "end": 31.67,
+      "p": 0.997,
+      "estimated": false
+    },
+    {
+      "w": "外",
+      "start": 31.67,
+      "end": 31.83,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "号",
+      "start": 31.83,
+      "end": 31.99,
+      "p": 0.998,
+      "estimated": false
+    },
+    {
+      "w": "码",
+      "start": 31.99,
+      "end": 32.46,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "先",
+      "start": 32.47,
+      "end": 32.63,
+      "p": 0.987,
+      "estimated": false
+    },
+    {
+      "w": "查",
+      "start": 32.63,
+      "end": 32.79,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "时",
+      "start": 32.79,
+      "end": 32.98,
+      "p": 0.707,
+      "estimated": false
+    },
+    {
+      "w": "再",
+      "start": 33.06,
+      "end": 33.06,
+      "p": 0.959,
+      "estimated": false
+    },
+    {
+      "w": "批",
+      "start": 33.06,
+      "end": 33.27,
+      "p": 0.998,
+      "estimated": false
+    },
+    {
+      "w": "量",
+      "start": 33.27,
+      "end": 33.34,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "检",
+      "start": 33.34,
+      "end": 33.54,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "测",
+      "start": 33.57,
+      "end": 33.76,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "第",
+      "start": 33.92,
+      "end": 33.93,
+      "p": 0.997,
+      "estimated": false
+    },
+    {
+      "w": "四",
+      "start": 33.93,
+      "end": 34.09,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "步",
+      "start": 34.09,
+      "end": 34.25,
+      "p": 0.998,
+      "estimated": false
+    },
+    {
+      "w": "接",
+      "start": 34.25,
+      "end": 34.41,
+      "p": 0.998,
+      "estimated": false
+    },
+    {
+      "w": "得",
+      "start": 34.41,
+      "end": 34.54,
+      "p": 0.975,
+      "estimated": false
+    },
+    {
+      "w": "住",
+      "start": 34.57,
+      "end": 34.77,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "几",
+      "start": 34.92,
+      "end": 35.1,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "分",
+      "start": 35.1,
+      "end": 35.21,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "钟",
+      "start": 35.21,
+      "end": 35.32,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "生",
+      "start": 35.32,
+      "end": 35.43,
+      "p": 0.98,
+      "estimated": false
+    },
+    {
+      "w": "成",
+      "start": 35.43,
+      "end": 35.54,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "多",
+      "start": 35.54,
+      "end": 35.65,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "语",
+      "start": 35.65,
+      "end": 35.98,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "言",
+      "start": 35.98,
+      "end": 36.09,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "独",
+      "start": 36.09,
+      "end": 36.42,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "立",
+      "start": 36.42,
+      "end": 36.53,
+      "p": 0.998,
+      "estimated": false
+    },
+    {
+      "w": "站",
+      "start": 36.53,
+      "end": 36.67,
+      "p": 0.759,
+      "estimated": false
+    },
+    {
+      "w": "还",
+      "start": 36.84,
+      "end": 36.91,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "能",
+      "start": 36.91,
+      "end": 37.13,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "改",
+      "start": 37.13,
+      "end": 37.35,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "布",
+      "start": 37.35,
+      "end": 37.57,
+      "p": 0.952,
+      "estimated": false
+    },
+    {
+      "w": "局",
+      "start": 37.57,
+      "end": 37.79,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "切",
+      "start": 37.94,
+      "end": 37.99,
+      "p": 0.998,
+      "estimated": false
+    },
+    {
+      "w": "到",
+      "start": 37.99,
+      "end": 38.18,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "前",
+      "start": 38.21,
+      "end": 38.38,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "台",
+      "start": 38.38,
+      "end": 38.6,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "智",
+      "start": 38.76,
+      "end": 38.97,
+      "p": 0.996,
+      "estimated": false
+    },
+    {
+      "w": "能",
+      "start": 38.97,
+      "end": 39.09,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "客",
+      "start": 39.09,
+      "end": 39.21,
+      "p": 0.937,
+      "estimated": false
+    },
+    {
+      "w": "服",
+      "start": 39.21,
+      "end": 39.33,
+      "p": 0.997,
+      "estimated": false
+    },
+    {
+      "w": "全",
+      "start": 39.33,
+      "end": 39.43,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "天",
+      "start": 39.47,
+      "end": 39.56,
+      "p": 0.998,
+      "estimated": false
+    },
+    {
+      "w": "多",
+      "start": 39.57,
+      "end": 39.68,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "语",
+      "start": 39.7,
+      "end": 40.05,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "言",
+      "start": 40.05,
+      "end": 40.17,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "应",
+      "start": 40.17,
+      "end": 40.29,
+      "p": 0.958,
+      "estimated": false
+    },
+    {
+      "w": "答",
+      "start": 40.29,
+      "end": 40.41,
+      "p": 0.994,
+      "estimated": false
+    },
+    {
+      "w": "你",
+      "start": 40.56,
+      "end": 40.65,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "睡",
+      "start": 40.65,
+      "end": 40.89,
+      "p": 0.996,
+      "estimated": false
+    },
+    {
+      "w": "了",
+      "start": 40.89,
+      "end": 41.13,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "线",
+      "start": 41.13,
+      "end": 41.32,
+      "p": 0.983,
+      "estimated": false
+    },
+    {
+      "w": "索",
+      "start": 41.32,
+      "end": 41.51,
+      "p": 0.998,
+      "estimated": false
+    },
+    {
+      "w": "还",
+      "start": 41.51,
+      "end": 41.57,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "在",
+      "start": 41.57,
+      "end": 41.63,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "筛",
+      "start": 41.63,
+      "end": 41.87,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "第",
+      "start": 42.02,
+      "end": 42.06,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "五",
+      "start": 42.06,
+      "end": 42.25,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "步",
+      "start": 42.25,
+      "end": 42.44,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "还",
+      "start": 42.44,
+      "end": 42.63,
+      "p": 0.995,
+      "estimated": false
+    },
+    {
+      "w": "能",
+      "start": 42.63,
+      "end": 42.82,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "管",
+      "start": 42.82,
+      "end": 43.03,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "市",
+      "start": 43.13,
+      "end": 43.13,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "场",
+      "start": 43.18,
+      "end": 43.23,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "调",
+      "start": 43.23,
+      "end": 43.53,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "研",
+      "start": 43.53,
+      "end": 43.8,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "智",
+      "start": 43.83,
+      "end": 44.13,
+      "p": 0.997,
+      "estimated": false
+    },
+    {
+      "w": "能",
+      "start": 44.13,
+      "end": 44.23,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "体",
+      "start": 44.23,
+      "end": 44.35,
+      "p": 0.997,
+      "estimated": false
+    },
+    {
+      "w": "直",
+      "start": 44.5,
+      "end": 44.575,
+      "p": 1.0,
+      "estimated": true
+    },
+    {
+      "w": "接",
+      "start": 44.575,
+      "end": 44.65,
+      "p": 1.0,
+      "estimated": true
+    },
+    {
+      "w": "告",
+      "start": 44.65,
+      "end": 44.795,
+      "p": 1.0,
+      "estimated": true
+    },
+    {
+      "w": "诉",
+      "start": 44.795,
+      "end": 44.94,
+      "p": 1.0,
+      "estimated": true
+    },
+    {
+      "w": "你",
+      "start": 44.94,
+      "end": 45.1,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "值",
+      "start": 45.1,
+      "end": 45.25,
+      "p": 0.987,
+      "estimated": false
+    },
+    {
+      "w": "不",
+      "start": 45.25,
+      "end": 45.37,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "值",
+      "start": 45.41,
+      "end": 45.55,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "得",
+      "start": 45.55,
+      "end": 45.7,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "做",
+      "start": 45.7,
+      "end": 45.82,
+      "p": 0.998,
+      "estimated": false
+    },
+    {
+      "w": "线",
+      "start": 46.04,
+      "end": 46.14,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "索",
+      "start": 46.14,
+      "end": 46.39,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "管",
+      "start": 46.39,
+      "end": 46.46,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "理",
+      "start": 46.48,
+      "end": 46.55,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "系",
+      "start": 46.55,
+      "end": 46.63,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "统",
+      "start": 46.63,
+      "end": 46.91,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "一",
+      "start": 46.91,
+      "end": 47.09,
+      "p": 0.954,
+      "estimated": false
+    },
+    {
+      "w": "路",
+      "start": 47.09,
+      "end": 47.27,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "跟",
+      "start": 47.27,
+      "end": 47.45,
+      "p": 0.998,
+      "estimated": false
+    },
+    {
+      "w": "到",
+      "start": 47.45,
+      "end": 47.63,
+      "p": 0.854,
+      "estimated": false
+    },
+    {
+      "w": "成",
+      "start": 47.63,
+      "end": 47.79,
+      "p": 0.989,
+      "estimated": false
+    },
+    {
+      "w": "交",
+      "start": 47.83,
+      "end": 48.03,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "全",
+      "start": 48.18,
+      "end": 48.23,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "都",
+      "start": 48.23,
+      "end": 48.42,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "在",
+      "start": 48.45,
+      "end": 48.62,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "这",
+      "start": 48.62,
+      "end": 48.8,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "一",
+      "start": 48.83,
+      "end": 49.03,
+      "p": 1.0,
+      "estimated": true
+    },
+    {
+      "w": "个",
+      "start": 49.03,
+      "end": 49.23,
+      "p": 1.0,
+      "estimated": true
+    },
+    {
+      "w": "平",
+      "start": 49.23,
+      "end": 49.43,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "台",
+      "start": 49.43,
+      "end": 49.63,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "里",
+      "start": 49.63,
+      "end": 49.85,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "不",
+      "start": 50.0,
+      "end": 50.065,
+      "p": 1.0,
+      "estimated": true
+    },
+    {
+      "w": "用",
+      "start": 50.065,
+      "end": 50.13,
+      "p": 1.0,
+      "estimated": true
+    },
+    {
+      "w": "一",
+      "start": 50.13,
+      "end": 50.24,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "上",
+      "start": 50.27,
+      "end": 50.4,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "来",
+      "start": 50.41,
+      "end": 50.55,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "就",
+      "start": 50.55,
+      "end": 50.67,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "交",
+      "start": 50.71,
+      "end": 50.83,
+      "p": 0.996,
+      "estimated": false
+    },
+    {
+      "w": "年",
+      "start": 50.83,
+      "end": 50.97,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "费",
+      "start": 50.97,
+      "end": 51.41,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "一",
+      "start": 51.54,
+      "end": 51.54,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "顿",
+      "start": 51.56,
+      "end": 51.94,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "饭",
+      "start": 51.94,
+      "end": 52.34,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "的",
+      "start": 52.34,
+      "end": 52.43,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "钱",
+      "start": 52.47,
+      "end": 52.63,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "就",
+      "start": 52.63,
+      "end": 52.76,
+      "p": 0.73,
+      "estimated": false
+    },
+    {
+      "w": "能",
+      "start": 52.76,
+      "end": 52.88,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "上",
+      "start": 52.96,
+      "end": 53.02,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "手",
+      "start": 53.02,
+      "end": 53.15,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "跑",
+      "start": 53.15,
+      "end": 53.28,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "一",
+      "start": 53.28,
+      "end": 53.41,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "遍",
+      "start": 53.41,
+      "end": 53.71,
+      "p": 0.997,
+      "estimated": false
+    },
+    {
+      "w": "值",
+      "start": 53.99,
+      "end": 53.99,
+      "p": 0.998,
+      "estimated": false
+    },
+    {
+      "w": "不",
+      "start": 54.02,
+      "end": 54.11,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "值",
+      "start": 54.11,
+      "end": 54.23,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "你",
+      "start": 54.23,
+      "end": 54.35,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "自",
+      "start": 54.35,
+      "end": 54.475,
+      "p": 1.0,
+      "estimated": true
+    },
+    {
+      "w": "己",
+      "start": 54.475,
+      "end": 54.6,
+      "p": 1.0,
+      "estimated": true
+    },
+    {
+      "w": "跑",
+      "start": 54.6,
+      "end": 54.69,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "一",
+      "start": 54.73,
+      "end": 54.84,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "遍",
+      "start": 54.84,
+      "end": 55.27,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "评",
+      "start": 55.42,
+      "end": 55.52,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "论",
+      "start": 55.52,
+      "end": 55.77,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "区",
+      "start": 55.77,
+      "end": 56.02,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "抠",
+      "start": 56.02,
+      "end": 56.27,
+      "p": 0.878,
+      "estimated": false
+    },
+    {
+      "w": "出",
+      "start": 56.27,
+      "end": 56.34,
+      "p": 0.998,
+      "estimated": false
+    },
+    {
+      "w": "海",
+      "start": 56.36,
+      "end": 56.51,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "领",
+      "start": 56.66,
+      "end": 56.9,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "取",
+      "start": 56.93,
+      "end": 57.04,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "完",
+      "start": 57.04,
+      "end": 57.17,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "整",
+      "start": 57.17,
+      "end": 57.29,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "功",
+      "start": 57.3,
+      "end": 57.43,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "能",
+      "start": 57.43,
+      "end": 57.53,
+      "p": 1.0,
+      "estimated": false
+    },
+    {
+      "w": "清",
+      "start": 57.57,
+      "end": 57.69,
+      "p": 0.999,
+      "estimated": false
+    },
+    {
+      "w": "单",
+      "start": 57.69,
+      "end": 57.87,
+      "p": 1.0,
+      "estimated": false
+    }
+  ]
+}

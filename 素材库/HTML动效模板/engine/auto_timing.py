@@ -200,13 +200,13 @@ def build_clip_cues(clip_cfg: dict, info: dict, clip_index: int, has_card: bool 
     if mode == "auto" and has_card:
         mode = "char_blur_focus"
 
-    if mode in ("char_blur_focus", "char_slam_drop", "char_type_cursor", "char_wave_color_shift", "word_snap_scale", "flash_relay"):
+    if mode in ("char_blur_focus", "char_slam_drop", "char_wave_color_shift", "word_snap_scale", "flash_relay"):
         for k, (ln, st, ed, _) in enumerate(items):
             cues.append({"mode": mode, "start": st, "end": end_of(k), "lines": [ln]})
     else:   # auto：智能调度逐字/逐词主力模式（>=70%），穿插少量整行点缀
         k = 0
         line_anims = ["pop", "slam", "wipe", "blur_in", "stamp_drop", "tracking_snap"]
-        single_modes = ["char_blur_focus", "word_snap_scale", "char_wave_color_shift", "char_wave", "char_type_cursor"]
+        single_modes = ["char_blur_focus", "word_snap_scale", "char_wave_color_shift", "char_wave"]
         kw_anims = ["wave_underline_svg", "", "kw_slam", "kinetic_shadow_layer", "marker", ""]
         ai = clip_index * 2
         last_mode = ""

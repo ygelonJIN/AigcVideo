@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "defaultByTheme": {
+    "jack": "tech_tutorial",
+    "laochen": "business_calm"
+  },
+  "moods": {
+    "tech_tutorial": {
+      "label": "科技干货 / SaaS 演示",
+      "bpmRange": [105, 122],
+      "tracks": []
+    },
+    "hook_fast": {
+      "label": "强钩子 / 快节奏盘点",
+      "bpmRange": [118, 128],
+      "tracks": []
+    },
+    "business_calm": {
+      "label": "商业财经 / 深度拆解",
+      "bpmRange": [88, 102],
+      "tracks": []
+    },
+    "story_warm": {
+      "label": "温暖案例 / 收尾升华",
+      "bpmRange": [85, 100],
+      "tracks": []
+    }
+  }
+}

@@ -26,7 +26,7 @@ description: 为企业服务口播视频（剪映流 jingpin / 本地流 fast）
    node "/Volumes/TUF ESD-T1A Media/aigc企业/素材库/Remotion资产库/scripts/cast_search.mjs" \
      --query "<口播大白话或动作关键词>" \
      --cue-only \
-     --exclude "<本片已用过的编号如 A93,A132>" \
+     --exclude "<本片已用过的编号如 A15,FB-A132>" \
      --limit 5
    ```
    - 分类清单：`01-Explain-Cue`（讲解拆解）、`02-Compare-Cost-Cue`（对比算账）、`03-Data-Charts-Cue`（数据图表）、`04-Devices-UI-Cue`（设备界面）、`05-Transition-Cue`（转场流程）、`06-B-Broll-And-Single`（单对象/B-roll容器/固定件，需放图或单卡时去掉 `--cue-only`）。
@@ -67,7 +67,7 @@ description: 为企业服务口播视频（剪映流 jingpin / 本地流 fast）
   ```
 - 查看单组件详情：
   ```bash
-  node "/Volumes/TUF ESD-T1A Media/aigc企业/素材库/Remotion资产库/scripts/cast_search.mjs" --id A93
+  node "/Volumes/TUF ESD-T1A Media/aigc企业/素材库/Remotion资产库/scripts/cast_search.mjs" --id FB-A132
   ```
 - 校验代码与色值门禁（改组件后必跑）：
   ```bash

@@ -142,9 +142,9 @@ def render_remotion_layer(ly: dict, cache_dir: Path, bundle_dir: Path, skip_rend
 
 
 # ================================================================ 时间轴
-def plan_timeline(cfg, clips, profile, proj=None):
-    """逐镜：自动裁头尾气口 → 倍速 → 得到每镜在整片中的起点（支持 audioSlices 绝对锚点防累加漂移）。"""
-    lead = float(cfg.get("intro", {}).get("lead", 0.0)) if cfg.get("intro") else 0.0
+def plan_timeline(cfg, clips, profile, proj=None, extra_lead: float = 0.0):
+    """逐镜：自动裁头尾气口 → 倍速 → 得到每镜在整片中的起点（支持 audioSlices 绝对锚点防累加漂移与 opener: kinetic_text 前置片头偏移）。"""
+    lead = float(extra_lead) if extra_lead > 0.0 else (float(cfg.get("intro", {}).get("lead", 0.0)) if cfg.get("intro") else 0.0)
     auto_trim = cfg.get("autoTrim", PROFILES[profile]["auto_trim"])
     slices_map = {}
     if cfg.get("audioSlices") and proj is not None:
@@ -387,7 +387,7 @@ def _default_remotion_sfx_events(comp_id, fps=30, ly=None):
     evs = _resolve_layer_sfx_events(sfx_map, ly if ly is not None else {"compositionId": comp_id}, fps=fps)
     if evs:
         return evs
-    return [{"at": 0.0, "file": "音效04_数字与浮层弹出Pop.wav", "volume": 0.55}]
+    return [{"at": 0.0, "file": "音效34_短促轻弹ShortPop.wav", "volume": 0.55}]
 
 
 def build_master_voice_from_clips(plan: list, out_wav: Path) -> Path:
@@ -500,6 +500,7 @@ def main():
     ap.add_argument("--two-mov", action="store_true", help="配合 --export-jianying 使用：合出整条 01_中段全屏动效.mov + 00_全片顶层包装.mov（兜底归档）")
     ap.add_argument("--skip-render", action="store_true", help="复用已渲染的透明层（时间轴没变时用）")
     ap.add_argument("--config", default="video_config.json", help="配置文件名（默认 video_config.json）")
+    ap.add_argument("--prune-drafts", action="store_true", help="导出成功后自动清理同项目旧剪映草稿（默认保留最新 2 个）")
     ap.add_argument("--suffix", default="")
     args = ap.parse_args()
 
@@ -520,7 +521,28 @@ def main():
     if not clips:
         sys.exit("02_AI分镜视频/ 里还没有镜头。")
 
-    plan, body_end = plan_timeline(cfg, clips, profile, proj=proj)
+    opener_mode = str(cfg.get("opener", "normal") or "normal")
+    kinetic_info = None
+    kinetic_lead = 0.0
+    if opener_mode == "kinetic_text":
+        if profile == "fast":
+            sys.exit("配置错误：本地流（profile: 'fast'）强制无片头片尾，不支持 opener: 'kinetic_text'")
+        opener_cfg = cfg.get("openerConfig") if isinstance(cfg.get("openerConfig"), dict) else {}
+        _th = cfg.get("theme", "jack")
+        _words = list(opener_cfg.get("words") or (["AI剪辑", "总踩坑", "全自动", "直出片"] if _th == "jack" else ["390块", "缴社保", "真合规", "还是坑"]))[:4]
+        _slam = str(opener_cfg.get("slamText") or ("AI剪辑零基础全流程" if _th == "jack" else "390块社保真合规吗")).strip()
+        _slam_chars = [ch for ch in _slam if ch.strip()]
+        kinetic_lead = round((len(_words) * 30 + len(_slam_chars) * 5) / float(fps), 3)
+        if not args.resolve_only:
+            from kinetic_opener import build_kinetic_opener
+            _ko_cache = proj / "04_HTML动效" / "_draft_card_cache"
+            print(f"渲染字体开场（kinetic_text · {_th} · {kinetic_lead:.2f}s）...")
+            kinetic_info = build_kinetic_opener(_th, opener_cfg, _ko_cache)
+            kinetic_lead = float(kinetic_info["duration"])
+        else:
+            print(f"⏱  字体开场预演（kinetic_text · {_th}）：lead = {kinetic_lead:.3f}s")
+
+    plan, body_end = plan_timeline(cfg, clips, profile, proj=proj, extra_lead=kinetic_lead)
     outro = cfg.get("outro")
     tail = 0.0
     if outro:
@@ -623,17 +645,22 @@ def main():
             shutil.copy2(cand, dst)
         return f"/_broll/{cand.name}"
 
+    # 加载 05_音频与字幕/words.json（同时供给字幕真逐字 charTimes 与 Remotion props.cueWords）
+    words_file = proj / "05_音频与字幕" / "words.json"
+    if cfg.get("wordsJson"):
+        words_file = proj / cfg["wordsJson"]
+    words_data = None
+    if words_file.exists():
+        try:
+            words_data = json.loads(words_file.read_text(encoding="utf-8")).get("words", [])
+        except Exception as e:
+            print(f"⚠️  读取 words.json 失败：{e}")
+    if words_data and subtitles:
+        from word_timing import attach_subtitle_char_times  # noqa: E402
+        _m_ln, _tot_ln = attach_subtitle_char_times(subtitles, words_data)
+        print(f"🎯 字幕真逐字对齐：已注入 {_m_ln}/{_tot_ln} 行 charTimes（来自 {words_file.name}）")
+
     if resolved.get("remotionLayers"):
-        # 若存在 05_音频与字幕/words.json，则自动把 props.cueWords 解析为相对组件 start 的 cueFrames
-        words_file = proj / "05_音频与字幕" / "words.json"
-        if cfg.get("wordsJson"):
-            words_file = proj / cfg["wordsJson"]
-        words_data = None
-        if words_file.exists():
-            try:
-                words_data = json.loads(words_file.read_text(encoding="utf-8")).get("words", [])
-            except Exception as e:
-                print(f"⚠️  读取 words.json 失败：{e}")
         from word_timing import resolve_cue_words  # noqa: E402
         for ly in resolved["remotionLayers"]:
             preset = LAYOUT_PRESETS.get(ly.get("layout", ""))
@@ -933,6 +960,111 @@ def main():
                 # 默认直出剪映草稿模式：每张卡独立缓存 1080x1920 带音效 MOV，改单卡秒级增量
                 card_cache_dir = fx_dir / "_draft_card_cache"
                 card_cache_dir.mkdir(parents=True, exist_ok=True)
+                # 预计算全片重转场切点（与下方 transitions="auto" 同源），供静态背景按转场后自动轮换
+                _bg_cycle = list(cfg.get("backdropCycle") or ["grid", "slant", "float"])
+                _pre_ranges = sorted([
+                    (float(x.get("start", x.get("at", 0.0))), float(x.get("end", float(x.get("start", x.get("at", 0.0))) + 3.5)))
+                    for x in (
+                        list(resolved.get("remotionLayers") or [])
+                        + list(resolved.get("brollTracks") or [])
+                    )
+                    if x.get("layout") not in ("corner_bl", "corner_br")
+                    and not (
+                        x.get("compositionId")
+                        and ((x.get("props") or {}).get("transparentBg") is True)
+                        and not ((x.get("props") or {}).get("hollowMode") is True)
+                        and not x.get("backdrop")
+                        and not x.get("dimBroll")
+                        and not x.get("dimMainVideo")
+                    )
+                ])
+                _pre_first = round(min([s for s, _ in _pre_ranges if s > 0.5]), 3) if any(s > 0.5 for s, _ in _pre_ranges) else None
+                _pre_end_guard = float(outro["_at"]) if outro else float(total)
+                def _pre_is_sp(t_val: float) -> bool:
+                    return not any(s_ <= t_val < e_ for s_, e_ in _pre_ranges)
+                _pre_cands = [s_ for s_, _ in _pre_ranges] + ([_pre_first] if _pre_first is not None else [])
+                _tr_cut_pts: list = []
+                for _pt in sorted(_pre_cands):
+                    if _pt <= 1.0 or _pt >= _pre_end_guard - 1.0:
+                        continue
+                    _is_f = _pre_first is not None and abs(_pt - _pre_first) <= 0.05
+                    _is_s2o = _pre_is_sp(_pt - 0.15) and (not _pre_is_sp(_pt + 0.15))
+                    if not (_is_f or _is_s2o):
+                        continue
+                    if not _tr_cut_pts or _pt - _tr_cut_pts[-1] >= 0.8:
+                        _tr_cut_pts.append(round(_pt, 3))
+
+                def _resolve_bd_style(ly_obj: dict, start_sec: float) -> str:
+                    explicit = ly_obj.get("backdropStyle")
+                    if explicit in ("grid", "slant", "float"):
+                        return str(explicit)
+                    seg_idx = sum(1 for _pt in _tr_cut_pts if _pt <= start_sec + 0.05)
+                    return _bg_cycle[max(0, seg_idx - 1) % len(_bg_cycle)] if _tr_cut_pts else _bg_cycle[0]
+
+                def _ensure_static_backdrop(cache_d: Path, th_n: str, st_name: str) -> Path:
+                    bd_p = cache_d / f"_backdrop_{th_n}_{st_name}_v3.png"
+                    if bd_p.exists():
+                        return bd_p
+                    from playwright.sync_api import sync_playwright
+                    is_j = (th_n == "jack")
+                    if st_name == "slant":
+                        if is_j:
+                            body_bg = "linear-gradient(164deg, #DDD5FF 0%, #DDD5FF 25%, #FFFFFF 25.3%, #FFFFFF 69%, #E3DCFF 69.3%, #D2C7FF 100%)"
+                            extra_html = (
+                                "<div style='position:absolute;inset:0;background:"
+                                "linear-gradient(164deg,transparent 24.8%,rgba(91,61,245,0.48) 25.0%,rgba(91,61,245,0.48) 25.4%,transparent 25.6%),"
+                                "linear-gradient(164deg,transparent 68.8%,rgba(124,92,255,0.42) 69.0%,rgba(124,92,255,0.42) 69.4%,transparent 69.6%);'></div>"
+                            )
+                        else:
+                            # 统一采用与 Jack slant 同款的三段几何斜切构图，仅替换为老陈深钴蓝+奶油金/天蓝配色
+                            body_bg = "linear-gradient(164deg, #1E3B75 0%, #1E3B75 25%, #0E1D3B 25.3%, #0E1D3B 69%, #162B56 69.3%, #091326 100%)"
+                            extra_html = (
+                                "<div style='position:absolute;inset:0;background:"
+                                "linear-gradient(164deg,transparent 24.8%,rgba(255,225,105,0.52) 25.0%,rgba(255,225,105,0.52) 25.4%,transparent 25.6%),"
+                                "linear-gradient(164deg,transparent 68.8%,rgba(96,165,250,0.42) 69.0%,rgba(96,165,250,0.42) 69.4%,transparent 69.6%);'></div>"
+                            )
+                    elif st_name == "float":
+                        if is_j:
+                            body_bg = "linear-gradient(160deg, #ECE7FF 0%, #FFFFFF 55%, #E8E2FF 100%)"
+                            extra_html = (
+                                "<div style='position:absolute;right:-14%;top:8%;width:78%;height:34%;background:linear-gradient(140deg,rgba(91,61,245,0.22),rgba(124,92,255,0.06));border:3px solid rgba(91,61,245,0.34);border-radius:42px;transform:rotate(-14deg);'></div>"
+                                "<div style='position:absolute;left:-12%;bottom:10%;width:74%;height:30%;background:rgba(255,255,255,0.68);border:3px solid rgba(124,92,255,0.32);border-radius:42px;transform:rotate(12deg);'></div>"
+                            )
+                        else:
+                            # 统一采用与 Jack float 同款的圆角几何浮卡构图，仅替换为老陈深钴蓝+奶油金/珊瑚配色
+                            body_bg = "linear-gradient(160deg, #132852 0%, #0B162E 55%, #081224 100%)"
+                            extra_html = (
+                                "<div style='position:absolute;right:-14%;top:8%;width:78%;height:34%;background:linear-gradient(140deg,rgba(59,130,246,0.30),rgba(59,130,246,0.06));border:3px solid rgba(255,225,105,0.38);border-radius:42px;transform:rotate(-14deg);'></div>"
+                                "<div style='position:absolute;left:-12%;bottom:10%;width:74%;height:30%;background:linear-gradient(140deg,rgba(255,107,53,0.16),rgba(14,29,59,0.28));border:3px solid rgba(255,255,255,0.22);border-radius:42px;transform:rotate(12deg);'></div>"
+                            )
+                    else:
+                        body_bg = (
+                            "radial-gradient(circle at 80% 16%, rgba(91,61,245,0.24), transparent 48%),"
+                            "radial-gradient(circle at 18% 84%, rgba(124,92,255,0.18), transparent 46%),"
+                            "linear-gradient(165deg, #ECE9FF 0%, #F7F6FF 48%, #FFFFFF 100%)"
+                        ) if is_j else (
+                            "radial-gradient(circle at 80% 16%, rgba(59,130,246,0.32), transparent 46%),"
+                            "radial-gradient(circle at 18% 84%, rgba(59,130,246,0.24), transparent 46%),"
+                            "radial-gradient(circle at 22% 78%, rgba(255,225,105,0.08), transparent 40%),"
+                            "linear-gradient(160deg, #162B56 0%, #0E1D3B 55%, #0A152C 100%)"
+                        )
+                        grid_c = "rgba(91,61,245,0.24)" if is_j else "rgba(255,255,255,0.085)"
+                        major_c = "rgba(91,61,245,0.20)" if is_j else "rgba(255,225,105,0.055)"
+                        g_w = "2px" if is_j else "1.5px"
+                        m_w = "2.5px" if is_j else "2px"
+                        extra_html = (
+                            f"<div style='position:absolute;inset:0;background-image:linear-gradient({grid_c} {g_w},transparent {g_w}),linear-gradient(90deg,{grid_c} {g_w},transparent {g_w});background-size:56px 56px;'></div>"
+                            f"<div style='position:absolute;inset:0;background-image:linear-gradient({major_c} {m_w},transparent {m_w}),linear-gradient(90deg,{major_c} {m_w},transparent {m_w});background-size:224px 224px;'></div>"
+                        )
+                    bd_html = f"<!DOCTYPE html><html><body style='margin:0;width:1080px;height:1920px;overflow:hidden;position:relative;background:{body_bg};'>{extra_html}</body></html>"
+                    with sync_playwright() as _p:
+                        _b = _p.chromium.launch(channel="chrome")
+                        _pg = _b.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=1)
+                        _pg.set_content(bd_html)
+                        _pg.screenshot(path=str(bd_p))
+                        _b.close()
+                    return bd_p
+
                 for i_ly, ly in enumerate(resolved["remotionLayers"], 1):
                     ly_render = dict(ly)
                     ly_render["props"] = dict(ly.get("props", {}))
@@ -956,10 +1088,12 @@ def main():
                     raw_mov = render_remotion_layer(ly_render, cache_dir, bundle_dir, args.skip_render)
                     events = _resolve_layer_sfx_events(sfx_map, ly, fps=fps)
                     _bd_theme = ly_render["props"].get("theme", "laochen")
+                    _bd_style = _resolve_bd_style(ly, st) if need_fs_bg else "grid"
                     sig_obj = {
                         "raw": raw_mov.name, "slot_dur": slot_dur, "box": ly.get("box"),
                         "sc": sc, "x": ly.get("x"), "y": ly.get("y"), "cy": ly.get("centerY"),
                         "align": ly.get("align", "center"), "fs_bg": need_fs_bg,
+                        "bd_style": _bd_style,
                         "dim_main": has_dim_main, "dim_b": round(dim_bright, 3), "dim_bl": round(dim_blur, 2),
                         "st": round(st, 3), "ed": round(ed, 3),
                         "theme": _bd_theme,
@@ -1033,34 +1167,7 @@ def main():
                             dim_col = f"white@{dim_op:.2f}" if th_name == "jack" else f"0x081022@{dim_op:.2f}"
                             c_in = ["-f", "lavfi", "-i", f"color=c={dim_col}:s={W}x{H}:r={fps}:d={slot_dur + 0.100:.3f},format=rgba", "-i", str(raw_mov)]
                         elif need_fs_bg:
-                            bd_png = card_cache_dir / f"_backdrop_{th_name}_v2.png"
-                            if not bd_png.exists():
-                                from playwright.sync_api import sync_playwright
-                                is_j = (th_name == "jack")
-                                bg_css = (
-                                    "radial-gradient(circle at 80% 16%, rgba(91,61,245,0.24), transparent 48%),"
-                                    "radial-gradient(circle at 18% 84%, rgba(124,92,255,0.18), transparent 46%),"
-                                    "linear-gradient(165deg, #ECE9FF 0%, #F7F6FF 48%, #FFFFFF 100%)"
-                                ) if is_j else (
-                                    "radial-gradient(circle at 80% 16%, rgba(59,130,246,0.32), transparent 46%),"
-                                    "radial-gradient(circle at 18% 84%, rgba(59,130,246,0.24), transparent 46%),"
-                                    "radial-gradient(circle at 22% 78%, rgba(255,225,105,0.08), transparent 40%),"
-                                    "linear-gradient(160deg, #162B56 0%, #0E1D3B 55%, #0A152C 100%)"
-                                )
-                                grid_c = "rgba(91,61,245,0.24)" if is_j else "rgba(255,255,255,0.085)"
-                                major_c = "rgba(91,61,245,0.20)" if is_j else "rgba(255,225,105,0.055)"
-                                g_w = "2px" if is_j else "1.5px"
-                                m_w = "2.5px" if is_j else "2px"
-                                bd_html = f"""<!DOCTYPE html><html><body style="margin:0;width:1080px;height:1920px;overflow:hidden;position:relative;background:{bg_css};">
-                                <div style="position:absolute;inset:0;background-image:linear-gradient({grid_c} {g_w},transparent {g_w}),linear-gradient(90deg,{grid_c} {g_w},transparent {g_w});background-size:56px 56px;"></div>
-                                <div style="position:absolute;inset:0;background-image:linear-gradient({major_c} {m_w},transparent {m_w}),linear-gradient(90deg,{major_c} {m_w},transparent {m_w});background-size:224px 224px;"></div>
-                                </body></html>"""
-                                with sync_playwright() as _p:
-                                    _b = _p.chromium.launch(channel="chrome")
-                                    _pg = _b.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=1)
-                                    _pg.set_content(bd_html)
-                                    _pg.screenshot(path=str(bd_png))
-                                    _b.close()
+                            bd_png = _ensure_static_backdrop(card_cache_dir, th_name, _bd_style)
                             c_in = ["-loop", "1", "-t", f"{slot_dur + 0.100:.3f}", "-i", str(bd_png), "-i", str(raw_mov)]
                         else:
                             bg_src = f"color=c=black@0.0:s={W}x{H}:r={fps}:d={slot_dur + 0.100:.3f},format=rgba"
@@ -1231,7 +1338,7 @@ def main():
             "开场_先停一下_定稿带音效.wav",
             "片尾_A3定稿音效.wav",
             "BGM_通用底乐.wav",
-            "音效02_切卡转场Whoosh.wav",
+            "音效33_竹挥转场BambooSwing.wav",
             "音效03_压暗重音Hit.wav",
             "音效06_圆脸切入重低音Boom.wav",
         ):
@@ -1269,7 +1376,7 @@ def main():
             open_sfx_mode = cfg.get("openSfx", "c3" if isinstance(cfg.get("topHeader"), dict) else None)
             if open_sfx_mode == "c3":
                 sfx_dir = SFX_DIR
-                for fn, vol in (("音效03_压暗重音Hit.wav", 0.88), ("音效10_快门定格Shutter.wav", 0.72)):
+                for fn, vol in (("音效03_压暗重音Hit.wav", 0.88), ("音效35_清脆悬停UiHover.wav", 0.72)):
                     sp = sfx_dir / fn
                     if sp.exists():
                         open_sfx_list.append((sp, vol))
@@ -1288,15 +1395,16 @@ def main():
                 "CT03-DiagonalRibbonWall": 24,
                 "CT07-CornerCheckeredMatte": 26,
             }
-            # 自动探测开场后的首个切点（不写死 4s：取 progressChapters / remotionLayers / brollTracks 最早 > 1.0s 的起点）
+            # 自动探测开场后的首个切点（相对于正片起点 pb_lead，兼容 opener: kinetic_text）
+            _pb_lead = float(plan[0]["start"]) if plan else 0.0
             _first_cands = [
                 float(x.get("start", 0.0))
                 for x in (
-                    list(cfg.get("progressChapters", []))
+                    [to_abs(ch, plan) if "clip" in ch else {"start": float(ch.get("start", 0.0)) + _pb_lead} for ch in cfg.get("progressChapters", [])]
                     + list(resolved.get("remotionLayers", []))
                     + list(broll_items)
                 )
-                if float(x.get("start", 0.0)) > 1.0
+                if float(x.get("start", 0.0)) > _pb_lead + 1.0
             ]
             first_cut_pt = round(min(_first_cands), 3) if _first_cands else None
 
@@ -1351,8 +1459,8 @@ def main():
                 return None
 
             bg_items = []
-            if (not cfg.get("intro")) and first_cut_pt and (first_cut_pt > 0.5):
-                _ibg = _render_round_bg(0.0, first_cut_pt, "开场")
+            if (not cfg.get("intro")) and first_cut_pt and (first_cut_pt > _pb_lead + 0.5):
+                _ibg = _render_round_bg(_pb_lead, first_cut_pt - _pb_lead, "开场")
                 if _ibg:
                     bg_items.append(_ibg)
 
@@ -1386,7 +1494,7 @@ def main():
                 end_guard = float(outro["_at"]) if outro else body_end
                 merged_pts = []
                 for pt in sorted(cand_pts):
-                    if pt <= 1.0 or pt >= end_guard - 1.0:
+                    if pt <= _pb_lead + 1.0 or pt >= end_guard - 1.0:
                         continue
                     is_first = first_cut_pt is not None and abs(pt - first_cut_pt) <= 0.05
                     is_speaker_to_other = _is_speaker_at(pt - 0.15) and (not _is_speaker_at(pt + 0.15))
@@ -1441,10 +1549,43 @@ def main():
                 master_audio_path=master_audio_p if (master_audio_p and master_audio_p.exists()) else None,
                 master_audio_start=master_audio_st,
                 open_sfx_paths=open_sfx_list or None,
-                open_sfx_start=float(cfg.get("openSfxStart", 0.0)),
+                open_sfx_start=float(cfg.get("openSfxStart", _pb_lead)),
                 transition_items=transition_items or None,
                 bg_items=bg_items or None,
+                kinetic_opener=kinetic_info,
             )
+        # 自动清理同类旧版散件 .mov（始终保留最新 2 版，绝不触碰 _draft_card_cache 与 06_成片）
+        for _pat_base in ("00_全片顶层包装_透明带音效", "01_中段全屏动效_全屏带音效"):
+            _cands = [
+                p for p in fx_dir.glob(f"{_pat_base}*.mov")
+                if p.is_file() and (p.stem == _pat_base or re.fullmatch(re.escape(_pat_base) + r"_v\d+", p.stem))
+            ]
+            _cands.sort(key=lambda p: p.stat().st_mtime, reverse=True)
+            for _old in _cands[2:]:
+                try:
+                    _sz_mb = _old.stat().st_size / (1024 * 1024)
+                    _old.unlink()
+                    print(f"🧹 已自动清理旧版散件：{_old.name}（释放 {_sz_mb:.0f} MB）")
+                except OSError as _e:
+                    print(f"⚠️  清理 {_old.name} 失败：{_e}")
+        # 可选清理同项目旧剪映草稿（默认只提示，传 --prune-drafts 才删除）
+        _jy_root = Path.home() / "Movies/JianyingPro/User Data/Projects/com.lveditor.draft"
+        if _jy_root.exists():
+            _d_cands = [
+                d for d in _jy_root.iterdir()
+                if d.is_dir() and (d.name == proj.name or re.fullmatch(re.escape(proj.name) + r"_v\d+", d.name))
+            ]
+            _d_cands.sort(key=lambda d: d.stat().st_mtime, reverse=True)
+            if len(_d_cands) > 2:
+                if args.prune_drafts:
+                    for _old_d in _d_cands[2:]:
+                        try:
+                            shutil.rmtree(_old_d)
+                            print(f"🧹 已自动清理旧剪映草稿：{_old_d.name}")
+                        except OSError as _e:
+                            print(f"⚠️  清理草稿 {_old_d.name} 失败：{_e}")
+                else:
+                    print(f"💡 检测到同项目 {len(_d_cands)} 个剪映草稿；加 --prune-drafts 可自动保留最新 2 版。")
         print(f"DONE (剪映散件导出完成) → {fx_dir}")
         return
 

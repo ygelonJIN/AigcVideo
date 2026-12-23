@@ -1,22 +1,11 @@
 {
-  "version": "1.21.0",
+  "version": "1.23.0",
   "engine": "remotion",
   "themes": [
     "laochen",
     "jack"
   ],
   "approved": [
-    {
-      "code": "A14",
-      "id": "A14-MagicPulsatingCTARing",
-      "sourceLib": "magicui-main",
-      "name": "强脉冲波纹呼吸 CTA 按钮",
-      "layerType": "pure_overlay",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "06-B-Broll-And-Single",
-      "supportsCueFrames": true
-    },
     {
       "code": "A15",
       "id": "A15-AAStackedDataDeck",
@@ -59,17 +48,6 @@
       "defaultTransparent": true,
       "supportsTransparent": true,
       "category": "01-Explain-Cue",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A23",
-      "id": "A23-AANewspaperHeadlineSlam",
-      "sourceLib": "AI_Animation-master",
-      "name": "复古报纸头版旋转砸入+印章",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "06-B-Broll-And-Single",
       "supportsCueFrames": true
     },
     {
@@ -172,17 +150,6 @@
       "supportsCueFrames": true
     },
     {
-      "code": "A61",
-      "id": "A61-GSMagnifyChartPeak",
-      "sourceLib": "GSAP-master+rough-notation",
-      "name": "折线绘制+取景框锁定峰值数据卡",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "03-Data-Charts-Cue",
-      "supportsCueFrames": true
-    },
-    {
       "code": "A62",
       "id": "A62-AAMindMapBranchGrow",
       "sourceLib": "AI_Animation-master",
@@ -216,50 +183,6 @@
       "supportsCueFrames": true
     },
     {
-      "code": "A81",
-      "id": "A81-GLOglFlowmapRibbon",
-      "sourceLib": "ogl-master",
-      "name": "丝绸流光里程碑飘带",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "05-Transition-Cue",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A88",
-      "id": "A88-GLOglShadowPillarStage",
-      "sourceLib": "ogl-master",
-      "name": "3D立体投影三大支柱柱状舞台",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "03-Data-Charts-Cue",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A90",
-      "id": "A90-GLOglSceneGraphTree",
-      "sourceLib": "ogl-master",
-      "name": "主体股权与业务树状架构图",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "01-Explain-Cue",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A93",
-      "id": "A93-DUTimelineDelivery",
-      "sourceLib": "daisyui-master.zip",
-      "name": "从个体手艺到公司运转中轴交错时间轴",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "01-Explain-Cue",
-      "supportsCueFrames": true
-    },
-    {
       "code": "A95",
       "id": "A95-DUNavbarCommandHeader",
       "sourceLib": "daisyui-master.zip",
@@ -268,17 +191,6 @@
       "defaultTransparent": true,
       "supportsTransparent": true,
       "category": "01-Explain-Cue",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A103",
-      "id": "A103-OVGrowthBars",
-      "sourceLib": "overlay-studio",
-      "name": "前后两柱涨幅对比+贴纸+右侧要点列",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "02-Compare-Cost-Cue",
       "supportsCueFrames": true
     },
     {
@@ -315,50 +227,6 @@
       "supportsCueFrames": true
     },
     {
-      "code": "A107",
-      "id": "A107-VGNivoFunnelConvert",
-      "sourceLib": "nivo",
-      "name": "客户转化四层漏斗模型（全字段可配）",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "03-Data-Charts-Cue",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A108",
-      "id": "A108-VGNivoGroupedBar",
-      "sourceLib": "nivo",
-      "name": "季度人效分组对比柱图（双图例+数据数组可配）",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "02-Compare-Cost-Cue",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A109",
-      "id": "A109-VGNivoDivergingBar",
-      "sourceLib": "nivo",
-      "name": "正负收益双向蝴蝶对比柱图（全指标可配）",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "02-Compare-Cost-Cue",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A110",
-      "id": "A110-VGPyramidLayers",
-      "sourceLib": "visual-metaphors",
-      "name": "企业三层金字塔结构（合规底盘/SOP/品牌可配）",
-      "layerType": "pure_overlay",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "01-Explain-Cue",
-      "supportsCueFrames": true
-    },
-    {
       "code": "A111",
       "id": "A111-VGBrollFullscreenDim",
       "sourceLib": "broll-container",
@@ -378,127 +246,6 @@
       "defaultTransparent": true,
       "supportsTransparent": true,
       "category": "06-B-Broll-And-Single",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A117",
-      "id": "A117-VGCeilingDualCurve",
-      "sourceLib": "visual-charts",
-      "name": "单干vs系统双曲线+天花板警示卡",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "02-Compare-Cost-Cue",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A118",
-      "id": "A118-VGNonlinearCostCurve3D",
-      "sourceLib": "visual-charts",
-      "name": "3D透视非线性飙升成本双曲线+放大卡",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "02-Compare-Cost-Cue",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A122",
-      "id": "A122-VGAreaTrendPulse",
-      "sourceLib": "visual-charts",
-      "name": "发光面积渐变趋势折线+峰值脉冲锚点",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "03-Data-Charts-Cue",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A130",
-      "id": "A130-ProChinaRouteMap",
-      "sourceLib": "pro-commercial",
-      "name": "中国跨区业务流向飞线图（总部辐射多城）",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "03-Data-Charts-Cue",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A131",
-      "id": "A131-ProChinaRegionalHeat",
-      "sourceLib": "pro-commercial",
-      "name": "中国七大区热力地图+重点城市Top4排行榜",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "02-Compare-Cost-Cue",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A132",
-      "id": "A132-ProDonutBreakdown",
-      "sourceLib": "pro-commercial",
-      "name": "高质感环形占比图+右侧4项联动明细卡",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "03-Data-Charts-Cue",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A133",
-      "id": "A133-ProStackedCostBar",
-      "sourceLib": "pro-commercial",
-      "name": "多期100%堆叠成本与净利结构柱图",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "02-Compare-Cost-Cue",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A134",
-      "id": "A134-ProTremorKpiGrid",
-      "sourceLib": "pro-commercial",
-      "name": "Tremor质感2×2高密度KPI仪表盘（含折线与进度）",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "03-Data-Charts-Cue",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A135",
-      "id": "A135-ProOrderFunnelDashboard",
-      "sourceLib": "pro-commercial",
-      "name": "高密度SaaS经营后台实时订单与回款监控板",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "03-Data-Charts-Cue",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A137",
-      "id": "A137-ProEquityPenetrationGraph",
-      "sourceLib": "pro-commercial",
-      "name": "企查查式双层股权穿透与风险隔离防火墙拓扑图",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "01-Explain-Cue",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A141",
-      "id": "A141-ProMilestoneGantt",
-      "sourceLib": "pro-commercial",
-      "name": "30天企业化全包落地分阶段甘特排期图",
-      "layerType": "floating_object",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "01-Explain-Cue",
       "supportsCueFrames": true
     },
     {
@@ -590,89 +337,12 @@
       "supportsCueFrames": true
     },
     {
-      "code": "A156",
-      "id": "A156-WDDualClassEquityPie",
-      "sourceLib": "WarnerDeal-3D",
-      "name": "AB股投票权拆分饼图（3D 挤压圆盘浮起扇区）",
-      "layerType": "full_stage",
-      "defaultTransparent": false,
-      "supportsTransparent": true,
-      "category": "03-Data-Charts-Cue",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A157",
-      "id": "A157-WDCapitalHubNetwork",
-      "sourceLib": "WarnerDeal-2.5D",
-      "name": "资本杠杆星图/蛇吞象融资网（2.5D 倾斜指挥沙盘）",
-      "layerType": "full_stage",
-      "defaultTransparent": false,
-      "supportsTransparent": true,
-      "category": "01-Explain-Cue",
-      "supportsCueFrames": true
-    },
-    {
       "code": "A158",
       "id": "A158-WDDebtEquitySplitMatrix",
       "sourceLib": "WarnerDeal-2.5D",
       "name": "债股融资拆解双栏矩阵（2.5D 倾斜双面板+担保印章）",
       "layerType": "full_stage",
       "defaultTransparent": false,
-      "supportsTransparent": true,
-      "category": "02-Compare-Cost-Cue",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A159",
-      "id": "A159-MDMultiRowWaffleStack3D",
-      "sourceLib": "MedTech-3D",
-      "name": "三赛道 3D 倾斜点阵叠层板（20格 LED 渗透率对比）",
-      "layerType": "full_stage",
-      "defaultTransparent": false,
-      "supportsTransparent": true,
-      "category": "03-Data-Charts-Cue",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A160",
-      "id": "A160-MDGrowthBarTrend3D",
-      "sourceLib": "MedTech-2.5D",
-      "name": "多期阶梯柱+折线双轴图（2.5D 玻璃展台+浮空曲线）",
-      "layerType": "full_stage",
-      "defaultTransparent": false,
-      "supportsTransparent": true,
-      "category": "03-Data-Charts-Cue",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A161",
-      "id": "A161-MDThreeColWaffleBoard",
-      "sourceLib": "MedTech-3D",
-      "name": "三栏 10×10 LED 点阵市场格局展板（3D 倾斜单块大展板）",
-      "layerType": "full_stage",
-      "defaultTransparent": false,
-      "supportsTransparent": true,
-      "category": "03-Data-Charts-Cue",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A162",
-      "id": "A162-EDPaperTwoColFill",
-      "sourceLib": "Editorial-Paper",
-      "name": "奶油撕边两栏「先空后填」对比卡（荧光笔划重点，透明叠压暗底）",
-      "layerType": "full_stage",
-      "defaultTransparent": true,
-      "supportsTransparent": true,
-      "category": "02-Compare-Cost-Cue",
-      "supportsCueFrames": true
-    },
-    {
-      "code": "A163",
-      "id": "A163-EDScaleConvertCard",
-      "sourceLib": "Editorial-Paper",
-      "name": "刻度尺数据换算卡（大数字→箭头→撕边算式条，专治老陈算账）",
-      "layerType": "full_stage",
-      "defaultTransparent": true,
       "supportsTransparent": true,
       "category": "02-Compare-Cost-Cue",
       "supportsCueFrames": true
@@ -686,6 +356,226 @@
       "defaultTransparent": true,
       "supportsTransparent": true,
       "category": "05-Transition-Cue",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "FB-A122",
+      "id": "FB-A122-AreaTrendPulse",
+      "sourceLib": "FullBleed-Studio",
+      "name": "全屏演播室趋势面积/折线大屏（sourceText+10机位）",
+      "layerType": "full_bleed",
+      "defaultTransparent": false,
+      "supportsTransparent": true,
+      "category": "07-FullBleed-Studio",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "FB-A117",
+      "id": "FB-A117-CeilingDualCurve",
+      "sourceLib": "FullBleed-Studio",
+      "name": "全屏演播室单干天花板vs系统双曲线",
+      "layerType": "full_bleed",
+      "defaultTransparent": false,
+      "supportsTransparent": true,
+      "category": "07-FullBleed-Studio",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "FB-A118",
+      "id": "FB-A118-NonlinearCostCurve",
+      "sourceLib": "FullBleed-Studio",
+      "name": "全屏演播室非线性试错成本曲线",
+      "layerType": "full_bleed",
+      "defaultTransparent": false,
+      "supportsTransparent": true,
+      "category": "07-FullBleed-Studio",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "FB-A61",
+      "id": "FB-A61-MagnifyChartPeak",
+      "sourceLib": "FullBleed-Studio",
+      "name": "全屏演播室折线绘制+取景框峰值",
+      "layerType": "full_bleed",
+      "defaultTransparent": false,
+      "supportsTransparent": true,
+      "category": "07-FullBleed-Studio",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "FB-A108",
+      "id": "FB-A108-GroupedBar",
+      "sourceLib": "FullBleed-Studio",
+      "name": "全屏演播室分组对比柱图",
+      "layerType": "full_bleed",
+      "defaultTransparent": false,
+      "supportsTransparent": true,
+      "category": "07-FullBleed-Studio",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "FB-A133",
+      "id": "FB-A133-StackedCostBar",
+      "sourceLib": "FullBleed-Studio",
+      "name": "全屏演播室100%堆叠成本净利柱图",
+      "layerType": "full_bleed",
+      "defaultTransparent": false,
+      "supportsTransparent": true,
+      "category": "07-FullBleed-Studio",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "FB-A103",
+      "id": "FB-A103-GrowthBars",
+      "sourceLib": "FullBleed-Studio",
+      "name": "全屏演播室前后两柱涨幅对比",
+      "layerType": "full_bleed",
+      "defaultTransparent": false,
+      "supportsTransparent": true,
+      "category": "07-FullBleed-Studio",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "FB-A160",
+      "id": "FB-A160-GrowthBarTrend",
+      "sourceLib": "FullBleed-Studio",
+      "name": "全屏演播室多期阶梯柱+浮空折线",
+      "layerType": "full_bleed",
+      "defaultTransparent": false,
+      "supportsTransparent": true,
+      "category": "07-FullBleed-Studio",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "FB-A132",
+      "id": "FB-A132-DonutBreakdown",
+      "sourceLib": "FullBleed-Studio",
+      "name": "全屏演播室环形占比图+明细",
+      "layerType": "full_bleed",
+      "defaultTransparent": false,
+      "supportsTransparent": true,
+      "category": "07-FullBleed-Studio",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "FB-A107",
+      "id": "FB-A107-FunnelConvert",
+      "sourceLib": "FullBleed-Studio",
+      "name": "全屏演播室四层转化漏斗",
+      "layerType": "full_bleed",
+      "defaultTransparent": false,
+      "supportsTransparent": true,
+      "category": "07-FullBleed-Studio",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "FB-A134",
+      "id": "FB-A134-TremorKpiGrid",
+      "sourceLib": "FullBleed-Studio",
+      "name": "全屏演播室2×2 KPI监控大屏",
+      "layerType": "full_bleed",
+      "defaultTransparent": false,
+      "supportsTransparent": true,
+      "category": "07-FullBleed-Studio",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "FB-A135",
+      "id": "FB-A135-OrderFunnelDashboard",
+      "sourceLib": "FullBleed-Studio",
+      "name": "全屏演播室订单回款监控流",
+      "layerType": "full_bleed",
+      "defaultTransparent": false,
+      "supportsTransparent": true,
+      "category": "07-FullBleed-Studio",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "FB-A159",
+      "id": "FB-A159-MultiRowWaffleStack",
+      "sourceLib": "FullBleed-Studio",
+      "name": "全屏演播室三赛道LED点阵叠层板",
+      "layerType": "full_bleed",
+      "defaultTransparent": false,
+      "supportsTransparent": true,
+      "category": "07-FullBleed-Studio",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "FB-A161",
+      "id": "FB-A161-ThreeColWaffleBoard",
+      "sourceLib": "FullBleed-Studio",
+      "name": "全屏演播室三栏10×10点阵格局展板",
+      "layerType": "full_bleed",
+      "defaultTransparent": false,
+      "supportsTransparent": true,
+      "category": "07-FullBleed-Studio",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "FB-A156",
+      "id": "FB-A156-DualClassEquityPie",
+      "sourceLib": "FullBleed-Studio",
+      "name": "全屏演播室同股不同权投票权饼图",
+      "layerType": "full_bleed",
+      "defaultTransparent": false,
+      "supportsTransparent": true,
+      "category": "07-FullBleed-Studio",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "FB-A130",
+      "id": "FB-A130-ChinaRouteMap",
+      "sourceLib": "FullBleed-Studio",
+      "name": "全屏演播室跨区业务飞线图",
+      "layerType": "full_bleed",
+      "defaultTransparent": false,
+      "supportsTransparent": true,
+      "category": "07-FullBleed-Studio",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "FB-A131",
+      "id": "FB-A131-ChinaRegionalHeat",
+      "sourceLib": "FullBleed-Studio",
+      "name": "全屏演播室重点区域热力排行",
+      "layerType": "full_bleed",
+      "defaultTransparent": false,
+      "supportsTransparent": true,
+      "category": "07-FullBleed-Studio",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "FB-A137",
+      "id": "FB-A137-EquityPenetrationGraph",
+      "sourceLib": "FullBleed-Studio",
+      "name": "全屏演播室双层股权穿透防火墙",
+      "layerType": "full_bleed",
+      "defaultTransparent": false,
+      "supportsTransparent": true,
+      "category": "07-FullBleed-Studio",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "FB-A141",
+      "id": "FB-A141-MilestoneGantt",
+      "sourceLib": "FullBleed-Studio",
+      "name": "全屏演播室30天分阶段甘特排期",
+      "layerType": "full_bleed",
+      "defaultTransparent": false,
+      "supportsTransparent": true,
+      "category": "07-FullBleed-Studio",
+      "supportsCueFrames": true
+    },
+    {
+      "code": "FB-A157",
+      "id": "FB-A157-CapitalHubNetwork",
+      "sourceLib": "FullBleed-Studio",
+      "name": "全屏演播室杠杆融资星图",
+      "layerType": "full_bleed",
+      "defaultTransparent": false,
+      "supportsTransparent": true,
+      "category": "07-FullBleed-Studio",
       "supportsCueFrames": true
     }
   ],

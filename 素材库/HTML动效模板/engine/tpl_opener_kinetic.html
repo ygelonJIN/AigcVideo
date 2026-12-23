@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, initial-scale=1.0" />
+<title>字体开场正式模板（15f 镂空 + 5f 单字 · 无重复总结字）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: transparent !important;
+  }
+  #stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: transparent;
+  }
+  #maskSvg {
+    position: absolute;
+    inset: 0;
+    width: 1080px;
+    height: 1920px;
+    transform-origin: 50% 50%;
+  }
+  #slamLayer {
+    display: none;
+    position: absolute;
+    inset: 0;
+    align-items: center;
+    justify-content: center;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif;
+  }
+  #slamChar {
+    font-size: 560px;
+    font-weight: 900;
+    letter-spacing: -12px;
+    line-height: 1;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="maskSvg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <mask id="cutTextMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920">
+        <rect x="0" y="0" width="1080" height="1920" fill="#FFFFFF" />
+        <text id="maskWord" x="540" y="920"
+          text-anchor="middle" dominant-baseline="central"
+          font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif"
+          font-weight="900" font-size="310" letter-spacing="-8"
+          fill="#000000"></text>
+      </mask>
+    </defs>
+    <rect id="maskPlate" x="0" y="0" width="1080" height="1920" fill="#0E1D3B" mask="url(#cutTextMask)" />
+    <text id="edgeWord" x="540" y="920"
+      text-anchor="middle" dominant-baseline="central"
+      font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif"
+      font-weight="900" font-size="310" letter-spacing="-8"
+      fill="none" stroke="rgba(255,107,53,0.34)" stroke-width="4"></text>
+    <text id="subLabel" x="540" y="1180"
+      text-anchor="middle" dominant-baseline="central"
+      font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif"
+      font-weight="700" font-size="38" letter-spacing="8"
+      fill="rgba(255,225,105,0.92)"></text>
+  </svg>
+  <div id="slamLayer"><div id="slamChar"></div></div>
+</div>
+
+<script>
+const svg = document.getElementById("maskSvg");
+const plate = document.getElementById("maskPlate");
+const mw = document.getElementById("maskWord");
+const ew = document.getElementById("edgeWord");
+const sb = document.getElementById("subLabel");
+const sl = document.getElementById("slamLayer");
+const sc = document.getElementById("slamChar");
+
+function easeOut(x) { return 1 - Math.pow(1 - x, 3); }
+
+function getCfg() {
+  return Object.assign({
+    theme: "jack",
+    words: ["AI剪辑", "总踩坑", "全自动", "直出片"],
+    subs: ["", "", "", ""],
+    slamChars: ["A", "I", "剪", "辑", "零", "基", "础", "全", "流", "程"],
+    pairFrames: 30,
+    maskFrames: 15,
+    charFrames: 5
+  }, window.__TEMPLATE_CONFIG__ || window.__CFG__ || {});
+}
+
+function setWordSize(w) {
+  const len = [...String(w || "")].length;
+  const fs = len <= 2 ? 420 : len === 3 ? 310 : 240;
+  mw.setAttribute("font-size", String(fs));
+  ew.setAttribute("font-size", String(fs));
+}
+
+window.renderAt = function (t) {
+  const CFG = getCfg();
+  const isJack = CFG.theme === "jack";
+
+  // 锁定极简 2 色皮肤：
+  //   - laochen：深钴海蓝 #0E1D3B + 奶油白/珊瑚橙 (#FFFDF7 / #FF6B35)
+  //   - jack：纯白 #FFFFFF + 深墨/电光紫 (#14161B / #5B3DF5)
+  const plateCol = isJack ? "#FFFFFF" : "#0E1D3B";
+  const edgeCol = isJack ? "rgba(91,61,245,0.22)" : "rgba(255,107,53,0.34)";
+  const subCol = isJack ? "rgba(91,61,245,0.92)" : "rgba(255,225,105,0.92)";
+  const slamBg = plateCol;
+  const slamA = isJack ? "#14161B" : "#FFFDF7";
+  const slamB = isJack ? "#5B3DF5" : "#FF6B35";
+
+  const words = CFG.words || [];
+  const subs = CFG.subs || [];
+  const chars = CFG.slamChars || [];
+  const pairF = Number(CFG.pairFrames || 30);
+  const maskF = Number(CFG.maskFrames || 15);
+  const charF = Number(CFG.charFrames || 5);
+  const phase1EndF = words.length * pairF;
+
+  const f = t * 30.0;
+  if (f < phase1EndF) {
+    sl.style.display = "none";
+    const pair = Math.min(words.length - 1, Math.max(0, Math.floor(f / pairF)));
+    const local = f - pair * pairF;
+    if (local >= maskF) {
+      svg.style.opacity = "0";
+      return;
+    }
+    svg.style.opacity = "1";
+    const w = words[pair] || "";
+    mw.textContent = w;
+    ew.textContent = w;
+    sb.textContent = subs[pair] || "";
+    setWordSize(w);
+    plate.setAttribute("fill", plateCol);
+    ew.setAttribute("stroke", edgeCol);
+    sb.setAttribute("fill", subCol);
+    const p = local < 2.5 ? 1 + 0.06 * (1 - easeOut(local / 2.5)) : 1;
+    svg.style.transform = `scale(${p.toFixed(4)})`;
+    return;
+  }
+
+  svg.style.opacity = "0";
+  sl.style.display = "flex";
+  sl.style.background = slamBg;
+  const idx = Math.min(chars.length - 1, Math.max(0, Math.floor((f - phase1EndF) / charF)));
+  sc.textContent = chars[idx] || "";
+  sc.style.color = idx % 2 === 0 ? slamA : slamB;
+  const lt = (f - phase1EndF) - idx * charF;
+  const scale = lt < 1.2 ? 1.12 - 0.12 * (lt / 1.2) : 1;
+  sc.style.transform = `scale(${scale.toFixed(4)})`;
+};
+</script>
+</body>
+</html>

@@ -226,6 +226,100 @@ def resolve_cue_words(
     return frames, warnings
 
 
+def attach_subtitle_char_times(
+    subtitles: List[Dict],
+    words: List[Dict],
+    pad_s: float = 0.4,
+) -> Tuple[int, int]:
+    """将 words.json 真实字级时间戳注入每条字幕行的 ln['charTimes']（供 subtitle_engine.js 真逐字触发）。
+
+    返回 (matched_lines, total_lines)。未匹配到或已手写 charTimes 的行保持原样，安全回退为匀速 step。
+    """
+    if not subtitles or not words:
+        return 0, 0
+    matched = 0
+    total = 0
+    for cue in subtitles:
+        c_start = float(cue.get("start", 0.0))
+        c_end = float(cue.get("end", c_start + 3.0))
+        win = [
+            w for w in words
+            if float(w.get("end", w.get("start", 0.0))) >= c_start - pad_s
+            and float(w.get("start", 0.0)) <= c_end + pad_s
+        ]
+        if not win:
+            total += len(cue.get("lines") or [])
+            continue
+        win_chars = "".join(str(w.get("w", "")) for w in win)
+        cursor = 0
+        for ln in (cue.get("lines") or []):
+            total += 1
+            if ln.get("charTimes") is not None:
+                continue
+            text = str(ln.get("text", ""))
+            clean_ln = _clean_text(text)
+            if not clean_ln:
+                continue
+            # 1. 优先在窗口内从 cursor 起做连续精确子串匹配
+            pos = win_chars.find(clean_ln, cursor)
+            if pos < 0:
+                pos = win_chars.find(clean_ln)
+            times_clean: Optional[List[float]] = None
+            if pos >= 0:
+                times_clean = [float(win[pos + k]["start"]) for k in range(len(clean_ln))]
+                cursor = pos + len(clean_ln)
+            else:
+                # 2. 退回局部顺序单字对齐（匹配率 ≥ 60% 才采纳，防止错配）
+                hit_map: List[Optional[float]] = []
+                p_scan = cursor
+                hits = 0
+                for ch in clean_ln:
+                    idx = win_chars.find(ch, p_scan)
+                    if idx >= 0 and idx - p_scan <= 8:
+                        hit_map.append(float(win[idx]["start"]))
+                        p_scan = idx + 1
+                        hits += 1
+                    else:
+                        hit_map.append(None)
+                if hits / max(1, len(clean_ln)) >= 0.6:
+                    # 线性插值填补缺失单字
+                    known = [(i, v) for i, v in enumerate(hit_map) if v is not None]
+                    filled: List[float] = []
+                    for i, v in enumerate(hit_map):
+                        if v is not None:
+                            filled.append(v)
+                        else:
+                            prev_k = [x for x in known if x[0] < i]
+                            next_k = [x for x in known if x[0] > i]
+                            if prev_k and next_k:
+                                i0, t0 = prev_k[-1]
+                                i1, t1 = next_k[0]
+                                filled.append(t0 + (t1 - t0) * (i - i0) / max(1, i1 - i0))
+                            elif prev_k:
+                                filled.append(prev_k[-1][1] + 0.08 * (i - prev_k[-1][0]))
+                            else:
+                                filled.append(max(c_start, next_k[0][1] - 0.08 * (next_k[0][0] - i)))
+                    times_clean = filled
+                    cursor = p_scan
+            if not times_clean:
+                continue
+            # 3. 映射回含标点/空格的原始 ln['text']，保证数组长度与 text 一致
+            char_times: List[float] = []
+            ci = 0
+            last_t = times_clean[0]
+            for ch in text:
+                if _clean_text(ch):
+                    t_val = round(times_clean[min(ci, len(times_clean) - 1)], 3)
+                    char_times.append(t_val)
+                    last_t = t_val
+                    ci += 1
+                else:
+                    char_times.append(round(last_t, 3))
+            ln["charTimes"] = char_times
+            matched += 1
+    return matched, total
+
+
 def main():
     ap = argparse.ArgumentParser(description="提取中文词级时间戳并输出 words.json")
     ap.add_argument("media", help="输入音频/视频路径")

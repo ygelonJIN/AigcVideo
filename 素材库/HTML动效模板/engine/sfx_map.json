@@ -1,50 +1,16 @@
 {
-  "A103-OVGrowthBars": {
-    "sfx": "音效03_压暗重音Hit.wav",
-    "events": [
-      {
-        "frame": 0,
-        "sfx": "音效03_压暗重音Hit.wav",
-        "volume": 0.76,
-        "cueIndex": 0
-      },
-      {
-        "frame": 14,
-        "sfx": "音效11_数据上升Rise.wav",
-        "volume": 0.82,
-        "cueIndex": 1
-      },
-      {
-        "frame": 30,
-        "sfx": "音效08_印章重砸Stamp.wav",
-        "volume": 0.86,
-        "cueIndex": 2
-      }
-    ]
-  },
-  "A14-MagicPulsatingCTARing": {
-    "sfx": "音效04_数字与浮层弹出Pop.wav",
-    "events": [
-      {
-        "frame": 0,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
-        "volume": 0.78,
-        "cueIndex": 0
-      }
-    ]
-  },
   "A15-AAStackedDataDeck": {
-    "sfx": "音效04_数字与浮层弹出Pop.wav",
+    "sfx": "音效34_短促轻弹ShortPop.wav",
     "events": [
       {
         "frame": 0,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
+        "sfx": "音效34_短促轻弹ShortPop.wav",
         "volume": 0.72,
         "cueIndex": 0
       },
       {
         "frame": 34,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
+        "sfx": "音效34_短促轻弹ShortPop.wav",
         "volume": 0.76,
         "cueIndex": 1
       },
@@ -57,57 +23,57 @@
     ]
   },
   "A18-AACoverflow3DStage": {
-    "sfx": "音效04_数字与浮层弹出Pop.wav",
+    "sfx": "音效34_短促轻弹ShortPop.wav",
     "events": [
       {
         "frame": 0,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
+        "sfx": "音效34_短促轻弹ShortPop.wav",
         "volume": 0.72,
         "cueIndex": 0
       },
       {
         "frame": 32,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
+        "sfx": "音效34_短促轻弹ShortPop.wav",
         "volume": 0.76,
         "cueIndex": 1
       },
       {
         "frame": 68,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
+        "sfx": "音效34_短促轻弹ShortPop.wav",
         "volume": 0.76,
         "cueIndex": 2
       }
     ]
   },
   "A20-AAModeSwitchCardMorph": {
-    "sfx": "音效04_数字与浮层弹出Pop.wav",
+    "sfx": "音效34_短促轻弹ShortPop.wav",
     "events": [
       {
         "frame": 0,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
+        "sfx": "音效34_短促轻弹ShortPop.wav",
         "volume": 0.72,
         "cueIndex": 0
       },
       {
         "frame": 45,
-        "sfx": "音效19_鼠标点击Click.wav",
+        "sfx": "音效35_清脆悬停UiHover.wav",
         "volume": 0.85,
         "cueIndex": 1
       }
     ]
   },
   "A21-AASwissNestedLayers": {
-    "sfx": "音效04_数字与浮层弹出Pop.wav",
+    "sfx": "音效34_短促轻弹ShortPop.wav",
     "events": [
       {
         "frame": 6,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
+        "sfx": "音效34_短促轻弹ShortPop.wav",
         "volume": 0.74,
         "cueIndex": 0
       },
       {
         "frame": 24,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
+        "sfx": "音效34_短促轻弹ShortPop.wav",
         "volume": 0.74,
         "cueIndex": 1
       },
@@ -119,47 +85,24 @@
       }
     ]
   },
-  "A23-AANewspaperHeadlineSlam": {
-    "sfx": "音效02_切卡转场Whoosh.wav",
-    "events": [
-      {
-        "frame": 0,
-        "sfx": "音效02_切卡转场Whoosh.wav",
-        "volume": 0.76,
-        "cueIndex": 0
-      },
-      {
-        "frame": 10,
-        "sfx": "音效01_首秒炸场重低音Impact.wav",
-        "volume": 0.85,
-        "cueIndex": 1
-      },
-      {
-        "frame": 36,
-        "sfx": "音效08_印章重砸Stamp.wav",
-        "volume": 0.9,
-        "cueIndex": 2
-      }
-    ]
-  },
   "A24-AAEvidenceCorkboard": {
-    "sfx": "音效04_数字与浮层弹出Pop.wav",
+    "sfx": "音效34_短促轻弹ShortPop.wav",
     "events": [
       {
         "frame": 8,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
+        "sfx": "音效34_短促轻弹ShortPop.wav",
         "volume": 0.74,
         "cueIndex": 0
       },
       {
         "frame": 26,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
+        "sfx": "音效34_短促轻弹ShortPop.wav",
         "volume": 0.74,
         "cueIndex": 1
       },
       {
         "frame": 44,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
+        "sfx": "音效34_短促轻弹ShortPop.wav",
         "volume": 0.74,
         "cueIndex": 2
       },
@@ -172,11 +115,11 @@
     ]
   },
   "A25-AAPhoneLockNotifications": {
-    "sfx": "音效02_切卡转场Whoosh.wav",
+    "sfx": "音效33_竹挥转场BambooSwing.wav",
     "events": [
       {
         "frame": 0,
-        "sfx": "音效02_切卡转场Whoosh.wav",
+        "sfx": "音效33_竹挥转场BambooSwing.wav",
         "volume": 0.7,
         "cueIndex": 0
       },
@@ -201,11 +144,11 @@
     ]
   },
   "A27-AAPhoneLandscapeDash": {
-    "sfx": "音效02_切卡转场Whoosh.wav",
+    "sfx": "音效33_竹挥转场BambooSwing.wav",
     "events": [
       {
         "frame": 0,
-        "sfx": "音效02_切卡转场Whoosh.wav",
+        "sfx": "音效33_竹挥转场BambooSwing.wav",
         "volume": 0.74,
         "cueIndex": 0
       },
@@ -224,51 +167,51 @@
     ]
   },
   "A29-AAPacketLayerExplode": {
-    "sfx": "音效02_切卡转场Whoosh.wav",
+    "sfx": "音效33_竹挥转场BambooSwing.wav",
     "events": [
       {
         "frame": 14,
-        "sfx": "音效02_切卡转场Whoosh.wav",
+        "sfx": "音效33_竹挥转场BambooSwing.wav",
         "volume": 0.78,
         "cueIndex": 0
       }
     ]
   },
   "A41-AAMultiScreenFlow": {
-    "sfx": "音效04_数字与浮层弹出Pop.wav",
+    "sfx": "音效34_短促轻弹ShortPop.wav",
     "events": [
       {
         "frame": 10,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
+        "sfx": "音效34_短促轻弹ShortPop.wav",
         "volume": 0.76,
         "cueIndex": 0
       },
       {
         "frame": 24,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
+        "sfx": "音效34_短促轻弹ShortPop.wav",
         "volume": 0.76,
         "cueIndex": 1
       },
       {
         "frame": 38,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
+        "sfx": "音效34_短促轻弹ShortPop.wav",
         "volume": 0.78,
         "cueIndex": 2
       }
     ]
   },
   "A43-AAParallaxWindowStack": {
-    "sfx": "音效04_数字与浮层弹出Pop.wav",
+    "sfx": "音效34_短促轻弹ShortPop.wav",
     "events": [
       {
         "frame": 8,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
+        "sfx": "音效34_短促轻弹ShortPop.wav",
         "volume": 0.74,
         "cueIndex": 0
       },
       {
         "frame": 22,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
+        "sfx": "音效34_短促轻弹ShortPop.wav",
         "volume": 0.74,
         "cueIndex": 1
       },
@@ -281,34 +224,34 @@
     ]
   },
   "A50-RBLatticeLoader": {
-    "sfx": "音效02_切卡转场Whoosh.wav",
+    "sfx": "音效33_竹挥转场BambooSwing.wav",
     "events": [
       {
         "frame": 0,
-        "sfx": "音效02_切卡转场Whoosh.wav",
+        "sfx": "音效33_竹挥转场BambooSwing.wav",
         "volume": 0.78,
         "cueIndex": 0
       }
     ]
   },
   "A52-AAIsometricStackCards": {
-    "sfx": "音效04_数字与浮层弹出Pop.wav",
+    "sfx": "音效34_短促轻弹ShortPop.wav",
     "events": [
       {
         "frame": 8,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
+        "sfx": "音效34_短促轻弹ShortPop.wav",
         "volume": 0.72,
         "cueIndex": 0
       },
       {
         "frame": 20,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
+        "sfx": "音效34_短促轻弹ShortPop.wav",
         "volume": 0.72,
         "cueIndex": 1
       },
       {
         "frame": 32,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
+        "sfx": "音效34_短促轻弹ShortPop.wav",
         "volume": 0.74,
         "cueIndex": 2
       },
@@ -331,13 +274,13 @@
       },
       {
         "frame": 8,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
+        "sfx": "音效34_短促轻弹ShortPop.wav",
         "volume": 0.72,
         "cueIndex": 1
       },
       {
         "frame": 22,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
+        "sfx": "音效34_短促轻弹ShortPop.wav",
         "volume": 0.72,
         "cueIndex": 2
       },
@@ -349,35 +292,18 @@
       }
     ]
   },
-  "A61-GSMagnifyChartPeak": {
-    "sfx": "音效11_数据上升Rise.wav",
-    "events": [
-      {
-        "frame": 4,
-        "sfx": "音效11_数据上升Rise.wav",
-        "volume": 0.76,
-        "cueIndex": 0
-      },
-      {
-        "frame": 32,
-        "sfx": "音效10_快门定格Shutter.wav",
-        "volume": 0.86,
-        "cueIndex": 1
-      }
-    ]
-  },
   "A62-AAMindMapBranchGrow": {
-    "sfx": "音效04_数字与浮层弹出Pop.wav",
+    "sfx": "音效34_短促轻弹ShortPop.wav",
     "events": [
       {
         "frame": 24,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
+        "sfx": "音效34_短促轻弹ShortPop.wav",
         "volume": 0.76,
         "cueIndex": 0
       },
       {
         "frame": 36,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
+        "sfx": "音效34_短促轻弹ShortPop.wav",
         "volume": 0.76,
         "cueIndex": 1
       },
@@ -390,137 +316,57 @@
     ]
   },
   "A69-GLCardDealFan": {
-    "sfx": "音效04_数字与浮层弹出Pop.wav",
+    "sfx": "音效34_短促轻弹ShortPop.wav",
     "events": [
       {
         "frame": 4,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
+        "sfx": "音效34_短促轻弹ShortPop.wav",
         "volume": 0.76,
         "cueIndex": 0
       },
       {
         "frame": 14,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
+        "sfx": "音效34_短促轻弹ShortPop.wav",
         "volume": 0.74,
         "cueIndex": 1
       },
       {
         "frame": 24,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
+        "sfx": "音效34_短促轻弹ShortPop.wav",
         "volume": 0.76,
         "cueIndex": 2
       }
     ]
   },
   "A80-GLOglHelixChain": {
-    "sfx": "音效04_数字与浮层弹出Pop.wav",
+    "sfx": "音效34_短促轻弹ShortPop.wav",
     "events": [
       {
         "frame": 4,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
+        "sfx": "音效34_短促轻弹ShortPop.wav",
         "volume": 0.74,
         "cueIndex": 0
       },
       {
         "frame": 14,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
+        "sfx": "音效34_短促轻弹ShortPop.wav",
         "volume": 0.74,
         "cueIndex": 1
       },
       {
         "frame": 24,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
+        "sfx": "音效34_短促轻弹ShortPop.wav",
         "volume": 0.76,
         "cueIndex": 2
-      }
-    ]
-  },
-  "A81-GLOglFlowmapRibbon": {
-    "sfx": "音效02_切卡转场Whoosh.wav",
-    "events": [
-      {
-        "frame": 4,
-        "sfx": "音效02_切卡转场Whoosh.wav",
-        "volume": 0.74,
-        "cueIndex": 0
-      },
-      {
-        "frame": 10,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
-        "volume": 0.72,
-        "cueIndex": 1
-      },
-      {
-        "frame": 22,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
-        "volume": 0.72,
-        "cueIndex": 2
-      },
-      {
-        "frame": 34,
-        "sfx": "音效05_干货高亮Ding.wav",
-        "volume": 0.78,
-        "cueIndex": 3
-      }
-    ]
-  },
-  "A88-GLOglShadowPillarStage": {
-    "sfx": "音效04_数字与浮层弹出Pop.wav",
-    "events": [
-      {
-        "frame": 0,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
-        "volume": 0.78,
-        "cueIndex": 0
-      }
-    ]
-  },
-  "A90-GLOglSceneGraphTree": {
-    "sfx": "音效23_科技和弦Chord.wav",
-    "events": [
-      {
-        "frame": 0,
-        "sfx": "音效23_科技和弦Chord.wav",
-        "volume": 0.76,
-        "cueIndex": 0
-      }
-    ]
-  },
-  "A93-DUTimelineDelivery": {
-    "sfx": "音效19_鼠标点击Click.wav",
-    "events": [
-      {
-        "frame": 8,
-        "sfx": "音效19_鼠标点击Click.wav",
-        "volume": 0.72,
-        "cueIndex": 0
-      },
-      {
-        "frame": 22,
-        "sfx": "音效19_鼠标点击Click.wav",
-        "volume": 0.72,
-        "cueIndex": 1
-      },
-      {
-        "frame": 36,
-        "sfx": "音效19_鼠标点击Click.wav",
-        "volume": 0.72,
-        "cueIndex": 2
-      },
-      {
-        "frame": 50,
-        "sfx": "音效05_干货高亮Ding.wav",
-        "volume": 0.8,
-        "cueIndex": 3
       }
     ]
   },
   "A95-DUNavbarCommandHeader": {
-    "sfx": "音效14_键盘打字Type.wav",
+    "sfx": "音效35_清脆悬停UiHover.wav",
     "events": [
       {
         "frame": 10,
-        "sfx": "音效14_键盘打字Type.wav",
+        "sfx": "音效35_清脆悬停UiHover.wav",
         "volume": 0.78,
         "cueIndex": 0
       },
@@ -533,361 +379,91 @@
     ]
   },
   "A104-VGImageLoupeZoom": {
-    "sfx": "音效02_切卡转场Whoosh.wav",
+    "sfx": "音效33_竹挥转场BambooSwing.wav",
     "events": [
       {
         "frame": 0,
-        "sfx": "音效02_切卡转场Whoosh.wav",
+        "sfx": "音效33_竹挥转场BambooSwing.wav",
         "volume": 0.65,
         "cueIndex": 0
       }
     ]
   },
   "A105-VGImageCropZoomIn": {
-    "sfx": "音效10_快门定格Shutter.wav",
+    "sfx": "音效35_清脆悬停UiHover.wav",
     "events": [
       {
         "frame": 0,
-        "sfx": "音效02_切卡转场Whoosh.wav",
+        "sfx": "音效33_竹挥转场BambooSwing.wav",
         "volume": 0.6,
         "cueIndex": 0
       },
       {
         "frame": 18,
-        "sfx": "音效10_快门定格Shutter.wav",
+        "sfx": "音效35_清脆悬停UiHover.wav",
         "volume": 0.78,
         "cueIndex": 1
       }
     ]
   },
   "A106-VGImageStatBadge": {
-    "sfx": "音效04_数字与浮层弹出Pop.wav",
+    "sfx": "音效34_短促轻弹ShortPop.wav",
     "events": [
       {
         "frame": 0,
-        "sfx": "音效02_切卡转场Whoosh.wav",
+        "sfx": "音效33_竹挥转场BambooSwing.wav",
         "volume": 0.6,
         "cueIndex": 0
       },
       {
         "frame": 14,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
+        "sfx": "音效34_短促轻弹ShortPop.wav",
         "volume": 0.8,
         "cueIndex": 1
-      }
-    ]
-  },
-  "A107-VGNivoFunnelConvert": {
-    "sfx": "音效04_数字与浮层弹出Pop.wav",
-    "events": [
-      {
-        "frame": 0,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
-        "volume": 0.74,
-        "cueIndex": 0
-      },
-      {
-        "frame": 10,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
-        "volume": 0.74,
-        "cueIndex": 1
-      },
-      {
-        "frame": 20,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
-        "volume": 0.74,
-        "cueIndex": 2
-      },
-      {
-        "frame": 30,
-        "sfx": "音效05_干货高亮Ding.wav",
-        "volume": 0.8,
-        "cueIndex": 3
-      }
-    ]
-  },
-  "A108-VGNivoGroupedBar": {
-    "sfx": "音效04_数字与浮层弹出Pop.wav",
-    "events": [
-      {
-        "frame": 0,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
-        "volume": 0.72,
-        "cueIndex": 0
-      },
-      {
-        "frame": 8,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
-        "volume": 0.72,
-        "cueIndex": 1
-      },
-      {
-        "frame": 16,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
-        "volume": 0.72,
-        "cueIndex": 2
-      },
-      {
-        "frame": 24,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
-        "volume": 0.72,
-        "cueIndex": 3
-      }
-    ]
-  },
-  "A109-VGNivoDivergingBar": {
-    "sfx": "音效04_数字与浮层弹出Pop.wav",
-    "events": [
-      {
-        "frame": 0,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
-        "volume": 0.72,
-        "cueIndex": 0
-      },
-      {
-        "frame": 8,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
-        "volume": 0.72,
-        "cueIndex": 1
-      },
-      {
-        "frame": 16,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
-        "volume": 0.72,
-        "cueIndex": 2
-      },
-      {
-        "frame": 24,
-        "sfx": "音效05_干货高亮Ding.wav",
-        "volume": 0.78,
-        "cueIndex": 3
-      }
-    ]
-  },
-  "A110-VGPyramidLayers": {
-    "sfx": "音效03_压暗重音Hit.wav",
-    "events": [
-      {
-        "frame": 0,
-        "sfx": "音效03_压暗重音Hit.wav",
-        "volume": 0.75,
-        "cueIndex": 0
-      },
-      {
-        "frame": 12,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
-        "volume": 0.76,
-        "cueIndex": 1
-      },
-      {
-        "frame": 24,
-        "sfx": "音效05_干货高亮Ding.wav",
-        "volume": 0.82,
-        "cueIndex": 2
-      }
-    ]
-  },
-  "A130-ProChinaRouteMap": {
-    "sfx": "音效02_切卡转场Whoosh.wav",
-    "events": [
-      {
-        "frame": 0,
-        "sfx": "音效02_切卡转场Whoosh.wav",
-        "volume": 0.72,
-        "cueIndex": 0
-      },
-      {
-        "frame": 16,
-        "sfx": "音效11_数据上升Rise.wav",
-        "volume": 0.65,
-        "cueIndex": 1
-      }
-    ]
-  },
-  "A131-ProChinaRegionalHeat": {
-    "sfx": "音效02_切卡转场Whoosh.wav",
-    "events": [
-      {
-        "frame": 0,
-        "sfx": "音效02_切卡转场Whoosh.wav",
-        "volume": 0.72,
-        "cueIndex": 0
-      },
-      {
-        "frame": 20,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
-        "volume": 0.74,
-        "cueIndex": 1
-      },
-      {
-        "frame": 42,
-        "sfx": "音效05_干货高亮Ding.wav",
-        "volume": 0.78,
-        "cueIndex": 2
-      }
-    ]
-  },
-  "A132-ProDonutBreakdown": {
-    "sfx": "音效02_切卡转场Whoosh.wav",
-    "events": [
-      {
-        "frame": 0,
-        "sfx": "音效02_切卡转场Whoosh.wav",
-        "volume": 0.72,
-        "cueIndex": 0
-      }
-    ]
-  },
-  "A133-ProStackedCostBar": {
-    "sfx": "音效02_切卡转场Whoosh.wav",
-    "events": [
-      {
-        "frame": 0,
-        "sfx": "音效02_切卡转场Whoosh.wav",
-        "volume": 0.72,
-        "cueIndex": 0
-      },
-      {
-        "frame": 14,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
-        "volume": 0.72,
-        "cueIndex": 1
-      },
-      {
-        "frame": 52,
-        "sfx": "音效05_干货高亮Ding.wav",
-        "volume": 0.8,
-        "cueIndex": 2
-      }
-    ]
-  },
-  "A134-ProTremorKpiGrid": {
-    "sfx": "音效02_切卡转场Whoosh.wav",
-    "events": [
-      {
-        "frame": 0,
-        "sfx": "音效02_切卡转场Whoosh.wav",
-        "volume": 0.72,
-        "cueIndex": 0
-      },
-      {
-        "frame": 14,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
-        "volume": 0.74,
-        "cueIndex": 1
-      }
-    ]
-  },
-  "A135-ProOrderFunnelDashboard": {
-    "sfx": "音效02_切卡转场Whoosh.wav",
-    "events": [
-      {
-        "frame": 0,
-        "sfx": "音效02_切卡转场Whoosh.wav",
-        "volume": 0.72,
-        "cueIndex": 0
-      },
-      {
-        "frame": 20,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
-        "volume": 0.72,
-        "cueIndex": 1
-      },
-      {
-        "frame": 42,
-        "sfx": "音效05_干货高亮Ding.wav",
-        "volume": 0.78,
-        "cueIndex": 2
-      }
-    ]
-  },
-  "A137-ProEquityPenetrationGraph": {
-    "sfx": "音效02_切卡转场Whoosh.wav",
-    "events": [
-      {
-        "frame": 0,
-        "sfx": "音效02_切卡转场Whoosh.wav",
-        "volume": 0.72,
-        "cueIndex": 0
-      },
-      {
-        "frame": 24,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
-        "volume": 0.74,
-        "cueIndex": 1
-      },
-      {
-        "frame": 46,
-        "sfx": "音效13_金属解锁Unlock.wav",
-        "volume": 0.78,
-        "cueIndex": 2
-      }
-    ]
-  },
-  "A141-ProMilestoneGantt": {
-    "sfx": "音效02_切卡转场Whoosh.wav",
-    "events": [
-      {
-        "frame": 0,
-        "sfx": "音效02_切卡转场Whoosh.wav",
-        "volume": 0.72,
-        "cueIndex": 0
-      },
-      {
-        "frame": 18,
-        "sfx": "音效11_数据上升Rise.wav",
-        "volume": 0.68,
-        "cueIndex": 1
-      },
-      {
-        "frame": 48,
-        "sfx": "音效05_干货高亮Ding.wav",
-        "volume": 0.8,
-        "cueIndex": 2
       }
     ]
   },
   "A142-FTLineFocusArrow": {
-    "sfx": "音效02_切卡转场Whoosh.wav",
+    "sfx": "音效33_竹挥转场BambooSwing.wav",
     "events": [
       {
         "frame": 0,
-        "sfx": "音效02_切卡转场Whoosh.wav",
+        "sfx": "音效33_竹挥转场BambooSwing.wav",
         "volume": 0.72,
         "cueIndex": 0
       },
       {
         "frame": 8,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
+        "sfx": "音效34_短促轻弹ShortPop.wav",
         "volume": 0.68,
         "cueIndex": 1
       },
       {
         "frame": 24,
-        "sfx": "音效19_鼠标点击Click.wav",
+        "sfx": "音效35_清脆悬停UiHover.wav",
         "volume": 0.72,
         "cueIndex": 2
       },
       {
         "frame": 52,
-        "sfx": "音效19_鼠标点击Click.wav",
+        "sfx": "音效35_清脆悬停UiHover.wav",
         "volume": 0.72,
         "cueIndex": 3
       }
     ]
   },
   "A143-FTCountToBranches": {
-    "sfx": "音效04_数字与浮层弹出Pop.wav",
+    "sfx": "音效34_短促轻弹ShortPop.wav",
     "events": [
       {
         "frame": 0,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
+        "sfx": "音效34_短促轻弹ShortPop.wav",
         "volume": 0.72,
         "cueIndex": 0
       },
       {
         "frame": 24,
-        "sfx": "音效02_切卡转场Whoosh.wav",
+        "sfx": "音效33_竹挥转场BambooSwing.wav",
         "volume": 0.76,
         "cueIndex": 1
       },
@@ -900,23 +476,23 @@
     ]
   },
   "A144-FTCamFocusFloatInput": {
-    "sfx": "音效02_切卡转场Whoosh.wav",
+    "sfx": "音效33_竹挥转场BambooSwing.wav",
     "events": [
       {
         "frame": 0,
-        "sfx": "音效02_切卡转场Whoosh.wav",
+        "sfx": "音效33_竹挥转场BambooSwing.wav",
         "volume": 0.7,
         "cueIndex": 0
       },
       {
         "frame": 20,
-        "sfx": "音效04_数字与浮层弹出Pop.wav",
+        "sfx": "音效34_短促轻弹ShortPop.wav",
         "volume": 0.74,
         "cueIndex": 1
       },
       {
         "frame": 48,
-        "sfx": "音效19_鼠标点击Click.wav",
+        "sfx": "音效35_清脆悬停UiHover.wav",
         "volume": 0.68,
         "cueIndex": 2
       },
@@ -929,11 +505,11 @@
     ]
   },
   "A145-FTCamWorkToBrushGroup": {
-    "sfx": "音效02_切卡转场Whoosh.wav",
+    "sfx": "音效33_竹挥转场BambooSwing.wav",
     "events": [
       {
         "frame": 0,
-        "sfx": "音效02_切卡转场Whoosh.wav",
+        "sfx": "音效33_竹挥转场BambooSwing.wav",
         "volume": 0.72,
         "cueIndex": 0
       },
@@ -952,11 +528,11 @@
     ]
   },
   "A146-FTChapterToRecording": {
-    "sfx": "音效02_切卡转场Whoosh.wav",
+    "sfx": "音效33_竹挥转场BambooSwing.wav",
     "events": [
       {
         "frame": 0,
-        "sfx": "音效02_切卡转场Whoosh.wav",
+        "sfx": "音效33_竹挥转场BambooSwing.wav",
         "volume": 0.72,
         "cueIndex": 0
       },
@@ -965,6 +541,491 @@
         "sfx": "音效05_干货高亮Ding.wav",
         "volume": 0.78,
         "cueIndex": 1
+      }
+    ]
+  },
+  "FB-A122-AreaTrendPulse": {
+    "sfx": "音效11_数据上升Rise.wav",
+    "events": [
+      {
+        "frame": 4,
+        "sfx": "音效11_数据上升Rise.wav",
+        "volume": 0.62,
+        "cueIndex": 0,
+        "cueOffset": 0
+      },
+      {
+        "frame": 46,
+        "sfx": "音效40_清脆确认CorrectTone.wav",
+        "volume": 0.68,
+        "cueIndex": 1,
+        "cueOffset": 0
+      }
+    ]
+  },
+  "FB-A117-CeilingDualCurve": {
+    "sfx": "音效46_短风扫过WindSwoosh.wav",
+    "events": [
+      {
+        "frame": 6,
+        "sfx": "音效46_短风扫过WindSwoosh.wav",
+        "volume": 0.62,
+        "cueIndex": 0,
+        "cueOffset": 0
+      },
+      {
+        "frame": 44,
+        "sfx": "音效41_沉重打击BlowImpact.wav",
+        "volume": 0.74,
+        "cueIndex": 1,
+        "cueOffset": 0
+      }
+    ]
+  },
+  "FB-A118-NonlinearCostCurve": {
+    "sfx": "音效11_数据上升Rise.wav",
+    "events": [
+      {
+        "frame": 6,
+        "sfx": "音效11_数据上升Rise.wav",
+        "volume": 0.64,
+        "cueIndex": 0,
+        "cueOffset": 0
+      },
+      {
+        "frame": 40,
+        "sfx": "音效41_沉重打击BlowImpact.wav",
+        "volume": 0.76,
+        "cueIndex": 1,
+        "cueOffset": 0
+      }
+    ]
+  },
+  "FB-A61-MagnifyChartPeak": {
+    "sfx": "音效45_高速气扫AirSweep.wav",
+    "events": [
+      {
+        "frame": 4,
+        "sfx": "音效45_高速气扫AirSweep.wav",
+        "volume": 0.6,
+        "cueIndex": 0,
+        "cueOffset": 0
+      },
+      {
+        "frame": 42,
+        "sfx": "音效40_清脆确认CorrectTone.wav",
+        "volume": 0.68,
+        "cueIndex": 1,
+        "cueOffset": 0
+      }
+    ]
+  },
+  "FB-A108-GroupedBar": {
+    "sfx": "音效34_短促轻弹ShortPop.wav",
+    "events": [
+      {
+        "frame": 0,
+        "sfx": "音效34_短促轻弹ShortPop.wav",
+        "volume": 0.62,
+        "cueIndex": 0,
+        "cueOffset": 0
+      },
+      {
+        "frame": 8,
+        "sfx": "音效34_短促轻弹ShortPop.wav",
+        "volume": 0.64,
+        "cueIndex": 1,
+        "cueOffset": 0
+      },
+      {
+        "frame": 16,
+        "sfx": "音效34_短促轻弹ShortPop.wav",
+        "volume": 0.66,
+        "cueIndex": 2,
+        "cueOffset": 0
+      },
+      {
+        "frame": 24,
+        "sfx": "音效34_短促轻弹ShortPop.wav",
+        "volume": 0.68,
+        "cueIndex": 3,
+        "cueOffset": 0
+      }
+    ]
+  },
+  "FB-A133-StackedCostBar": {
+    "sfx": "音效34_短促轻弹ShortPop.wav",
+    "events": [
+      {
+        "frame": 0,
+        "sfx": "音效34_短促轻弹ShortPop.wav",
+        "volume": 0.62,
+        "cueIndex": 0,
+        "cueOffset": 0
+      },
+      {
+        "frame": 8,
+        "sfx": "音效34_短促轻弹ShortPop.wav",
+        "volume": 0.64,
+        "cueIndex": 1,
+        "cueOffset": 0
+      },
+      {
+        "frame": 16,
+        "sfx": "音效34_短促轻弹ShortPop.wav",
+        "volume": 0.66,
+        "cueIndex": 2,
+        "cueOffset": 0
+      },
+      {
+        "frame": 24,
+        "sfx": "音效34_短促轻弹ShortPop.wav",
+        "volume": 0.68,
+        "cueIndex": 3,
+        "cueOffset": 0
+      }
+    ]
+  },
+  "FB-A103-GrowthBars": {
+    "sfx": "音效34_短促轻弹ShortPop.wav",
+    "events": [
+      {
+        "frame": 4,
+        "sfx": "音效34_短促轻弹ShortPop.wav",
+        "volume": 0.64,
+        "cueIndex": 0,
+        "cueOffset": 0
+      },
+      {
+        "frame": 18,
+        "sfx": "音效11_数据上升Rise.wav",
+        "volume": 0.66,
+        "cueIndex": 1,
+        "cueOffset": 0
+      }
+    ]
+  },
+  "FB-A160-GrowthBarTrend": {
+    "sfx": "音效11_数据上升Rise.wav",
+    "events": [
+      {
+        "frame": 10,
+        "sfx": "音效11_数据上升Rise.wav",
+        "volume": 0.62,
+        "cueIndex": 0,
+        "cueOffset": 0
+      },
+      {
+        "frame": 44,
+        "sfx": "音效40_清脆确认CorrectTone.wav",
+        "volume": 0.68,
+        "cueIndex": 1,
+        "cueOffset": 0
+      }
+    ]
+  },
+  "FB-A132-DonutBreakdown": {
+    "sfx": "音效37_空气转场AirWoosh.wav",
+    "events": [
+      {
+        "frame": 6,
+        "sfx": "音效37_空气转场AirWoosh.wav",
+        "volume": 0.58,
+        "cueIndex": 0,
+        "cueOffset": 0
+      },
+      {
+        "frame": 48,
+        "sfx": "音效40_清脆确认CorrectTone.wav",
+        "volume": 0.64,
+        "cueIndex": 0,
+        "cueOffset": 42
+      }
+    ]
+  },
+  "FB-A107-FunnelConvert": {
+    "sfx": "音效43_纸张快划PaperSlice.wav",
+    "events": [
+      {
+        "frame": 0,
+        "sfx": "音效43_纸张快划PaperSlice.wav",
+        "volume": 0.58,
+        "cueIndex": 0,
+        "cueOffset": 0
+      },
+      {
+        "frame": 9,
+        "sfx": "音效43_纸张快划PaperSlice.wav",
+        "volume": 0.58,
+        "cueIndex": 1,
+        "cueOffset": 0
+      },
+      {
+        "frame": 18,
+        "sfx": "音效43_纸张快划PaperSlice.wav",
+        "volume": 0.6,
+        "cueIndex": 2,
+        "cueOffset": 0
+      },
+      {
+        "frame": 27,
+        "sfx": "音效43_纸张快划PaperSlice.wav",
+        "volume": 0.62,
+        "cueIndex": 3,
+        "cueOffset": 0
+      }
+    ]
+  },
+  "FB-A134-TremorKpiGrid": {
+    "sfx": "音效34_短促轻弹ShortPop.wav",
+    "events": [
+      {
+        "frame": 0,
+        "sfx": "音效34_短促轻弹ShortPop.wav",
+        "volume": 0.6,
+        "cueIndex": 0,
+        "cueOffset": 0
+      },
+      {
+        "frame": 8,
+        "sfx": "音效34_短促轻弹ShortPop.wav",
+        "volume": 0.62,
+        "cueIndex": 1,
+        "cueOffset": 0
+      },
+      {
+        "frame": 16,
+        "sfx": "音效34_短促轻弹ShortPop.wav",
+        "volume": 0.64,
+        "cueIndex": 2,
+        "cueOffset": 0
+      },
+      {
+        "frame": 24,
+        "sfx": "音效34_短促轻弹ShortPop.wav",
+        "volume": 0.66,
+        "cueIndex": 3,
+        "cueOffset": 0
+      }
+    ]
+  },
+  "FB-A135-OrderFunnelDashboard": {
+    "sfx": "音效43_纸张快划PaperSlice.wav",
+    "events": [
+      {
+        "frame": 0,
+        "sfx": "音效43_纸张快划PaperSlice.wav",
+        "volume": 0.56,
+        "cueIndex": 0,
+        "cueOffset": 0
+      },
+      {
+        "frame": 7,
+        "sfx": "音效43_纸张快划PaperSlice.wav",
+        "volume": 0.56,
+        "cueIndex": 1,
+        "cueOffset": 0
+      },
+      {
+        "frame": 14,
+        "sfx": "音效43_纸张快划PaperSlice.wav",
+        "volume": 0.56,
+        "cueIndex": 2,
+        "cueOffset": 0
+      },
+      {
+        "frame": 21,
+        "sfx": "音效43_纸张快划PaperSlice.wav",
+        "volume": 0.56,
+        "cueIndex": 3,
+        "cueOffset": 0
+      },
+      {
+        "frame": 28,
+        "sfx": "音效43_纸张快划PaperSlice.wav",
+        "volume": 0.58,
+        "cueIndex": 4,
+        "cueOffset": 0
+      }
+    ]
+  },
+  "FB-A159-MultiRowWaffleStack": {
+    "sfx": "音效39_鼠标轻点MouseClick.wav",
+    "events": [
+      {
+        "frame": 6,
+        "sfx": "音效39_鼠标轻点MouseClick.wav",
+        "volume": 0.6,
+        "cueIndex": 0,
+        "cueOffset": 0
+      },
+      {
+        "frame": 22,
+        "sfx": "音效39_鼠标轻点MouseClick.wav",
+        "volume": 0.62,
+        "cueIndex": 1,
+        "cueOffset": 0
+      },
+      {
+        "frame": 38,
+        "sfx": "音效39_鼠标轻点MouseClick.wav",
+        "volume": 0.64,
+        "cueIndex": 2,
+        "cueOffset": 0
+      }
+    ]
+  },
+  "FB-A161-ThreeColWaffleBoard": {
+    "sfx": "音效39_鼠标轻点MouseClick.wav",
+    "events": [
+      {
+        "frame": 6,
+        "sfx": "音效39_鼠标轻点MouseClick.wav",
+        "volume": 0.6,
+        "cueIndex": 0,
+        "cueOffset": 0
+      },
+      {
+        "frame": 18,
+        "sfx": "音效39_鼠标轻点MouseClick.wav",
+        "volume": 0.62,
+        "cueIndex": 1,
+        "cueOffset": 0
+      },
+      {
+        "frame": 30,
+        "sfx": "音效39_鼠标轻点MouseClick.wav",
+        "volume": 0.64,
+        "cueIndex": 2,
+        "cueOffset": 0
+      }
+    ]
+  },
+  "FB-A156-DualClassEquityPie": {
+    "sfx": "音效37_空气转场AirWoosh.wav",
+    "events": [
+      {
+        "frame": 4,
+        "sfx": "音效37_空气转场AirWoosh.wav",
+        "volume": 0.6,
+        "cueIndex": 0,
+        "cueOffset": 0
+      },
+      {
+        "frame": 32,
+        "sfx": "音效08_印章重砸Stamp.wav",
+        "volume": 0.74,
+        "cueIndex": 1,
+        "cueOffset": 0
+      }
+    ]
+  },
+  "FB-A130-ChinaRouteMap": {
+    "sfx": "音效45_高速气扫AirSweep.wav",
+    "events": [
+      {
+        "frame": 4,
+        "sfx": "音效45_高速气扫AirSweep.wav",
+        "volume": 0.6,
+        "cueIndex": 0,
+        "cueOffset": 0
+      }
+    ]
+  },
+  "FB-A131-ChinaRegionalHeat": {
+    "sfx": "音效43_纸张快划PaperSlice.wav",
+    "events": [
+      {
+        "frame": 0,
+        "sfx": "音效43_纸张快划PaperSlice.wav",
+        "volume": 0.58,
+        "cueIndex": 0,
+        "cueOffset": 0
+      },
+      {
+        "frame": 9,
+        "sfx": "音效43_纸张快划PaperSlice.wav",
+        "volume": 0.58,
+        "cueIndex": 1,
+        "cueOffset": 0
+      },
+      {
+        "frame": 18,
+        "sfx": "音效43_纸张快划PaperSlice.wav",
+        "volume": 0.6,
+        "cueIndex": 2,
+        "cueOffset": 0
+      },
+      {
+        "frame": 27,
+        "sfx": "音效43_纸张快划PaperSlice.wav",
+        "volume": 0.62,
+        "cueIndex": 3,
+        "cueOffset": 0
+      }
+    ]
+  },
+  "FB-A137-EquityPenetrationGraph": {
+    "sfx": "音效42_木质硬击WoodHit.wav",
+    "events": [
+      {
+        "frame": 4,
+        "sfx": "音效42_木质硬击WoodHit.wav",
+        "volume": 0.62,
+        "cueIndex": 0,
+        "cueOffset": 0
+      },
+      {
+        "frame": 18,
+        "sfx": "音效42_木质硬击WoodHit.wav",
+        "volume": 0.68,
+        "cueIndex": 1,
+        "cueOffset": 0
+      }
+    ]
+  },
+  "FB-A141-MilestoneGantt": {
+    "sfx": "音效43_纸张快划PaperSlice.wav",
+    "events": [
+      {
+        "frame": 0,
+        "sfx": "音效43_纸张快划PaperSlice.wav",
+        "volume": 0.56,
+        "cueIndex": 0,
+        "cueOffset": 0
+      },
+      {
+        "frame": 9,
+        "sfx": "音效43_纸张快划PaperSlice.wav",
+        "volume": 0.56,
+        "cueIndex": 1,
+        "cueOffset": 0
+      },
+      {
+        "frame": 18,
+        "sfx": "音效43_纸张快划PaperSlice.wav",
+        "volume": 0.56,
+        "cueIndex": 2,
+        "cueOffset": 0
+      },
+      {
+        "frame": 27,
+        "sfx": "音效43_纸张快划PaperSlice.wav",
+        "volume": 0.58,
+        "cueIndex": 3,
+        "cueOffset": 0
+      }
+    ]
+  },
+  "FB-A157-CapitalHubNetwork": {
+    "sfx": "音效23_科技和弦Chord.wav",
+    "events": [
+      {
+        "frame": 4,
+        "sfx": "音效23_科技和弦Chord.wav",
+        "volume": 0.62,
+        "cueIndex": 0,
+        "cueOffset": 0
       }
     ]
   }

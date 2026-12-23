@@ -52,14 +52,11 @@ export const Transitions3dApprovedItems: React.FC = () => (
     <SfxComposition id="A77-GLDeviceEcosystemTrio" component={GL17DeviceEcosystemTrio} schema={GL17DeviceEcosystemTrioSchema} defaultProps={GL17DeviceEcosystemTrioSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
     <SfxComposition id="A78-GLOglParticleWaveGrid" component={GL23OglParticleWaveGrid} schema={GL23OglParticleWaveGridSchema} defaultProps={GL23OglParticleWaveGridSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
     <SfxComposition id="A80-GLOglHelixChain" component={GL26OglHelixChain} schema={GL26OglHelixChainSchema} defaultProps={GL26OglHelixChainSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
-    <SfxComposition id="A81-GLOglFlowmapRibbon" component={GL27OglFlowmapRibbon} schema={GL27OglFlowmapRibbonSchema} defaultProps={GL27OglFlowmapRibbonSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
     <SfxComposition id="A82-GLOglHologramBarTower" component={GL28OglHologramBarTower} schema={GL28OglHologramBarTowerSchema} defaultProps={GL28OglHologramBarTowerSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
     <SfxComposition id="A84-GLPolaroidSnapshot" component={GL38PolaroidSnapshot} schema={GL38PolaroidSnapshotSchema} defaultProps={GL38PolaroidSnapshotSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
     <SfxComposition id="A85-GLLaptopPhonePair" component={GL58LaptopPhonePair} schema={GL58LaptopPhonePairSchema} defaultProps={GL58LaptopPhonePairSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
     <SfxComposition id="A86-GLNotificationStackPhone" component={GL60NotificationStackPhone} schema={GL60NotificationStackPhoneSchema} defaultProps={GL60NotificationStackPhoneSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
-    <SfxComposition id="A88-GLOglShadowPillarStage" component={GL75OglShadowPillarStage} schema={GL75OglShadowPillarStageSchema} defaultProps={GL75OglShadowPillarStageSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
     <SfxComposition id="A89-GLOglPostBloomCounter" component={GL80OglPostBloomCounter} schema={GL80OglPostBloomCounterSchema} defaultProps={GL80OglPostBloomCounterSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
-    <SfxComposition id="A90-GLOglSceneGraphTree" component={GL83OglSceneGraphTree} schema={GL83OglSceneGraphTreeSchema} defaultProps={GL83OglSceneGraphTreeSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
     <SfxComposition id="A92-GLLiquidFillLevel" component={GL114LiquidFillLevel} schema={GL114LiquidFillLevelSchema} defaultProps={GL114LiquidFillLevelSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
   </>
 );

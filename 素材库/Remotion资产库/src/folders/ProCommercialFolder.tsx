@@ -31,15 +31,7 @@ import {
 
 export const ProCommercialApprovedItems: React.FC = () => (
   <>
-    <SfxComposition id="A130-ProChinaRouteMap" component={ProChinaRouteMap} schema={ProChinaRouteMapSchema} defaultProps={ProChinaRouteMapSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
-    <SfxComposition id="A131-ProChinaRegionalHeat" component={ProChinaRegionalHeat} schema={ProChinaRegionalHeatSchema} defaultProps={ProChinaRegionalHeatSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
-    <SfxComposition id="A132-ProDonutBreakdown" component={ProDonutBreakdown} schema={ProDonutBreakdownSchema} defaultProps={ProDonutBreakdownSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
-    <SfxComposition id="A133-ProStackedCostBar" component={ProStackedCostBar} schema={ProStackedCostBarSchema} defaultProps={ProStackedCostBarSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
-    <SfxComposition id="A134-ProTremorKpiGrid" component={ProTremorKpiGrid} schema={ProTremorKpiGridSchema} defaultProps={ProTremorKpiGridSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
-    <SfxComposition id="A135-ProOrderFunnelDashboard" component={ProOrderFunnelDashboard} schema={ProOrderFunnelDashboardSchema} defaultProps={ProOrderFunnelDashboardSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
-    <SfxComposition id="A137-ProEquityPenetrationGraph" component={ProEquityPenetrationGraph} schema={ProEquityPenetrationGraphSchema} defaultProps={ProEquityPenetrationGraphSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
     <SfxComposition id="A139-ProOfficialInvoiceCard" component={ProOfficialInvoiceCard} schema={ProOfficialInvoiceCardSchema} defaultProps={ProOfficialInvoiceCardSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
-    <SfxComposition id="A141-ProMilestoneGantt" component={ProMilestoneGantt} schema={ProMilestoneGanttSchema} defaultProps={ProMilestoneGanttSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
   </>
 );
 

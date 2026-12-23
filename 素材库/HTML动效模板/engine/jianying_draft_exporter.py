@@ -65,6 +65,7 @@ def export_jianying_draft(
     transition_items: Optional[List[Dict]] = None,
     intro_bg_item: Optional[Dict] = None,
     bg_items: Optional[List[Dict]] = None,
+    kinetic_opener: Optional[Dict] = None,
 ) -> Path:
     """生成自包含剪映草稿（可选首尾圆窗动态背景轨 + 主视频轨 + B-roll轨 + 动效卡轨 + 小窗人物轨 + 转场轨 + 顶层包装轨 + 原生PNG顶栏 + BGM）。"""
     _ensure_jy_skill()
@@ -76,27 +77,68 @@ def export_jianying_draft(
     p = JyProject(draft_name, width=1080, height=1920, overwrite=True)
 
     # 0. 首尾圆窗动态背景轨（位于 MainVideo 最底层：LC-01 / JK-01，供开场与结尾圆形蒙版透出）
+    #    治本防剪映主轨磁吸：任意空档（0.000s → 首段背景、以及首段 → 尾段之间）全部垫入静音纯色占位片，
+    #    确保整条 Backdrop 轨零间隙连续占位，剪映绝不会把结尾背景向左磁吸到开场后面！
     all_bg_items: List[Dict] = []
     if bg_items:
         all_bg_items.extend(bg_items)
     elif intro_bg_item:
         all_bg_items.append(intro_bg_item)
-    for bi in all_bg_items:
-        if bi and bi.get("path") and Path(bi["path"]).exists():
-            staged_bg = p._stage_local_asset(str(bi["path"]))
-            bg_st = float(bi.get("start", 0.0))
-            bg_dur = float(bi.get("dur", 0.0))
-            if bg_dur > 0.04:
+    all_bg_items = sorted(
+        [bi for bi in all_bg_items if bi and bi.get("path") and Path(bi["path"]).exists() and float(bi.get("dur", 0.0)) > 0.04],
+        key=lambda x: float(x.get("start", 0.0)),
+    )
+    if all_bg_items:
+        import subprocess, tempfile
+        cursor_bg = 0.0
+        for bi in all_bg_items:
+            bg_st = max(cursor_bg, round(float(bi.get("start", 0.0)) * 30.0) / 30.0)
+            bg_dur = max(0.05, round(float(bi.get("dur", 0.0)) * 30.0) / 30.0)
+            gap = bg_st - cursor_bg
+            if gap > 0.02:
+                fill_dur = max(0.05, round(gap * 30.0) / 30.0)
+                if cursor_bg + fill_dur > bg_st - 0.000002:
+                    fill_dur = max(0.05, bg_st - cursor_bg - 0.000002)
+                bg_filler = Path(tempfile.gettempdir()) / f"_jy_bg_filler_{int(round(fill_dur * 1000))}ms.mp4"
+                if not bg_filler.exists():
+                    subprocess.run([
+                        "ffmpeg", "-y", "-f", "lavfi", "-i", f"color=c=black:s=1080x1920:r=30:d={fill_dur:.6f}",
+                        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-g", "15", "-an",
+                        str(bg_filler)
+                    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                staged_bf = p._stage_local_asset(str(bg_filler))
                 p._add_video_safe(
-                    staged_bg,
-                    start_time=f"{bg_st:.6f}s",
-                    duration=f"{bg_dur:.6f}s",
+                    staged_bf,
+                    start_time=f"{cursor_bg:.6f}s",
+                    duration=f"{fill_dur:.6f}s",
                     track_name="Backdrop",
+                    volume=0.0,
                 )
+                cursor_bg = max(cursor_bg + fill_dur + 0.000002, bg_st)
+            bg_st = max(cursor_bg, bg_st)
+            staged_bg = p._stage_local_asset(str(bi["path"]))
+            p._add_video_safe(
+                staged_bg,
+                start_time=f"{bg_st:.6f}s",
+                duration=f"{bg_dur:.6f}s",
+                track_name="Backdrop",
+                volume=0.0,
+            )
+            cursor_bg = bg_st + bg_dur + 0.000002
 
-    # 1. 主视频轨（若首镜从 lead > 0.02s 开始，先垫一条等长纯黑静音垫片占住 0.000s，防剪映主轨磁吸把全片左移导致与辅轨错位！）
+    # 1. 主视频轨（若启用 kinetic_opener，用其底视频直接占住 0.000s → lead_s；否则若 lead > 0.02s 垫纯黑静音片防磁吸）
     lead_s = float(plan[0]["start"]) if plan else 0.0
-    if lead_s > 0.02:
+    if kinetic_opener and kinetic_opener.get("base_mp4") and Path(kinetic_opener["base_mp4"]).exists():
+        ko_dur = float(kinetic_opener.get("duration", lead_s))
+        staged_ko_base = p._stage_local_asset(str(kinetic_opener["base_mp4"]))
+        p._add_video_safe(
+            staged_ko_base,
+            start_time="0.000000s",
+            duration=f"{ko_dur:.6f}s",
+            track_name="MainVideo",
+            volume=0.0,
+        )
+    elif lead_s > 0.02:
         import subprocess, tempfile
         filler = Path(tempfile.gettempdir()) / f"_jy_lead_filler_{int(round(lead_s*1000))}ms.mp4"
         if not filler.exists():
@@ -248,6 +290,30 @@ def export_jianying_draft(
         staged_wrap = p._stage_local_asset(str(wrap_mov))
         p._add_video_safe(staged_wrap, start_time="0.000s", track_name="TopPackaging")
 
+    # 5.5 字体开场透明文字层与帧锁定节拍音轨（仅 opener: kinetic_text 时投放）
+    if kinetic_opener:
+        ko_dur = float(kinetic_opener.get("duration", lead_s))
+        ko_ov = kinetic_opener.get("overlay_mov")
+        if ko_ov and Path(ko_ov).exists():
+            staged_ko_ov = p._stage_local_asset(str(ko_ov))
+            p._add_video_safe(
+                staged_ko_ov,
+                start_time="0.000000s",
+                duration=f"{ko_dur:.6f}s",
+                track_name="KineticOverlay",
+            )
+        ko_bgm = kinetic_opener.get("bgm_wav")
+        if ko_bgm and Path(ko_bgm).exists():
+            staged_ko_bgm = p._stage_local_asset(str(ko_bgm))
+            seg_kb = p.add_audio_safe(
+                staged_ko_bgm,
+                start_time="0.000000s",
+                duration=f"{ko_dur:.6f}s",
+                track_name="KineticSFX",
+            )
+            if seg_kb is not None and hasattr(seg_kb, "volume"):
+                seg_kb.volume = 1.0
+
     # 6. 顶栏常驻标题轨（兼容旧项目静态 PNG；有 top_fade_mov 时前置 1.05s 渐显段）
     if top_fade_mov and top_fade_mov.exists() and top_title_path and top_title_path.exists() and top_title_dur > 1.1:
         staged_fade = p._stage_local_asset(str(top_fade_mov))
@@ -286,13 +352,15 @@ def export_jianying_draft(
         if seg_sfx is not None and hasattr(seg_sfx, "volume"):
             seg_sfx.volume = sfx_vol
 
-    # 7. 通用 BGM（自动循环铺满全片并加末尾 1.2s 淡出，再拷贝进草稿 materials/，防 BGM 半途停止及沙盒权限报错）
+    # 7. 通用 BGM（自动循环铺满正片并加末尾 1.2s 淡出，有字体开场时从 lead_s 起铺防与开场节拍打架）
     if bgm_path and bgm_path.exists():
         import subprocess, tempfile
-        target_dur = float(total_dur or 0.0)
-        if target_dur <= 0.1 and plan:
-            target_dur = max(float(c["start"]) + float(c["dur"]) for c in plan)
-        target_dur = max(target_dur, float(top_title_dur or 0.0))
+        bgm_start_s = float(kinetic_opener.get("duration", lead_s)) if kinetic_opener else 0.0
+        total_span = float(total_dur or 0.0)
+        if total_span <= 0.1 and plan:
+            total_span = max(float(c["start"]) + float(c["dur"]) for c in plan)
+        total_span = max(total_span, float(top_title_dur or 0.0))
+        target_dur = max(0.0, total_span - bgm_start_s)
         bgm_src = bgm_path
         if target_dur > 1.5:
             vol_f = float(bgm_volume)
@@ -309,7 +377,7 @@ def export_jianying_draft(
         staged_bgm = p._stage_local_asset(str(bgm_src))
         seg = p.add_audio_safe(
             staged_bgm,
-            start_time="0.000s",
+            start_time=f"{bgm_start_s:.6f}s",
             duration=f"{target_dur:.6f}s" if target_dur > 0.1 else None,
             track_name="BGM",
         )

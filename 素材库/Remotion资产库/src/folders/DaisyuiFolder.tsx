@@ -12,7 +12,6 @@ import {
 
 export const DaisyuiApprovedItems: React.FC = () => (
   <>
-    <SfxComposition id="A93-DUTimelineDelivery" component={DU02TimelineDelivery} schema={DU02TimelineDeliverySchema} defaultProps={DU02TimelineDeliverySchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
     <SfxComposition id="A94-DUBreadcrumbsPath" component={DU03BreadcrumbsPath} schema={DU03BreadcrumbsPathSchema} defaultProps={DU03BreadcrumbsPathSchema.parse({})} durationInFrames={95} fps={30} width={1080} height={1920} />
     <SfxComposition id="A95-DUNavbarCommandHeader" component={DU06NavbarCommandHeader} schema={DU06NavbarCommandHeaderSchema} defaultProps={DU06NavbarCommandHeaderSchema.parse({})} durationInFrames={105} fps={30} width={1080} height={1920} />
   </>

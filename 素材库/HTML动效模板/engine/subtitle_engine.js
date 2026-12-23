@@ -401,34 +401,6 @@
       layer.appendChild(el);
     });
   });
-  // 新增 3：逐字打字机 + 闪烁光标（char_type_cursor）
-  registerMode("char_type_cursor", (ctx, cue, t, layer) => {
-    layer.style.gap = "14px";
-    layer.style.alignItems = "center";
-    (cue.lines || []).forEach((ln, lineIdx) => {
-      const baseAt = ln.at ?? cue.start + lineIdx * 0.45;
-      if (t < baseAt) return;
-      let lastShown = -1;
-      const { el, len, step } = renderCharLine(ctx, ln, baseAt, { t, align: ln.align || "center" }, ({ ch, idx, chAt }) => {
-        const sp = document.createElement("span");
-        sp.textContent = ch;
-        if (t >= chAt) {
-          sp.style.opacity = "1";
-          lastShown = idx;
-        } else {
-          sp.style.display = "none";
-        }
-        return sp;
-      });
-      const cur = document.createElement("span");
-      const col = resolveAccent(ln.accent || "accent", ctx.light, ctx.tk);
-      const done = lastShown >= len - 1;
-      const blinkOn = !done || Math.floor((t - (baseAt + len * step)) * 2.6) % 2 === 0;
-      cur.style.cssText = `display:inline-block;width:6px;height:0.92em;background:${col};margin-left:5px;vertical-align:-0.08em;border-radius:2px;opacity:${blinkOn ? "1" : "0.15"};`;
-      el.appendChild(cur);
-      layer.appendChild(el);
-    });
-  });
   // 新增 4：逐字读音高光扫过（char_wave_color_shift）
   registerMode("char_wave_color_shift", (ctx, cue, t, layer) => {
     layer.style.gap = "14px";
