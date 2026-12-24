@@ -197,9 +197,9 @@ export const THEMES: Record<ThemeId, ThemeTokens> = {
   },
 };
 
-/** 字体栈 ← engine/base_tokens.css（--base-font-display / --base-font-num） */
+/** 字体栈 ← engine/base_tokens.css（F6 思源宋体 / DIN 数字） */
 export const FONT_DISPLAY =
-  "'Lantinghei SC', 'Hiragino Sans GB', 'PingFang SC', sans-serif";
+  "'Noto Serif SC', 'Songti SC', serif";
 export const FONT_MONO =
   "'DIN Alternate', 'Avenir Next', 'Helvetica Neue', sans-serif";
 

@@ -148,9 +148,10 @@ def cmd_prepare(proj: Path, raw_audio: Path, target_shots: int):
     concat_txt = Path("/tmp/_afs_concat.txt")
     concat_txt.write_text("\n".join(f"file '{p}'" for p in tmp_segs), encoding="utf-8")
     out_wav = aud_dir / "master_voice.wav"
+    from audio_master import VOICE_CHAIN_AF
     subprocess.run([
         "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_txt),
-        "-af", "highpass=f=85,acompressor=threshold=-18dB:ratio=2.5:attack=8:release=100,loudnorm=I=-12.2:TP=-1.5:LRA=4",
+        "-af", VOICE_CHAIN_AF,
         "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le", str(out_wav)
     ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     for p in tmp_segs:

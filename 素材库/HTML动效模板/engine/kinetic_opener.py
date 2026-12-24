@@ -28,7 +28,7 @@ TPL_ROOT = ENGINE_DIR.parent
 PROJECT_ROOT = TPL_ROOT.parent.parent
 RENDER_PY = TPL_ROOT / "render_html_video.py"
 TPL_HTML = ENGINE_DIR / "tpl_opener_kinetic.html"
-SFX_WHOOSH = ENGINE_DIR / "sfx" / "音效33_竹挥转场BambooSwing.wav"
+SFX_WHOOSH = ENGINE_DIR / "sfx" / "音效51_转场疾风FastWhoosh.wav"
 
 ROLE_DIRS = {
     "jack": PROJECT_ROOT / "素材库/人物底图/jack01/03_片头情绪空镜",
@@ -136,8 +136,8 @@ def _build_bgm_wav(out_wav: Path, n_pairs: int, n_chars: int) -> None:
     subprocess.run([
         "ffmpeg", "-y", "-i", str(raw), "-i", str(SFX_WHOOSH),
         "-filter_complex",
-        f"[0:a]equalizer=f=90:t=q:w=1.2:g=2.5,equalizer=f=3200:t=q:w=1.4:g=2.0,loudnorm=I=-13.8:TP=-1.5:LRA=4,afade=t=out:st={max(0.05, total_dur - 0.10):.3f}:d=0.10[m];"
-        f"[1:a]volume=0.58,adelay={wh_ms}|{wh_ms}[wh];"
+        f"[0:a]equalizer=f=90:t=q:w=1.2:g=2.5,equalizer=f=3200:t=q:w=1.4:g=2.0,loudnorm=I=-10.0:TP=-1.0:LRA=4,afade=t=out:st={max(0.05, total_dur - 0.10):.3f}:d=0.10[m];"
+        f"[1:a]volume=0.80,adelay={wh_ms}|{wh_ms}[wh];"
         f"[m][wh]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.89",
         "-t", f"{total_dur:.3f}", "-ar", str(SR), "-ac", "2", "-c:a", "pcm_s16le",
         str(out_wav), "-loglevel", "error"

@@ -19,27 +19,20 @@
     overflow: hidden;
   }
 
-  /* 100% 统一网格底：细格 56px / 1.5px / 0.085，主格 224px / 2px / 0.055 */
+  /* 100% 统一单层均匀网格底：老陈 L1-A / Jack J1（56px / 2px，零粗细不均） */
   .bg-lc {
     position: absolute; inset: 0;
     background:
-      radial-gradient(circle at 80% 16%, rgba(59,130,246,0.32), transparent 46%),
-      radial-gradient(circle at 18% 84%, rgba(59,130,246,0.24), transparent 46%),
-      linear-gradient(160deg, #162B56 0%, #0E1D3B 55%, #0A152C 100%);
+      radial-gradient(circle at 80% 16%, rgba(59,130,246,0.20), transparent 48%),
+      radial-gradient(circle at 18% 84%, rgba(37,99,235,0.20), transparent 46%),
+      linear-gradient(180deg, #071022 0%, #040915 100%);
   }
   .bg-lc::before {
     content: ""; position: absolute; inset: 0;
     background-image:
-      linear-gradient(rgba(255,255,255,0.085) 1.5px, transparent 1.5px),
-      linear-gradient(90deg, rgba(255,255,255,0.085) 1.5px, transparent 1.5px);
+      linear-gradient(rgba(147,197,253,0.11) 2px, transparent 2px),
+      linear-gradient(90deg, rgba(147,197,253,0.11) 2px, transparent 2px);
     background-size: 56px 56px;
-  }
-  .bg-lc::after {
-    content: ""; position: absolute; inset: 0;
-    background-image:
-      linear-gradient(rgba(255,225,105,0.055) 2px, transparent 2px),
-      linear-gradient(90deg, rgba(255,225,105,0.055) 2px, transparent 2px);
-    background-size: 224px 224px;
   }
 
   .bg-jk {
@@ -52,16 +45,9 @@
   .bg-jk::before {
     content: ""; position: absolute; inset: 0;
     background-image:
-      linear-gradient(rgba(91,61,245,0.24) 2px, transparent 2px),
-      linear-gradient(90deg, rgba(91,61,245,0.24) 2px, transparent 2px);
+      linear-gradient(rgba(91,61,245,0.18) 2px, transparent 2px),
+      linear-gradient(90deg, rgba(91,61,245,0.18) 2px, transparent 2px);
     background-size: 56px 56px;
-  }
-  .bg-jk::after {
-    content: ""; position: absolute; inset: 0;
-    background-image:
-      linear-gradient(rgba(91,61,245,0.20) 2.5px, transparent 2.5px),
-      linear-gradient(90deg, rgba(91,61,245,0.20) 2.5px, transparent 2.5px);
-    background-size: 224px 224px;
   }
 
   svg.layer {

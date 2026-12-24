@@ -4,11 +4,18 @@
 <meta charset="UTF-8" />
 <title>tpl_progress_bar - 06-3 Live 顶栏（可选）+ V4 液态进度条 + M2 底部柔光地平线名牌（双皮肤 lightRanges 自动变色）</title>
 <style>
+  @font-face {
+    font-family: "Noto Serif SC";
+    src: url("./engine/fonts/NotoSerifSC.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: block;
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
     width: 1080px; height: 1920px; overflow: hidden;
     background: transparent;
-    font-family: "Lantinghei SC", "PingFang SC", -apple-system, sans-serif;
+    font-family: "Noto Serif SC", "Songti SC", serif;
     -webkit-font-smoothing: antialiased;
   }
 
@@ -24,7 +31,7 @@
   .v4j-banner {
     display: none;
     position: relative; width: 1080px; height: 362px;
-    padding: 288px 56px 0;
+    padding: 282px 56px 0;
     flex-direction: column; align-items: center; text-align: center;
     overflow: hidden;
     background: linear-gradient(180deg, rgb(4,9,22) 0%, rgb(4,9,22) 33%, rgb(10,21,46) 74%, rgb(16,33,68) 100%);
@@ -52,7 +59,7 @@
 
   .v4j-content { position: relative; z-index: 4; display: flex; flex-direction: column; align-items: center; }
   .v4j-title {
-    font-size: 56px; font-weight: 900; line-height: 1.03; letter-spacing: 0.02em;
+    font-size: 54px; font-weight: 900; line-height: 1.03; letter-spacing: 0.02em;
     color: #FFFFFF; white-space: nowrap;
     text-shadow: 0 4px 20px rgba(4,10,26,0.78), 0 1px 4px rgba(4,10,26,0.72);
   }

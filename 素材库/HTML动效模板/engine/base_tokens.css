@@ -4,12 +4,20 @@
          间距栅格、动效节奏与全局 Disallow 禁令；两套风格各自只管自己的颜色与材质。
    ========================================================================== */
 
+@font-face {
+  font-family: 'Noto Serif SC';
+  src: url('./fonts/NotoSerifSC.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+
 :root {
-  /* ---------------- 1. 统一字体栈（两条流 100% 一致） ---------------- */
-  --base-font-display: 'Lantinghei SC', 'Hiragino Sans GB', 'PingFang SC', sans-serif;
-  --base-font-ui:      'PingFang SC', 'Hiragino Sans GB', 'Helvetica Neue', sans-serif;
+  /* ---------------- 1. 统一字体栈（两条流 100% 一致：F6 思源宋体 + DIN 数字） ---------------- */
+  --base-font-display: 'Noto Serif SC', 'Songti SC', serif;
+  --base-font-ui:      'Noto Serif SC', 'Songti SC', serif;
   --base-font-num:     'DIN Alternate', 'Avenir Next', 'Helvetica Neue', sans-serif;
-  --base-font-en:      'Avenir Next', 'Helvetica Neue', Arial, 'PingFang SC', sans-serif;
+  --base-font-en:      'Avenir Next', 'Helvetica Neue', Arial, 'Noto Serif SC', serif;
 
   /* ---------------- 2. 统一画布与零遮挡安全区硬锁（9:16 竖屏） ---------------- */
   --base-canvas-w:       1080px;

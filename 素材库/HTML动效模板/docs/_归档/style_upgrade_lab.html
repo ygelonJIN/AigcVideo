@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>视觉与听觉升级实验室 v2（100% 真实组件 + 线上真实网格基准 + 超清人声对比）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0d1017; color: #eef2ff;
+    font-family: "PingFang SC", "Hiragino Sans GB", -apple-system, sans-serif;
+    min-height: 100vh; display: flex; flex-direction: column;
+  }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(15, 19, 28, 0.94); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .brand { font-size: 16px; font-weight: 800; color: #fff; }
+  .brand span { color: #a78bfa; font-weight: 600; font-size: 12px; margin-left: 8px; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 8px 16px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.04); color: #cbd5e1; font-size: 13px; font-weight: 700;
+    cursor: pointer; transition: all 0.16s;
+  }
+  .tab-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
+  .tab-btn.active { background: #5b3df5; border-color: #7c5cff; color: #fff; }
+
+  .skin-switch {
+    display: flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.05); padding: 4px; border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .skin-btn {
+    padding: 6px 14px; border-radius: 7px; border: none; background: transparent;
+    color: #94a3b8; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .skin-btn.active.jack { background: #ffffff; color: #5b3df5; }
+  .skin-btn.active.laochen { background: #13254a; color: #ffe169; border: 1px solid rgba(255,225,105,0.4); }
+
+  .main { flex: 1; padding: 24px; max-width: 1520px; width: 100%; margin: 0 auto; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .workspace { display: grid; grid-template-columns: 440px 1fr; gap: 28px; align-items: start; }
+  @media (max-width: 1024px) { .workspace { grid-template-columns: 1fr; } }
+
+  .controls {
+    background: #141925; border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 14px;
+  }
+  .sec-title { font-size: 14px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+  .sec-desc { font-size: 12px; color: #94a3b8; line-height: 1.6; }
+
+  .option-list { display: flex; flex-direction: column; gap: 8px; }
+  .opt-card {
+    padding: 11px 14px; border-radius: 11px; border: 1px solid rgba(255,255,255,0.09);
+    background: rgba(255,255,255,0.03); cursor: pointer; transition: all 0.15s;
+    display: flex; flex-direction: column; gap: 4px;
+  }
+  .opt-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.2); }
+  .opt-card.active {
+    background: rgba(91, 61, 245, 0.20); border-color: #7c5cff;
+    box-shadow: 0 0 0 1px rgba(124,92,255,0.4);
+  }
+  .opt-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .opt-name { font-size: 13.5px; font-weight: 800; color: #fff; }
+  .opt-tag {
+    font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px;
+    background: rgba(255,255,255,0.08); color: #cbd5e1; white-space: nowrap;
+  }
+  .opt-card.active .opt-tag { background: #5b3df5; color: #fff; }
+  .opt-meta { font-size: 12px; color: #94a3b8; line-height: 1.45; }
+
+  .param-box {
+    background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.08);
+    padding: 10px 12px; border-radius: 10px; font-family: ui-monospace, monospace;
+    font-size: 11.5px; color: #cbd5e1; line-height: 1.55; word-break: break-all;
+  }
+
+  .stage-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .phone-frame {
+    width: 432px; height: 768px; border-radius: 22px; overflow: hidden;
+    border: 2px solid rgba(255,255,255,0.16);
+    box-shadow: 0 24px 64px rgba(0,0,0,0.68);
+    position: relative; background: #000;
+  }
+  /* 真实 1080x1920 缩放 0.40 -> 432x768 */
+  .canvas-1080 {
+    width: 1080px; height: 1920px;
+    transform: scale(0.40); transform-origin: top left;
+    position: relative; overflow: hidden;
+  }
+  .stage-caption {
+    font-size: 12px; color: #94a3b8; text-align: center;
+    background: rgba(255,255,255,0.04); padding: 6px 14px; border-radius: 99px;
+    border: 1px solid rgba(255,255,255,0.07);
+  }
+
+  /* 严格 1:1 复刻 build_video.py 的双层网格结构 */
+  .bg-base { position: absolute; inset: 0; z-index: 1; }
+  .bg-grid-minor { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  .bg-grid-major { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+
+  /* 真实渲染的 Remotion 组件透明 PNG（1080x1920 原寸叠放） */
+  .real-comp-png {
+    position: absolute; inset: 0; width: 1080px; height: 1920px;
+    z-index: 12; pointer-events: none; object-fit: contain;
+  }
+
+  /* 严格 1:1 复刻 tpl_progress_bar.html（已应用新顶栏：54px / 距顶 142px） */
+  .v4j-banner {
+    position: absolute; top: 0; left: 0; width: 1080px; height: 222px; z-index: 30;
+    padding: 142px 56px 0; /* 原 148px 减少 6px -> 142px */
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    overflow: hidden;
+    background: linear-gradient(180deg, rgb(4,9,22) 0%, rgb(10,21,46) 74%, rgb(16,33,68) 100%);
+  }
+  .skin-jack .v4j-banner {
+    background: linear-gradient(180deg, rgb(255,255,255) 0%, rgb(246,244,255) 74%, rgb(236,232,255) 100%);
+  }
+  .full-eq-wrap {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 188px;
+    padding: 0 10px; gap: 8px;
+    display: flex; align-items: flex-end; justify-content: space-between;
+    pointer-events: none; z-index: 1;
+  }
+  .full-eq-wrap i {
+    display: block; flex: 1; border-radius: 6px 6px 0 0;
+    background: linear-gradient(180deg, rgba(255,225,105,0.48) 0%, rgba(255,225,105,0.16) 56%, rgba(255,225,105,0.02) 100%);
+  }
+  .skin-jack .full-eq-wrap i {
+    background: linear-gradient(180deg, rgba(91,61,245,0.30) 0%, rgba(124,92,255,0.11) 56%, rgba(91,61,245,0.02) 100%);
+  }
+  .v4j-title {
+    position: relative; z-index: 4;
+    font-size: 54px; /* 原 56px 缩小 2px -> 54px */
+    font-weight: 900; line-height: 1.03; letter-spacing: 0.02em;
+    color: #FFFFFF; white-space: nowrap;
+    text-shadow: 0 4px 20px rgba(4,10,26,0.78), 0 1px 4px rgba(4,10,26,0.72);
+  }
+  .v4j-title .hl { color: #FFE169; }
+  .skin-jack .v4j-title { color: #14161B; text-shadow: 0 2px 14px rgba(255,255,255,0.90); }
+  .skin-jack .v4j-title .hl { color: #5B3DF5; }
+
+  .liquid-strip {
+    position: absolute; top: 222px; left: 0; right: 0; height: 44px; z-index: 30;
+    background: rgb(7, 15, 34);
+    border-bottom: 1px solid rgba(255, 225, 105, 0.32);
+    box-shadow: 0 12px 28px rgba(4, 10, 26, 0.34);
+    display: flex; align-items: center; padding: 0 56px; overflow: hidden;
+  }
+  .skin-jack .liquid-strip {
+    background: rgb(244, 241, 255);
+    border-bottom-color: rgba(91, 61, 245, 0.28);
+    box-shadow: 0 10px 24px rgba(19, 11, 51, 0.08);
+  }
+  .liquid-fill {
+    position: absolute; left: 0; top: 0; bottom: 0; width: 38%;
+    background: linear-gradient(90deg, rgba(255, 225, 105, 0.24), rgba(255, 225, 105, 0.46));
+    border-right: 2.5px solid #FFE169;
+  }
+  .skin-jack .liquid-fill {
+    background: linear-gradient(90deg, rgba(91, 61, 245, 0.14), rgba(91, 61, 245, 0.28));
+    border-right-color: #5B3DF5;
+  }
+  .liq-lbl {
+    position: relative; z-index: 2; flex: 1; text-align: center;
+    font-size: 23px; font-weight: 700; color: rgba(255, 253, 247, 0.62);
+    border-right: 1px solid rgba(255,255,255,0.12); line-height: 44px;
+  }
+  .liq-lbl:last-child { border-right: none; }
+  .liq-lbl.active { color: #FFE169; font-weight: 900; }
+  .skin-jack .liq-lbl {
+    font-weight: 800; color: rgba(20, 22, 27, 0.60);
+    border-right-color: rgba(91, 61, 245, 0.14);
+  }
+  .skin-jack .liq-lbl.active { color: #5B3DF5; font-weight: 900; }
+
+  /* 字幕区（1330-1550px） */
+  .sim-sub {
+    position: absolute; top: 1352px; left: 72px; right: 72px; z-index: 30;
+    text-align: center; line-height: 1.38;
+  }
+  .sim-sub-line { font-size: 52px; font-weight: 900; color: #FFFFFF; -webkit-text-stroke: 3px rgba(4,10,26,0.92); paint-order: stroke fill; }
+  .sim-sub-kw { font-size: 76px; font-weight: 900; margin: 0 6px; color: #FFE169; }
+  .skin-jack .sim-sub-line { color: #14161B; -webkit-text-stroke: 3px rgba(255,255,255,0.94); paint-order: stroke fill; }
+  .skin-jack .sim-sub-kw { color: #5B3DF5; }
+
+  /* M2 名牌（1574px） */
+  .sim-m2 {
+    position: absolute; top: 1574px; left: 56px; right: 56px; z-index: 30;
+    display: flex; justify-content: center;
+  }
+  .np-m2 {
+    padding: 8px 34px 16px; position: relative; white-space: nowrap;
+    font-size: 30px; font-weight: 700; letter-spacing: 0.16em;
+    color: #FFFFFF; text-shadow: 0 2px 14px rgba(4,10,26,0.88);
+  }
+  .np-m2::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; border-radius: 99px;
+    background: linear-gradient(90deg, transparent, #FFE169, transparent);
+  }
+  .skin-jack .np-m2 { color: #14161B; text-shadow: none; }
+  .skin-jack .np-m2::after { background: linear-gradient(90deg, transparent, #5B3DF5, transparent); }
+
+  /* 音频对比台 */
+  .audio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
+  .audio-card {
+    background: #141925; border: 1px solid rgba(255,255,255,0.09); border-radius: 14px;
+    padding: 18px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .audio-card.ultra { border-color: #22c55e; background: rgba(34,197,94,0.09); }
+  .audio-card.ref { border-color: #ffe169; background: rgba(255,225,105,0.07); }
+  .audio-title { font-size: 14.5px; font-weight: 800; color: #fff; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .audio-badge { font-size: 11px; padding: 3px 9px; border-radius: 99px; background: rgba(255,255,255,0.1); color: #e2e8f0; white-space: nowrap; }
+  .audio-card.ultra .audio-badge { background: #22c55e; color: #052e16; font-weight: 800; }
+  .audio-card.ref .audio-badge { background: #ffe169; color: #0d1017; font-weight: 800; }
+  .audio-desc { font-size: 12px; color: #94a3b8; line-height: 1.55; }
+  audio { width: 100%; height: 38px; border-radius: 8px; }
+
+  /* 开关 */
+  .toggle-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .chip-btn {
+    padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.14);
+    background: rgba(255,255,255,0.04); color: #e2e8f0; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .chip-btn.on { background: #5b3df5; border-color: #7c5cff; color: #fff; }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">视觉与听觉升级实验室 v2 <span>100% 真实 Remotion 渲染组件 + 线上原版网格基准</span></div>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="grid">1. 真实网格底挑选（23秒真组件）</button>
+    <button class="tab-btn" data-tab="audio">2. 超清人声（谐波激励）vs 参考视频</button>
+  </div>
+  <div class="skin-switch">
+    <button class="skin-btn jack" data-skin="jack">Jack 白紫</button>
+    <button class="skin-btn active laochen" data-skin="laochen">老陈深钴蓝</button>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- ================= TAB 1: 真实网格底 ================= -->
+  <div class="panel active" id="panel-grid">
+    <div class="workspace">
+      <div class="controls">
+        <div>
+          <div class="sec-title">基于线上真实 build_video.py 代码的网格微调</div>
+          <div class="sec-desc">
+            <b>J0 / L0</b> 100% 照搬线上 <code>build_video.py</code> 代码；右侧圆环图直接采用 Remotion 实渲染透明 PNG（<code>FB-A132-DonutBreakdown</code>），已应用你选定的 <b>F6 思源宋体</b> 与新顶栏（<b>54px / 距顶 142px</b>）。
+          </div>
+        </div>
+        <div class="toggle-row">
+          <button class="chip-btn on" id="toggle-comp">叠放 23 秒圆环图：开</button>
+          <button class="chip-btn on" id="toggle-f6">字体：F6 思源宋体</button>
+        </div>
+        <div class="option-list" id="grid-options"></div>
+        <div class="param-box" id="grid-param-readout"></div>
+      </div>
+
+      <div class="stage-wrap">
+        <div class="phone-frame">
+          <div class="canvas-1080 skin-jack" id="stage-grid">
+            <div class="bg-base" id="bg-base"></div>
+            <div class="bg-grid-minor" id="bg-grid-minor"></div>
+            <div class="bg-grid-major" id="bg-grid-major"></div>
+
+            <!-- 100% 真实 Remotion 渲染出的透明组件 PNG -->
+            <img class="real-comp-png" id="real-donut-img" src="grid_lab_assets/donut_jack.png" alt="FB-A132-DonutBreakdown" />
+
+            <!-- 真实 1:1 顶栏 + 进度条 -->
+            <div class="v4j-banner">
+              <div class="full-eq-wrap" id="eq-bars"></div>
+              <div class="v4j-title" id="grid-top-title">触海<span class="hl">外贸全流程</span></div>
+            </div>
+            <div class="liquid-strip">
+              <div class="liquid-fill"></div>
+              <div class="liq-lbl">找客</div>
+              <div class="liq-lbl active">提单</div>
+              <div class="liq-lbl">触达</div>
+              <div class="liq-lbl">建站</div>
+              <div class="liq-lbl">成交</div>
+            </div>
+
+            <!-- 字幕 -->
+            <div class="sim-sub">
+              <span class="sim-sub-line">看清各区域<span class="sim-sub-kw">采购占比</span>和节奏</span>
+            </div>
+
+            <!-- M2 名牌 -->
+            <div class="sim-m2">
+              <div class="np-m2" id="grid-m2">触海外贸</div>
+            </div>
+          </div>
+        </div>
+        <div class="stage-caption" id="grid-caption">当前：Jack 白紫 · 真实 1080×1920 等比缩放</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TAB 2: 超清人声对比 ================= -->
+  <div class="panel" id="panel-audio">
+    <div class="audio-grid">
+      <div class="audio-card ultra">
+        <div class="audio-title">08 · 新版：超清人声 + 对标05齐平响度清脆微音效<span class="audio-badge">NEW · 音效齐平试听</span></div>
+        <div class="audio-desc">保持 06/07 过关的超清人声不变，将高频微音效（SoftPop / GlassPing / UiHover / Coins）先做峰值归一化并推到 <b>0.78–0.90</b>（跟人声峰值仅差 2–4dB），按 22 秒内 10 处关键词节点精准踩点。</div>
+        <audio controls preload="metadata" src="audio_lab/08_exciter_sfx_matched.m4a"></audio>
+      </div>
+      <div class="audio-card ref">
+        <div class="audio-title">05 · 参考视频标杆（银行板块原声混音）<span class="audio-badge">对标标杆</span></div>
+        <div class="audio-desc">实测 <b>-9.5 LUFS / LRA 1.6 LU</b>。直接点 08 与 05 秒切对比人声与微音效的比例！</div>
+        <audio controls preload="metadata" src="audio_lab/05_reference_bank.m4a"></audio>
+      </div>
+      <div class="audio-card">
+        <div class="audio-title">06 · 新版：谐波激励超清人声（纯干声）<span class="audio-badge">纯干声</span></div>
+        <div class="audio-desc">aexciter 谐波重建 + 140Hz 补胸腔 + 300Hz 去闷 + 6.5kHz 提亮 + <b>-9.6 LUFS / LRA 1.8</b>。</div>
+        <audio controls preload="metadata" src="audio_lab/06_exciter_ultra_clear.m4a"></audio>
+      </div>
+      <div class="audio-card">
+        <div class="audio-title">07 · 上一版微音效（音效过轻对照）<span class="audio-badge">旧音量对照</span></div>
+        <div class="audio-desc">音效未归一化且压到 0.28–0.38，所以几乎听不见。</div>
+        <audio controls preload="metadata" src="audio_lab/07_exciter_clean_sfx.m4a"></audio>
+      </div>
+      <div class="audio-card">
+        <div class="audio-title">04 · 上一版混音（旧链 + 0.11 BGM）<span class="audio-badge">旧版对照</span></div>
+        <div class="audio-desc">用来对比听出：没有谐波激励 + 垫了 BGM 时为什么显得糊/闷。</div>
+        <audio controls preload="metadata" src="audio_lab/04_broadcast_with_mix.m4a"></audio>
+      </div>
+      <div class="audio-card">
+        <div class="audio-title">01 · 原始 HeyGen 未处理干声<span class="audio-badge">原声底子</span></div>
+        <div class="audio-desc">直接导出未处理的 HeyGen 原始音轨。</div>
+        <audio controls preload="metadata" src="audio_lab/01_orig_heygen.m4a"></audio>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  // 22 根天际线柱纹
+  const eqH = [26,42,58,34,68,52,78,44,62,86,50,74,38,66,82,48,70,40,60,36,52,28];
+  const eqWrap = document.getElementById('eq-bars');
+  eqH.forEach(h => { const i = document.createElement('i'); i.style.height = h + '%'; eqWrap.appendChild(i); });
+
+  // 严格基于 build_video.py 真实线上参数：Jack 紫底 100% 不动只微弱均匀线；老陈重点解决“顶栏不发浅 + 背景与组件拉开反差”
+  const JACK_ORIG_BASE = 'radial-gradient(circle at 80% 16%, rgba(91,61,245,0.24), transparent 48%), radial-gradient(circle at 18% 84%, rgba(124,92,255,0.18), transparent 46%), linear-gradient(165deg, #ECE9FF 0%, #F7F6FF 48%, #FFFFFF 100%)';
+  const GRID_PRESETS = {
+    jack: [
+      {
+        id: 'j0', name: 'J0 · 现行线上原版（双层 56px/2px + 224px/2.5px）', tag: '当前线上基准',
+        desc: '双层叠加所以每隔 4 格有一根更粗更深的线（细 0.24 + 主 0.20）',
+        base: JACK_ORIG_BASE,
+        minor: { color: 'rgba(91,61,245,0.24)', w: '2px', size: '56px' },
+        major: { color: 'rgba(91,61,245,0.20)', w: '2.5px', size: '224px' }
+      },
+      {
+        id: 'j1', name: 'J1 · 原版紫底不动 + 单层均匀细格（0.18）（推荐）', tag: '均匀 · 轻弱',
+        desc: '紫底与双紫光晕 100% 保持原版；去掉 224px 粗线，改为纯均匀单层 56px / 2px (0.18)',
+        base: JACK_ORIG_BASE,
+        minor: { color: 'rgba(91,61,245,0.18)', w: '2px', size: '56px' },
+        major: null
+      },
+      {
+        id: 'j2', name: 'J2 · 原版紫底不动 + 单层均匀细格（0.14）', tag: '均匀 · 更柔和',
+        desc: '紫底与双紫光晕 100% 保持原版；纯均匀单层 56px / 2px (0.14)，更不抢字',
+        base: JACK_ORIG_BASE,
+        minor: { color: 'rgba(91,61,245,0.14)', w: '2px', size: '56px' },
+        major: null
+      },
+      {
+        id: 'j3', name: 'J3 · 原版紫底不动 + 保留双层但线变淡（0.16 / 0.11）', tag: '保留双层 · 变淡',
+        desc: '紫底不动，保留 56/224px 双层结构，但把线透明度从 0.24/0.20 降到 0.16/0.11',
+        base: JACK_ORIG_BASE,
+        minor: { color: 'rgba(91,61,245,0.16)', w: '2px', size: '56px' },
+        major: { color: 'rgba(91,61,245,0.11)', w: '2px', size: '224px' }
+      }
+    ],
+    laochen: [
+      {
+        id: 'l0', name: 'L0 · 现行线上原版（顶栏偏黑 + 深蓝底黏组件）', tag: '当前线上基准',
+        desc: '顶栏 rgb(4,9,22) + 深钴蓝底 #162B56，和深蓝组件明度相近',
+        headerBg: 'linear-gradient(180deg, rgb(4,9,22) 0%, rgb(10,21,46) 74%, rgb(16,33,68) 100%)',
+        base: 'radial-gradient(circle at 80% 16%, rgba(59,130,246,0.32), transparent 46%), radial-gradient(circle at 18% 84%, rgba(59,130,246,0.24), transparent 46%), radial-gradient(circle at 22% 78%, rgba(255,225,105,0.08), transparent 40%), linear-gradient(160deg, #162B56 0%, #0E1D3B 55%, #0A152C 100%)',
+        minor: { color: 'rgba(255,255,255,0.085)', w: '1.5px', size: '56px' },
+        major: { color: 'rgba(255,225,105,0.055)', w: '2px', size: '224px' }
+      },
+      {
+        id: 'l1a', name: 'L1-A · 暗底 + 钴蓝双角光晕（双角均 0.20）', tag: '蓝光双角',
+        desc: '保留 L1 极沉暗底托起组件；右上 80%16% 钴蓝(0.20) + 左下 18%84% 钴蓝(0.20) + 均匀 56px 细格(0.11)',
+        headerBg: 'linear-gradient(180deg, rgb(4,9,22) 0%, rgb(10,21,46) 74%, rgb(16,33,68) 100%)',
+        base: 'radial-gradient(circle at 80% 16%, rgba(59,130,246,0.20), transparent 48%), radial-gradient(circle at 18% 84%, rgba(37,99,235,0.20), transparent 46%), linear-gradient(180deg, #071022 0%, #040915 100%)',
+        minor: { color: 'rgba(147,197,253,0.11)', w: '2px', size: '56px' },
+        major: null
+      },
+      {
+        id: 'l1b', name: 'L1-B · 暗底 + 右上亮海蓝 & 左下奶油金光晕（推荐）', tag: '蓝金呼应',
+        desc: '右上 80%16% 亮海蓝(0.42) 一眼可见 + 左下 18%84% 暖奶油金(0.18) 呼应顶栏金字 + 均匀 56px 细格(0.12)',
+        headerBg: 'linear-gradient(180deg, rgb(4,9,22) 0%, rgb(10,21,46) 74%, rgb(16,33,68) 100%)',
+        base: 'radial-gradient(circle at 80% 16%, rgba(59,130,246,0.42), transparent 46%), radial-gradient(circle at 18% 84%, rgba(255,225,105,0.18), transparent 44%), linear-gradient(180deg, #071022 0%, #040915 100%)',
+        minor: { color: 'rgba(147,197,253,0.12)', w: '2px', size: '56px' },
+        major: null
+      },
+      {
+        id: 'l1c', name: 'L1-C · 暗底 + 鲜明蓝块双角光晕（对标 Jack 紫块强度）', tag: '强蓝光晕',
+        desc: '右上 80%16% 鲜明天海蓝(0.50) + 左下 18%84% 亮钴蓝(0.32)，右上角一块光晕像 Jack 紫块一样清晰可见',
+        headerBg: 'linear-gradient(180deg, rgb(4,9,22) 0%, rgb(10,21,46) 74%, rgb(16,33,68) 100%)',
+        base: 'radial-gradient(circle at 80% 16%, rgba(59,130,246,0.50), transparent 48%), radial-gradient(circle at 18% 84%, rgba(96,165,250,0.32), transparent 46%), linear-gradient(180deg, #071022 0%, #040915 100%)',
+        minor: { color: 'rgba(147,197,253,0.12)', w: '2px', size: '56px' },
+        major: null
+      },
+      {
+        id: 'l2', name: 'L2 · 老陈改走“奶油白底 + 显著深钴蓝网格”（对标Jack清晰度）', tag: '彻底解决看不清',
+        desc: '直接复刻 Jack 清晰原理：沉稳深钴蓝顶栏 + 奶油白底(#F7F9FC→#FFF) + 显著钴蓝均匀网格(0.16)，组件改浅底深字后像 Jack 一样一眼清晰！',
+        headerBg: 'linear-gradient(180deg, rgb(4,9,22) 0%, rgb(10,21,46) 74%, rgb(16,33,68) 100%)',
+        base: 'radial-gradient(circle at 80% 16%, rgba(30,64,175,0.14), transparent 48%), radial-gradient(circle at 18% 84%, rgba(59,130,246,0.10), transparent 46%), linear-gradient(165deg, #EEF3FB 0%, #F7F9FD 48%, #FFFFFF 100%)',
+        minor: { color: 'rgba(19,37,74,0.16)', w: '2px', size: '56px' },
+        major: null,
+        lightLaochenDemo: true
+      }
+    ]
+  };
+
+  let currentSkin = 'laochen';
+  let selectedGrid = { jack: 'j1', laochen: 'l1a' };
+  let showComp = true;
+  let useF6 = true;
+
+  function renderGridList() {
+    const el = document.getElementById('grid-options');
+    el.innerHTML = '';
+    GRID_PRESETS[currentSkin].forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'opt-card' + (selectedGrid[currentSkin] === p.id ? ' active' : '');
+      card.innerHTML = `<div class="opt-top"><span class="opt-name">${p.name}</span><span class="opt-tag">${p.tag}</span></div><div class="opt-meta">${p.desc}</div>`;
+      card.onclick = () => { selectedGrid[currentSkin] = p.id; renderGridList(); syncStage(); };
+      el.appendChild(card);
+    });
+  }
+
+  function syncStage() {
+    const isLC = currentSkin === 'laochen';
+    const stage = document.getElementById('stage-grid');
+    stage.classList.toggle('skin-laochen', isLC);
+    stage.classList.toggle('skin-jack', !isLC);
+
+    const gp = GRID_PRESETS[currentSkin].find(x => x.id === selectedGrid[currentSkin]) || GRID_PRESETS[currentSkin][0];
+    document.getElementById('bg-base').style.background = gp.base;
+    const bannerEl = document.querySelector('.v4j-banner');
+    if (isLC && gp.headerBg) {
+      bannerEl.style.background = gp.headerBg;
+    } else {
+      bannerEl.style.background = '';
+    }
+
+    const minorEl = document.getElementById('bg-grid-minor');
+    const majorEl = document.getElementById('bg-grid-major');
+    if (gp.dots) {
+      minorEl.style.backgroundImage = `radial-gradient(${gp.dots.color} ${gp.dots.r}, transparent ${gp.dots.r})`;
+      minorEl.style.backgroundSize = `${gp.dots.size} ${gp.dots.size}`;
+      majorEl.style.backgroundImage = 'none';
+    } else {
+      minorEl.style.backgroundImage = `linear-gradient(${gp.minor.color} ${gp.minor.w}, transparent ${gp.minor.w}), linear-gradient(90deg, ${gp.minor.color} ${gp.minor.w}, transparent ${gp.minor.w})`;
+      minorEl.style.backgroundSize = `${gp.minor.size} ${gp.minor.size}`;
+      if (gp.major) {
+        majorEl.style.backgroundImage = `linear-gradient(${gp.major.color} ${gp.major.w}, transparent ${gp.major.w}), linear-gradient(90deg, ${gp.major.color} ${gp.major.w}, transparent ${gp.major.w})`;
+        majorEl.style.backgroundSize = `${gp.major.size} ${gp.major.size}`;
+      } else {
+        majorEl.style.backgroundImage = 'none';
+      }
+    }
+
+    const img = document.getElementById('real-donut-img');
+    img.src = (isLC && !gp.lightLaochenDemo) ? 'grid_lab_assets/donut_laochen.png' : 'grid_lab_assets/donut_jack.png';
+    img.style.display = showComp ? 'block' : 'none';
+    const subLine = document.querySelector('.sim-sub-line');
+    const subKw = document.querySelector('.sim-sub-kw');
+    const m2El = document.getElementById('grid-m2');
+    if (isLC && gp.lightLaochenDemo) {
+      subLine.style.color = '#14161B'; subLine.style.webkitTextStroke = '3px rgba(255,255,255,0.95)';
+      subKw.style.color = '#13254A';
+      m2El.style.color = '#13254A'; m2El.style.textShadow = 'none';
+    } else {
+      subLine.style.color = ''; subLine.style.webkitTextStroke = '';
+      subKw.style.color = '';
+      m2El.style.color = ''; m2El.style.textShadow = '';
+    }
+
+    document.getElementById('grid-top-title').innerHTML = isLC ? '390块<span class="hl">缴职工社保</span>' : '触海<span class="hl">外贸全流程</span>';
+    document.getElementById('grid-m2').textContent = isLC ? '共享CFO老陈' : '触海外贸';
+    stage.style.fontFamily = useF6 ? '"Noto Serif SC", "Songti SC", serif' : '"Lantinghei SC", "PingFang SC", sans-serif';
+
+    document.getElementById('grid-param-readout').textContent =
+      `选中：${gp.name}\n` +
+      (gp.dots ? `点阵：${gp.dots.size} / r=${gp.dots.r} / ${gp.dots.color}` :
+        `细格：${gp.minor.size} / ${gp.minor.w} / ${gp.minor.color}` + (gp.major ? `\n主格：${gp.major.size} / ${gp.major.w} / ${gp.major.color}` : '\n主格：无'));
+    document.getElementById('grid-caption').textContent =
+      `当前：${isLC ? '老陈深钴蓝' : 'Jack 白紫'} · ${gp.name} · 字体：${useF6 ? 'F6 思源宋体' : '原兰亭黑'}`;
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+    };
+  });
+
+  document.querySelectorAll('.skin-btn').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('.skin-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentSkin = btn.dataset.skin;
+      renderGridList();
+      syncStage();
+    };
+  });
+
+  document.getElementById('toggle-comp').onclick = (e) => {
+    showComp = !showComp;
+    e.target.classList.toggle('on', showComp);
+    e.target.textContent = '叠放 23 秒圆环图：' + (showComp ? '开' : '关');
+    syncStage();
+  };
+
+  document.getElementById('toggle-f6').onclick = (e) => {
+    useF6 = !useF6;
+    e.target.classList.toggle('on', useF6);
+    e.target.textContent = '字体：' + (useF6 ? 'F6 思源宋体' : '原兰亭黑对照');
+    syncStage();
+  };
+
+  const audios = Array.from(document.querySelectorAll('audio'));
+  audios.forEach(a => {
+    a.addEventListener('play', () => {
+      audios.forEach(other => { if (other !== a) other.pause(); });
+    });
+  });
+
+  renderGridList();
+  syncStage();
+</script>
+</body>
+</html>

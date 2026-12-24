@@ -380,11 +380,12 @@ def export_jianying_draft(
         if target_dur > 1.5:
             vol_f = float(bgm_volume)
             looped_bgm = Path(tempfile.gettempdir()) / f"_jy_bgm_{bgm_path.stem}_{int(round(target_dur*1000))}ms_v{int(round(vol_f*1000))}.wav"
-            fade_st = max(0.0, target_dur - 1.2)
+            from audio_master import BGM_LOUDNORM_AF, BGM_FADE_OUT_DUR
+            fade_st = max(0.0, target_dur - BGM_FADE_OUT_DUR)
             subprocess.run([
                 "ffmpeg", "-y", "-stream_loop", "-1", "-i", str(bgm_path),
                 "-t", f"{target_dur:.3f}",
-                "-af", f"loudnorm=I=-14:TP=-1.5:LRA=7,volume={vol_f:.4f},afade=t=out:st={fade_st:.3f}:d=1.2",
+                "-af", f"{BGM_LOUDNORM_AF},volume={vol_f:.4f},afade=t=out:st={fade_st:.3f}:d={BGM_FADE_OUT_DUR}",
                 "-ar", "48000", "-ac", "2", "-c:a", "pcm_s16le",
                 str(looped_bgm)
             ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

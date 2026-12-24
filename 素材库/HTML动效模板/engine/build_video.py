@@ -28,10 +28,10 @@ TPL_ROOT = ENGINE.parent
 REMOTION_ROOT = TPL_ROOT.parent / "Remotion资产库"
 sys.path.insert(0, str(ENGINE))
 from auto_timing import analyze_clip, build_clip_cues, ffprobe_duration  # noqa: E402
+from audio_master import VOICE_CHAIN_AF, BGM_LOUDNORM_AF, BGM_FADE_OUT_DUR  # noqa: E402
 
 RENDER = TPL_ROOT / "render_html_video.py"
 SFX_DIR = ENGINE / "sfx"
-VOICE_CHAIN_AF = "highpass=f=85,acompressor=threshold=-18dB:ratio=2.5:attack=8:release=100,loudnorm=I=-12.2:TP=-1.5:LRA=4"
 DIM_BRIGHT = 0.36
 DIM_BLUR = 4
 
@@ -453,9 +453,9 @@ def build_bgm_sfx(cfg, plan, total, proj, out_wav):
         else:
             expr = str(vol)
         parts.append(f"[0:a]atrim=0:{total:.3f},asetpts=PTS-STARTPTS,"
-                     f"loudnorm=I=-14:TP=-1.5:LRA=7,"
+                     f"{BGM_LOUDNORM_AF},"
                      f"volume='{expr}':eval=frame,"
-                     f"afade=t=out:st={max(0, total - 1.2):.3f}:d=1.2[bgm]")
+                     f"afade=t=out:st={max(0, total - BGM_FADE_OUT_DUR):.3f}:d={BGM_FADE_OUT_DUR}[bgm]")
         labels.append("[bgm]")
         idx = 1
     cues = [to_abs(a, plan) for a in cfg.get("audioCues", [])]
@@ -992,7 +992,7 @@ def main():
                 card_cache_dir = fx_dir / "_draft_card_cache"
                 card_cache_dir.mkdir(parents=True, exist_ok=True)
                 # 预计算全片重转场切点（与下方 transitions="auto" 同源），供静态背景按转场后自动轮换
-                _bg_cycle = list(cfg.get("backdropCycle") or ["grid", "slant", "float"])
+                _bg_cycle = list(cfg.get("backdropCycle") or ["grid"])
                 _pre_ranges = sorted([
                     (float(x.get("start", x.get("at", 0.0))), float(x.get("end", float(x.get("start", x.get("at", 0.0))) + 3.5)))
                     for x in (
@@ -1026,66 +1026,29 @@ def main():
 
                 def _resolve_bd_style(ly_obj: dict, start_sec: float) -> str:
                     explicit = ly_obj.get("backdropStyle")
-                    if explicit in ("grid", "slant", "float"):
-                        return str(explicit)
-                    seg_idx = sum(1 for _pt in _tr_cut_pts if _pt <= start_sec + 0.05)
-                    return _bg_cycle[max(0, seg_idx - 1) % len(_bg_cycle)] if _tr_cut_pts else _bg_cycle[0]
+                    if explicit == "grid":
+                        return "grid"
+                    return "grid"
 
                 def _ensure_static_backdrop(cache_d: Path, th_n: str, st_name: str) -> Path:
-                    bd_p = cache_d / f"_backdrop_{th_n}_{st_name}_v3.png"
+                    bd_p = cache_d / f"_backdrop_{th_n}_grid_v4.png"
                     if bd_p.exists():
                         return bd_p
                     from playwright.sync_api import sync_playwright
                     is_j = (th_n == "jack")
-                    if st_name == "slant":
-                        if is_j:
-                            body_bg = "linear-gradient(164deg, #DDD5FF 0%, #DDD5FF 25%, #FFFFFF 25.3%, #FFFFFF 69%, #E3DCFF 69.3%, #D2C7FF 100%)"
-                            extra_html = (
-                                "<div style='position:absolute;inset:0;background:"
-                                "linear-gradient(164deg,transparent 24.8%,rgba(91,61,245,0.48) 25.0%,rgba(91,61,245,0.48) 25.4%,transparent 25.6%),"
-                                "linear-gradient(164deg,transparent 68.8%,rgba(124,92,255,0.42) 69.0%,rgba(124,92,255,0.42) 69.4%,transparent 69.6%);'></div>"
-                            )
-                        else:
-                            # 统一采用与 Jack slant 同款的三段几何斜切构图，仅替换为老陈深钴蓝+奶油金/天蓝配色
-                            body_bg = "linear-gradient(164deg, #1E3B75 0%, #1E3B75 25%, #0E1D3B 25.3%, #0E1D3B 69%, #162B56 69.3%, #091326 100%)"
-                            extra_html = (
-                                "<div style='position:absolute;inset:0;background:"
-                                "linear-gradient(164deg,transparent 24.8%,rgba(255,225,105,0.52) 25.0%,rgba(255,225,105,0.52) 25.4%,transparent 25.6%),"
-                                "linear-gradient(164deg,transparent 68.8%,rgba(96,165,250,0.42) 69.0%,rgba(96,165,250,0.42) 69.4%,transparent 69.6%);'></div>"
-                            )
-                    elif st_name == "float":
-                        if is_j:
-                            body_bg = "linear-gradient(160deg, #ECE7FF 0%, #FFFFFF 55%, #E8E2FF 100%)"
-                            extra_html = (
-                                "<div style='position:absolute;right:-14%;top:8%;width:78%;height:34%;background:linear-gradient(140deg,rgba(91,61,245,0.22),rgba(124,92,255,0.06));border:3px solid rgba(91,61,245,0.34);border-radius:42px;transform:rotate(-14deg);'></div>"
-                                "<div style='position:absolute;left:-12%;bottom:10%;width:74%;height:30%;background:rgba(255,255,255,0.68);border:3px solid rgba(124,92,255,0.32);border-radius:42px;transform:rotate(12deg);'></div>"
-                            )
-                        else:
-                            # 统一采用与 Jack float 同款的圆角几何浮卡构图，仅替换为老陈深钴蓝+奶油金/珊瑚配色
-                            body_bg = "linear-gradient(160deg, #132852 0%, #0B162E 55%, #081224 100%)"
-                            extra_html = (
-                                "<div style='position:absolute;right:-14%;top:8%;width:78%;height:34%;background:linear-gradient(140deg,rgba(59,130,246,0.30),rgba(59,130,246,0.06));border:3px solid rgba(255,225,105,0.38);border-radius:42px;transform:rotate(-14deg);'></div>"
-                                "<div style='position:absolute;left:-12%;bottom:10%;width:74%;height:30%;background:linear-gradient(140deg,rgba(255,107,53,0.16),rgba(14,29,59,0.28));border:3px solid rgba(255,255,255,0.22);border-radius:42px;transform:rotate(12deg);'></div>"
-                            )
-                    else:
-                        body_bg = (
-                            "radial-gradient(circle at 80% 16%, rgba(91,61,245,0.24), transparent 48%),"
-                            "radial-gradient(circle at 18% 84%, rgba(124,92,255,0.18), transparent 46%),"
-                            "linear-gradient(165deg, #ECE9FF 0%, #F7F6FF 48%, #FFFFFF 100%)"
-                        ) if is_j else (
-                            "radial-gradient(circle at 80% 16%, rgba(59,130,246,0.32), transparent 46%),"
-                            "radial-gradient(circle at 18% 84%, rgba(59,130,246,0.24), transparent 46%),"
-                            "radial-gradient(circle at 22% 78%, rgba(255,225,105,0.08), transparent 40%),"
-                            "linear-gradient(160deg, #162B56 0%, #0E1D3B 55%, #0A152C 100%)"
-                        )
-                        grid_c = "rgba(91,61,245,0.24)" if is_j else "rgba(255,255,255,0.085)"
-                        major_c = "rgba(91,61,245,0.20)" if is_j else "rgba(255,225,105,0.055)"
-                        g_w = "2px" if is_j else "1.5px"
-                        m_w = "2.5px" if is_j else "2px"
-                        extra_html = (
-                            f"<div style='position:absolute;inset:0;background-image:linear-gradient({grid_c} {g_w},transparent {g_w}),linear-gradient(90deg,{grid_c} {g_w},transparent {g_w});background-size:56px 56px;'></div>"
-                            f"<div style='position:absolute;inset:0;background-image:linear-gradient({major_c} {m_w},transparent {m_w}),linear-gradient(90deg,{major_c} {m_w},transparent {m_w});background-size:224px 224px;'></div>"
-                        )
+                    body_bg = (
+                        "radial-gradient(circle at 80% 16%, rgba(91,61,245,0.24), transparent 48%),"
+                        "radial-gradient(circle at 18% 84%, rgba(124,92,255,0.18), transparent 46%),"
+                        "linear-gradient(165deg, #ECE9FF 0%, #F7F6FF 48%, #FFFFFF 100%)"
+                    ) if is_j else (
+                        "radial-gradient(circle at 80% 16%, rgba(59,130,246,0.20), transparent 48%),"
+                        "radial-gradient(circle at 18% 84%, rgba(37,99,235,0.20), transparent 46%),"
+                        "linear-gradient(180deg, #071022 0%, #040915 100%)"
+                    )
+                    grid_c = "rgba(91,61,245,0.18)" if is_j else "rgba(147,197,253,0.11)"
+                    extra_html = (
+                        f"<div style='position:absolute;inset:0;background-image:linear-gradient({grid_c} 2px,transparent 2px),linear-gradient(90deg,{grid_c} 2px,transparent 2px);background-size:56px 56px;'></div>"
+                    )
                     bd_html = f"<!DOCTYPE html><html><body style='margin:0;width:1080px;height:1920px;overflow:hidden;position:relative;background:{body_bg};'>{extra_html}</body></html>"
                     with sync_playwright() as _p:
                         _b = _p.chromium.launch(channel="chrome")
@@ -1115,7 +1078,7 @@ def main():
                     cid = ly["compositionId"]
                     st = float(ly.get("start", ly.get("at", 0.0)))
                     ed = float(ly.get("end", st + 3.5))
-                    # 连续 HTML 网格底自动挂 0.25s 统一退场（仅前景淡出微上移，底层网格纹丝不动）
+                    # 连续 HTML 网格底自动挂 0.25s 退场 A（下沉微缩 + 两阶轻模糊 + 淡出，底层网格纹丝不动）
                     exit_dur = 0.0
                     if need_fs_bg and i_ly < len(_rem_list):
                         _nx = _rem_list[i_ly]
@@ -1137,8 +1100,9 @@ def main():
                         "bd_style": _bd_style,
                         "st": round(st, 3), "ed": round(ed, 3),
                         "theme": _bd_theme,
-                        "bd_ver": "jack_grid_v3" if (_bd_theme == "jack" and need_fs_bg) else ("laochen_grid_v2" if need_fs_bg else "none"),
+                        "bd_ver": "jack_grid_v4" if (_bd_theme == "jack" and need_fs_bg) else ("laochen_grid_v4" if need_fs_bg else "none"),
                         "exit_dur": round(exit_dur, 3),
+                        "exit_style": "sink_blur_a" if exit_dur > 0.01 else "none",
                         "events": events,
                     }
                     h = hashlib.md5(json.dumps(sig_obj, sort_keys=True).encode("utf-8")).hexdigest()[:10]
@@ -1178,13 +1142,22 @@ def main():
                             c_in = ["-f", "lavfi", "-i", bg_src, "-i", str(raw_mov)]
                         out_d = slot_dur + 0.050
                         if exit_dur > 0.01:
+                            # 退场 A：下沉微缩 + 两阶渐进轻模糊 + 淡出（底层网格底纹丝不动）
                             ex_st = max(0.0, slot_dur - exit_dur)
-                            ov_fade = f"fade=t=out:st={ex_st:.3f}:d={exit_dur:.3f}:alpha=1,"
-                            ov_y = f"'{oy}-20*pow(max(0,(t-{ex_st:.3f})/{exit_dur:.3f}),2)'"
+                            ex_mid = ex_st + exit_dur * 0.45
+                            ov_exit = (
+                                f"scale=w='max(2,trunc(iw*(1-0.07*pow(max(0,(t-{ex_st:.3f})/{exit_dur:.3f}),2))/2)*2)':h=-2:eval=frame,"
+                                f"gblur=sigma=2.2:enable='between(t,{ex_st:.3f},{ex_mid:.3f})',"
+                                f"gblur=sigma=5.0:enable='gte(t,{ex_mid:.3f})',"
+                                f"fade=t=out:st={ex_st:.3f}:d={exit_dur:.3f}:alpha=1,"
+                            )
+                            ov_x = f"'{ox}+({sw}-w)/2'"
+                            ov_y = f"'{oy}+({sh}-h)/2+28*pow(max(0,(t-{ex_st:.3f})/{exit_dur:.3f}),2)'"
                         else:
-                            ov_fade = ""
+                            ov_exit = ""
+                            ov_x = str(ox)
                             ov_y = str(oy)
-                        c_v = [f"[1:v]{pad_f}{crop_f}{scale_f}setpts=PTS-STARTPTS,{ov_fade}format=rgba[ov]", f"[0:v][ov]overlay=x={ox}:y={ov_y}:eval=frame:format=rgb:eof_action=pass,trim=0:{out_d:.3f},format=yuva444p10le[vout]"]
+                        c_v = [f"[1:v]{pad_f}{crop_f}{scale_f}setpts=PTS-STARTPTS,{ov_exit}format=rgba[ov]", f"[0:v][ov]overlay=x={ov_x}:y={ov_y}:eval=frame:format=rgb:eof_action=pass,trim=0:{out_d:.3f},format=yuva444p10le[vout]"]
                         c_sfx_parts, c_sfx_labels = [], []
                         for i_ev, ev in enumerate(events, 1):
                             wav = SFX_DIR / ev["sfx"]
@@ -1345,11 +1318,13 @@ def main():
                         print(f"导出剪映组合组件：{out_mov.name}（{scene_start:.2f}s–{scene_end:.2f}s，共 {scene_dur:.2f}s）")
         aud_dir = proj / "05_音频与字幕"
         aud_dir.mkdir(parents=True, exist_ok=True)
+        bgm_cfg_file, bgm_vol = _resolve_bgm_cfg(cfg, proj)
         _copy_sfx = [
-            "BGM_通用底乐.wav",
             "音效33_竹挥转场BambooSwing.wav",
             "音效03_压暗重音Hit.wav",
         ]
+        if bgm_cfg_file is not None:
+            _copy_sfx.insert(0, "BGM_通用底乐.wav")
         if cfg.get("intro"):
             _copy_sfx.append("开场_先停一下_定稿带音效.wav")
         if cfg.get("outro"):
@@ -1360,8 +1335,7 @@ def main():
                 shutil.copy2(src_f, aud_dir / fn)
         if not args.two_mov:
             from jianying_draft_exporter import export_jianying_draft
-            bgm_cfg_file, bgm_vol = _resolve_bgm_cfg(cfg, proj)
-            bgm_p = bgm_cfg_file if (bgm_cfg_file and bgm_cfg_file.exists()) else (aud_dir / "BGM_通用底乐.wav")
+            bgm_p = bgm_cfg_file if (bgm_cfg_file and bgm_cfg_file.exists()) else None
             w_mov = wrap_mov if ("wrap_mov" in locals() and wrap_mov.exists()) else None
             broll_items = []
             for _b in cfg.get("brollTracks", []):

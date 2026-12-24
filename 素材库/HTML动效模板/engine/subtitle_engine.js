@@ -29,8 +29,6 @@
   .se-line{font-weight:var(--sub-weight,900);line-height:1.18;letter-spacing:0.02em;max-width:100%;
     padding-bottom:18px;word-break:keep-all;paint-order:stroke fill;will-change:transform,opacity,clip-path,filter;}
   .se-kw{display:inline-block;position:relative;margin:0 3px;paint-order:stroke fill;}
-  .se-kw-box{display:inline-block;padding:2px 16px 6px;border-radius:var(--sub-box-radius,8px);
-    margin:0 5px;-webkit-text-stroke:0 !important;text-shadow:none !important;vertical-align:baseline;}
   .se-kw-marker{position:relative;z-index:1;color:#FFFFFF !important;}
   .se-kw-marker::after{content:"";position:absolute;left:-2px;right:-2px;bottom:-5px;height:10px;
     background:var(--se-marker,#5B3DF5);z-index:-1;border-radius:var(--sub-marker-radius,99px);

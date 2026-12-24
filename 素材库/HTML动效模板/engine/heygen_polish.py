@@ -25,11 +25,8 @@ import sys
 from pathlib import Path
 from typing import List, Tuple
 
-VOICE_CHAIN_AF = (
-    "highpass=f=85,"
-    "acompressor=threshold=-18dB:ratio=2.5:attack=8:release=100,"
-    "loudnorm=I=-12.2:TP=-1.5:LRA=4"
-)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from audio_master import VOICE_CHAIN_AF  # noqa: E402
 
 
 def probe_duration(path: Path) -> float:

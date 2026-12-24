@@ -59,8 +59,10 @@ export const SfxComposition: React.FC<SfxCompositionProps> = ({
   const Wrapped = useMemo(() => {
     const Inner: React.FC<any> = (props) => {
       const env = getRemotionEnvironment();
+      const fontUrl = staticFile("fonts/NotoSerifSC.ttf");
       return (
         <>
+          <style>{`@font-face { font-family: 'Noto Serif SC'; src: url('${fontUrl}') format('truetype'); font-weight: 100 900; font-style: normal; font-display: block; }`}</style>
           <CameraRig camera={props?.camera} cueFrames={props?.cueFrames}>
             <Comp {...props} />
           </CameraRig>
