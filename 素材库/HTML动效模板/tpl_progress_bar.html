@@ -18,20 +18,20 @@
     will-change: transform, opacity;
   }
   .header-unit.has-header {
-    top: -140px; height: 476px;
+    top: -140px; height: 406px;
   }
 
   .v4j-banner {
     display: none;
-    position: relative; width: 1080px; height: 432px;
-    padding: 282px 56px 0;
+    position: relative; width: 1080px; height: 362px;
+    padding: 288px 56px 0;
     flex-direction: column; align-items: center; text-align: center;
     overflow: hidden;
-    background: linear-gradient(180deg, rgba(4,9,22,0.98) 0%, rgba(4,9,22,0.96) 33%, rgba(10,21,46,0.90) 74%, rgba(16,33,68,0.85) 100%);
+    background: linear-gradient(180deg, rgb(4,9,22) 0%, rgb(4,9,22) 33%, rgb(10,21,46) 74%, rgb(16,33,68) 100%);
   }
   .header-unit.has-header .v4j-banner { display: flex; }
   .is-jack .v4j-banner {
-    background: linear-gradient(180deg, rgba(255,255,255,0.99) 0%, rgba(255,255,255,0.98) 33%, rgba(246,244,255,0.93) 74%, rgba(236,232,255,0.88) 100%);
+    background: linear-gradient(180deg, rgb(255,255,255) 0%, rgb(255,255,255) 33%, rgb(246,244,255) 74%, rgb(236,232,255) 100%);
   }
 
   .full-eq-wrap {
@@ -52,26 +52,18 @@
 
   .v4j-content { position: relative; z-index: 4; display: flex; flex-direction: column; align-items: center; }
   .v4j-title {
-    font-size: 76px; font-weight: 900; line-height: 1.03; letter-spacing: 0.02em;
+    font-size: 56px; font-weight: 900; line-height: 1.03; letter-spacing: 0.02em;
     color: #FFFFFF; white-space: nowrap;
     text-shadow: 0 4px 20px rgba(4,10,26,0.78), 0 1px 4px rgba(4,10,26,0.72);
   }
   .v4j-title .hl { color: #FFE169; }
-  .v4j-sub {
-    margin-top: 12px; font-size: 31px; font-weight: 500; line-height: 1.12;
-    color: rgba(255,253,247,0.94); letter-spacing: 0.04em; white-space: nowrap;
-    text-shadow: 0 3px 14px rgba(4,10,26,0.68);
-  }
-  .v4j-sub .warn { color: #FF6B35; font-weight: 700; }
   .is-jack .v4j-title { color: #14161B; text-shadow: 0 2px 14px rgba(255,255,255,0.90); }
   .is-jack .v4j-title .hl { color: #5B3DF5; }
-  .is-jack .v4j-sub { color: #334155; text-shadow: 0 1px 10px rgba(255,255,255,0.90); }
-  .is-jack .v4j-sub .warn { color: #FF5C4D; }
 
-  /* V4 液态一体连续直角章节底带（紧贴 V4-J 顶栏底边 y:292px） */
+  /* V4 液态一体连续直角章节底带（紧贴 V4-J 顶栏底边 y:222px） */
   .liquid-strip {
-    position: absolute; top: 292px; left: 0; right: 0; height: 44px;
-    background: rgba(7, 15, 34, 0.88);
+    position: absolute; top: 222px; left: 0; right: 0; height: 44px;
+    background: rgb(7, 15, 34);
     border-bottom: 1px solid rgba(255, 225, 105, 0.32);
     box-shadow: 0 12px 28px rgba(4, 10, 26, 0.34);
     overflow: hidden;
@@ -109,7 +101,7 @@
 
   /* Jack 进度条（纯正白紫，零黄色） */
   .is-jack .liquid-strip {
-    background: rgba(244, 241, 255, 0.92);
+    background: rgb(244, 241, 255);
     border-bottom-color: rgba(91, 61, 245, 0.28);
     box-shadow: 0 10px 24px rgba(19, 11, 51, 0.08);
   }
@@ -194,7 +186,6 @@
       <div class="full-eq-wrap" id="eqWrap"></div>
       <div class="v4j-content">
         <div class="v4j-title" id="v4jTitle"></div>
-        <div class="v4j-sub" id="v4jSub"></div>
       </div>
     </div>
     <div class="liquid-strip" id="pbStrip">
@@ -240,7 +231,6 @@
   const eqEls = [], eqMeta = [];
   if (showHeader) {
     document.getElementById("v4jTitle").innerHTML = renderRich(raw.title || raw.line1 || "", raw.titleHighlight || "", "hl");
-    document.getElementById("v4jSub").innerHTML = renderRich(raw.sub || raw.line2 || "", raw.subHighlight || "", "warn");
     for (let i = 0; i < 22; i++) {
       const s = (i + 1) * 12.9898;
       const r1 = Math.abs(Math.sin(s * 1.13) * 43758.5453) % 1;
@@ -305,7 +295,7 @@
 
     // 顶栏+进度条：无回弹顺滑落位（0.42s），顶部 -140px 无缝出血
     if (showHeader) {
-      const y = fadeIn ? (-336 + 336 * easeOutCubic(cur / dropDur)) : 0;
+      const y = fadeIn ? (-266 + 266 * easeOutCubic(cur / dropDur)) : 0;
       headerUnit.style.transform = `translate3d(0, ${y.toFixed(3)}px, 0)`;
       headerUnit.style.opacity = "1";
       const te = cur * eqSpeed;

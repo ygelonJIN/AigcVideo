@@ -72,7 +72,7 @@ export const AA01StackedDataDeck: React.FC<AA01StackedDataDeckProps> = ({
       <div
         style={{
           position: "absolute",
-          top: 230,
+          top: 340,
           left: 72,
           right: 72,
           opacity: headerSp,

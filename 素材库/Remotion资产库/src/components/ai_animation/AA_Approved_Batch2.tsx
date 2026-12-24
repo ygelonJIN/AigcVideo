@@ -33,7 +33,7 @@ export const AA86MultiScreenFlow: React.FC<z.infer<typeof AA86MultiScreenFlowSch
 
   return (
     <StageShell theme={theme} transparentBg={transparentBg} grid>
-      <div style={{ position: "absolute", top: 220, left: 60, right: 60, fontSize: 50, fontWeight: 900, color: "#F8FAFC", textShadow: "0 4px 18px rgba(0, 0, 0, 0.85)" }}>
+      <div style={{ position: "absolute", top: 340, left: 60, right: 60, fontSize: 50, fontWeight: 900, color: "#F8FAFC", textShadow: "0 4px 18px rgba(0, 0, 0, 0.85)" }}>
         {title}
       </div>
       <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", justifyContent: "center", gap: 32, padding: "120px 64px 0" }}>

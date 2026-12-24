@@ -115,7 +115,7 @@ export const AA126IsometricStackCards: React.FC<z.infer<typeof AA126IsometricSta
 
   return (
     <StageShell theme={theme} transparentBg={transparentBg} grid>
-      <div style={{ position: "absolute", top: 210, left: 60, right: 60, fontSize: 50, fontWeight: 900, color: "#F8FAFC", textShadow: "0 4px 18px rgba(0, 0, 0, 0.85)", textAlign: "center" }}>
+      <div style={{ position: "absolute", top: 340, left: 60, right: 60, fontSize: 50, fontWeight: 900, color: "#F8FAFC", textShadow: "0 4px 18px rgba(0, 0, 0, 0.85)", textAlign: "center" }}>
         {title}
       </div>
       <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", perspective: 1400, paddingTop: 120 }}>
@@ -175,7 +175,7 @@ export const AA128PerspectiveCardFan: React.FC<z.infer<typeof AA128PerspectiveCa
 
   return (
     <StageShell theme={theme} transparentBg={transparentBg} grid>
-      <div style={{ position: "absolute", top: 240, left: 60, right: 60, fontSize: 50, fontWeight: 900, color: "#F8FAFC", textShadow: "0 4px 18px rgba(0, 0, 0, 0.85)", textAlign: "center" }}>
+      <div style={{ position: "absolute", top: 340, left: 60, right: 60, fontSize: 50, fontWeight: 900, color: "#F8FAFC", textShadow: "0 4px 18px rgba(0, 0, 0, 0.85)", textAlign: "center" }}>
         {title}
       </div>
       <div style={{ position: "absolute", inset: 0, display: "flex", justifyContent: "center", alignItems: "center", perspective: 1400 }}>
@@ -243,7 +243,7 @@ export const AA135KnowledgeGraphCluster: React.FC<z.infer<typeof AA135KnowledgeG
 
   return (
     <StageShell theme={theme} transparentBg={transparentBg} grid>
-      <div style={{ position: "absolute", top: 220, left: 60, right: 60, fontSize: 52, fontWeight: 900, color: "#F8FAFC", textShadow: "0 4px 18px rgba(0, 0, 0, 0.85)", textAlign: "center" }}>
+      <div style={{ position: "absolute", top: 340, left: 60, right: 60, fontSize: 52, fontWeight: 900, color: "#F8FAFC", textShadow: "0 4px 18px rgba(0, 0, 0, 0.85)", textAlign: "center" }}>
         {title}
       </div>
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute", inset: 0 }}>

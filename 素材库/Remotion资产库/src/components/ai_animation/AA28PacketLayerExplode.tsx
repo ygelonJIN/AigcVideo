@@ -40,7 +40,7 @@ export const AA28PacketLayerExplode: React.FC<AA28PacketLayerExplodeProps> = ({
 
   return (
     <StageShell theme={theme} transparentBg={transparentBg} grid>
-      <div style={{ position: "absolute", top: 220, left: 68, right: 68 }}>
+      <div style={{ position: "absolute", top: 340, left: 68, right: 68 }}>
         <div
           style={{
             fontFamily: FONT_MONO,

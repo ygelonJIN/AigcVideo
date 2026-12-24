@@ -6,7 +6,7 @@
 1. FFmpeg silencedetect 找出每个镜头的「开口点 / 收口点 / 句中换气停顿」；
 2. 把这一镜台词按标点切成 ≤ 12 字的短句；
 3. 按字数比例把短句铺到开口~收口区间，再把标点处的断点吸附到最近的真实停顿上；
-4. 按规则把短句组装成字幕 cue（staggered / flash_relay / kinetic_pop / stack_clear / clean_anchor），
+4. 按规则把短句组装成字幕 cue（staggered / flash_relay / char_blur_focus / word_snap_scale 等），
    时间全部是「镜头内相对时间」，由 build_video.py 换算成整片绝对时间。
 
 可单独调试：

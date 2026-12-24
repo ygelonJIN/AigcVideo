@@ -36,7 +36,7 @@
     background:var(--se-marker,#5B3DF5);z-index:-1;border-radius:var(--sub-marker-radius,99px);
     transform-origin:left center;transform:scaleX(var(--se-mp,1));}
   .se-tag-grid{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:18px 22px;padding:8px 10px;}
-  .se-tag{font-weight:900;font-size:58px;padding:12px 30px;letter-spacing:0.04em;will-change:transform,opacity;
+  .se-tag{font-weight:900;font-size:var(--sub-size-base,52px);padding:12px 30px;letter-spacing:0.04em;will-change:transform,opacity;
     border-radius:var(--sub-tag-radius,6px);}
   .se-scrim{position:absolute;left:0;right:0;bottom:0;height:var(--sub-scrim-h,800px);
     background:var(--sub-scrim,none);pointer-events:none;}
@@ -80,10 +80,9 @@
       tagShadow: g("--sub-tag-shadow", "0 10px 26px rgba(0,0,0,.45)"),
       boxBg: g("--sub-box-bg", ""),
       defaultKwAnim: g("--sub-default-kw-anim", ""),
-      sizeBase: num("--sub-size-base", 54),
-      sizeKw: num("--sub-size-kw", 90),
-      sizeKinetic: num("--sub-size-kinetic", 104),
-      sizeClean: num("--sub-size-clean", 40),
+      sizeBase: num("--sub-size-base", 52),
+      sizeKw: num("--sub-size-kw", 76),
+      sizeKinetic: num("--sub-size-kinetic", 94),
     };
     tk.markerDanger = tk.markerDanger || tk.marker;
     // 旧版 tpl_subtitles JSON theme 字段兼容（脚本01–06 老配置仍可重渲）
@@ -93,7 +92,7 @@
       accentColor: "accent", dangerColor: "danger", goldColor: "gold",
       lightAccentColor: "lightAccent", stroke: "stroke", darkShadow: "shadow",
       lightShadow: "lightShadow", baseSize: "sizeBase", kwSize: "sizeKw",
-      kineticSize: "sizeKinetic", cleanSize: "sizeClean",
+      kineticSize: "sizeKinetic",
     };
     for (const [k, v] of Object.entries(map)) if (o[k] !== undefined) tk[v] = o[k];
     return tk;
@@ -222,10 +221,16 @@
   }
 
   function safeSizes(text, hasKw, tk) {
+    if (tk._hero) {
+      const len = Math.max(1, text.length);
+      const fit = Math.floor(900 / len);
+      const s = Math.min(tk.sizeKinetic, Math.max(58, fit));
+      return { base: s, kw: s };
+    }
     const len = text.length;
     let base = tk.sizeBase, kw = tk.sizeKw;
-    if (len >= 12) { base = Math.min(base, 48); kw = Math.min(kw, 74); }
-    else if (len >= 9 && hasKw) { base = Math.min(base, 54); kw = Math.min(kw, 84); }
+    if (len >= 12) { base = Math.min(base, 48); kw = Math.min(kw, 68); }
+    else if (len >= 9 && hasKw) { base = Math.min(base, 52); kw = Math.min(kw, 76); }
     return { base, kw };
   }
 
@@ -685,12 +690,40 @@
       zone.innerHTML = "";
       const cue = list.find((c) => t >= c.start && t < c.end);
       if (!cue) return;
-      const fn = MODES[cue.mode || "char_blur_focus"] || MODES.char_blur_focus;
+      const isHero = cue.variant === "center_hero" || cue.centerHero === true;
+      let effCue = cue;
+      if (isHero) {
+        zone.style.top = "1093px";
+        zone.style.height = "auto";
+        zone.style.transform = "translateY(-50%)";
+        zone.style.justifyContent = "center";
+        // 压暗全屏人物居中大字：严格单行，仅保留当前口播时间点命中的那一句
+        if (Array.isArray(cue.lines) && cue.lines.length > 1) {
+          let activeLn = cue.lines[0];
+          for (const ln of cue.lines) {
+            if (t >= (ln.at ?? cue.start)) activeLn = ln;
+          }
+          effCue = { ...cue, lines: [activeLn] };
+        }
+      } else {
+        zone.style.top = "";
+        zone.style.height = "";
+        zone.style.transform = "";
+        zone.style.justifyContent = "";
+      }
+      const effTk = isHero ? { ...tk, sizeBase: tk.sizeKinetic, sizeKw: tk.sizeKinetic, _hero: true } : tk;
+      const fn = MODES[effCue.mode || "char_blur_focus"] || MODES.char_blur_focus;
       const layer = document.createElement("div");
       layer.className = "se-layer";
       const remain = cue.end - t;
       if (remain < 0.08) layer.style.opacity = String(clamp01(remain / 0.08));
-      fn({ tk, light: isLight(t) }, cue, t, layer);
+      fn({ tk: effTk, light: isHero ? false : isLight(t) }, effCue, t, layer);
+      if (isHero) {
+        layer.querySelectorAll(".se-line").forEach((el) => {
+          el.style.whiteSpace = "nowrap";
+          el.style.textAlign = "center";
+        });
+      }
       zone.appendChild(layer);
     };
   }

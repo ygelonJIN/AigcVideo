@@ -35,10 +35,9 @@
   --sub-font:           var(--base-font-display);
   --sub-weight:         900;
   --sub-stroke-w:       3px;
-  --sub-size-base:      58px;
-  --sub-size-kw:        92px;
-  --sub-size-kinetic:   104px;
-  --sub-size-clean:     40px;
+  --sub-size-base:      52px;
+  --sub-size-kw:        76px;
+  --sub-size-kinetic:   94px;
   --sub-safe-x:         var(--base-safe-x);
   --sub-zone-top:       var(--base-sub-top);
   --sub-zone-h:         var(--base-sub-h);

@@ -114,7 +114,7 @@ export const MagicMarqueeWall: React.FC<MagicMarqueeWallProps> = ({
       <div
         style={{
           position: "absolute",
-          top: 280,
+          top: 340,
           left: 64,
           right: 64,
           textAlign: "center",

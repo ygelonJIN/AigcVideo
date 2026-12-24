@@ -1,11 +1,67 @@
 {
-  "A14-MagicPulsatingCTARing": {
-    "intent": "收尾召唤·行动触发（强脉冲按钮引导互动）",
-    "anti": "视频前中段正文讲痛点/步骤时禁用（只放结尾）"
+  "A104-VGImageLoupeZoom": {
+    "intent": "实图扫查·局部放大（圆形放大镜扫过真图细节）",
+    "anti": "没有真实截图 `imageUrl` 时不用"
+  },
+  "A105-VGImageCropZoomIn": {
+    "intent": "实图特写·直推焦点（矩形真图猛拉近局部特写）",
+    "anti": "没有真实截图 `imageUrl` 时不用"
+  },
+  "A106-VGImageStatBadge": {
+    "intent": "实图配数·数据点睛（宽幅真图+右上角弹出大数字）",
+    "anti": "没有真实截图 `imageUrl` 时不用"
+  },
+  "A111-VGBrollFullscreenDim": {
+    "intent": "全屏压暗底板（供上层透明图表/文字叠加）",
+    "anti": "无上层叠字/图表、仅需纯看实拍画面时不用"
+  },
+  "A112-VGBrollRoundedCard": {
+    "intent": "圆角媒体卡（优雅嵌入单段实拍视频或大图）",
+    "anti": "需对比两套画面时改用A113"
+  },
+  "A142-FTLineFocusArrow": {
+    "intent": "重点逐行聚焦·箭头指读（深色窗口3行重点+左向大箭头逐行推进）",
+    "anti": "需要数据曲线、真实截图对比或超过3条要点时不用"
+  },
+  "A143-FTCountToBranches": {
+    "intent": "总分拆解·大数引出3条分支（顶部胶囊+大数字拉出3条SVG分支卡）",
+    "anti": "只有单一结论、没有明确1拆3结构时不用"
+  },
+  "A144-FTCamFocusFloatInput": {
+    "intent": "3D镜头换焦·输入框Z轴浮起（演示搜索/输入触发三项荧光刷出）",
+    "anti": "纯传统线下单据、无输入检索动作时不用"
+  },
+  "A145-FTCamWorkToBrushGroup": {
+    "intent": "3D镜头推进·案例转要点（从左侧案例媒体推向右侧三项荧光要点）",
+    "anti": "没有案例图或需要严肃报表对比时不用"
+  },
+  "A146-FTChapterToRecording": {
+    "intent": "章节交接·转入实操录屏（章节标题平滑过渡到真实操作画面）",
+    "anti": "纯观点总结或没有实操录屏素材时不用"
+  },
+  "A149-VGImpactHeadline": {
+    "intent": "全屏大字冲击·短镜重锤（1.5-2.5s转折或金句砸出，128px超大粗体+高亮副标条，可透明叠在压暗实拍上）",
+    "anti": "需要展示多条细则或对比数据时不用"
   },
   "A15-AAStackedDataDeck": {
     "intent": "多维递进·层层揭晓（3张数据卡依次压入）",
     "anti": "只有一个孤立数字、无法拆成3组指标时不用"
+  },
+  "A151-VGDocHighlightZoom": {
+    "intent": "原文证据·法规公告高亮放大（奶油纸条文+镜头慢推+荧光笔动态划出核心条款+红标批注）",
+    "anti": "纯口播观点无具体条款/原文/公告文字时不用"
+  },
+  "A155-WDNestedDealBubbles": {
+    "intent": "体量对比·悬殊差距（2.5D Z轴嵌套圆球层层对比）",
+    "anti": "只有单一指标、无需体量悬殊对比时不用"
+  },
+  "A158-WDDebtEquitySplitMatrix": {
+    "intent": "结构拆解·债股双栏（2.5D 倾斜双面板+担保印章）",
+    "anti": "不涉及资金/成本/权责两分拆解时不用"
+  },
+  "A164-EDCalendarFlipTimeline": {
+    "intent": "时间溯源·事件始末（日历撕页翻动+事件卡，适合稽查/节点还原）",
+    "anti": "无明确时间先后顺序或单点数据时不用"
   },
   "A18-AACoverflow3DStage": {
     "intent": "多案轮播·场景横扫（3D舞台逐个展示案例）",
@@ -18,10 +74,6 @@
   "A21-AASwissNestedLayers": {
     "intent": "层级拆解·由外及内（三层同心嵌套剖视）",
     "anti": "讲单步操作或纯报警痛点时不用"
-  },
-  "A23-AANewspaperHeadlineSlam": {
-    "intent": "重磅警示·权威拍板（头版旋转砸入+印章，无绿色成功反转）",
-    "anti": "讲轻松流程步骤或软件功能点击时不用"
   },
   "A24-AAEvidenceCorkboard": {
     "intent": "因果追凶·线索串联（软木板红线连出隐藏原因）",
@@ -59,10 +111,6 @@
     "intent": "三核联动·关系图谱（商业/企业/合规三核聚类）",
     "anti": "讲线性123步骤或纯数据图表时不用"
   },
-  "A61-GSMagnifyChartPeak": {
-    "intent": "峰值锁定·趋势突破（折线绘制+放大镜定格峰值）",
-    "anti": "讲下降趋势或亏损账单时不用"
-  },
   "A62-AAMindMapBranchGrow": {
     "intent": "业务延展·结构生长（贝塞尔分枝逐级长出）",
     "anti": "讲单一痛点或合规警告时不用"
@@ -75,136 +123,88 @@
     "intent": "双轮驱动·互为支撑（双螺旋左右配对上升）",
     "anti": "讲单边痛点或报错惩罚时不用"
   },
-  "A81-GLOglFlowmapRibbon": {
-    "intent": "跃迁路径·阶段里程碑（流光飘带串起3个节点）",
-    "anti": "讲静态对比或亏损算账时不用"
-  },
-  "A88-GLOglShadowPillarStage": {
-    "intent": "三大支柱·稳固结构（3根投影柱台稳稳立住）",
-    "anti": "讲时间先后步骤或局部细节时不用"
-  },
-  "A90-GLOglSceneGraphTree": {
-    "intent": "股权/组织树状架构（多节点树形关系展开）",
-    "anti": "讲单句痛点或数据柱图时不用"
-  },
-  "A93-DUTimelineDelivery": {
-    "intent": "长周期规划·时间轴（中轴交错展开4阶段节点）",
-    "anti": "只讲当下单一痛点不讲周期时不用"
-  },
   "A95-DUNavbarCommandHeader": {
     "intent": "精准检索·系统筛选（顶部搜索栏自动输入出结果）",
     "anti": "讲情绪金句或政策处罚时不用"
   },
-  "A103-OVGrowthBars": {
+  "FB-A103-GrowthBars": {
     "intent": "前后涨幅+要点列（两柱拉差+贴纸+右侧结论）",
     "anti": "讲负向罚款或纯警告时不用"
   },
-  "A104-VGImageLoupeZoom": {
-    "intent": "实图扫查·局部放大（圆形放大镜扫过真图细节）",
-    "anti": "没有真实截图 `imageUrl` 时不用"
-  },
-  "A105-VGImageCropZoomIn": {
-    "intent": "实图特写·直推焦点（矩形真图猛拉近局部特写）",
-    "anti": "没有真实截图 `imageUrl` 时不用"
-  },
-  "A106-VGImageStatBadge": {
-    "intent": "实图配数·数据点睛（宽幅真图+右上角弹出大数字）",
-    "anti": "没有真实截图 `imageUrl` 时不用"
-  },
-  "A107-VGNivoFunnelConvert": {
+  "FB-A107-FunnelConvert": {
     "intent": "转化漏斗·层层筛选（4层宽度递减漏斗展开）",
     "anti": "无漏斗递减转化概念时不用"
   },
-  "A108-VGNivoGroupedBar": {
+  "FB-A108-GroupedBar": {
     "intent": "多期双柱·横向对照（4组双柱对比两套口径）",
     "anti": "只有单组1对1对比时改用A101/A103"
   },
-  "A109-VGNivoDivergingBar": {
-    "intent": "正负双向·损益拉扯（左右蝴蝶柱对比痛点与收益）",
-    "anti": "无正反对比或两方对照时不用"
-  },
-  "A110-VGPyramidLayers": {
-    "intent": "纯透明分层·地基到顶（三层金字塔自下而上立起）",
-    "anti": "需要大段文字表格时不用"
-  },
-  "A111-VGBrollFullscreenDim": {
-    "intent": "全屏压暗底板（供上层透明图表/文字叠加）",
-    "anti": "无上层叠字/图表、仅需纯看实拍画面时不用"
-  },
-  "A112-VGBrollRoundedCard": {
-    "intent": "圆角媒体卡（优雅嵌入单段实拍视频或大图）",
-    "anti": "需对比两套画面时改用A113"
-  },
-  "A117-VGCeilingDualCurve": {
+  "FB-A117-CeilingDualCurve": {
     "intent": "双曲线天花板对比（单干遇瓶颈 vs 系统持续放大）",
     "anti": "不涉及长期增长与瓶颈对比时不用"
   },
-  "A118-VGNonlinearCostCurve3D": {
+  "FB-A118-NonlinearCostCurve": {
     "intent": "非线性成本飙升（3D双曲线放大隐性代价暴涨）",
     "anti": "讲正向收益增长或平缓趋势时不用"
   },
-  "A122-VGAreaTrendPulse": {
+  "FB-A122-AreaTrendPulse": {
     "intent": "趋势折线+峰值脉冲（强调上升曲线与拐点突破）",
     "anti": "讲下降亏损或静态占比时不用"
   },
-  "A130-ProChinaRouteMap": {
+  "FB-A130-ChinaRouteMap": {
     "intent": "跨区辐射·全国联动（总部向多城发射飞线与节点统计）",
     "anti": "纯单城本地业务、不涉及跨省市流向或异地主体时不用"
   },
-  "A131-ProChinaRegionalHeat": {
+  "FB-A131-ChinaRegionalHeat": {
     "intent": "区域分布·热度排行（全国七大区热力+Top4城市进度榜）",
     "anti": "不涉及区域/省市对比或只有单一城市数据时不用"
   },
-  "A132-ProDonutBreakdown": {
+  "FB-A132-DonutBreakdown": {
     "intent": "结构拆解·占比一眼看清（环形图居中总指标+右侧4项明细）",
     "anti": "数据项少于3项或需要展示时间趋势变化时不用"
   },
-  "A133-ProStackedCostBar": {
+  "FB-A133-StackedCostBar": {
     "intent": "结构演变·降本增效（多期100%堆叠柱图展示损耗压缩与净利放大）",
     "anti": "只有单一时间点静态占比时改用A132"
   },
-  "A134-ProTremorKpiGrid": {
+  "FB-A134-TremorKpiGrid": {
     "intent": "经营总览·多维指标（2×2高密度KPI卡片+环比+迷你折线）",
     "anti": "只讲1个孤立数字或纯政策条款解读时不用"
   },
-  "A135-ProOrderFunnelDashboard": {
+  "FB-A135-OrderFunnelDashboard": {
     "intent": "后台实景·成交闭环（SaaS中台顶栏+周回款柱图+实时对公流水）",
     "anti": "讲负面罚款警告或纯理论概念时不用"
   },
-  "A137-ProEquityPenetrationGraph": {
+  "FB-A137-EquityPenetrationGraph": {
     "intent": "股权穿透·风险隔离（创始人→控股/持股平台→防火墙业务公司）",
     "anti": "不涉及公司股权架构、防火墙或关联主体时不用"
   },
-  "A141-ProMilestoneGantt": {
+  "FB-A141-MilestoneGantt": {
     "intent": "落地排期·并行推进（W1-W4甘特泳道展示30天全包交付节奏）",
     "anti": "只有1-2个静态步骤、无时间跨度排期时不用"
   },
-  "A149-VGImpactHeadline": {
-    "intent": "全屏大字冲击·短镜重锤（1.5-2.5s转折或金句砸出，128px超大粗体+高亮副标条，可透明叠在压暗实拍上）",
-    "anti": "需要展示多条细则或对比数据时不用"
+  "FB-A156-DualClassEquityPie": {
+    "intent": "股权占比·同股不同权（全屏演播室投票权饼图对比）",
+    "anti": "不涉及控制权、股份比例或投票权分配时不用"
   },
-  "A151-VGDocHighlightZoom": {
-    "intent": "原文证据·法规公告高亮放大（奶油纸条文+镜头慢推+荧光笔动态划出核心条款+红标批注）",
-    "anti": "纯口播观点无具体条款/原文/公告文字时不用"
+  "FB-A157-CapitalHubNetwork": {
+    "intent": "关联网络·资金流向（全屏演播室多节点融资星图）",
+    "anti": "纯线性123流程或单一柱状数值对比时不用"
   },
-  "A142-FTLineFocusArrow": {
-    "intent": "重点逐行聚焦·箭头指读（深色窗口3行重点+左向大箭头逐行推进）",
-    "anti": "需要数据曲线、真实截图对比或超过3条要点时不用"
+  "FB-A159-MultiRowWaffleStack": {
+    "intent": "多赛道占比·点阵叠层（全屏演播室3组LED点阵直观比例）",
+    "anti": "需要精确小数趋势线而非百分比构成时不用"
   },
-  "A143-FTCountToBranches": {
-    "intent": "总分拆解·大数引出3条分支（顶部胶囊+大数字拉出3条SVG分支卡）",
-    "anti": "只有单一结论、没有明确1拆3结构时不用"
+  "FB-A160-GrowthBarTrend": {
+    "intent": "趋势增长·双轴阶梯（全屏演播室多期柱状+浮空折线）",
+    "anti": "仅对比两个时间点或无时间序列数据时不用"
   },
-  "A144-FTCamFocusFloatInput": {
-    "intent": "3D镜头换焦·输入框Z轴浮起（演示搜索/输入触发三项荧光刷出）",
-    "anti": "纯传统线下单据、无输入检索动作时不用"
+  "FB-A161-ThreeColWaffleBoard": {
+    "intent": "三方格局·比例对照（全屏演播室三栏10×10点阵展板）",
+    "anti": "少于三个对比组或讲操作步骤时不用"
   },
-  "A145-FTCamWorkToBrushGroup": {
-    "intent": "3D镜头推进·案例转要点（从左侧案例媒体推向右侧三项荧光要点）",
-    "anti": "没有案例图或需要严肃报表对比时不用"
-  },
-  "A146-FTChapterToRecording": {
-    "intent": "章节交接·转入实操录屏（章节标题平滑过渡到真实操作画面）",
-    "anti": "纯观点总结或没有实操录屏素材时不用"
+  "FB-A61-MagnifyChartPeak": {
+    "intent": "峰值锁定·趋势突破（折线绘制+放大镜定格峰值）",
+    "anti": "讲下降趋势或亏损账单时不用"
   }
 }

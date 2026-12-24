@@ -21,12 +21,27 @@ def _ensure_jy_skill() -> Path:
 
 
 def _next_free_draft_name(base_name: str, drafts_root: Path) -> str:
-    if not (drafts_root / base_name).exists():
+    used = set()
+    rm_path = drafts_root / "root_meta_info.json"
+    if rm_path.exists():
+        try:
+            rm = json.loads(rm_path.read_text(encoding="utf-8"))
+            for item in rm.get("all_draft_store", []):
+                nm = item.get("draft_name")
+                if nm:
+                    used.add(str(nm))
+        except Exception:
+            pass
+
+    def _taken(name: str) -> bool:
+        return (drafts_root / name).exists() or (name in used)
+
+    if not _taken(base_name):
         return base_name
     v = 2
     while True:
         cand = f"{base_name}_v{v}"
-        if not (drafts_root / cand).exists():
+        if not _taken(cand):
             return cand
         v += 1
 

@@ -33,7 +33,7 @@ export const AA91ParallaxWindowStack: React.FC<z.infer<typeof AA91ParallaxWindow
 
   return (
     <StageShell theme={theme} transparentBg={transparentBg} grid>
-      <div style={{ position: "absolute", top: 210, left: 64, fontFamily: FONT_MONO, fontSize: 22, fontWeight: 900, letterSpacing: "0.22em", color: t.accentSecondary }}>
+      <div style={{ position: "absolute", top: 340, left: 64, fontFamily: FONT_MONO, fontSize: 22, fontWeight: 900, letterSpacing: "0.22em", color: t.accentSecondary }}>
         {eyebrow}
       </div>
       <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", perspective: 1400, padding: "80px 56px 0" }}>

@@ -50,7 +50,7 @@ export const AA16EvidenceCorkboard: React.FC<AA16EvidenceCorkboardProps> = ({
       <div
         style={{
           position: "absolute",
-          top: 230,
+          top: 340,
           left: 64,
           right: 64,
           padding: "20px 30px",

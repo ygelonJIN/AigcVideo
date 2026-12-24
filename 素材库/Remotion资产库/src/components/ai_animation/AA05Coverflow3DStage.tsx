@@ -50,7 +50,7 @@ export const AA05Coverflow3DStage: React.FC<AA05Coverflow3DStageProps> = ({
       <div
         style={{
           position: "absolute",
-          top: 230,
+          top: 340,
           left: 0,
           right: 0,
           textAlign: "center",

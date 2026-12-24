@@ -4,8 +4,18 @@
   "pace": "normal",
   "opener": "kinetic_text",
   "openerConfig": {
-    "words": ["做外贸", "找客户", "一个站", "全搞定"],
-    "subs": ["8000万+企业", "100亿+提单", "9语种触达", "全流程闭环"],
+    "words": [
+      "做外贸",
+      "找客户",
+      "一个站",
+      "全搞定"
+    ],
+    "subs": [
+      "8000万+企业",
+      "100亿+提单",
+      "9语种触达",
+      "全流程闭环"
+    ],
     "slamText": "外贸获客一个平台跑通"
   },
   "subtitleStyle": "jack",
@@ -25,331 +35,504 @@
   },
   "nameplate": "触海外贸",
   "progressChapters": [
-    { "label": "找客", "clip": 1, "start": 0.0, "endClip": 4, "end": 0.0 },
-    { "label": "提单", "clip": 4, "start": 0.0, "endClip": 6, "end": 0.0 },
-    { "label": "触达", "clip": 6, "start": 0.0, "endClip": 8, "end": 0.0 },
-    { "label": "建站", "clip": 8, "start": 0.0, "endClip": 10, "end": 0.0 },
-    { "label": "成交", "clip": 10, "start": 0.0, "endClip": 13, "end": 4.0 }
+    {
+      "label": "找客",
+      "clip": 1,
+      "start": 0.0,
+      "endClip": 4,
+      "end": 0.0
+    },
+    {
+      "label": "提单",
+      "clip": 4,
+      "start": 0.0,
+      "endClip": 6,
+      "end": 0.0
+    },
+    {
+      "label": "触达",
+      "clip": 6,
+      "start": 0.0,
+      "endClip": 8,
+      "end": 0.0
+    },
+    {
+      "label": "建站",
+      "clip": 8,
+      "start": 0.0,
+      "endClip": 10,
+      "end": 0.0
+    },
+    {
+      "label": "成交",
+      "clip": 10,
+      "start": 0.0,
+      "endClip": 13,
+      "end": 4.0
+    }
   ],
   "clips": [
     {
-      "trim": [0.5, 4.5],
+      "trim": [
+        0.5,
+        4.5
+      ],
       "text": "外贸获客，一个平台能跑完多少步？60秒，走一遍。",
-      "highlight": ["一个平台", "60秒"]
+      "highlight": [
+        "一个平台",
+        "60秒"
+      ]
     },
     {
       "text": "第一步找客户，8000万家企业、3亿联系人，按行业直接筛。",
-      "highlight": ["8000万家企业", "3亿联系人"]
+      "highlight": [
+        "8000万家企业",
+        "3亿联系人"
+      ]
     },
     {
       "text": "6大引擎聚合搜，地图直接圈本地商户，名单一键导出。",
-      "highlight": ["6大引擎聚合搜", "一键导出"]
+      "highlight": [
+        "6大引擎聚合搜",
+        "一键导出"
+      ]
     },
     {
       "text": "第二步查真假，100亿条海关提单，买卖双方和重量全有。",
-      "highlight": ["100亿条海关提单", "买卖双方"]
+      "highlight": [
+        "100亿条海关提单",
+        "买卖双方"
+      ]
     },
     {
       "text": "看清各区域采购占比和节奏，海外决策人也能一键解锁。",
-      "highlight": ["采购占比", "一键解锁"]
+      "highlight": [
+        "采购占比",
+        "一键解锁"
+      ]
     },
     {
       "text": "第三步发出去，智能开发信9种语言，自动避开反垃圾词。",
-      "highlight": ["9种语言", "避开反垃圾词"]
+      "highlight": [
+        "9种语言",
+        "避开反垃圾词"
+      ]
     },
     {
       "text": "邮箱先分级校验再群发，WhatsApp号码先查重再批量检测。",
-      "highlight": ["分级校验", "先查重再批量检测"]
+      "highlight": [
+        "分级校验",
+        "先查重再批量检测"
+      ]
     },
     {
       "text": "第四步接得住，几分钟生成多语言独立站，还能改布局。",
-      "highlight": ["几分钟生成", "多语言独立站"]
+      "mode": "counter_punch",
+      "highlight": [
+        "几分钟生成",
+        "多语言独立站"
+      ]
     },
     {
       "text": "切到前台，智能客服全天多语言应答，你睡了线索还在筛。",
-      "highlight": ["全天多语言应答", "线索还在筛"]
+      "highlight": [
+        "全天多语言应答",
+        "线索还在筛"
+      ]
     },
     {
       "text": "第五步还能管，市场调研智能体直接告诉你值不值得做。",
-      "highlight": ["市场调研智能体", "值不值得做"]
+      "highlight": [
+        "市场调研智能体",
+        "值不值得做"
+      ]
     },
     {
       "text": "CRM线索系统一路跟到成交，全都在这一个平台里。",
-      "highlight": ["一路跟到成交", "一个平台"]
+      "highlight": [
+        "一路跟到成交",
+        "一个平台"
+      ]
     },
     {
       "text": "不用一上来就交年费，一顿饭的钱，就能上手跑一遍。",
-      "highlight": ["一顿饭的钱"],
-      "danger": ["不用一上来就交年费"]
+      "highlight": [
+        "一顿饭的钱"
+      ],
+      "danger": [
+        "不用一上来就交年费"
+      ]
     },
     {
       "text": "值不值你自己跑一遍，评论区扣触海，领取完整功能清单。",
-      "highlight": ["评论区扣触海", "功能清单"]
+      "highlight": [
+        "评论区扣触海",
+        "功能清单"
+      ]
+    }
+  ],
+  "brollTracks": [
+    {
+      "clip": 3,
+      "start": 0.0,
+      "endClip": 4,
+      "end": 0.0,
+      "file": "03_外部B-roll素材/01_企业库/7066d8bfa4c02130996e78faaa4901b1_card.jpg"
+    },
+    {
+      "clip": 6,
+      "start": 0.0,
+      "endClip": 7,
+      "end": 0.0,
+      "file": "03_外部B-roll素材/03_触达/2312508a23dfeab7bf33a084cde117e5_card.jpg",
+      "dim": true
+    },
+    {
+      "clip": 11,
+      "start": 0.0,
+      "endClip": 12,
+      "end": 0.0,
+      "file": "03_外部B-roll素材/05_调研与CRM/50cbdb5fc6967ac19cb202ed180f8781_card.jpg",
+      "dim": true
     }
   ],
   "pipRanges": [
-    { "clip": 2, "start": 0.0, "scale": 0.3, "transformX": 0.62, "transformY": -0.24, "endClip": 3, "end": 0.0 },
-    { "clip": 3, "start": 0.0, "scale": 0.3, "transformX": 0.62, "transformY": -0.24, "endClip": 4, "end": 0.0 },
-    { "clip": 4, "start": 0.0, "scale": 0.3, "transformX": 0.62, "transformY": -0.24, "endClip": 5, "end": 0.0 },
-    { "clip": 5, "start": 0.0, "end": 2.4, "scale": 0.3, "transformX": 0.62, "transformY": -0.24 },
-    { "clip": 6, "start": 0.0, "scale": 0.3, "transformX": 0.62, "transformY": -0.24, "endClip": 7, "end": 0.0 },
-    { "clip": 7, "start": 0.0, "scale": 0.3, "transformX": 0.62, "transformY": -0.24, "endClip": 8, "end": 0.0 },
-    { "clip": 8, "start": 0.0, "scale": 0.3, "transformX": 0.62, "transformY": -0.24, "endClip": 9, "end": 0.0 },
-    { "clip": 9, "start": 0.0, "end": 2.5, "scale": 0.3, "transformX": 0.62, "transformY": -0.24 },
-    { "clip": 10, "start": 0.0, "scale": 0.3, "transformX": 0.62, "transformY": -0.24, "endClip": 11, "end": 0.0 },
-    { "clip": 11, "start": 0.0, "scale": 0.3, "transformX": 0.62, "transformY": -0.24, "endClip": 12, "end": 0.0 },
-    { "clip": 12, "start": 0.0, "scale": 0.3, "transformX": 0.62, "transformY": -0.24, "endClip": 13, "end": 0.0 }
+    {
+      "clip": 3,
+      "start": 0.0,
+      "scale": 0.3,
+      "transformX": 0.62,
+      "transformY": -0.24,
+      "endClip": 4,
+      "end": 0.0
+    },
+    {
+      "clip": 4,
+      "start": 0.0,
+      "scale": 0.3,
+      "transformX": 0.62,
+      "transformY": -0.24,
+      "endClip": 5,
+      "end": 0.0
+    },
+    {
+      "clip": 5,
+      "start": 0.0,
+      "scale": 0.3,
+      "transformX": 0.62,
+      "transformY": -0.24,
+      "endClip": 6,
+      "end": 0.0
+    },
+    {
+      "clip": 6,
+      "start": 0.0,
+      "scale": 0.41,
+      "transformX": 0.0,
+      "transformY": 0.12,
+      "endClip": 7,
+      "end": 0.0
+    },
+    {
+      "clip": 7,
+      "start": 0.0,
+      "scale": 0.3,
+      "transformX": 0.62,
+      "transformY": -0.24,
+      "endClip": 8,
+      "end": 0.0
+    },
+    {
+      "clip": 9,
+      "start": 0.0,
+      "scale": 0.3,
+      "transformX": 0.62,
+      "transformY": -0.24,
+      "endClip": 10,
+      "end": 0.0
+    },
+    {
+      "clip": 10,
+      "start": 0.0,
+      "scale": 0.3,
+      "transformX": 0.62,
+      "transformY": -0.24,
+      "endClip": 11,
+      "end": 0.0
+    },
+    {
+      "clip": 11,
+      "start": 0.0,
+      "scale": 0.41,
+      "transformX": 0.0,
+      "transformY": 0.12,
+      "endClip": 12,
+      "end": 0.0
+    }
   ],
   "remotionLayers": [
     {
       "clip": 2,
       "start": 0.0,
-      "end": 2.0,
-      "layout": "full_stage",
-      "compositionId": "A106-VGImageStatBadge",
-      "props": {
-        "theme": "jack",
-        "transparentBg": true,
-        "imageUrl": "03_外部B-roll素材/01_企业库/7066d8bfa4c02130996e78faaa4901b1_card.jpg",
-        "statNum": "8000万+",
-        "statSub": "全球企业 · 3亿+联系人",
-        "cueFrames": [8]
-      },
-      "backdrop": true
-    },
-    {
-      "clip": 2,
-      "start": 2.0,
-      "layout": "full_stage",
-      "compositionId": "A112-VGBrollRoundedCard",
-      "props": {
-        "theme": "jack",
-        "transparentBg": true,
-        "imageUrl": "03_外部B-roll素材/01_企业库/790086073ab8ebde0b5292d43c534aac_card.jpg",
-        "badge": "精准筛选",
-        "caption": "按行业、营收、关键词直接筛出目标客户",
-        "height": 580,
-        "cueFrames": [0]
-      },
       "endClip": 3,
       "end": 0.0,
-      "backdrop": true
-    },
-    {
-      "clip": 3,
-      "start": 0.0,
-      "end": 2.0,
       "layout": "full_stage",
-      "compositionId": "A112-VGBrollRoundedCard",
+      "backdrop": true,
+      "compositionId": "A15-AAStackedDataDeck",
       "props": {
         "theme": "jack",
         "transparentBg": true,
-        "imageUrl": "03_外部B-roll素材/01_企业库/47eabfdd51f67d6f192537e4a89256f7_card.jpg",
-        "badge": "AI 聚合搜",
-        "caption": "Google / Bing / Yandex 六大引擎同步聚合",
-        "height": 580,
-        "cueFrames": [0]
-      },
-      "backdrop": true
-    },
-    {
-      "clip": 3,
-      "start": 2.0,
-      "layout": "full_stage",
-      "compositionId": "A112-VGBrollRoundedCard",
-      "props": {
-        "theme": "jack",
-        "transparentBg": true,
-        "imageUrl": "03_外部B-roll素材/01_企业库/2a3f74f607073dccd9da67db17334336_card.jpg",
-        "badge": "地图圈客",
-        "caption": "按国家城市地图圈本地商户，名单一键导出",
-        "height": 580,
-        "cueFrames": [0]
-      },
-      "endClip": 4,
-      "end": 0.0,
-      "backdrop": true
+        "eyebrow": "STEP 01 · 找客户底盘",
+        "headline": "全球外贸数据一键直筛",
+        "cards": [
+          {
+            "tag": "01 · 企业库",
+            "title": "全球活跃企业",
+            "metric": "8000",
+            "unit": "万+",
+            "desc": "覆盖全球主流外贸市场",
+            "barPct": 88
+          },
+          {
+            "tag": "02 · 联系人",
+            "title": "海外关键决策人",
+            "metric": "3",
+            "unit": "亿+",
+            "desc": "直达采购与老板邮箱",
+            "barPct": 92
+          },
+          {
+            "tag": "03 · 精准筛选",
+            "title": "按行业关键词直筛",
+            "metric": "6",
+            "unit": "大引擎",
+            "desc": "名单批量导出随时跟进",
+            "barPct": 76
+          }
+        ],
+        "cueFrames": [
+          6,
+          36,
+          68
+        ]
+      }
     },
     {
       "clip": 4,
       "start": 0.0,
+      "endClip": 5,
+      "end": 0.0,
       "layout": "full_stage",
-      "compositionId": "A106-VGImageStatBadge",
+      "backdrop": true,
+      "compositionId": "A151-VGDocHighlightZoom",
       "props": {
         "theme": "jack",
         "transparentBg": true,
-        "imageUrl": "03_外部B-roll素材/02_海关提单/4801911699adf12bd000d2d96e75ce0f_card.jpg",
-        "statNum": "100亿+",
-        "statSub": "真实海关提单全字段",
-        "cueFrames": [10]
-      },
-      "endClip": 5,
-      "end": 0.0,
-      "backdrop": true
+        "sourceLabel": "海关提单核验记录 · 结构示例",
+        "lineBefore": "全球 100亿+ 条真实海关提单，覆盖出口港、目的港、HS编码与货品描述。",
+        "highlightClause": "买卖双方企业名、成交频次、货重与采购周期全字段可查。",
+        "lineAfter": "先验真采购商，再投入开发信与报价资源。",
+        "calloutTag": "真假核验 · 全字段",
+        "cueFrames": [
+          6,
+          34,
+          72
+        ]
+      }
     },
     {
       "clip": 5,
       "start": 0.0,
-      "end": 2.4,
-      "layout": "full_stage",
-      "compositionId": "A112-VGBrollRoundedCard",
-      "props": {
-        "theme": "jack",
-        "transparentBg": true,
-        "imageUrl": "03_外部B-roll素材/02_海关提单/eac783d08a6035303ffe16fad4c42b11_card.jpg",
-        "badge": "采购占比",
-        "caption": "各区域出口占比与采购节奏一目了然",
-        "height": 580,
-        "cueFrames": [0]
-      },
-      "backdrop": true
-    },
-    {
-      "clip": 6,
-      "start": 0.0,
-      "layout": "full_stage",
-      "compositionId": "A112-VGBrollRoundedCard",
-      "props": {
-        "theme": "jack",
-        "transparentBg": true,
-        "imageUrl": "03_外部B-roll素材/03_触达/2312508a23dfeab7bf33a084cde117e5_card.jpg",
-        "badge": "9 语种开发信",
-        "caption": "AI 自动撰写开发信，智能避开反垃圾拦截词",
-        "height": 580,
-        "cueFrames": [0]
-      },
-      "endClip": 7,
+      "endClip": 6,
       "end": 0.0,
-      "backdrop": true
+      "layout": "full_stage",
+      "backdrop": true,
+      "compositionId": "FB-A132-DonutBreakdown",
+      "props": {
+        "theme": "jack",
+        "transparentBg": true,
+        "title": "各区域采购占比与节奏分布",
+        "subtitle": "REGIONAL BUYING BREAKDOWN · DEMO",
+        "centerValue": "4 大区",
+        "centerLabel": "采购流向示例",
+        "sourceText": "区域采购分布 · 界面示意",
+        "segments": [
+          {
+            "label": "美洲核心采购区",
+            "pct": 36,
+            "amount": "36%",
+            "desc": "高频补货 · 决策链清晰"
+          },
+          {
+            "label": "欧洲稳定进口区",
+            "pct": 28,
+            "amount": "28%",
+            "desc": "合规要求高 · 复购稳定"
+          },
+          {
+            "label": "东南亚增长区",
+            "pct": 22,
+            "amount": "22%",
+            "desc": "增量快 · 适合新切入"
+          },
+          {
+            "label": "中东及其他区域",
+            "pct": 14,
+            "amount": "14%",
+            "desc": "大单集中 · 决策人直连"
+          }
+        ],
+        "cueFrames": [
+          6,
+          38,
+          72
+        ]
+      }
     },
     {
       "clip": 7,
       "start": 0.0,
-      "end": 1.8,
-      "layout": "full_stage",
-      "compositionId": "A112-VGBrollRoundedCard",
-      "props": {
-        "theme": "jack",
-        "transparentBg": true,
-        "imageUrl": "03_外部B-roll素材/03_触达/4b2c11f1c3c1441ac913dc206c197ea5_card.jpg",
-        "badge": "邮箱校验",
-        "caption": "群发前自动分级校验邮箱有效性",
-        "height": 580,
-        "cueFrames": [0]
-      },
-      "backdrop": true
-    },
-    {
-      "clip": 7,
-      "start": 1.8,
-      "layout": "full_stage",
-      "compositionId": "A112-VGBrollRoundedCard",
-      "props": {
-        "theme": "jack",
-        "transparentBg": true,
-        "imageUrl": "03_外部B-roll素材/03_触达/c076cb6dc1869c7e11df8cbef0b5bef6_card.jpg",
-        "badge": "WhatsApp 检测",
-        "caption": "海外号码批量查重并检测开通状态",
-        "height": 580,
-        "cueFrames": [0]
-      },
       "endClip": 8,
       "end": 0.0,
-      "backdrop": true
-    },
-    {
-      "clip": 8,
-      "start": 0.0,
       "layout": "full_stage",
-      "compositionId": "A112-VGBrollRoundedCard",
+      "backdrop": true,
+      "compositionId": "A20-AAModeSwitchCardMorph",
       "props": {
         "theme": "jack",
         "transparentBg": true,
-        "imageUrl": "03_外部B-roll素材/04_建站与客服/33003cff789287d0f10552128c927005_card.jpg",
-        "badge": "AI 独立站",
-        "caption": "几分钟生成多语言独立站，布局配色随时改",
-        "height": 580,
-        "cueFrames": [0]
-      },
-      "endClip": 9,
-      "end": 0.0,
-      "backdrop": true
+        "modeALabel": "邮箱分级校验",
+        "modeBLabel": "WhatsApp 检测",
+        "modeAItems": [
+          "群发前自动清洗无效邮箱",
+          "避开退信与反垃圾拦截词",
+          "9 语种智能开发信直发"
+        ],
+        "modeBItems": [
+          "海外号码先查重去重",
+          "批量检测真实开通状态",
+          "高活跃号码优先触达"
+        ],
+        "cueFrames": [
+          6,
+          48
+        ]
+      }
     },
     {
       "clip": 9,
       "start": 0.0,
-      "end": 2.5,
+      "endClip": 10,
+      "end": 0.0,
       "layout": "full_stage",
-      "compositionId": "A112-VGBrollRoundedCard",
+      "backdrop": true,
+      "compositionId": "A25-AAPhoneLockNotifications",
       "props": {
         "theme": "jack",
         "transparentBg": true,
-        "imageUrl": "03_外部B-roll素材/04_建站与客服/14f8c201f891f897809198570cd8b655_card.jpg",
-        "badge": "24/7 AI 客服",
-        "caption": "前台全天多语言自动应答，夜间也能筛线索",
-        "height": 580,
-        "cueFrames": [0]
-      },
-      "backdrop": true
+        "timeText": "02:18",
+        "dateText": "24/7 多语言值守中",
+        "notifications": [
+          {
+            "app": "AI 客服 · 英语",
+            "title": "德国买家询价",
+            "body": "已自动回复规格书与 MOQ，等待确认",
+            "time": "刚刚"
+          },
+          {
+            "app": "AI 客服 · 西语",
+            "title": "墨西哥新线索",
+            "body": "已识别采购周期并标记高意向客户",
+            "time": "2分钟前"
+          },
+          {
+            "app": "AI 客服 · 阿语",
+            "title": "迪拜批发咨询",
+            "body": "多语言自动应答完成，已同步至 CRM",
+            "time": "5分钟前"
+          }
+        ],
+        "cueFrames": [
+          8,
+          36,
+          68
+        ]
+      }
     },
     {
       "clip": 10,
       "start": 0.0,
-      "layout": "full_stage",
-      "compositionId": "A112-VGBrollRoundedCard",
-      "props": {
-        "theme": "jack",
-        "transparentBg": true,
-        "imageUrl": "03_外部B-roll素材/05_调研与CRM/50cbdb5fc6967ac19cb202ed180f8781_card.jpg",
-        "badge": "市场调研 Agent",
-        "caption": "直出目标市场需求、品类与开发建议报告",
-        "height": 580,
-        "cueFrames": [0]
-      },
       "endClip": 11,
       "end": 0.0,
-      "backdrop": true
-    },
-    {
-      "clip": 11,
-      "start": 0.0,
       "layout": "full_stage",
-      "compositionId": "A112-VGBrollRoundedCard",
+      "backdrop": true,
+      "compositionId": "A62-AAMindMapBranchGrow",
       "props": {
         "theme": "jack",
         "transparentBg": true,
-        "imageUrl": "03_外部B-roll素材/05_调研与CRM/4d1eff841b9a6c148075f4d2a954a9e9_card.jpg",
-        "badge": "CRM 线索跟进",
-        "caption": "企业背调 + 决策人 + 线索全流程跟进到成交",
-        "height": 580,
-        "cueFrames": [0]
-      },
-      "endClip": 12,
-      "end": 0.0,
-      "backdrop": true
+        "root": "市场调研智能体",
+        "branches": [
+          "目标市场需求与容量",
+          "竞品切入点与定价带",
+          "直接判断值不值得做"
+        ],
+        "cueFrames": [
+          6,
+          36,
+          70
+        ]
+      }
     },
     {
       "clip": 12,
       "start": 0.0,
+      "endClip": 13,
+      "end": 0.0,
       "layout": "full_stage",
-      "compositionId": "A112-VGBrollRoundedCard",
+      "backdrop": true,
+      "compositionId": "FB-A103-GrowthBars",
       "props": {
         "theme": "jack",
         "transparentBg": true,
-        "imageUrl": "03_外部B-roll素材/06_结尾注册/最后_card.jpg",
-        "badge": "免费试用",
-        "caption": "欢迎成为 ChuhaiData 的用户 · 一键开通",
-        "height": 580,
-        "cueFrames": [0]
-      },
-      "endClip": 13,
-      "end": 0.0,
-      "backdrop": true
+        "title": "启动门槛对比 · 不用硬扛年费",
+        "subtitle": "ANNUAL COMMITMENT VS LOW-COST TRIAL",
+        "aLabel": "传统年费绑定",
+        "aVal": 100,
+        "bLabel": "一顿饭钱先体验",
+        "bVal": 8,
+        "unit": "指数",
+        "sticker": "低门槛启动",
+        "points": [
+          "不用上来交整年费用",
+          "先跑通找客到触达全流程",
+          "觉得值再决定长期用"
+        ],
+        "sourceText": "启动门槛示意对比",
+        "cueFrames": [
+          6,
+          34,
+          68
+        ]
+      }
     }
   ],
   "lightRanges": [
-    { "clip": 2, "start": 0.0, "endClip": 5, "end": 2.4 },
-    { "clip": 6, "start": 0.0, "endClip": 9, "end": 2.5 },
-    { "clip": 10, "start": 0.0, "endClip": 13, "end": 0.0 }
+    {
+      "clip": 4,
+      "start": 0.0,
+      "endClip": 6,
+      "end": 0.0
+    },
+    {
+      "clip": 7,
+      "start": 0.0,
+      "endClip": 8,
+      "end": 0.0
+    },
+    {
+      "clip": 9,
+      "start": 0.0,
+      "endClip": 11,
+      "end": 0.0
+    }
   ]
 }

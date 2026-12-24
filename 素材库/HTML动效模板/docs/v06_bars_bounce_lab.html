@@ -259,7 +259,6 @@ const SFX_BASE = "../engine/sfx/";
 const W = {
   impact:  SFX_BASE + "音效01_首秒炸场重低音Impact.wav",
   hit:     SFX_BASE + "音效03_压暗重音Hit.wav",
-  boom:    SFX_BASE + "音效06_圆脸切入重低音Boom.wav",
   stamp:   SFX_BASE + "音效08_印章重砸Stamp.wav",
   shutter: SFX_BASE + "音效10_快门定格Shutter.wav",
   rise:    SFX_BASE + "音效11_数据上升Rise.wav",
@@ -275,7 +274,6 @@ const COMBOS = [
   { id: "c2", code: "C2", name: "Impact + Spark", desc: "炸场重低音 + 星火爆发炸裂感", layers: [[W.impact,0,0.90],[W.spark,20,0.75]] },
   { id: "c3", code: "C3", name: "Hit + Shutter",  desc: "压暗重音 + 快门清脆定格",       layers: [[W.hit,0,0.88],[W.shutter,0,0.72]] },
   { id: "c4", code: "C4", name: "Stamp + Chord",  desc: "印章重砸 + 科技和弦落锤",       layers: [[W.stamp,0,0.92],[W.chord,15,0.60]] },
-  { id: "c5", code: "C5", name: "Boom + Spark",   desc: "厚重低音 + 星火亮点散开",       layers: [[W.boom,0,0.90],[W.spark,30,0.70]] },
   { id: "c6", code: "C6", name: "Rise → Impact",  desc: "先短蓄力上扬，再炸场砸落",      layers: [[W.rise,-240,0.55],[W.impact,0,0.95]] }
 ];
 
