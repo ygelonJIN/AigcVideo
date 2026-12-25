@@ -54,8 +54,24 @@ def _find_emotion_pairs(theme: str) -> List[Tuple[Path, Path]]:
     return list(zip(raws[:4], movs[:4]))
 
 
-def _build_bgm_wav(out_wav: Path, n_pairs: int, n_chars: int) -> None:
-    total_f = n_pairs * 30 + n_chars * 5
+def calc_slam_schedule(n_chars: int, max_f: int = 7, min_f: int = 2) -> Tuple[List[int], List[int], int]:
+    """后段单字线性加速排帧（默认从 7f 线性加速至 2f），返回 (char_durs, char_starts, total_slam_f)。"""
+    if n_chars <= 0:
+        return [], [], 0
+    durs: List[int] = []
+    starts: List[int] = []
+    cur = 0
+    for i in range(n_chars):
+        u = i / float(max(1, n_chars - 1))
+        df = max(min_f, int(round(max_f + (min_f - max_f) * u)))
+        starts.append(cur)
+        durs.append(df)
+        cur += df
+    return durs, starts, cur
+
+
+def _build_bgm_wav(out_wav: Path, n_pairs: int, char_starts: List[int], total_slam_f: int) -> None:
+    total_f = n_pairs * 30 + total_slam_f
     total_dur = total_f / float(FPS)
     n = int(SR * total_dur)
     l = np.zeros(n, dtype=np.float64)
@@ -113,12 +129,13 @@ def _build_bgm_wav(out_wav: Path, n_pairs: int, n_chars: int) -> None:
         add_tick((idx * 15 + 7.5) / float(FPS), 1.65, 0.22)
 
     slam_start_f = n_pairs * 30
-    for j in range(n_chars):
-        tj = (slam_start_f + j * 5) / float(FPS)
+    n_chars = len(char_starts)
+    for j, off_f in enumerate(char_starts):
+        tj = (slam_start_f + off_f) / float(FPS)
         u = j / max(1, n_chars - 1)
-        add_tick(tj, 0.85 + 0.95 * u, 0.52 + 0.20 * u)
-        if j % 2 == 0:
-            add_kick(tj, 0.46 + 0.24 * u, False)
+        add_tick(tj, 0.85 + 1.05 * u, 0.50 + 0.24 * u)
+        if j % 2 == 0 or j == n_chars - 1:
+            add_kick(tj, 0.45 + 0.28 * u, False)
 
     peak = max(float(np.max(np.abs(l))), float(np.max(np.abs(r))), 1e-9)
     sc = (10 ** (-1.8 / 20.0)) / peak
@@ -133,6 +150,7 @@ def _build_bgm_wav(out_wav: Path, n_pairs: int, n_chars: int) -> None:
         wf.writeframes(inter.tobytes())
 
     wh_ms = max(0, int(round((total_dur - 0.30) * 1000)))
+    # 片头纯音效混音（非人声，与 audio_master.py 的 -9.6 LUFS 人声母带独立）
     subprocess.run([
         "ffmpeg", "-y", "-i", str(raw), "-i", str(SFX_WHOOSH),
         "-filter_complex",
@@ -153,11 +171,12 @@ def build_kinetic_opener(theme: str, opener_cfg: Dict, cache_dir: Path) -> Dict:
     slam_chars = [ch for ch in slam_text if ch.strip()]
     pairs = _find_emotion_pairs(theme)
 
-    total_f = len(words) * 30 + len(slam_chars) * 5
+    char_durs, char_starts, total_slam_f = calc_slam_schedule(len(slam_chars))
+    total_f = len(words) * 30 + total_slam_f
     total_dur = round(total_f / float(FPS), 3)
     cache_dir.mkdir(parents=True, exist_ok=True)
     sig = hashlib.md5(
-        json.dumps({"theme": theme, "words": words, "subs": subs, "slam": slam_chars, "tpl": TPL_HTML.stat().st_mtime_ns}, ensure_ascii=False).encode("utf-8")
+        json.dumps({"theme": theme, "words": words, "subs": subs, "slam": slam_chars, "charStarts": char_starts, "tpl": TPL_HTML.stat().st_mtime_ns}, ensure_ascii=False).encode("utf-8")
     ).hexdigest()[:10]
 
     base_mp4 = cache_dir / f"_kinetic_base_{theme}_{sig}.mp4"
@@ -183,7 +202,7 @@ def build_kinetic_opener(theme: str, opener_cfg: Dict, cache_dir: Path) -> Dict:
             ], check=True)
             segs.extend([m_seg, f_seg])
         pad_s = max(0.05, total_dur - len(words) * 1.0)
-        pad_col = "white" if theme == "jack" else "0x0E1D3B"
+        pad_col = "white" if theme == "jack" else "0x071022"
         inp: List[str] = []
         for s in segs:
             inp += ["-i", str(s)]
@@ -208,6 +227,7 @@ def build_kinetic_opener(theme: str, opener_cfg: Dict, cache_dir: Path) -> Dict:
             "pairFrames": 30,
             "maskFrames": 15,
             "charFrames": 5,
+            "charStarts": char_starts,
         }, ensure_ascii=False), encoding="utf-8")
         subprocess.run([
             "python3", str(RENDER_PY), str(TPL_HTML), str(overlay_mov),
@@ -217,7 +237,7 @@ def build_kinetic_opener(theme: str, opener_cfg: Dict, cache_dir: Path) -> Dict:
         cfg_p.unlink(missing_ok=True)
 
     if not bgm_wav.exists():
-        _build_bgm_wav(bgm_wav, len(words), len(slam_chars))
+        _build_bgm_wav(bgm_wav, len(words), char_starts, total_slam_f)
 
     return {
         "base_mp4": base_mp4,

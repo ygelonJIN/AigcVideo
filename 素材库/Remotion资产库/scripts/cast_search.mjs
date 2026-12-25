@@ -28,13 +28,14 @@ const SYNONYMS = {
 };
 
 function parseArgs(argv) {
-  const args = { query: "", cat: "", id: "", limit: 5, cueOnly: false, exclude: [] };
+  const args = { query: "", cat: "", id: "", limit: 5, cueOnly: false, exclude: [], dur: 0 };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--query" && argv[i + 1]) args.query = argv[++i];
     else if (a === "--cat" && argv[i + 1]) args.cat = argv[++i];
     else if (a === "--id" && argv[i + 1]) args.id = argv[++i];
     else if (a === "--limit" && argv[i + 1]) args.limit = Math.max(1, parseInt(argv[++i], 10) || 5);
+    else if (a === "--dur" && argv[i + 1]) args.dur = Math.max(0, parseFloat(argv[++i]) || 0);
     else if (a === "--cue-only") args.cueOnly = true;
     else if (a === "--exclude" && argv[i + 1]) {
       args.exclude = argv[++i].split(",").map((s) => s.trim().toUpperCase()).filter(Boolean);
@@ -71,9 +72,11 @@ function main() {
       category: it.category || "06-B-Broll-And-Single",
       supportsCueFrames: Boolean(it.supportsCueFrames),
       layerType: it.layerType,
-      intent: m.intent || "",
-      avoid: m.avoid || "",
-      example: m.example || "",
+      minDurationSec: Number(it.minDurationSec || 4.0),
+      slotCount: Number(it.slotCount || 3),
+      intent: it.intent || m.intent || "",
+      avoid: it.avoid || m.avoid || m.anti || "",
+      example: it.example || m.example || "",
     };
   });
 
@@ -92,6 +95,9 @@ function main() {
   }
   if (args.exclude.length) {
     items = items.filter((x) => !args.exclude.includes(x.code.toUpperCase()) && !args.exclude.includes(x.id.toUpperCase()));
+  }
+  if (args.dur > 0) {
+    items = items.filter((x) => x.minDurationSec <= args.dur + 0.05);
   }
 
   const terms = expandTerms(args.query);

@@ -202,9 +202,10 @@ def resolve_cue_words(
     slot_start: float,
     slot_end: Optional[float] = None,
     fps: int = 30,
+    lead_frames: int = 6,
 ) -> Tuple[List[int], List[str]]:
     """
-    将 cueWords 解析为相对组件 slot_start 的帧号数组 cueFrames。
+    将 cueWords 解析为相对组件 slot_start 的帧号数组 cueFrames（默认提前 lead_frames=6 帧 / 0.20s 抵消识别与缓动滞后）。
     返回 (cue_frames, warnings)。
     """
     frames: List[int] = []
@@ -221,7 +222,7 @@ def resolve_cue_words(
             warnings.append(f"未在 words.json 中匹配到 '{phrase}'，已回退为帧 0")
             frames.append(0)
         else:
-            rel_f = max(0, round((t + extra_s - slot_start) * fps))
+            rel_f = max(0, round((t + extra_s - slot_start) * fps) - int(lead_frames))
             frames.append(rel_f)
     return frames, warnings
 

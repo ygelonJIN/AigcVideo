@@ -55,17 +55,17 @@
           fill="#000000"></text>
       </mask>
     </defs>
-    <rect id="maskPlate" x="0" y="0" width="1080" height="1920" fill="#0E1D3B" mask="url(#cutTextMask)" />
+    <rect id="maskPlate" x="0" y="0" width="1080" height="1920" fill="#071022" mask="url(#cutTextMask)" />
     <text id="edgeWord" x="540" y="920"
       text-anchor="middle" dominant-baseline="central"
       font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif"
       font-weight="900" font-size="310" letter-spacing="-8"
-      fill="none" stroke="rgba(255,107,53,0.34)" stroke-width="4"></text>
+      fill="none" stroke="rgba(147,197,253,0.28)" stroke-width="4"></text>
     <text id="subLabel" x="540" y="1180"
       text-anchor="middle" dominant-baseline="central"
       font-family="PingFang SC, Hiragino Sans GB, Noto Sans CJK SC, sans-serif"
       font-weight="700" font-size="38" letter-spacing="8"
-      fill="rgba(255,225,105,0.92)"></text>
+      fill="rgba(229,199,122,0.92)"></text>
   </svg>
   <div id="slamLayer"><div id="slamChar"></div></div>
 </div>
@@ -105,14 +105,14 @@ window.renderAt = function (t) {
   const isJack = CFG.theme === "jack";
 
   // 锁定极简 2 色皮肤：
-  //   - laochen：深钴海蓝 #0E1D3B + 奶油白/珊瑚橙 (#FFFDF7 / #FF6B35)
+  //   - laochen：极沉暗蓝 #071022 + 雾蓝描边 + 奶油白/低饱和香槟金 (#FFFDF7 / #E5C77A)
   //   - jack：纯白 #FFFFFF + 深墨/电光紫 (#14161B / #5B3DF5)
-  const plateCol = isJack ? "#FFFFFF" : "#0E1D3B";
-  const edgeCol = isJack ? "rgba(91,61,245,0.22)" : "rgba(255,107,53,0.34)";
-  const subCol = isJack ? "rgba(91,61,245,0.92)" : "rgba(255,225,105,0.92)";
+  const plateCol = isJack ? "#FFFFFF" : "#071022";
+  const edgeCol = isJack ? "rgba(91,61,245,0.22)" : "rgba(147,197,253,0.28)";
+  const subCol = isJack ? "rgba(91,61,245,0.92)" : "rgba(229,199,122,0.92)";
   const slamBg = plateCol;
   const slamA = isJack ? "#14161B" : "#FFFDF7";
-  const slamB = isJack ? "#5B3DF5" : "#FF6B35";
+  const slamB = isJack ? "#5B3DF5" : "#E5C77A";
 
   const words = CFG.words || [];
   const subs = CFG.subs || [];
@@ -148,10 +148,18 @@ window.renderAt = function (t) {
   svg.style.opacity = "0";
   sl.style.display = "flex";
   sl.style.background = slamBg;
-  const idx = Math.min(chars.length - 1, Math.max(0, Math.floor((f - phase1EndF) / charF)));
+  const relF = Math.max(0, f - phase1EndF);
+  const starts = Array.isArray(CFG.charStarts) && CFG.charStarts.length === chars.length
+    ? CFG.charStarts
+    : chars.map((_, i) => i * charF);
+  let idx = 0;
+  for (let i = 0; i < starts.length; i++) {
+    if (relF >= starts[i]) idx = i;
+    else break;
+  }
   sc.textContent = chars[idx] || "";
   sc.style.color = idx % 2 === 0 ? slamA : slamB;
-  const lt = (f - phase1EndF) - idx * charF;
+  const lt = relF - (starts[idx] || 0);
   const scale = lt < 1.2 ? 1.12 - 0.12 * (lt / 1.2) : 1;
   sc.style.transform = `scale(${scale.toFixed(4)})`;
 };

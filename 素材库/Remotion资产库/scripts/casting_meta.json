@@ -17,113 +17,65 @@
   },
   "A112-VGBrollRoundedCard": {
     "intent": "圆角媒体卡（优雅嵌入单段实拍视频或大图）",
-    "anti": "需对比两套画面时改用A113"
+    "anti": "需要多图拼贴或分屏对比时不用"
   },
-  "A142-FTLineFocusArrow": {
+  "FB-A142-FTLineFocusArrow": {
     "intent": "重点逐行聚焦·箭头指读（深色窗口3行重点+左向大箭头逐行推进）",
     "anti": "需要数据曲线、真实截图对比或超过3条要点时不用"
   },
-  "A143-FTCountToBranches": {
+  "FB-A143-FTCountToBranches": {
     "intent": "总分拆解·大数引出3条分支（顶部胶囊+大数字拉出3条SVG分支卡）",
     "anti": "只有单一结论、没有明确1拆3结构时不用"
   },
-  "A144-FTCamFocusFloatInput": {
-    "intent": "3D镜头换焦·输入框Z轴浮起（演示搜索/输入触发三项荧光刷出）",
-    "anti": "纯传统线下单据、无输入检索动作时不用"
-  },
-  "A145-FTCamWorkToBrushGroup": {
-    "intent": "3D镜头推进·案例转要点（从左侧案例媒体推向右侧三项荧光要点）",
-    "anti": "没有案例图或需要严肃报表对比时不用"
-  },
-  "A146-FTChapterToRecording": {
-    "intent": "章节交接·转入实操录屏（章节标题平滑过渡到真实操作画面）",
-    "anti": "纯观点总结或没有实操录屏素材时不用"
-  },
-  "A149-VGImpactHeadline": {
-    "intent": "全屏大字冲击·短镜重锤（1.5-2.5s转折或金句砸出，128px超大粗体+高亮副标条，可透明叠在压暗实拍上）",
-    "anti": "需要展示多条细则或对比数据时不用"
-  },
-  "A15-AAStackedDataDeck": {
+  "FB-A15-AAStackedDataDeck": {
     "intent": "多维递进·层层揭晓（3张数据卡依次压入）",
     "anti": "只有一个孤立数字、无法拆成3组指标时不用"
   },
-  "A151-VGDocHighlightZoom": {
+  "FB-A151-VGDocHighlightZoom": {
     "intent": "原文证据·法规公告高亮放大（奶油纸条文+镜头慢推+荧光笔动态划出核心条款+红标批注）",
     "anti": "纯口播观点无具体条款/原文/公告文字时不用"
   },
-  "A155-WDNestedDealBubbles": {
+  "FB-A155-WDNestedDealBubbles": {
     "intent": "体量对比·悬殊差距（2.5D Z轴嵌套圆球层层对比）",
     "anti": "只有单一指标、无需体量悬殊对比时不用"
   },
-  "A158-WDDebtEquitySplitMatrix": {
+  "FB-A158-WDDebtEquitySplitMatrix": {
     "intent": "结构拆解·债股双栏（2.5D 倾斜双面板+担保印章）",
     "anti": "不涉及资金/成本/权责两分拆解时不用"
   },
-  "A164-EDCalendarFlipTimeline": {
-    "intent": "时间溯源·事件始末（日历撕页翻动+事件卡，适合稽查/节点还原）",
-    "anti": "无明确时间先后顺序或单点数据时不用"
-  },
-  "A18-AACoverflow3DStage": {
+  "FB-A18-AACoverflow3DStage": {
     "intent": "多案轮播·场景横扫（3D舞台逐个展示案例）",
     "anti": "单案例深挖、讲单一法规条款时不用"
   },
-  "A20-AAModeSwitchCardMorph": {
-    "intent": "模式切换·旧换新（双态开关翻转对比）",
-    "anti": "不涉及前后两种模式切换时不用"
-  },
-  "A21-AASwissNestedLayers": {
+  "FB-A21-AASwissNestedLayers": {
     "intent": "层级拆解·由外及内（三层同心嵌套剖视）",
     "anti": "讲单步操作或纯报警痛点时不用"
   },
-  "A24-AAEvidenceCorkboard": {
+  "FB-A24-AAEvidenceCorkboard": {
     "intent": "因果追凶·线索串联（软木板红线连出隐藏原因）",
     "anti": "讲正向好消息或简单123步骤时不用"
   },
-  "A25-AAPhoneLockNotifications": {
+  "FB-A25-AAPhoneLockNotifications": {
     "intent": "连续反馈·商机涌入（锁屏连环弹出通知）",
     "anti": "讲静态政策文件或反面警告时不用"
   },
-  "A27-AAPhoneLandscapeDash": {
-    "intent": "全貌看板·实时监控（横屏真机展示经营仪表盘）",
-    "anti": "讲单一细节数字或纸质合规单据时不用"
-  },
-  "A29-AAPacketLayerExplode": {
-    "intent": "全包拆解·立体展开（3D等距4层服务包弹开）",
-    "anti": "讲单点痛点或警告罚款时不用"
-  },
-  "A41-AAMultiScreenFlow": {
-    "intent": "数字化交付·界面矩阵（多屏斜切瀑布流展示）",
-    "anti": "聚焦单一一张截图细节时不用"
-  },
-  "A43-AAParallaxWindowStack": {
+  "FB-A43-AAParallaxWindowStack": {
     "intent": "系统协同·视差叠起（3层窗口错位浮起）",
     "anti": "讲单一痛点或纯线下单据时不用"
   },
-  "A50-RBLatticeLoader": {
-    "intent": "纯透明科技·扫描核验（点阵晶格扫描动效）",
-    "anti": "需要文字大字标题承载信息时不用"
-  },
-  "A52-AAIsometricStackCards": {
-    "intent": "能力叠层·立体沉淀（等距3D多层能力浮起）",
-    "anti": "讲单一数字或单一页面操作时不用"
-  },
-  "A54-AAKnowledgeGraphCluster": {
+  "FB-A54-AAKnowledgeGraphCluster": {
     "intent": "三核联动·关系图谱（商业/企业/合规三核聚类）",
     "anti": "讲线性123步骤或纯数据图表时不用"
   },
-  "A62-AAMindMapBranchGrow": {
+  "FB-A62-AAMindMapBranchGrow": {
     "intent": "业务延展·结构生长（贝塞尔分枝逐级长出）",
     "anti": "讲单一痛点或合规警告时不用"
   },
-  "A69-GLCardDealFan": {
+  "FB-A69-GLCardDealFan": {
     "intent": "牌面摊开·方案亮底（荷官发牌3卡扇形甩出）",
     "anti": "讲单一警告或沉重合规惩罚时不用"
   },
-  "A80-GLOglHelixChain": {
-    "intent": "双轮驱动·互为支撑（双螺旋左右配对上升）",
-    "anti": "讲单边痛点或报错惩罚时不用"
-  },
-  "A95-DUNavbarCommandHeader": {
+  "FB-A95-DUNavbarCommandHeader": {
     "intent": "精准检索·系统筛选（顶部搜索栏自动输入出结果）",
     "anti": "讲情绪金句或政策处罚时不用"
   },
@@ -206,5 +158,45 @@
   "FB-A61-MagnifyChartPeak": {
     "intent": "峰值锁定·趋势突破（折线绘制+放大镜定格峰值）",
     "anti": "讲下降趋势或亏损账单时不用"
+  },
+  "FB-A121-VGValueSplitBar100": {
+    "role": "100% 价值拆分横条（构成比例拆解）",
+    "anti": "需要多期时间趋势折线或单一绝对值时不用"
+  },
+  "FB-A82-GLOglHologramBarTower": {
+    "role": "3D 全息柱塔对比（高低体量立体对比）",
+    "anti": "讲时间先后顺序或纯条文内容时不用"
+  },
+  "FB-A102-PXLottieGearInterlock": {
+    "role": "联动齿轮协同机制（多环节咬合运转）",
+    "anti": "讲静态单据、纯数字对比或负面警示时不用"
+  },
+  "FB-A139-ProOfficialInvoiceCard": {
+    "role": "正式发票凭证卡（票据合规与开票证据）",
+    "anti": "讲趋势曲线或无票据流程时不用"
+  },
+  "FB-A74-GLDeviceMacBookPro": {
+    "role": "MacBook Pro 3D 展示（桌面端后台系统演示）",
+    "anti": "纯线下场景或纯移动端操作时不用"
+  },
+  "FB-A75-GLDeviceProDisplayXDR": {
+    "role": "Pro Display XDR 大屏展示（中台总览界面）",
+    "anti": "讲单一纸质条文或移动端通知时不用"
+  },
+  "FB-A76-GLDeviceIPhone14Pro": {
+    "role": "iPhone 3D 真机展示（移动端掌上操作演示）",
+    "anti": "纯桌面后台或无移动端画面时不用"
+  },
+  "FB-A77-GLDeviceEcosystemTrio": {
+    "role": "三端协同设备矩阵（电脑/大屏/手机生态联动）",
+    "anti": "仅聚焦单一设备画面时不用"
+  },
+  "FB-A85-GLLaptopPhonePair": {
+    "role": "电脑+手机双端联动（管理端与移动端协同）",
+    "anti": "只有单一设备画面时不用"
+  },
+  "FB-A86-GLNotificationStackPhone": {
+    "role": "真机连环通知叠层（高频商机/回款通知反馈）",
+    "anti": "讲静态政策文件或单一结论时不用"
   }
 }

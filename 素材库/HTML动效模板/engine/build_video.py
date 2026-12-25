@@ -514,6 +514,7 @@ def main():
     ap.add_argument("--skip-render", action="store_true", help="复用已渲染的透明层（时间轴没变时用）")
     ap.add_argument("--config", default="video_config.json", help="配置文件名（默认 video_config.json）")
     ap.add_argument("--prune-drafts", action="store_true", help="导出成功后自动清理同项目旧剪映草稿（默认保留最新 2 个）")
+    ap.add_argument("--allow-timing-warnings", action="store_true", help="允许跳过时序硬校验（仅应急调试使用）")
     ap.add_argument("--suffix", default="")
     args = ap.parse_args()
 
@@ -545,9 +546,10 @@ def main():
         _words = list(opener_cfg.get("words") or (["AI剪辑", "总踩坑", "全自动", "直出片"] if _th == "jack" else ["390块", "缴社保", "真合规", "还是坑"]))[:4]
         _slam = str(opener_cfg.get("slamText") or ("AI剪辑零基础全流程" if _th == "jack" else "390块社保真合规吗")).strip()
         _slam_chars = [ch for ch in _slam if ch.strip()]
-        kinetic_lead = round((len(_words) * 30 + len(_slam_chars) * 5) / float(fps), 3)
+        from kinetic_opener import build_kinetic_opener, calc_slam_schedule
+        _, _, _slam_total_f = calc_slam_schedule(len(_slam_chars))
+        kinetic_lead = round((len(_words) * 30 + _slam_total_f) / float(fps), 3)
         if not args.resolve_only:
-            from kinetic_opener import build_kinetic_opener
             _ko_cache = proj / "04_HTML动效" / "_draft_card_cache"
             print(f"渲染字体开场（kinetic_text · {_th} · {kinetic_lead:.2f}s）...")
             kinetic_info = build_kinetic_opener(_th, opener_cfg, _ko_cache)
@@ -614,8 +616,8 @@ def main():
                 if int(x.get("clip", 1)) == _c["index"]]
         for _i in range(len(_pts) - 1):
             _a, _b = _pts[_i], _pts[_i + 1]
-            if _b - _a > 7.0 and not any(os_ <= (_a + _b) / 2 <= oe_ for os_, oe_ in _occ):
-                print(f"⚠️  全屏真人超时警告：{_a:.2f}s–{_b:.2f}s 连续 {_b - _a:.2f}s 纯全屏真人（建议 ≤ 5–7s 切换一次组件或 B-roll）！")
+            if _b - _a > 8.0 and not any(os_ <= (_a + _b) / 2 <= oe_ for os_, oe_ in _occ):
+                print(f"⚠️  全屏真人超时警告：{_a:.2f}s–{_b:.2f}s 连续 {_b - _a:.2f}s 纯全屏真人（切换上限 ≤ 8s）！")
     resolved = {
         "profile": profile, "duration": total, "fps": fps,
         "timeline": [{"clip": c["index"], "file": c["path"].name, "start": round(c["start"], 3),
@@ -685,11 +687,10 @@ def main():
                 if words_data:
                     ls = float(ly.get("start", 0.0))
                     le = float(ly.get("end", ls + 5.0))
-                    cf, cws = resolve_cue_words(props["cueWords"], words_data, ls, le, fps=int(cfg.get("fps", 30)))
+                    lead_f = int(props.get("cueLeadFrames", cfg.get("cueLeadFrames", 6)))
+                    cf, cws = resolve_cue_words(props["cueWords"], words_data, ls, le, fps=int(cfg.get("fps", 30)), lead_frames=lead_f)
                     props["cueFrames"] = cf
-                    print(f"  🎯 cueWords [{ly.get('compositionId')}] {props['cueWords']} -> cueFrames {cf}")
-                    if cf and cf[0] > 15:
-                        print(f"     ℹ️  首词帧号 {cf[0]} ({cf[0]/int(cfg.get('fps', 30)):.2f}s > 0.5s)：确保该组件主体第 0 帧已进场，避免前段空屏")
+                    print(f"  🎯 cueWords [{ly.get('compositionId')}] {props['cueWords']} -> cueFrames {cf} (lead=-{lead_f}f)")
                     for cw in cws:
                         print(f"     ⚠️  {cw}")
                 else:
@@ -721,12 +722,15 @@ def main():
             cfg["lightRanges"] = [{"start": round(_s, 3), "end": round(_e, 3)} for _s, _e in _merged_lr]
             resolved["lightRanges"] = cfg["lightRanges"]
 
-    # 校验：已退库组件拦截 + 单组件/多组件安全区提醒
+    # 校验：已退库组件拦截 + 时序硬门禁 + 四形态占比体检
+    timing_errors = []
+    reg_by_id = {}
+    reg_file = REMOTION_ROOT / "registry.json"
+    if reg_file.exists():
+        reg_by_id = {it["id"]: it for it in json.loads(reg_file.read_text(encoding="utf-8")).get("approved", [])}
     if resolved.get("remotionLayers"):
-        reg_file = REMOTION_ROOT / "registry.json"
-        if reg_file.exists():
-            approved_ids = {it["id"] for it in json.loads(reg_file.read_text(encoding="utf-8")).get("approved", [])}
-            bad_ids = [ly["compositionId"] for ly in resolved["remotionLayers"] if ly.get("compositionId") not in approved_ids]
+        if reg_by_id:
+            bad_ids = [ly["compositionId"] for ly in resolved["remotionLayers"] if ly.get("compositionId") not in reg_by_id]
             if bad_ids:
                 print(f"⚠️  选角警告：以下组件已从 registry.json 退库或未入库，请更换：{', '.join(bad_ids)}")
         sorted_ly = sorted(resolved["remotionLayers"], key=lambda x: float(x.get("start", 0.0)))
@@ -739,8 +743,73 @@ def main():
         for ly in resolved["remotionLayers"]:
             cid_check = ly.get("compositionId", "")
             pr_check = ly.get("props") or {}
+            ls = float(ly.get("start", 0.0))
+            le = float(ly.get("end", ls + 4.0))
+            slot_dur = max(0.0, le - ls)
+            slot_f = int(round(slot_dur * fps))
             if cid_check.startswith(("A104-", "A105-", "A106-", "A111-", "A112-")) and not pr_check.get("hollowMode") and not pr_check.get("imageUrl") and not pr_check.get("videoUrl"):
-                print(f"⚠️  B-roll 警告：{cid_check}（{float(ly.get('start', 0)):.2f}s）未填 imageUrl/videoUrl 且未开 hollowMode: true，会渲染内置模拟占位图！")
+                print(f"⚠️  B-roll 警告：{cid_check}（{ls:.2f}s）未填 imageUrl/videoUrl 且未开 hollowMode: true，会渲染内置模拟占位图！")
+            # 时序硬门禁（针对非纯 B-roll 容器组件）
+            is_broll_container = cid_check.startswith(("A111-", "A112-"))
+            if not is_broll_container:
+                meta_it = reg_by_id.get(cid_check, {})
+                min_dur = float(meta_it.get("minDurationSec", 4.0))
+                if slot_dur + 0.02 < min_dur:
+                    timing_errors.append(f"❌ 时长不足：{cid_check} ({ls:.2f}–{le:.2f}s) 仅 {slot_dur:.2f}s < 最小可读时长 {min_dur:.1f}s（请合并意群或改形态4）")
+                if slot_dur > 8.05:
+                    print(f"⚠️  镜头超长：{cid_check} ({ls:.2f}–{le:.2f}s) 达 {slot_dur:.2f}s（形态3建议 4–7s，切换上限 ≤ 8s）")
+                cf = pr_check.get("cueFrames")
+                if isinstance(cf, list) and len(cf) > 0:
+                    if int(cf[0]) > 12:
+                        timing_errors.append(f"❌ 首帧空白：{cid_check} ({ls:.2f}s) cueFrames[0]={cf[0]}f ({cf[0]/fps:.2f}s > 0.40s)，开头空白过长")
+                    if slot_f > 0 and int(cf[-1]) > slot_f - 24:
+                        remain_s = max(0.0, (slot_f - int(cf[-1])) / fps)
+                        timing_errors.append(f"❌ 尾端停留不足：{cid_check} ({ls:.2f}–{le:.2f}s) 末节点 {cf[-1]}f / {slot_f}f，仅剩 {remain_s:.2f}s < 0.80s（易动完即硬切）")
+
+    # 四形态实际占比体检（统计正片区间 [body_start, body_end]）
+    if plan:
+        _b_start = float(plan[0]["start"])
+        _b_dur = max(0.01, body_end - _b_start)
+        _broll_segs = [(float(to_abs(b, plan)["start"]), float(to_abs(b, plan).get("end", body_end))) for b in cfg.get("brollTracks", [])]
+        _dim_segs = [
+            (float(r["start"]), float(r.get("end", body_end)))
+            for r in resolved.get("remotionLayers", [])
+            if str(r.get("compositionId", "")).startswith("A111-")
+        ]
+        _comp_segs = [
+            (float(r["start"]), float(r.get("end", body_end)))
+            for r in resolved.get("remotionLayers", [])
+            if not str(r.get("compositionId", "")).startswith("A111-")
+        ]
+        _pts_all = sorted({_b_start, body_end} | {max(_b_start, min(body_end, t)) for seg in (_broll_segs + _dim_segs + _comp_segs) for t in seg})
+        _d1 = _d2 = _d3 = _d4 = 0.0
+        for _a, _b in zip(_pts_all, _pts_all[1:]):
+            if _b - _a <= 1e-4:
+                continue
+            _m = (_a + _b) / 2.0
+            in_b = any(s <= _m <= e for s, e in _broll_segs)
+            in_dim = any(s <= _m <= e for s, e in _dim_segs)
+            in_c = any(s <= _m <= e for s, e in _comp_segs)
+            if in_c:
+                _d3 += _b - _a
+            elif in_b and in_dim:
+                _d2 += _b - _a
+            elif in_b:
+                _d1 += _b - _a
+            else:
+                _d4 += _b - _a
+        p1, p2, p3, p4 = (_d1 / _b_dur * 100, _d2 / _b_dur * 100, _d3 / _b_dur * 100, _d4 / _b_dur * 100)
+        print(
+            f"📊 四形态体检（正片 {_b_dur:.1f}s｜目标 16–24% / 16–24% / 32–48% / 16–24%）："
+            f"形态1(原亮Broll) {p1:.1f}% | 形态2(压暗Broll) {p2:.1f}% | 形态3(组件) {p3:.1f}% | 形态4(人物) {p4:.1f}%"
+        )
+        if p4 > 24.5:
+            print(f"⚠️  形态4占比偏高：{p4:.1f}% > 24% 上限（请补充组件或 B-roll）")
+    if timing_errors:
+        print("\n".join(timing_errors))
+        if (not args.resolve_only) and (not args.allow_timing_warnings):
+            sys.exit(f"⛔ 时序硬校验未通过（共 {len(timing_errors)} 项），已拦截导出！请修复 video_config.json 后重试（应急可加 --allow-timing-warnings）。")
+    if resolved.get("remotionLayers"):
         rl = resolved["remotionLayers"]
         for ly in rl:
             ls = float(ly.get("start", 0.0))
@@ -1409,7 +1478,8 @@ def main():
             if not (master_audio_p and master_audio_p.exists()) and plan:
                 master_audio_p = build_master_voice_from_clips(plan, aud_dir / "master_voice_auto.wav")
             open_sfx_list = []
-            open_sfx_mode = cfg.get("openSfx", "c3" if isinstance(cfg.get("topHeader"), dict) else None)
+            _th_cfg = cfg.get("topHeader") if isinstance(cfg.get("topHeader"), dict) else None
+            open_sfx_mode = cfg.get("openSfx", _th_cfg.get("openSfx", "c3") if _th_cfg else None)
             if open_sfx_mode == "c3":
                 sfx_dir = SFX_DIR
                 for fn, vol in (("音效03_压暗重音Hit.wav", 0.88), ("音效35_清脆悬停UiHover.wav", 0.72)):
@@ -1570,7 +1640,7 @@ def main():
                 plan,
                 draft_cards,
                 w_mov,
-                bgm_p if (bgm_p.exists() and bgm_vol > 0) else None,
+                bgm_p if (bgm_p and bgm_p.exists() and bgm_vol > 0) else None,
                 top_title_path=top_p if (top_p and top_p.exists()) else None,
                 top_title_dur=top_d,
                 top_fade_mov=top_fade_mov if (top_fade_mov and top_fade_mov.exists()) else None,
