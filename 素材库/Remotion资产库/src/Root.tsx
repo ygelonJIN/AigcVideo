@@ -3,6 +3,7 @@ import { FullBleedStudioFolder } from "./folders/FullBleedStudioFolder";
 import { LayoutBaseFolder } from "./folders/LayoutBaseFolder";
 import { OverlayBrollFolder } from "./folders/OverlayBrollFolder";
 import { FullTransitionsFolder } from "./folders/FullTransitionsFolder";
+import { NvidiaReviewFolder } from "./folders/NvidiaReviewFolder";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -11,6 +12,7 @@ export const RemotionRoot: React.FC = () => {
       <LayoutBaseFolder />
       <OverlayBrollFolder />
       <FullTransitionsFolder />
+      <NvidiaReviewFolder />
     </>
   );
 };

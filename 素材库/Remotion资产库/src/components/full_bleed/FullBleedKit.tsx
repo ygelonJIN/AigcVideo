@@ -330,20 +330,23 @@ export const FullBleedCamera: React.FC<{
   const cfg = RIG_PRESETS[rig] ?? RIG_PRESETS.left_dolly;
 
   const endF = Math.max(1, durationInFrames - 1);
-  // 前 62% 利落完成 3D 入场落位，后 38% 保持几乎正视 + 极轻呼吸微推，方便读数
-  const settleF = Math.max(1, Math.round(endF * 0.62));
+  // 前 58% 利落完成 3D 入场落位；后 42% 保持持续丝滑微推 + 极轻 3D 漂移呼吸，彻底消除死帧定格感
+  const settleF = Math.max(1, Math.round(endF * 0.58));
   const p = interpolate(frame, [0, settleF], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.out(Easing.cubic),
   });
-  const holdBreath = interpolate(frame, [settleF, endF], [0, 0.018], {
+  const holdBreath = interpolate(frame, [settleF, endF], [0, 0.048], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
+  const driftPhase = (frame / Math.max(30, endF)) * Math.PI * 2;
+  const driftRY = Math.sin(driftPhase) * 2.2 * k;
+  const driftRX = Math.cos(driftPhase * 0.85) * 1.1 * k;
 
-  const rx = interpolate(p, [0, 1], cfg.rx) * k;
-  const ry = interpolate(p, [0, 1], cfg.ry) * k;
+  const rx = interpolate(p, [0, 1], cfg.rx) * k + (frame > settleF ? driftRX * ((frame - settleF) / Math.max(1, endF - settleF)) : 0);
+  const ry = interpolate(p, [0, 1], cfg.ry) * k + (frame > settleF ? driftRY * ((frame - settleF) / Math.max(1, endF - settleF)) : 0);
   const rz = interpolate(p, [0, 1], cfg.rz) * k;
   const sc = interpolate(p, [0, 1], cfg.s) + holdBreath;
   const tx = interpolate(p, [0, 1], cfg.x);

@@ -102,6 +102,23 @@ import {
   GL60NotificationStackPhoneSchema,
 } from "../components/transitions_3d/GL_Approved_Batch2";
 import { VGValueSplitBar100, VGValueSplitBar100Schema } from "../components/visual_charts/VG_Charts_Batch2";
+import { LS17_BrandGrowthBars, LS17_BrandGrowthBarsSchema } from "../components/linshow/LS_Batch3_DataAndEditorial";
+import { NV01_StockEventChart3D, NV01_StockEventChart3DSchema } from "../components/nvidia_editorial/NvidiaEditorial";
+import { NV04_PressReaderCallout, NV04_PressReaderCalloutSchema } from "../components/nvidia_editorial/NvidiaEditorialBatch2";
+import {
+  NV12_StockRangeDrawdown,
+  NV12_StockRangeDrawdownSchema,
+  NV14_StockMultiPinSequence,
+  NV14_StockMultiPinSequenceSchema,
+} from "../components/nvidia_editorial/NV3D_Part1_StockAndEvents";
+import {
+  NV19_PressHeroScroll,
+  NV19_PressHeroScrollSchema,
+} from "../components/nvidia_editorial/NV3D_Part2_DealsAndPress";
+import {
+  NV24_SplitSpeakerQuote,
+  NV24_SplitSpeakerQuoteSchema,
+} from "../components/nvidia_editorial/NV3D_Part3_MediaAndStatements";
 
 // Batch2 适配器（15 款）
 const FB_A18 = makeFullBleedComponent(AA05Coverflow3DStage, AA05Coverflow3DStageSchema, "yaw_swing_lr", { defaultTilt: 0.35, contentScale: 1.02 });
@@ -133,8 +150,8 @@ const FB_A86 = makeFullBleedComponent(GL60NotificationStackPhone, GL60Notificati
 const FB_A121 = makeFullBleedComponent(VGValueSplitBar100, VGValueSplitBar100Schema, "diag_br_sweep", { defaultTilt: 0.78, contentScale: 1.02 });
 
 /**
- * 全屏演播室大屏正式合集（full_bleed · 共 45 款）。
- * - 原有 20 款 + Batch2 过审 15 款 + Batch3 过审 10 款，全部扁平排布在 00-FullBleed-Studio 下。
+ * 全屏演播室大屏正式合集（full_bleed · 共 52 款）。
+ * - 原有 45 款 + 新过审 7 款（FB-A162 ～ FB-A168），全部扁平排布在 00-FullBleed-Studio 下。
  */
 export const FullBleedStudioFolder: React.FC = () => (
   <Folder name="00-FullBleed-Studio">
@@ -143,6 +160,9 @@ export const FullBleedStudioFolder: React.FC = () => (
     <SfxComposition id="FB-A117-CeilingDualCurve" component={FB_A117_CeilingDualCurve} schema={FB_A117_CeilingDualCurveSchema} defaultProps={FB_A117_CeilingDualCurveSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
     <SfxComposition id="FB-A118-NonlinearCostCurve" component={FB_A118_NonlinearCostCurve} schema={FB_A118_NonlinearCostCurveSchema} defaultProps={FB_A118_NonlinearCostCurveSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
     <SfxComposition id="FB-A61-MagnifyChartPeak" component={FB_A61_MagnifyChartPeak} schema={FB_A61_MagnifyChartPeakSchema} defaultProps={FB_A61_MagnifyChartPeakSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
+    <SfxComposition id="FB-A163-StockEventChart3D" component={NV01_StockEventChart3D} schema={NV01_StockEventChart3DSchema} defaultProps={NV01_StockEventChart3DSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
+    <SfxComposition id="FB-A165-StockRangeDrawdown3D" component={NV12_StockRangeDrawdown} schema={NV12_StockRangeDrawdownSchema} defaultProps={NV12_StockRangeDrawdownSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
+    <SfxComposition id="FB-A166-StockMultiPin3D" component={NV14_StockMultiPinSequence} schema={NV14_StockMultiPinSequenceSchema} defaultProps={NV14_StockMultiPinSequenceSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
 
     {/* 二、柱图 / 对比 / 结构（6 款） */}
     <SfxComposition id="FB-A108-GroupedBar" component={FB_A108_GroupedBar} schema={FB_A108_GroupedBarSchema} defaultProps={FB_A108_GroupedBarSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
@@ -151,6 +171,7 @@ export const FullBleedStudioFolder: React.FC = () => (
     <SfxComposition id="FB-A160-GrowthBarTrend" component={FB_A160_GrowthBarTrend} schema={FB_A160_GrowthBarTrendSchema} defaultProps={FB_A160_GrowthBarTrendSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
     <SfxComposition id="FB-A121-VGValueSplitBar100" component={FB_A121.Comp} schema={FB_A121.Schema} defaultProps={FB_A121.Schema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
     <SfxComposition id="FB-A82-GLOglHologramBarTower" component={FB_A82.Comp} schema={FB_A82.Schema} defaultProps={FB_A82.Schema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
+    <SfxComposition id="FB-A162-BrandGrowthBars" component={LS17_BrandGrowthBars} schema={LS17_BrandGrowthBarsSchema} defaultProps={LS17_BrandGrowthBarsSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
 
     {/* 三、占比 / 漏斗 / 仪表盘 / 点阵（7 款） */}
     <SfxComposition id="FB-A132-DonutBreakdown" component={FB_A132_DonutBreakdown} schema={FB_A132_DonutBreakdownSchema} defaultProps={FB_A132_DonutBreakdownSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
@@ -194,5 +215,8 @@ export const FullBleedStudioFolder: React.FC = () => (
     <SfxComposition id="FB-A85-GLLaptopPhonePair" component={FB_A85.Comp} schema={FB_A85.Schema} defaultProps={FB_A85.Schema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
     <SfxComposition id="FB-A86-GLNotificationStackPhone" component={FB_A86.Comp} schema={FB_A86.Schema} defaultProps={FB_A86.Schema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
     <SfxComposition id="FB-A151-VGDocHighlightZoom" component={FB_A151.Comp} schema={FB_A151.Schema} defaultProps={FB_A151.Schema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
+    <SfxComposition id="FB-A164-PressReaderCallout" component={NV04_PressReaderCallout} schema={NV04_PressReaderCalloutSchema} defaultProps={NV04_PressReaderCalloutSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
+    <SfxComposition id="FB-A167-PressHeroScroll3D" component={NV19_PressHeroScroll} schema={NV19_PressHeroScrollSchema} defaultProps={NV19_PressHeroScrollSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
+    <SfxComposition id="FB-A168-SpeakerQuote3D" component={NV24_SplitSpeakerQuote} schema={NV24_SplitSpeakerQuoteSchema} defaultProps={NV24_SplitSpeakerQuoteSchema.parse({})} durationInFrames={120} fps={30} width={1080} height={1920} />
   </Folder>
 );

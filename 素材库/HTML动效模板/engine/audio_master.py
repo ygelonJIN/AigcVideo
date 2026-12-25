@@ -5,17 +5,15 @@
 避免跨脚本复制滤镜链导致响度或 EQ 参数漂移。
 """
 
-# 广播级超清谐波激励人声母带链（对齐参考标杆 -9.6 LUFS / LRA 1.8）
+# 演播室自然温暖人声母带链（对齐参考标杆小Lin说：-14.2 LUFS / LRA 4.5 / 零人工激励）
 VOICE_CHAIN_AF = (
-    "highpass=f=80,"
-    "equalizer=f=140:t=q:w=1.1:g=2.4,"
-    "equalizer=f=300:t=q:w=1.2:g=-3.5,"
-    "equalizer=f=3200:t=q:w=1.3:g=2.8,"
-    "treble=g=4.0:f=6500:w=0.6,"
-    "aexciter=level_in=1:level_out=1:amount=2.2:drive=4.0:blend=0:freq=6000:ceil=15000,"
-    "acompressor=threshold=-20dB:ratio=4.0:attack=4:release=55:makeup=2,"
-    "acompressor=threshold=-13dB:ratio=2.2:attack=12:release=120,"
-    "loudnorm=I=-9.6:TP=-1.0:LRA=1.8"
+    "highpass=f=75,"
+    "equalizer=f=160:t=q:w=1.0:g=1.2,"
+    "equalizer=f=280:t=q:w=1.2:g=-1.8,"
+    "equalizer=f=3200:t=q:w=1.4:g=-1.5,"
+    "highshelf=f=6000:g=-2.8,"
+    "acompressor=threshold=-20dB:ratio=2.2:attack=10:release=110:makeup=1,"
+    "loudnorm=I=-14.2:TP=-1.0:LRA=4.5"
 )
 
 # BGM 归一化基线（启用 bgmEnabled 时使用）

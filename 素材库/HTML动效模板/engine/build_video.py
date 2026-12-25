@@ -765,6 +765,9 @@ def main():
                     if slot_f > 0 and int(cf[-1]) > slot_f - 24:
                         remain_s = max(0.0, (slot_f - int(cf[-1])) / fps)
                         timing_errors.append(f"❌ 尾端停留不足：{cid_check} ({ls:.2f}–{le:.2f}s) 末节点 {cf[-1]}f / {slot_f}f，仅剩 {remain_s:.2f}s < 0.80s（易动完即硬切）")
+                    elif slot_f > 0 and (slot_f - int(cf[-1])) / fps > 3.5:
+                        idle_s = (slot_f - int(cf[-1])) / fps
+                        print(f"⚠️  末节点过早/疑似死帧：{cid_check} ({ls:.2f}–{le:.2f}s) 末节点 {cf[-1]}f / {slot_f}f，后段静止 {idle_s:.2f}s > 3.50s（建议补 cueWords、拆卡或加持续微动）")
 
     # 四形态实际占比体检（统计正片区间 [body_start, body_end]）
     if plan:

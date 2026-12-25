@@ -34,7 +34,8 @@ export const FB_A130_ChinaRouteMap: React.FC<z.infer<typeof FB_A130_ChinaRouteMa
   const { fps } = useVideoConfig();
   const t = THEMES[theme];
   const hubX = 720, hubY = 310;
-  const prog = interpolate(frame, [cueFrames?.[0] ?? 4, (cueFrames?.[0] ?? 4) + 46], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const firstCue = cueFrames?.[0] ?? 4;
+  const secondCue = cueFrames?.[1] ?? firstCue + 42;
 
   return (
     <FullBleedStage t={t} transparentBg={transparentBg} sourceText={sourceText} showSafeGuides={showSafeGuides}>
@@ -46,13 +47,21 @@ export const FB_A130_ChinaRouteMap: React.FC<z.infer<typeof FB_A130_ChinaRouteMa
             const cx = (hubX + c.x) / 2;
             const cy = Math.min(hubY, c.y) - 60;
             const d = `M ${hubX} ${hubY} Q ${cx} ${cy} ${c.x} ${c.y}`;
-            const p = spring({ frame: Math.max(0, frame - 8 - i * 8), fps, config: { damping: 14 } });
+            // 逐个吃满 cueFrames：前一半随 firstCue 起飞，后一半随 secondCue 依次点亮，保留干净定格
+            const nodeStart =
+              cueFrames && typeof cueFrames[i] === "number"
+                ? cueFrames[i]
+                : i < Math.ceil(cities.length / 2)
+                ? firstCue + i * 16
+                : secondCue + (i - Math.ceil(cities.length / 2)) * 16;
+            const p = spring({ frame: Math.max(0, frame - nodeStart), fps, config: { damping: 14, stiffness: 130 } });
+            const draw = interpolate(frame, [nodeStart, nodeStart + 32], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
             return (
               <g key={i}>
-                <path d={d} fill="none" stroke={t.accent} strokeWidth={4} strokeDasharray={600} strokeDashoffset={600 * (1 - prog)} />
+                <path d={d} fill="none" stroke={t.accent} strokeWidth={4} strokeDasharray={600} strokeDashoffset={600 * (1 - draw)} />
                 <circle cx={c.x} cy={c.y} r={10 * p} fill={t.highlight} />
-                <text x={c.x - 16} y={c.y + 8} fill={t.ink} fontSize={24} fontWeight={900} textAnchor="end">{c.name}</text>
-                <text x={c.x - 16} y={c.y + 34} fill={t.highlight} fontSize={19} fontFamily={FONT_MONO} fontWeight={800} textAnchor="end">{c.metric}</text>
+                <text x={c.x - 16} y={c.y + 8} fill={t.ink} fontSize={24} fontWeight={900} textAnchor="end" opacity={p}>{c.name}</text>
+                <text x={c.x - 16} y={c.y + 34} fill={t.highlight} fontSize={19} fontFamily={FONT_MONO} fontWeight={800} textAnchor="end" opacity={p}>{c.metric}</text>
               </g>
             );
           })}

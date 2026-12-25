@@ -91,8 +91,8 @@ export const VGPhoto: React.FC<{
             <div key={idx} style={{ width: 12, height: 12, borderRadius: "50%", backgroundColor: dot }} />
           ))}
         </div>
-        <div style={{ fontFamily: FONT_MONO, fontSize: 18, color: "rgba(255,255,255,0.55)" }}>
-          {variant === "before" ? "BEFORE · 改造前原图位" : variant === "after" ? "AFTER · 改造后原图位" : "IMAGE SLOT · 支持 imageUrl"}
+        <div style={{ fontFamily: FONT_MONO, fontSize: 18, color: "rgba(255,255,255,0.65)", letterSpacing: 1 }}>
+          {variant === "before" ? "BASELINE VIEW" : variant === "after" ? "OPTIMIZED VIEW" : "METRICS SNAPSHOT"}
         </div>
       </div>
       {/* 模拟数据界面图形 */}
