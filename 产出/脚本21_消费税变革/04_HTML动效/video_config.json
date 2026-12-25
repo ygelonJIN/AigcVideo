@@ -1,0 +1,327 @@
+{
+  "profile": "jingpin",
+  "theme": "laochen",
+  "pace": "slow",
+  "fps": 30,
+  "autoTrim": false,
+  "opener": "kinetic_text",
+  "openerConfig": {
+    "words": ["消费税", "要变天", "这钱", "给谁？"],
+    "subs": ["2026年31号公告", "只动了5个品目", "1300多亿怎么算", "一分钱没给地方"],
+    "slamText": "消费税新政一分没给地方"
+  },
+  "topHeader": {
+    "title": "消费税新政真改写城市命运？",
+    "titleHighlight": "消费税新政",
+    "openSfx": "c3"
+  },
+  "progressChapters": [
+    { "label": "真相", "start": 0.0, "end": 12.8 },
+    { "label": "改了啥", "start": 12.8, "end": 39.12 },
+    { "label": "谣言", "start": 39.12, "end": 56.26 },
+    { "label": "三笔账", "start": 56.26, "end": 77.26 },
+    { "label": "影响", "start": 77.26, "end": 103.9 }
+  ],
+  "intro": null,
+  "outro": null,
+  "bgmEnabled": false,
+  "transitions": "auto",
+  "clips": [
+    {
+      "file": "02_AI分镜视频/HeyGen_脚本21_polished_30fps.mp4",
+      "trim": [0.0, 103.9],
+      "speed": 1.0,
+      "subtitles": [
+        { "mode": "char_blur_focus", "start": 0.0, "end": 3.84, "lines": [{ "text": "消费税变革", "at": 0.0, "highlight": "消费税变革" }, { "text": "真能改写城市命运吗？", "at": 1.62, "highlight": "城市命运" }] },
+        { "mode": "word_snap_scale", "start": 3.88, "end": 6.82, "lines": [{ "text": "标题喊得越狠", "at": 3.88 }, { "text": "越要回头看原文", "at": 5.36, "highlight": "回头看原文" }] },
+        { "mode": "char_wave_color_shift", "start": 6.86, "end": 9.72, "lines": [{ "text": "最要紧的一句", "at": 6.86 }, { "text": "几乎没人给你念", "at": 8.28, "highlight": "几乎没人" }] },
+        { "mode": "char_slam_drop", "start": 9.76, "end": 12.76, "lines": [{ "text": "这五个品目的税", "at": 9.76 }, { "text": "一分没给地方！", "at": 11.24, "danger": "一分没给地方", "kwAnim": "kw_slam" }] },
+        { "mode": "word_cascade", "start": 12.8, "end": 16.72, "lines": [{ "text": "财政部12月13号发的公告", "at": 12.8, "highlight": "12月13号" }, { "text": "明年落地", "at": 15.6 }] },
+        { "mode": "char_blur_focus", "start": 16.76, "end": 20.56, "lines": [{ "text": "消费税15个税目", "at": 16.76, "highlight": "15个" }, { "text": "这次只动了5个", "at": 18.88, "highlight": "只动了5个" }] },
+        { "mode": "word_snap_scale", "start": 20.6, "end": 25.16, "lines": [{ "text": "汽车摩托游艇珠宝", "at": 20.6 }, { "text": "挪到零售环节", "at": 23.4, "highlight": "零售环节" }] },
+        { "mode": "char_wave", "start": 25.2, "end": 29.32, "lines": [{ "text": "烟花爆竹", "at": 25.2 }, { "text": "拆成生产和批发两头收", "at": 26.6, "highlight": "生产和批发" }] },
+        { "mode": "counter_punch", "start": 29.36, "end": 32.76, "lines": [{ "text": "动的是在哪个环节收", "at": 29.36, "highlight": "哪个环节收" }, { "text": "不是收多少", "at": 31.48 }] },
+        { "mode": "char_wave_color_shift", "start": 32.8, "end": 36.08, "lines": [{ "text": "税率基本平移", "at": 32.8, "highlight": "基本平移" }, { "text": "汽车七档一个字没改", "at": 34.4 }] },
+        { "mode": "char_slam_drop", "start": 36.12, "end": 39.08, "lines": [{ "text": "可网上已经吹到", "at": 36.12 }, { "text": "地方多拿1.2万亿", "at": 37.56, "danger": "1.2万亿", "kwAnim": "kw_slam" }] },
+        { "mode": "word_cascade", "start": 39.12, "end": 42.16, "lines": [{ "text": "还说连茅台和糖税", "at": 39.12, "highlight": "茅台和糖税" }, { "text": "马上都要跟上", "at": 40.9 }] },
+        { "mode": "flash_relay", "start": 42.2, "end": 45.22, "lines": [{ "text": "这些说法每一条前面都藏着如果", "at": 42.2, "danger": "如果" }] },
+        { "mode": "char_blur_focus", "start": 45.26, "end": 48.52, "lines": [{ "text": "财政部答记者问", "at": 45.26, "highlight": "答记者问" }, { "text": "话说得非常克制", "at": 46.96 }] },
+        { "mode": "char_slam_drop", "start": 48.56, "end": 52.44, "lines": [{ "text": "改革初期暂不调整归属", "at": 48.56, "danger": "暂不调整" }, { "text": "还是中央收入", "at": 51.02, "highlight": "中央收入" }] },
+        { "mode": "word_snap_scale", "start": 52.48, "end": 56.22, "lines": [{ "text": "烟酒油这些大头", "at": 52.48, "highlight": "烟酒油" }, { "text": "连时间表都没有", "at": 54.42, "danger": "时间表都没有" }] },
+        { "mode": "char_wave", "start": 56.26, "end": 58.84, "lines": [{ "text": "我们来算三笔账", "at": 56.26, "highlight": "三笔账" }, { "text": "你就彻底清醒了", "at": 57.56 }] },
+        { "mode": "char_wave_color_shift", "start": 58.88, "end": 62.2, "lines": [{ "text": "去年国内消费税", "at": 58.88 }, { "text": "一共1.69万亿", "at": 60.56, "highlight": "1.69万亿" }] },
+        { "mode": "word_cascade", "start": 62.24, "end": 65.52, "lines": [{ "text": "这次动的五个品目", "at": 62.24 }, { "text": "合计1300多亿", "at": 63.92, "highlight": "1300多亿" }] },
+        { "mode": "char_slam_drop", "start": 65.56, "end": 69.88, "lines": [{ "text": "而地方卖地收入", "at": 65.56 }, { "text": "四年少了4.6万亿！", "at": 67.52, "danger": "4.6万亿", "kwAnim": "kw_slam" }] },
+        { "mode": "counter_punch", "start": 69.92, "end": 73.24, "lines": [{ "text": "1300亿对4.6万亿", "at": 69.92 }, { "text": "只占3%！", "at": 72.14, "danger": "3%", "kwAnim": "kw_slam" }] },
+        { "mode": "strike_replace", "start": 73.28, "end": 77.22, "lines": [{ "text": "至于那1.2万亿", "at": 73.28 }, { "text": "三个前提全没落地", "at": 75.26, "danger": "全没落地" }] },
+        { "mode": "char_blur_focus", "start": 77.26, "end": 80.68, "lines": [{ "text": "想想房产税吧", "at": 77.26 }, { "text": "上海重庆试点了15年", "at": 78.88, "highlight": "15年" }] },
+        { "mode": "word_snap_scale", "start": 80.72, "end": 83.68, "lines": [{ "text": "地产大周期走完了", "at": 80.72 }, { "text": "它还是没能铺开", "at": 82.22 }] },
+        { "mode": "char_wave_color_shift", "start": 83.72, "end": 87.6, "lines": [{ "text": "这次对消费者没影响", "at": 83.72 }, { "text": "对车厂反而是好事", "at": 85.72, "highlight": "反而是好事" }] },
+        { "mode": "word_cascade", "start": 87.64, "end": 91.24, "lines": [{ "text": "以前造出来就得垫税", "at": 87.64 }, { "text": "现在资金压力小了", "at": 89.52, "highlight": "资金压力小了" }] },
+        { "mode": "char_blur_focus", "start": 91.28, "end": 94.68, "lines": [{ "text": "真正多了活的", "at": 91.28 }, { "text": "是4S店和珠宝零售商", "at": 92.66, "highlight": "4S店和珠宝零售商" }] },
+        { "mode": "char_slam_drop", "start": 94.72, "end": 97.8, "lines": [{ "text": "申报建账规范开票", "at": 94.72, "highlight": "规范开票" }, { "text": "一项都跑不掉", "at": 96.48, "danger": "跑不掉" }] },
+        { "mode": "flash_relay", "start": 97.84, "end": 101.32, "lines": [{ "text": "真正的变化很慢，喊得最响的通常没到", "at": 97.84, "highlight": "通常没到" }] },
+        { "mode": "staggered", "start": 101.36, "end": 103.85, "lines": [{ "text": "我是老陈", "at": 101.36, "highlight": "老陈" }, { "text": "你的共享CFO", "at": 102.2, "highlight": "共享CFO" }] }
+      ]
+    }
+  ],
+  "brollTracks": [
+    { "clip": 1, "start": 3.88, "end": 5.35, "file": "03_外部B-roll素材/_ready/B01_stack_1.png", "scale": 1.0, "transformX": 0.0, "transformY": 0.0 },
+    { "clip": 1, "start": 5.35, "end": 6.82, "file": "03_外部B-roll素材/_ready/B01_stack_2.png", "scale": 1.0, "transformX": 0.0, "transformY": 0.0 },
+    { "clip": 1, "start": 6.82, "end": 8.29, "file": "03_外部B-roll素材/_ready/B01_stack_3.png", "scale": 1.0, "transformX": 0.0, "transformY": 0.0 },
+    { "clip": 1, "start": 8.29, "end": 9.76, "file": "03_外部B-roll素材/_ready/B01_stack_4.png", "scale": 1.0, "transformX": 0.0, "transformY": 0.0 },
+    { "clip": 1, "start": 12.8, "end": 14.78, "file": "03_外部B-roll素材/_ready/B03_page_1.png", "scale": 1.0, "transformX": 0.0, "transformY": 0.0 },
+    { "clip": 1, "start": 14.78, "end": 16.76, "file": "03_外部B-roll素材/_ready/B03_page_2.png", "scale": 1.0, "transformX": 0.0, "transformY": 0.0 },
+    { "clip": 1, "start": 21.6, "end": 23.4, "file": "03_外部B-roll素材/_ready/B04_clip_1.mp4", "scale": 1.0, "transformX": 0.0, "transformY": 0.0 },
+    { "clip": 1, "start": 23.4, "end": 25.2, "file": "03_外部B-roll素材/_ready/B04_clip_2.mp4", "scale": 1.0, "transformX": 0.0, "transformY": 0.0 },
+    { "clip": 1, "start": 39.12, "end": 42.19, "file": "03_外部B-roll素材/_ready/B05_clip_1.mp4", "scale": 1.0, "transformX": 0.0, "transformY": 0.0 },
+    { "clip": 1, "start": 42.19, "end": 45.26, "file": "03_外部B-roll素材/_ready/B05_clip_2.mp4", "scale": 1.0, "transformX": 0.0, "transformY": 0.0 },
+    { "clip": 1, "start": 52.48, "end": 54.37, "file": "03_外部B-roll素材/_ready/B07_clip_1.mp4", "scale": 1.0, "transformX": 0.0, "transformY": 0.0 },
+    { "clip": 1, "start": 54.37, "end": 56.26, "file": "03_外部B-roll素材/_ready/B07_clip_2.mp4", "scale": 1.0, "transformX": 0.0, "transformY": 0.0 },
+    { "clip": 1, "start": 77.26, "end": 80.49, "file": "03_外部B-roll素材/_ready/B08_clip_1.mp4", "scale": 1.0, "transformX": 0.0, "transformY": 0.0 },
+    { "clip": 1, "start": 80.49, "end": 83.72, "file": "03_外部B-roll素材/_ready/B08_clip_2.mp4", "scale": 1.0, "transformX": 0.0, "transformY": 0.0 },
+    { "clip": 1, "start": 83.72, "end": 86.24, "file": "03_外部B-roll素材/_ready/B10_clip_1.mp4", "scale": 1.0, "transformX": 0.0, "transformY": 0.0 },
+    { "clip": 1, "start": 86.24, "end": 88.76, "file": "03_外部B-roll素材/_ready/B10_clip_2.mp4", "scale": 1.0, "transformX": 0.0, "transformY": 0.0 },
+    { "clip": 1, "start": 88.76, "end": 91.28, "file": "03_外部B-roll素材/_ready/B10_clip_3.mp4", "scale": 1.0, "transformX": 0.0, "transformY": 0.0 }
+  ],
+  "pipRanges": [
+    { "clip": 1, "start": 3.88, "end": 9.76, "scale": 0.3, "transformX": -0.62, "transformY": -0.24 },
+    { "clip": 1, "start": 12.8, "end": 16.76, "scale": 0.3, "transformX": 0.62, "transformY": -0.24 },
+    { "clip": 1, "start": 16.76, "end": 25.2, "scale": 0.3, "transformX": -0.62, "transformY": -0.24 },
+    { "clip": 1, "start": 25.2, "end": 32.8, "scale": 0.3, "transformX": 0.62, "transformY": -0.24 },
+    { "clip": 1, "start": 32.8, "end": 39.12, "scale": 0.3, "transformX": -0.62, "transformY": -0.24 },
+    { "clip": 1, "start": 39.12, "end": 45.26, "scale": 0.41, "transformX": 0.0, "transformY": 0.12 },
+    { "clip": 1, "start": 45.26, "end": 52.48, "scale": 0.3, "transformX": 0.62, "transformY": -0.24 },
+    { "clip": 1, "start": 52.48, "end": 56.26, "scale": 0.41, "transformX": 0.0, "transformY": 0.12 },
+    { "clip": 1, "start": 58.88, "end": 65.56, "scale": 0.3, "transformX": -0.62, "transformY": -0.24 },
+    { "clip": 1, "start": 65.56, "end": 73.28, "scale": 0.3, "transformX": 0.62, "transformY": -0.24 },
+    { "clip": 1, "start": 77.26, "end": 83.72, "scale": 0.3, "transformX": -0.62, "transformY": -0.24 },
+    { "clip": 1, "start": 83.72, "end": 91.28, "scale": 0.41, "transformX": 0.0, "transformY": 0.12 },
+    { "clip": 1, "start": 91.28, "end": 97.84, "scale": 0.3, "transformX": 0.62, "transformY": -0.24 }
+  ],
+  "cameraZooms": [
+    { "clip": 1, "start": 0.0, "end": 3.88, "scaleStart": 1.0, "scaleEnd": 1.07 },
+    { "clip": 1, "start": 9.76, "end": 12.8, "scaleStart": 1.0, "scaleEnd": 1.05 },
+    { "clip": 1, "start": 56.26, "end": 58.88, "scaleStart": 1.0, "scaleEnd": 1.06 },
+    { "clip": 1, "start": 73.28, "end": 77.26, "scaleStart": 1.0, "scaleEnd": 1.05 },
+    { "clip": 1, "start": 97.84, "end": 103.9, "scaleStart": 1.0, "scaleEnd": 1.05 }
+  ],
+  "remotionLayers": [
+    {
+      "clip": 1,
+      "start": 16.76,
+      "end": 21.6,
+      "layout": "full_stage",
+      "backdrop": true,
+      "compositionId": "FB-A161-ThreeColWaffleBoard",
+      "props": {
+        "theme": "laochen",
+        "transparentBg": false,
+        "title": "15 个税目里，这次只动了 5 个",
+        "subtitle": "CONSUMPTION TAX SCOPE · 2027",
+        "legendA": "本次调整",
+        "legendB": "暂未调整",
+        "cols": [
+          { "label": "税目数量", "lit": 33 },
+          { "label": "汽车占比", "lit": 7 },
+          { "label": "5项合计", "lit": 8 }
+        ],
+        "sourceText": "财政部 2026年第31号公告",
+        "cueWords": ["消费税", "只动", "汽车"]
+      }
+    },
+    {
+      "clip": 1,
+      "start": 25.2,
+      "end": 32.8,
+      "layout": "full_stage",
+      "backdrop": true,
+      "compositionId": "FB-A158-WDDebtEquitySplitMatrix",
+      "props": {
+        "theme": "laochen",
+        "transparentBg": false,
+        "eyebrow": "核心政策本质",
+        "title": "动的是环节，不是收多少",
+        "debtTitle": "这次动的",
+        "debtAmount": "环节",
+        "debtSources": ["4类挪至零售", "烟花拆10%+5%", "税源地点后移"],
+        "equityTitle": "这次没动",
+        "equityAmount": "税率",
+        "equitySources": ["汽车七档不变", "烟花合计15%", "仍属中央收入"],
+        "stampText": "税率平移",
+        "cueWords": ["烟花", "批发", "不是"]
+      }
+    },
+    {
+      "clip": 1,
+      "start": 32.8,
+      "end": 39.12,
+      "layout": "full_stage",
+      "backdrop": true,
+      "compositionId": "FB-A164-PressReaderCallout",
+      "props": {
+        "theme": "laochen",
+        "transparentBg": false,
+        "outlet": "税率平移 vs 网上传言",
+        "date": "事实核查",
+        "headline": "地方每年多拿 1.2 万亿？",
+        "lead": "小汽车七档一个字没改，烟花全环节仍 15%。",
+        "hl1": "网传测算把三个未落地假设直接当成现实。",
+        "mid": "对照正式公告，目前既未扩围，也未调整收入归属。",
+        "hl2": "这些“如果”在官方文件里一个都没有。",
+        "calloutTitle": "核查结论",
+        "callouts": ["15 项全后移？❌ 目前仅 5 项", "下划七成？❌ 仍 100% 归中央", "几年内完成？❌ 无时间表"],
+        "sourceText": "共享CFO老陈 · 公告核对",
+        "cueWords": ["税率", "网上", "1.2"]
+      }
+    },
+    {
+      "clip": 1,
+      "start": 39.12,
+      "end": 45.26,
+      "layout": "full_stage",
+      "compositionId": "A111-VGBrollFullscreenDim",
+      "props": {
+        "theme": "laochen",
+        "transparentBg": true,
+        "hollowMode": true,
+        "dimOpacity": 0.45,
+        "cornerTag": "假设叠加"
+      }
+    },
+    {
+      "clip": 1,
+      "start": 45.26,
+      "end": 52.48,
+      "layout": "full_stage",
+      "backdrop": true,
+      "compositionId": "FB-A151-VGDocHighlightZoom",
+      "props": {
+        "theme": "laochen",
+        "transparentBg": false,
+        "sourceLabel": "财政部答记者问 · 第三问",
+        "lineBefore": "关于消费税收入下划地方的考虑：",
+        "highlightClause": "改革初期，暂不调整消费税收入归属，仍为中央收入。",
+        "lineAfter": "待稳定运行一段时间后，再研究下划地方的具体安排。",
+        "calloutTag": "一分钱还没给地方",
+        "cueWords": ["财政部", "暂不", "中央"]
+      }
+    },
+    {
+      "clip": 1,
+      "start": 52.48,
+      "end": 56.26,
+      "layout": "full_stage",
+      "compositionId": "A111-VGBrollFullscreenDim",
+      "props": {
+        "theme": "laochen",
+        "transparentBg": true,
+        "hollowMode": true,
+        "dimOpacity": 0.45,
+        "cornerTag": "烟酒油大头"
+      }
+    },
+    {
+      "clip": 1,
+      "start": 58.88,
+      "end": 65.56,
+      "layout": "full_stage",
+      "backdrop": true,
+      "compositionId": "FB-A132-DonutBreakdown",
+      "props": {
+        "theme": "laochen",
+        "transparentBg": false,
+        "title": "2025 国内消费税结构",
+        "subtitle": "TOTAL 1.69 TRILLION RMB",
+        "centerValue": "1.69万亿",
+        "centerLabel": "2025 总额",
+        "segments": [
+          { "label": "烟草制品业", "pct": 40, "amount": "40.1%", "desc": "绝对大头" },
+          { "label": "石油煤炭加工", "pct": 33, "amount": "33.0%", "desc": "中央稳盘" },
+          { "label": "烟草批发", "pct": 13, "amount": "13.3%", "desc": "未列入后移" },
+          { "label": "汽车/酒/其他", "pct": 14, "amount": "13.6%", "desc": "5项仅1300亿" }
+        ],
+        "sourceText": "国家税务总局 / 银河证券整理",
+        "cueWords": ["去年", "1.69", "1300"]
+      }
+    },
+    {
+      "clip": 1,
+      "start": 65.56,
+      "end": 73.28,
+      "layout": "full_stage",
+      "backdrop": true,
+      "compositionId": "FB-A155-WDNestedDealBubbles",
+      "props": {
+        "theme": "laochen",
+        "transparentBg": false,
+        "eyebrow": "SCALE COMPARE · 体量落差",
+        "title": "1300 亿 vs 4.6 万亿缺口",
+        "left": {
+          "buyer": "卖地四年缺口",
+          "buyerSub": "8.7 → 4.15 万亿",
+          "target": "全部消费税 1.69万亿",
+          "targetSub": "全给也仅填 1/3",
+          "amount": "4.6",
+          "unit": "万亿",
+          "outerSize": 470,
+          "innerSize": 260,
+          "tone": "accent"
+        },
+        "right": {
+          "buyer": "本次 5 品目",
+          "buyerSub": "仍进中央国库",
+          "target": "占缺口比例",
+          "targetSub": "仅 3%",
+          "amount": "1300",
+          "unit": "亿",
+          "outerSize": 230,
+          "innerSize": 120,
+          "tone": "secondary"
+        },
+        "caption": "单位：人民币 · 1300亿对着 4.6万亿缺口，只占 3%",
+        "cueWords": ["卖地", "4.6", "只占"]
+      }
+    },
+    {
+      "clip": 1,
+      "start": 83.72,
+      "end": 91.28,
+      "layout": "full_stage",
+      "compositionId": "A111-VGBrollFullscreenDim",
+      "props": {
+        "theme": "laochen",
+        "transparentBg": true,
+        "hollowMode": true,
+        "dimOpacity": 0.45,
+        "cornerTag": "车厂减压"
+      }
+    },
+    {
+      "clip": 1,
+      "start": 91.28,
+      "end": 97.84,
+      "layout": "full_stage",
+      "backdrop": true,
+      "compositionId": "FB-A139-ProOfficialInvoiceCard",
+      "props": {
+        "theme": "laochen",
+        "transparentBg": false,
+        "title": "零售端新增核心动作：申报建账与规范开票",
+        "badge": "RETAIL TAX",
+        "invoiceType": "零售环节 · 消费税合规核验",
+        "invoiceNo": "2027-01-01 正式实施",
+        "issueDate": "4S店 / 摩托车行 / 珠宝 / 游艇",
+        "buyerName": "终端零售消费者（价格本就含税）",
+        "sellerName": "汽车4S店 / 珠宝零售商",
+        "serviceName": "新增：消费税申报 · 台账建账 · 规范开票",
+        "amountExTax": "车厂垫税 ↓",
+        "taxRate": "零售征",
+        "taxAmount": "附加税微动",
+        "totalAmount": "实质合规",
+        "stampText": "建账开票",
+        "cueWords": ["真正", "珠宝", "开票"]
+      }
+    }
+  ]
+}

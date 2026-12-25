@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>开场圆窗背景位置 1:1 真实预览（+250px）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0d1117;
+    color: #e6edf3;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+    padding: 24px;
+    min-height: 100vh;
+  }
+  .header {
+    max-width: 1200px;
+    margin: 0 auto 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .header h1 { font-size: 18px; font-weight: 700; }
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #161b22;
+    border: 1px solid #30363d;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+  .controls input[type="range"] { width: 180px; accent-color: #7c5cff; }
+  .controls button {
+    background: #21262d;
+    color: #e6edf3;
+    border: 1px solid #30363d;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+  }
+  .controls button.active { background: #5b3df5; border-color: #7c5cff; }
+  .grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 32px;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #c9d1d9;
+  }
+  .sub { font-size: 12px; color: #8b949e; }
+  /* Exact 1080x1920 scaled down cleanly by 0.34 => 367.2 x 652.8 */
+  .frame-wrap {
+    width: 367px;
+    height: 653px;
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 18px 50px rgba(0,0,0,0.55);
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  .stage {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1080px;
+    height: 1920px;
+    transform-origin: top left;
+    transform: scale(0.34);
+    overflow: hidden;
+  }
+  .bg-lc {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 80% 16%, rgba(59,130,246,0.20), transparent 48%),
+      radial-gradient(circle at 18% 84%, rgba(37,99,235,0.20), transparent 46%),
+      linear-gradient(180deg, #071022 0%, #040915 100%);
+  }
+  .bg-lc::before {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(147,197,253,0.11) 2px, transparent 2px),
+      linear-gradient(90deg, rgba(147,197,253,0.11) 2px, transparent 2px);
+    background-size: 56px 56px;
+  }
+  .bg-jk {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 80% 16%, rgba(91,61,245,0.24), transparent 48%),
+      radial-gradient(circle at 18% 84%, rgba(124,92,255,0.18), transparent 46%),
+      linear-gradient(165deg, #ECE9FF 0%, #F7F6FF 48%, #FFFFFF 100%);
+  }
+  .bg-jk::before {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(91,61,245,0.18) 2px, transparent 2px),
+      linear-gradient(90deg, rgba(91,61,245,0.18) 2px, transparent 2px);
+    background-size: 56px 56px;
+  }
+  svg.layer {
+    position: absolute;
+    inset: 0;
+    width: 1080px;
+    height: 1920px;
+    transition: transform 0.15s ease-out;
+  }
+  /* Reference overlays (exact workspace safe zones) */
+  .topbar {
+    position: absolute; top: 0; left: 0; width: 1080px; height: 222px;
+    display: flex; align-items: flex-end; justify-content: center; padding-bottom: 26px;
+    font-size: 54px; font-weight: 900; letter-spacing: 2px;
+  }
+  .topbar.lc { background: #0C1A36; color: #FFFDF7; }
+  .topbar.jk { background: #FFFFFF; color: #14161B; }
+  .progbar {
+    position: absolute; top: 222px; left: 0; width: 1080px; height: 44px;
+    display: flex; align-items: center; justify-content: space-around;
+    font-size: 24px; font-weight: 700;
+  }
+  .progbar.lc { background: #13254A; color: rgba(255,253,247,0.75); border-bottom: 2px solid #FFE169; }
+  .progbar.jk { background: #F1EEFF; color: #5B3DF5; border-bottom: 2px solid #5B3DF5; }
+  .speaker-circle {
+    position: absolute;
+    width: 626px; height: 623px;
+    left: 227px; top: 750px;
+    border-radius: 50%;
+    border: 4px dashed rgba(255,255,255,0.55);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px; font-weight: 700; color: rgba(255,255,255,0.85);
+    background: rgba(15, 23, 42, 0.25);
+    pointer-events: none;
+  }
+  .speaker-circle.jk {
+    border-color: rgba(91,61,245,0.65);
+    color: rgba(20,22,27,0.75);
+    background: rgba(91,61,245,0.08);
+  }
+  .sub-zone {
+    position: absolute; top: 1330px; left: 72px; width: 936px; height: 220px;
+    border: 2px dashed rgba(255,225,105,0.55);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 52px; font-weight: 900;
+    color: #FFFDF7;
+    text-shadow: 0 4px 18px rgba(0,0,0,0.8);
+    pointer-events: none;
+  }
+  .sub-zone.jk {
+    border-color: rgba(91,61,245,0.55);
+    color: #14161B;
+    text-shadow: none;
+  }
+  .m2-plate {
+    position: absolute; top: 1574px; left: 0; width: 1080px;
+    text-align: center; font-size: 34px; font-weight: 700; letter-spacing: 6px;
+    pointer-events: none;
+  }
+  .m2-plate.lc { color: rgba(255,253,247,0.88); }
+  .m2-plate.jk { color: rgba(20,22,27,0.85); }
+  .m2-line {
+    width: 240px; height: 3px; margin: 10px auto 0;
+  }
+  .m2-line.lc { background: linear-gradient(90deg, transparent, #FFE169, transparent); }
+  .m2-line.jk { background: linear-gradient(90deg, transparent, #5B3DF5, transparent); }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>开场圆窗背景 1:1 真实比例预览（`1080×1920` 同款 SVG &amp; 安全区）</h1>
+  <div class="controls">
+    <span>Y 偏移：</span>
+    <input id="offsetRange" type="range" min="-200" max="400" step="10" value="250" />
+    <strong id="offsetVal">+250px</strong>
+    <button data-v="0">原位 0</button>
+    <button data-v="-100">-100</button>
+    <button data-v="250" class="active">+250</button>
+    <button id="toggleGuides">隐藏参考线</button>
+  </div>
+</div>
+
+<div class="grid">
+  <!-- Jack JK-01 -->
+  <div class="card">
+    <div class="label">Jack `JK-01`（偏心双轨 + 圆环）</div>
+    <div class="sub" id="jkInfo">圆心 cy: 849 → 1099px</div>
+    <div class="frame-wrap">
+      <div class="stage">
+        <div class="bg-jk"></div>
+        <svg id="svgJK" class="layer" viewBox="0 0 1080 1920" fill="none" style="transform: translateY(250px);">
+          <ellipse cx="540" cy="849" rx="505" ry="265" transform="rotate(-18 540 849)" stroke="#5B3DF5" stroke-opacity="0.62" stroke-width="3.5"/>
+          <ellipse cx="540" cy="849" rx="480" ry="230" transform="rotate(24 540 849)" stroke="#7C5CFF" stroke-opacity="0.52" stroke-width="3"/>
+          <circle cx="540" cy="849" r="372" stroke="rgba(91,61,245,0.28)" stroke-width="2"/>
+          <circle cx="152" cy="968" r="11" fill="#5B3DF5"/>
+          <circle cx="916" cy="702" r="10" fill="#FFFFFF" stroke="#5B3DF5" stroke-width="5"/>
+          <circle cx="888" cy="1010" r="9" fill="#7C5CFF"/>
+        </svg>
+        <div class="topbar jk guide">触海外贸 · 顶栏预览</div>
+        <div class="progbar jk guide"><span>痛点</span><span>方案</span><span>落地</span></div>
+        <div class="speaker-circle jk guide">圆形蒙版参考<br/>626×623</div>
+        <div class="sub-zone jk guide">字幕黄金区 1330–1550</div>
+        <div class="m2-plate jk guide">触海外贸<div class="m2-line jk"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 老陈 LC-01 -->
+  <div class="card">
+    <div class="label">老陈 `LC-01`（两条趋势线）</div>
+    <div class="sub" id="lcInfo">双线中心: 952 → 1202px</div>
+    <div class="frame-wrap">
+      <div class="stage">
+        <div class="bg-lc"></div>
+        <svg id="svgLC" class="layer" viewBox="0 0 1080 1920" fill="none" style="transform: translateY(250px);">
+          <defs>
+            <linearGradient id="lc1g" x1="0" y1="620" x2="0" y2="1460" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#FFE169" stop-opacity="0.20"/>
+              <stop offset="1" stop-color="#0A152C" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="lc2g" x1="0" y1="820" x2="0" y2="1480" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#60A5FA" stop-opacity="0.16"/>
+              <stop offset="1" stop-color="#0A152C" stop-opacity="0"/>
+            </linearGradient>
+            <filter id="gy">
+              <feGaussianBlur stdDeviation="5" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <path d="M0 1160 L150 1050 L310 1090 L470 910 L650 960 L820 750 L980 790 L1080 650 L1080 1460 L0 1460 Z" fill="url(#lc1g)"/>
+          <path d="M0 1255 L180 1185 L360 1210 L540 1045 L720 1090 L900 920 L1080 860 L1080 1480 L0 1480 Z" fill="url(#lc2g)"/>
+          <path d="M0 1160 L150 1050 L310 1090 L470 910 L650 960 L820 750 L980 790 L1080 650" stroke="#FFE169" stroke-width="5" stroke-linecap="square" filter="url(#gy)"/>
+          <path d="M0 1255 L180 1185 L360 1210 L540 1045 L720 1090 L900 920 L1080 860" stroke="#60A5FA" stroke-width="3.5" stroke-opacity="0.82"/>
+          <g filter="url(#gy)">
+            <circle cx="150" cy="1050" r="10" fill="#0E1D3A" stroke="#FFE169" stroke-width="4"/>
+            <circle cx="820" cy="750" r="11" fill="#FFE169" stroke="#0E1D3A" stroke-width="4"/>
+            <circle cx="980" cy="790" r="9.5" fill="#0E1D3A" stroke="#FFE169" stroke-width="3.5"/>
+            <circle cx="900" cy="920" r="10" fill="#FF6B35" stroke="#FFF" stroke-width="2.5"/>
+          </g>
+        </svg>
+        <div class="topbar lc guide">消费税新政真改写城市命运？</div>
+        <div class="progbar lc guide"><span>真相</span><span>改了啥</span><span>谣言</span><span>三笔账</span><span>影响</span></div>
+        <div class="speaker-circle guide">圆形蒙版参考<br/>626×623</div>
+        <div class="sub-zone guide">字幕黄金区 1330–1550</div>
+        <div class="m2-plate lc guide">共享CFO老陈<div class="m2-line lc"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const range = document.getElementById("offsetRange");
+const valEl = document.getElementById("offsetVal");
+const svgJK = document.getElementById("svgJK");
+const svgLC = document.getElementById("svgLC");
+const jkInfo = document.getElementById("jkInfo");
+const lcInfo = document.getElementById("lcInfo");
+const btns = document.querySelectorAll("button[data-v]");
+
+function apply(v) {
+  v = Number(v);
+  range.value = v;
+  valEl.textContent = (v >= 0 ? "+" : "") + v + "px";
+  svgJK.style.transform = `translateY(${v}px)`;
+  svgLC.style.transform = `translateY(${v}px)`;
+  jkInfo.textContent = `圆心 cy: 849 → ${849 + v}px（圆环 ${477 + v}–${1221 + v}px）`;
+  lcInfo.textContent = `双线中心: 952 → ${952 + v}px（双线 ${650 + v}–${1255 + v}px）`;
+  btns.forEach(b => b.classList.toggle("active", Number(b.dataset.v) === v));
+}
+
+range.addEventListener("input", e => apply(e.target.value));
+btns.forEach(b => b.addEventListener("click", () => apply(b.dataset.v)));
+document.getElementById("toggleGuides").addEventListener("click", e => {
+  const hidden = document.querySelectorAll(".guide")[0].classList.contains("hidden");
+  document.querySelectorAll(".guide").forEach(el => el.classList.toggle("hidden", !hidden));
+  e.target.textContent = hidden ? "隐藏参考线" : "显示参考线";
+});
+apply(250);
+</script>
+</body>
+</html>

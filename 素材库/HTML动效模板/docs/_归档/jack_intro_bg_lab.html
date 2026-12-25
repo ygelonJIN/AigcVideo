@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jack 开场圆窗背景 · 4 款中下方新花纹 1:1 预览</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0d1117;
+    color: #e6edf3;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+    padding: 24px;
+    min-height: 100vh;
+  }
+  .header {
+    max-width: 1480px;
+    margin: 0 auto 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .header h1 { font-size: 18px; font-weight: 700; }
+  .header p { font-size: 13px; color: #8b949e; margin-top: 4px; }
+  .controls button {
+    background: #21262d;
+    color: #e6edf3;
+    border: 1px solid #30363d;
+    padding: 6px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  .grid {
+    max-width: 1480px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .label { font-size: 14px; font-weight: 700; color: #f0f6fc; }
+  .sub { font-size: 12px; color: #8b949e; max-width: 324px; text-align: center; }
+  /* Exact 1080x1920 scaled by 0.30 => 324 x 576 */
+  .frame-wrap {
+    width: 324px;
+    height: 576px;
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 18px 46px rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.14);
+  }
+  .stage {
+    position: absolute;
+    top: 0; left: 0;
+    width: 1080px;
+    height: 1920px;
+    transform-origin: top left;
+    transform: scale(0.30);
+    overflow: hidden;
+  }
+  .bg-jk {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 80% 16%, rgba(91,61,245,0.24), transparent 48%),
+      radial-gradient(circle at 18% 84%, rgba(124,92,255,0.18), transparent 46%),
+      linear-gradient(165deg, #ECE9FF 0%, #F7F6FF 48%, #FFFFFF 100%);
+  }
+  .bg-jk::before {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(91,61,245,0.18) 2px, transparent 2px),
+      linear-gradient(90deg, rgba(91,61,245,0.18) 2px, transparent 2px);
+    background-size: 56px 56px;
+  }
+  svg.layer {
+    position: absolute; inset: 0;
+    width: 1080px; height: 1920px;
+  }
+  .topbar {
+    position: absolute; top: 0; left: 0; width: 1080px; height: 222px;
+    background: #FFFFFF; color: #14161B;
+    display: flex; align-items: flex-end; justify-content: center; padding-bottom: 26px;
+    font-size: 54px; font-weight: 900; letter-spacing: 2px;
+  }
+  .progbar {
+    position: absolute; top: 222px; left: 0; width: 1080px; height: 44px;
+    background: #F1EEFF; color: #5B3DF5; border-bottom: 2px solid #5B3DF5;
+    display: flex; align-items: center; justify-content: space-around;
+    font-size: 24px; font-weight: 700;
+  }
+  /* Speaker circle sits in upper-middle */
+  .speaker-circle {
+    position: absolute;
+    width: 626px; height: 623px;
+    left: 227px; top: 340px;
+    border-radius: 50%;
+    border: 4px dashed rgba(91,61,245,0.65);
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    font-size: 30px; font-weight: 700; color: rgba(20,22,27,0.7);
+    background: rgba(91,61,245,0.09);
+  }
+  .sub-zone {
+    position: absolute; top: 1330px; left: 72px; width: 936px; height: 220px;
+    border: 2px dashed rgba(91,61,245,0.45);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 50px; font-weight: 900; color: #14161B;
+  }
+  .m2-plate {
+    position: absolute; top: 1574px; left: 0; width: 1080px;
+    text-align: center; font-size: 34px; font-weight: 700; letter-spacing: 6px;
+    color: rgba(20,22,27,0.85);
+  }
+  .m2-line {
+    width: 240px; height: 3px; margin: 10px auto 0;
+    background: linear-gradient(90deg, transparent, #5B3DF5, transparent);
+  }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="header">
+  <div>
+    <h1>Jack 开场圆窗背景 · 4 款中下方新花纹（1:1 真实比例）</h1>
+    <p>人物圆窗在中上方（`y: 340–963px`），新花纹全部落在中下方（`y: 950–1360px`），纯正白紫系零黑零黄；老陈 `LC-01` 已按 `+250px` 锁死不动。</p>
+  </div>
+  <div class="controls">
+    <button id="toggleGuides">隐藏参考线</button>
+  </div>
+</div>
+
+<div class="grid">
+  <!-- JK-A: 丝滑双波浪曲线 -->
+  <div class="card">
+    <div class="label">JK-A｜丝滑双波浪线（推荐）</div>
+    <div class="sub">两条柔和上升曲线 + 淡紫渐变面 + 3 个节点，干净现代、与老陈双线同家族</div>
+    <div class="frame-wrap">
+      <div class="stage">
+        <div class="bg-jk"></div>
+        <svg class="layer" viewBox="0 0 1080 1920" fill="none">
+          <defs>
+            <linearGradient id="jka1" x1="0" y1="920" x2="0" y2="1460" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#5B3DF5" stop-opacity="0.18"/>
+              <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="jka2" x1="0" y1="1030" x2="0" y2="1490" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#7C5CFF" stop-opacity="0.12"/>
+              <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M0 1290 C190 1280, 260 1120, 460 1150 C660 1180, 740 990, 920 970 C990 962, 1040 935, 1080 915 L1080 1480 L0 1480 Z" fill="url(#jka1)"/>
+          <path d="M0 1350 C200 1330, 310 1210, 520 1235 C720 1260, 820 1100, 1080 1055 L1080 1500 L0 1500 Z" fill="url(#jka2)"/>
+          <path d="M0 1290 C190 1280, 260 1120, 460 1150 C660 1180, 740 990, 920 970 C990 962, 1040 935, 1080 915" stroke="#5B3DF5" stroke-width="5" stroke-linecap="round"/>
+          <path d="M0 1350 C200 1330, 310 1210, 520 1235 C720 1260, 820 1100, 1080 1055" stroke="#7C5CFF" stroke-width="3.5" stroke-opacity="0.72" stroke-linecap="round"/>
+          <circle cx="460" cy="1150" r="10" fill="#FFFFFF" stroke="#5B3DF5" stroke-width="4.5"/>
+          <circle cx="920" cy="970" r="12" fill="#5B3DF5" stroke="#FFFFFF" stroke-width="4"/>
+          <circle cx="820" cy="1155" r="8.5" fill="#7C5CFF" stroke="#FFFFFF" stroke-width="3"/>
+        </svg>
+        <div class="topbar guide">触海外贸 · 顶栏预览</div>
+        <div class="progbar guide"><span>痛点</span><span>方案</span><span>落地</span></div>
+        <div class="speaker-circle guide">人物圆窗<br/>中上方参考</div>
+        <div class="sub-zone guide">字幕黄金区</div>
+        <div class="m2-plate guide">触海外贸<div class="m2-line"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JK-B: 科技点阵律动波 -->
+  <div class="card">
+    <div class="label">JK-B｜紫韵点阵波形带</div>
+    <div class="sub">横向起伏微圆点阵列 + 极细主波线，轻量不抢画面、AI/SaaS 科技感强</div>
+    <div class="frame-wrap">
+      <div class="stage">
+        <div class="bg-jk"></div>
+        <svg id="svgJKB" class="layer" viewBox="0 0 1080 1920" fill="none"></svg>
+        <div class="topbar guide">触海外贸 · 顶栏预览</div>
+        <div class="progbar guide"><span>痛点</span><span>方案</span><span>落地</span></div>
+        <div class="speaker-circle guide">人物圆窗<br/>中上方参考</div>
+        <div class="sub-zone guide">字幕黄金区</div>
+        <div class="m2-plate guide">触海外贸<div class="m2-line"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JK-C: 几何阶梯折线 -->
+  <div class="card">
+    <div class="label">JK-C｜锐利阶梯折线</div>
+    <div class="sub">硬朗趋势折线 + 竖向细导轨 + 菱形拐点，更偏商务增长与数据决策感</div>
+    <div class="frame-wrap">
+      <div class="stage">
+        <div class="bg-jk"></div>
+        <svg class="layer" viewBox="0 0 1080 1920" fill="none">
+          <defs>
+            <linearGradient id="jkc1" x1="0" y1="900" x2="0" y2="1460" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#5B3DF5" stop-opacity="0.16"/>
+              <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path d="M0 1320 L190 1250 L360 1275 L540 1125 L710 1155 L880 990 L1080 930 L1080 1480 L0 1480 Z" fill="url(#jkc1)"/>
+          <line x1="190" y1="1250" x2="190" y2="1430" stroke="#5B3DF5" stroke-opacity="0.22" stroke-width="2" stroke-dasharray="6 6"/>
+          <line x1="540" y1="1125" x2="540" y2="1430" stroke="#5B3DF5" stroke-opacity="0.26" stroke-width="2" stroke-dasharray="6 6"/>
+          <line x1="880" y1="990" x2="880" y2="1430" stroke="#5B3DF5" stroke-opacity="0.30" stroke-width="2" stroke-dasharray="6 6"/>
+          <path d="M0 1320 L190 1250 L360 1275 L540 1125 L710 1155 L880 990 L1080 930" stroke="#5B3DF5" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M0 1380 L230 1330 L420 1350 L620 1220 L800 1245 L1080 1110" stroke="#A78BFA" stroke-width="3" stroke-opacity="0.8"/>
+          <rect x="180" y="1240" width="20" height="20" transform="rotate(45 190 1250)" fill="#FFFFFF" stroke="#5B3DF5" stroke-width="4"/>
+          <rect x="530" y="1115" width="20" height="20" transform="rotate(45 540 1125)" fill="#FFFFFF" stroke="#5B3DF5" stroke-width="4"/>
+          <rect x="869" y="979" width="22" height="22" transform="rotate(45 880 990)" fill="#5B3DF5" stroke="#FFFFFF" stroke-width="4"/>
+        </svg>
+        <div class="topbar guide">触海外贸 · 顶栏预览</div>
+        <div class="progbar guide"><span>痛点</span><span>方案</span><span>落地</span></div>
+        <div class="speaker-circle guide">人物圆窗<br/>中上方参考</div>
+        <div class="sub-zone guide">字幕黄金区</div>
+        <div class="m2-plate guide">触海外贸<div class="m2-line"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JK-D: 极简层叠宽弧带 -->
+  <div class="card">
+    <div class="label">JK-D｜三层托举宽弧带</div>
+    <div class="sub">三条极简平行大弧线从两翼向上微拱，托住上方圆窗，留白最克制高级</div>
+    <div class="frame-wrap">
+      <div class="stage">
+        <div class="bg-jk"></div>
+        <svg class="layer" viewBox="0 0 1080 1920" fill="none">
+          <defs>
+            <linearGradient id="jkd1" x1="0" y1="1000" x2="1080" y2="1000" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#5B3DF5" stop-opacity="0.06"/>
+              <stop offset="0.5" stop-color="#5B3DF5" stop-opacity="0.22"/>
+              <stop offset="1" stop-color="#7C5CFF" stop-opacity="0.06"/>
+            </linearGradient>
+          </defs>
+          <path d="M-80 1120 Q540 940 1160 1120 L1160 1520 L-80 1520 Z" fill="url(#jkd1)"/>
+          <path d="M-80 1120 Q540 940 1160 1120" stroke="#5B3DF5" stroke-opacity="0.72" stroke-width="4.5"/>
+          <path d="M-80 1190 Q540 1015 1160 1190" stroke="#7C5CFF" stroke-opacity="0.46" stroke-width="3"/>
+          <path d="M-80 1260 Q540 1090 1160 1260" stroke="#A78BFA" stroke-opacity="0.34" stroke-width="2.5"/>
+          <circle cx="540" cy="1030" r="10" fill="#5B3DF5" stroke="#FFFFFF" stroke-width="4"/>
+          <circle cx="290" cy="1057" r="7" fill="#7C5CFF" fill-opacity="0.8"/>
+          <circle cx="790" cy="1057" r="7" fill="#7C5CFF" fill-opacity="0.8"/>
+        </svg>
+        <div class="topbar guide">触海外贸 · 顶栏预览</div>
+        <div class="progbar guide"><span>痛点</span><span>方案</span><span>落地</span></div>
+        <div class="speaker-circle guide">人物圆窗<br/>中上方参考</div>
+        <div class="sub-zone guide">字幕黄金区</div>
+        <div class="m2-plate guide">触海外贸<div class="m2-line"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Generate JK-B wave dot matrix cleanly
+(function () {
+  const svg = document.getElementById("svgJKB");
+  const ns = "http://www.w3.org/2000/svg";
+  const path = document.createElementNS(ns, "path");
+  let d = "";
+  for (let x = 0; x <= 1080; x += 18) {
+    const y = 1140 + Math.sin(x * 0.0085) * 78 + Math.cos(x * 0.0042) * 32;
+    d += (x === 0 ? `M${x} ${y.toFixed(1)}` : ` L${x} ${y.toFixed(1)}`);
+  }
+  path.setAttribute("d", d);
+  path.setAttribute("stroke", "#5B3DF5");
+  path.setAttribute("stroke-width", "4");
+  path.setAttribute("stroke-opacity", "0.75");
+  svg.appendChild(path);
+
+  const cols = 20;
+  const rows = 5;
+  for (let c = 0; c < cols; c++) {
+    const x = 44 + c * 52;
+    const baseY = 1140 + Math.sin(x * 0.0085) * 78 + Math.cos(x * 0.0042) * 32;
+    for (let r = 0; r < rows; r++) {
+      const y = baseY + 34 + r * 38;
+      const dot = document.createElementNS(ns, "circle");
+      dot.setAttribute("cx", x);
+      dot.setAttribute("cy", y.toFixed(1));
+      dot.setAttribute("r", (9.5 - r * 1.4).toFixed(1));
+      dot.setAttribute("fill", r === 0 ? "#5B3DF5" : "#7C5CFF");
+      dot.setAttribute("fill-opacity", (0.68 - r * 0.13).toFixed(2));
+      svg.appendChild(dot);
+    }
+  }
+})();
+
+document.getElementById("toggleGuides").addEventListener("click", e => {
+  const hidden = document.querySelectorAll(".guide")[0].classList.contains("hidden");
+  document.querySelectorAll(".guide").forEach(el => el.classList.toggle("hidden", !hidden));
+  e.target.textContent = hidden ? "隐藏参考线" : "显示参考线";
+});
+</script>
+</body>
+</html>

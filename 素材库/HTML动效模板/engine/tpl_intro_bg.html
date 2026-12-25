@@ -57,6 +57,9 @@
     height: 1920px;
     display: none;
   }
+  #svgLC {
+    transform: translateY(250px);
+  }
 </style>
 </head>
 <body>
@@ -91,14 +94,25 @@
     </g>
   </svg>
 
-  <!-- JK-01：Jack 偏心双轨丝滑绘制（B1-C 正统动效版） -->
+  <!-- JK-01：Jack 丝滑双波浪线（JK-A 中下方新版，纯正白紫零黑零黄） -->
   <svg id="svgJK" class="layer" viewBox="0 0 1080 1920" fill="none">
-    <ellipse class="j1-a" cx="540" cy="849" rx="505" ry="265" transform="rotate(-18 540 849)" stroke="#5B3DF5" stroke-opacity="0.62" stroke-width="3.5"/>
-    <ellipse class="j1-b" cx="540" cy="849" rx="480" ry="230" transform="rotate(24 540 849)" stroke="#7C5CFF" stroke-opacity="0.52" stroke-width="3"/>
-    <circle class="j1-c" cx="540" cy="849" r="372" stroke="rgba(91,61,245,0.28)" stroke-width="2"/>
-    <circle class="j1-d1" cx="152" cy="968" r="11" fill="#5B3DF5"/>
-    <circle class="j1-d2" cx="916" cy="702" r="10" fill="#FFFFFF" stroke="#5B3DF5" stroke-width="5"/>
-    <circle class="j1-d3" cx="888" cy="1010" r="9" fill="#7C5CFF"/>
+    <defs>
+      <linearGradient id="jka1" x1="0" y1="920" x2="0" y2="1460" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#5B3DF5" stop-opacity="0.18"/>
+        <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="jka2" x1="0" y1="1030" x2="0" y2="1490" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#7C5CFF" stop-opacity="0.12"/>
+        <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <path class="j1-fill1" d="M0 1290 C190 1280, 260 1120, 460 1150 C660 1180, 740 990, 920 970 C990 962, 1040 935, 1080 915 L1080 1480 L0 1480 Z" fill="url(#jka1)"/>
+    <path class="j1-fill2" d="M0 1350 C200 1330, 310 1210, 520 1235 C720 1260, 820 1100, 1080 1055 L1080 1500 L0 1500 Z" fill="url(#jka2)"/>
+    <path class="j1-main" d="M0 1290 C190 1280, 260 1120, 460 1150 C660 1180, 740 990, 920 970 C990 962, 1040 935, 1080 915" stroke="#5B3DF5" stroke-width="5" stroke-linecap="round"/>
+    <path class="j1-sub" d="M0 1350 C200 1330, 310 1210, 520 1235 C720 1260, 820 1100, 1080 1055" stroke="#7C5CFF" stroke-width="3.5" stroke-opacity="0.72" stroke-linecap="round"/>
+    <circle class="j1-d1" cx="460" cy="1150" r="10" fill="#FFFFFF" stroke="#5B3DF5" stroke-width="4.5"/>
+    <circle class="j1-d2" cx="920" cy="970" r="12" fill="#5B3DF5" stroke="#FFFFFF" stroke-width="4"/>
+    <circle class="j1-d3" cx="820" cy="1155" r="8.5" fill="#7C5CFF" stroke="#FFFFFF" stroke-width="3"/>
   </svg>
 </div>
 
@@ -149,18 +163,21 @@ window.renderAt = function (t) {
       el.style.transform = `scale(${sc})`;
     });
   } else {
-    // JK-01：0.08s 开始随圆窗收束丝滑描边偏心双轨，1.02s 闭合，端点轻弹落位
-    setDraw(svgJK.querySelector(".j1-a"), easeInOutCubic(seg(t, 0.08, 0.90)));
-    setDraw(svgJK.querySelector(".j1-b"), easeInOutCubic(seg(t, 0.20, 1.02)));
-    svgJK.querySelector(".j1-c").style.opacity = easeOutCubic(seg(t, 0.22, 0.85));
+    // JK-01（JK-A 丝滑双波浪线）：0.08s 开始拉出双曲线，0.42s 渐变淡入，节点轻弹落位后微呼吸
+    setDraw(svgJK.querySelector(".j1-main"), easeOutCubic(seg(t, 0.08, 0.92)));
+    setDraw(svgJK.querySelector(".j1-sub"), easeOutCubic(seg(t, 0.20, 1.04)));
+    const fillOp = easeOutCubic(seg(t, 0.42, 1.15));
+    svgJK.querySelector(".j1-fill1").style.opacity = fillOp;
+    svgJK.querySelector(".j1-fill2").style.opacity = fillOp;
 
-    const drift = Math.sin(Math.max(0, t - 1.0) * 1.8) * 3;
+    const pulse = 1 + 0.06 * Math.sin(Math.max(0, t - 1.1) * 2.2);
     [".j1-d1", ".j1-d2", ".j1-d3"].forEach((s, i) => {
       const el = svgJK.querySelector(s);
-      const k = easeOutQuint(seg(t, 0.50 + i * 0.12, 0.88 + i * 0.12));
+      const k = easeOutQuint(seg(t, 0.40 + i * 0.14, 0.80 + i * 0.14));
       el.style.opacity = k;
       el.style.transformOrigin = `${el.getAttribute("cx")}px ${el.getAttribute("cy")}px`;
-      el.style.transform = `scale(${lerp(0.2, 1, k)}) translateY(${i === 1 ? drift : -drift * 0.5}px)`;
+      const sc = k < 1 ? lerp(0.2, 1, k) : (i === 1 ? pulse : 1);
+      el.style.transform = `scale(${sc})`;
     });
   }
 };
