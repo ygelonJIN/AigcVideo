@@ -1,12 +1,12 @@
 ---
 name: remotion-casting
-description: 为企业服务口播视频（剪映流 jingpin / 本地流 fast）采用 FredTalk 门禁机制从 Remotion 资产库语义检索选配动效组件，并生成带 cueFrames 口播节点的 video_config.json 编排。触发词：选组件、配动效、加动效、remotionLayers、给分镜配卡。
+description: 为企业服务口播视频（现行唯一交付流：剪映流 jingpin）采用 FredTalk 门禁机制从 Remotion 资产库语义检索选配动效组件，并生成带 cueFrames 口播节点的 video_config.json 编排。触发词：选组件、配动效、加动效、remotionLayers、给分镜配卡。
 ---
 
 # Remotion 资产库选角与动效编排（FredTalk 门禁架构）
 
 将口播逐字稿/音频时间轴编排为 `04_HTML动效/video_config.json` 中的 `remotionLayers`，由 `素材库/HTML动效模板/engine/build_video.py` 输出：
-- **`本地流（profile: "fast"）`**：仅支持 `theme: "jack"`，强制无片头片尾，自动渲染透明 ProRes 4444 `.mov` 并挂载 `sfx_map.json` 音效，一键合成最终 `.mp4`。
+- **`本地流（profile: "fast"）`**：**已归档停用**（仅留历史追溯，不再用于新项目；原逻辑保留不删除）。
 - **`剪映流（profile: "jingpin"）`**：支持 `theme: "laochen"` 与 `theme: "jack"`，通过 `--export-jianying` 直出剪映草稿工程（单卡独立带音效 `.mov` + B-roll 轨 + 小窗轨 + 顶层包装轨），**严禁自动合片 `.mp4`**。
 
 ---
